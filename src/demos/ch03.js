@@ -1,10 +1,9 @@
 D('3.5', '同樣的重量，離軸越遠越難轉', '兩個系統受同樣的力矩。把重物往外移，右邊那個就轉得比較慢。', u => {
-  const r = u.range('右邊重物的距離', .3, 1, .05, .8, ' m'), g = u.cv(260); let a = [0, 0], w = [0, 0], t = 0; u.btn('重新開始', () => { a = [0, 0]; w = [0, 0]; t = 0; });
-  u.onch = () => { a = [0, 0]; w = [0, 0]; t = 0; };
+  const r = u.range('右邊重物的距離', .3, 1, .05, .8, ' m'), s = u.scene(300, { yaw: -90, pitch: 24, rx: 2.5, ry: 1.1, at: [0, 0, .32] }), g = s.g; let a = [0, 0], w = [0, 0], t = 0; const rs = () => { a = [0, 0]; w = [0, 0]; t = 0; }; u.btn('重新開始', rs); u.onch = rs;
   u.loop(dt => {
-    const R = [.3, r.v]; t += dt; if (t > 8) { a = [0, 0]; w = [0, 0]; t = 0; }
-    R.forEach((q, i) => { const I = 2 * 1 * q * q + .05; w[i] += .4 / I * dt; a[i] += w[i] * dt; const x = g.W * (i ? .72 : .28), y = 115, L = q * 100; g.ln(x - cos(a[i]) * L, y - sin(a[i]) * L, x + cos(a[i]) * L, y + sin(a[i]) * L, C.ink, 4); for (const s of [1, -1]) g.circ(x + s * cos(a[i]) * L, y + s * sin(a[i]) * L, 13, null, 0, i ? C.o : C.b); g.dot(x, y, 5, C.ink); g.txt(`I = ${f2(I)} kg·m²，轉速 ${f1(w[i])} rad/s`, x, 244, { a: 'center' }); });
-    u.say('I = 2mr² + 中心部分：距離變成 2 倍，重物的轉動慣量變成 4 倍。');
+    const R = [.3, r.v], I = R.map(q => 2 * 1 * q * q + .05); t += dt; if (t > 8) rs(); s.begin(); s.ground(6, .5);
+    R.forEach((q, i) => { w[i] += .4 / I[i] * dt; a[i] += w[i] * dt; const x = i ? 1.2 : -1.2; s.rod([x, 0, 0], [x, 0, .06], .28, '#8a9199', .28, 24); s.rod([x, 0, .06], [x, 0, .75], .045, '#8a9199'); s.in(R3.z(a[i]), [x, 0, .62], () => { s.rod([-q, 0, 0], [q, 0, 0], .03, C.ink); for (const k of [1, -1]) s.ball([k * q, 0, 0], .13, i ? C.o : C.b); }); s.txt(`I = ${f2(I[i])}，轉速 ${f1(w[i])} rad/s`, [x, 0, 1], { a: 'center', dy: -6 }); });
+    s.end(); u.say('I = 2mr² + 中心部分（單位 kg·m²）：距離變成 2 倍，重物的轉動慣量變成 4 倍。');
   });
 });
 D('3.9', '彈簧與阻尼：晃幾下才停', '調整質量、彈簧與阻尼。阻尼比 ζ 小於 1 會來回晃，等於 1 最快且不晃，大於 1 會慢慢爬。', u => {

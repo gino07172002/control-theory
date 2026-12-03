@@ -102,7 +102,7 @@ class UI {
     const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * g.W, (e.clientY - r.top) / r.height * g.H]; };
     c.addEventListener('pointermove', e => { g.hover = at(e); if (this.hold && this.dg) { this.dg(...g.hover, 'move'); } this.dirty = true; kick(); });
     c.addEventListener('pointerleave', () => { g.hover = null; this.dirty = true; kick(); });
-    c.addEventListener('pointerdown', e => { if (!this.dg) return; this.hold = true; try { c.setPointerCapture(e.pointerId); } catch (_) { } this.dg(...at(e), 'down'); this.change(); });
+    c.addEventListener('pointerdown', e => { if (!this.dg) return; this.hold = true; try { c.setPointerCapture(e.pointerId); } catch (_) { } this.dg(...at(e), 'down'); if (!this.orbit) this.change(); });
     const up = () => { this.hold = false; }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     return g;
   }

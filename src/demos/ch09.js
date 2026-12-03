@@ -3,8 +3,14 @@ D('9.2', '硬碰硬：位置控制遇到牆', '目標放在牆裡面一點點。
   u.draw(() => { const x = kp.v * dp.v / (kp.v + ke.v), F = ke.v * x, X = g.W * .55; g.rect(X, 30, 150, 150, '#ddd'); g.txt('牆', X + 75, 105, { a: 'center' }); const t = X + dp.v * 12; g.ln(t, 25, t, 185, C.o, 2, [5, 4]); g.txt('目標位置', t, 16, { a: 'center', z: 12 }); g.rect(X - 130 + x * 12, 80, 130, 50, C.b); g.arrow(X + 10 + x * 12, 160, X + 10 + x * 12 - min(280, F * .8), 160, C.r, 4); g.txt(`牆的反作用力 ${f1(F)} N`, X + x * 12 - 20, 202, { a: 'right' }); u.say(`實際壓進 ${f2(x)} mm。目標誤差看起來只有 ${f1(dp.v)} mm，力卻有 ${f1(F)} N。`); });
 });
 D('9.7', '摩擦錐：推得太斜就會滑', '力的方向在錐形裡面就不會滑。錐有多寬由摩擦係數決定。', u => {
-  const mu = u.range('摩擦係數 μ', .1, 1.5, .05, .5), a = u.range('力的角度', -70, 70, 1, 20, '°'), g = u.cv(290);
-  u.draw(() => { const X = g.W / 2, Y = 250, t = Math.atan(mu.v), r = 200, q = a.v * PI / 180; g.rect(0, Y, g.W, 5, C.axis); g.path([[X, Y], [X - r * sin(t), Y - r * cos(t)], [X + r * sin(t), Y - r * cos(t)]], C.b, 1.5, null, 'rgba(37,125,224,.12)', true); const ok = abs(q) <= t; g.arrow(X + 180 * sin(q), Y - 180 * cos(q), X, Y, ok ? C.b : C.r, 5); u.say(`${ok ? '✓ 不會滑' : '✗ 會滑'}：切向力 / 正向力 = ${f2(abs(Math.tan(q)))}，上限 μ = ${f2(mu.v)}（錐的半角 ${f1(t * 180 / PI)}°）`); });
+  const mu = u.range('摩擦係數 μ', .1, 1.5, .05, .5), a = u.range('力的角度', -70, 70, 1, 20, '°'), az = u.range('從哪個方向推', 0, 360, 1, 30, '°'), s = u.scene(360, { yaw: -60, pitch: 20, rx: 2.1, ry: 1.35, at: [0, 0, .85] });
+  u.draw(() => {
+    const t = Math.atan(mu.v), q = a.v * PI / 180, f = az.v * PI / 180, ok = abs(q) <= t, L = 1.7, e = [cos(f) * sin(q) * L, sin(f) * sin(q) * L, cos(q) * L], R = 1.7, O = [0, 0, 0], top = [0, 0, R * cos(t)];
+    s.begin(); s.ground(6, .5); s.shade = null; s.two = true; s.alpha = .22; s.rod(O, top, 0, C.b, R * sin(t), 48, false); s.alpha = 1; s.two = false; s.in(I3, top, () => s.ring(R * sin(t), C.b, .014, 2));
+    s.arrow(e, O, ok ? C.b : C.r, .04); s.dash(e, [e[0], e[1], 0], C.mute, .01, 14); s.dash(e, [0, 0, e[2]], C.mute, .01, 10); s.arrow([e[0], e[1], .02], [0, 0, .02], C.o, .022); s.arrow([0, 0, e[2]], O, C.g, .022);
+    s.txt('正向力', [0, 0, e[2]], { z: 12, dy: -12, a: 'center' }); if (abs(a.v) > 8) s.txt('切向力', [e[0] * .6, e[1] * .6, 0], { z: 12, dy: 14, a: 'center' }); s.end();
+    u.say(`${ok ? '✓ 不會滑' : '✗ 會滑'}：切向力 / 正向力 = ${f2(abs(Math.tan(q)))}，上限 μ = ${f2(mu.v)}（錐的半角 ${f1(t * 180 / PI)}°）`);
+  });
 });
 D('9.25', '阻抗控制：把手臂變成彈簧', '用游標拖動末端然後放開。改變剛性、阻尼和虛擬質量，手感完全不同。', u => {
   const k = u.range('剛性 K', 0, 200, 1, 60, ' N/m'), b = u.range('阻尼 B', 0, 60, 1, 8), m = u.range('虛擬質量 M', .3, 5, .1, 1, ' kg'), g = u.cv(270); let x = [1, 0], hand = null, hist = []; const sx = v => g.W / 2 + v * 130; u.drag((a, _, e) => { hand = (a - g.W / 2) / 130; }, true); u.btn('推一下', () => { x[1] += 4; });

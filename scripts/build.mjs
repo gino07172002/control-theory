@@ -97,7 +97,7 @@ export function build() {
   for (const f of fs.readdirSync(path.join(kd, 'fonts'))) if (f.endsWith('.woff2')) fs.copyFileSync(path.join(kd, 'fonts', f), path.join(OUT, 'assets/katex/fonts', f));
   for (const f of fs.readdirSync(p('src/images'))) fs.copyFileSync(p('src/images', f), path.join(OUT, 'assets/img', f));
 
-  const js = ['lib.js', ...fs.readdirSync(p('src/demos')).filter(f => /^ch\d+\.js$/.test(f)).sort()]
+  const js = ['lib.js', 'lib3d.js', ...fs.readdirSync(p('src/demos')).filter(f => /^ch\d+\.js$/.test(f)).sort()]
     .map(f => fs.readFileSync(p('src/demos', f), 'utf8')).join('\n');
   fs.writeFileSync(path.join(OUT, 'assets/demos.js'), `(function(){'use strict';\n${js}\nstart();\n})();\n`);
   // 示範編號就是小節編號，例如 1.4、1.6b

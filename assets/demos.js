@@ -103,7 +103,7 @@ class UI {
     const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * g.W, (e.clientY - r.top) / r.height * g.H]; };
     c.addEventListener('pointermove', e => { g.hover = at(e); if (this.hold && this.dg) { this.dg(...g.hover, 'move'); } this.dirty = true; kick(); });
     c.addEventListener('pointerleave', () => { g.hover = null; this.dirty = true; kick(); });
-    c.addEventListener('pointerdown', e => { if (!this.dg) return; this.hold = true; try { c.setPointerCapture(e.pointerId); } catch (_) { } this.dg(...at(e), 'down'); this.change(); });
+    c.addEventListener('pointerdown', e => { if (!this.dg) return; this.hold = true; try { c.setPointerCapture(e.pointerId); } catch (_) { } this.dg(...at(e), 'down'); if (!this.orbit) this.change(); });
     const up = () => { this.hold = false; }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     return g;
   }
@@ -142,6 +142,122 @@ const col = (a, i) => a.map(r => [r[0], r[i]]);
 // 左右兩塊版面
 const pane = (g, i, n = 2, o = {}) => { const gap = 58, L = 46, w = (g.W - L - 12 - gap * (n - 1)) / n; return { x: L + i * (w + gap), y: o.y ?? 30, w, h: o.h ?? g.H - (o.y ?? 30) - 36 }; };
 const wide = (g, y = 30, h) => ({ x: 46, y, w: g.W - 60, h: h ?? g.H - y - 36 });
+
+// 3D 共用工具：世界座標 z 朝上。先算好三角形，再交給 WebGL 畫；沒有 WebGL 時由遠到近填色。
+const R3 = { x: t => [[1, 0, 0], [0, cos(t), -sin(t)], [0, sin(t), cos(t)]], y: t => [[cos(t), 0, sin(t)], [0, 1, 0], [-sin(t), 0, cos(t)]], z: t => [[cos(t), -sin(t), 0], [sin(t), cos(t), 0], [0, 0, 1]] };
+const I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+const mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0))), mv = (A, v) => A.map(r => r.reduce((s, a, k) => s + a * v[k], 0));
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const n = hypot(...a) || 1; return [a[0] / n, a[1] / n, a[2] / n]; };
+const perp = d => unit(cross3(d, abs(d[2]) < .9 ? [0, 0, 1] : [1, 0, 0]));
+const rgb = c => (c.length === 4 ? [1, 2, 3].map(i => parseInt(c[i] + c[i], 16)) : [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))).map(v => v / 255);
+const LIGHT = unit([.35, -.45, .85]);
+
+// 全頁共用一個 WebGL 畫布
+const GLS = (() => {
+  let o, dead = false;
+  return () => {
+    if (o || dead) return o;
+    const c = document.createElement('canvas'), gl = c.getContext('webgl', { alpha: true, antialias: true });
+    if (!gl) { dead = true; return; }
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }, p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec4 p,c;varying vec4 v;void main(){gl_Position=p;v=c;}')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec4 v;void main(){gl_FragColor=vec4(v.rgb*v.a,v.a);}'));
+    gl.bindAttribLocation(p, 0, 'p'); gl.bindAttribLocation(p, 1, 'c'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { dead = true; return; }
+    gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    c.addEventListener('webglcontextlost', () => { dead = true; o = null; ALL.forEach(u => u.dirty = true); kick(); });
+    return o = { c, gl };
+  };
+})();
+
+class S3 {
+  // yaw、pitch：視角（度）；rx、ry：畫面左右、上下各要看到多遠；at：看向哪裡
+  constructor(u, g, o) { this.u = u; this.g = g; this.o = o; this.sun = [.22, .12]; this.reset(); }
+  reset() { this.yaw = (this.o.yaw ?? -60) * PI / 180; this.pitch = (this.o.pitch ?? 22) * PI / 180; }
+  turn(dx, dy) { this.yaw -= dx * .009; this.pitch = clamp(this.pitch + dy * .007, .1, 1.5); }
+  begin(v, at = this.o.at || [0, 0, 0]) {
+    const g = this.g, a = this.yaw, b = this.pitch, rx = this.o.rx, ry = this.o.ry; this.v = v || [0, 0, g.W, g.H];
+    this.dir = [cos(b) * cos(a), cos(b) * sin(a), sin(b)]; this.rt = [-sin(a), cos(a), 0]; this.up = [-sin(b) * cos(a), -sin(b) * sin(a), cos(b)];
+    this.dist = max(rx, ry) * 3.2; this.f = min(this.v[2] / 2 / rx, this.v[3] / 2 / ry) * this.dist; this.eye = add(at, this.dir, this.dist);
+    this.A = []; this.B = []; this.L = []; this.tx = []; this.M = I3; this.T = [0, 0, 0]; this.shade = null; this.alpha = 1; this.two = this.under = false;
+  }
+  cam(p) { const q = add(p, this.eye, -1); return [dot3(q, this.rt), dot3(q, this.up), -dot3(q, this.dir)]; }
+  px(p) { const [x, y, d] = this.cam(p); return [this.v[0] + this.v[2] / 2 + this.f * x / d, this.v[1] + this.v[3] / 2 - this.f * y / d]; }
+  // 畫面上的點落在高度 z 的水平面哪裡
+  pick(x, y, z = 0) { const r = add(add(add([0, 0, 0], this.dir, -this.f), this.rt, x - this.v[0] - this.v[2] / 2), this.up, this.v[1] + this.v[3] / 2 - y), k = (z - this.eye[2]) / r[2]; return r[2] < -1e-6 && k > 0 ? add(this.eye, r, k) : null; }
+  near(p, x, y, r = 34) { const q = this.px(p); return hypot(q[0] - x, q[1] - y) < r; }
+  // 在 f 裡畫的東西都先轉 R、再移到 t
+  in(R, t, f) { const M = this.M, T = this.T; this.T = add(T, mv(M, t)); this.M = mm(M, R); f(); this.M = M; this.T = T; }
+  w(p) { return add(mv(this.M, p), this.T); }
+  // 世界座標三角形；n 為三個頂點的法線，null 表示不打光
+  tri(p, n, color, al = this.alpha) {
+    const C0 = typeof color === 'string' ? rgb(color) : color;
+    const V = p.map((q, i) => { let k = 1; if (n) { let d = dot3(n[i], LIGHT); if (this.two && dot3(n[i], this.dir) < 0) d = -d; k = .66 + .36 * max(0, d) - .08 * max(0, -d); } const c = this.cam(q); return [c[0], c[1], c[2], min(1, C0[0] * k), min(1, C0[1] * k), min(1, C0[2] * k), al]; });
+    (this.under ? this.L : al < 1 ? this.B : this.A).push(V);
+    const z = this.shade; if (z !== null && n && al === 1 && p.every(q => q[2] >= z - 1e-6)) this.L.push(p.map(q => [...this.cam([q[0] - (q[2] - z) * this.sun[0], q[1] - (q[2] - z) * this.sun[1], z]), .875, .885, .9, 1]));
+  }
+  flat(p, color, al = 1) { for (let i = 1; i + 1 < p.length; i++) this.tri([p[0], p[i], p[i + 1]], null, color, al); }
+  poly(p, color, al) { const q = p.map(v => this.w(v)), n = unit(cross3(add(q[1], q[0], -1), add(q[2], q[0], -1))); for (let i = 1; i + 1 < q.length; i++) this.tri([q[0], q[i], q[i + 1]], [n, n, n], color, al); }
+  box(sx, sy, sz, color, c = [0, 0, 0]) {
+    const P = (a, b, d) => [c[0] + a * sx / 2, c[1] + b * sy / 2, c[2] + d * sz / 2];
+    for (const q of [[[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]], [[-1, 1, -1], [-1, -1, -1], [-1, -1, 1], [-1, 1, 1]], [[1, 1, -1], [-1, 1, -1], [-1, 1, 1], [1, 1, 1]], [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]], [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], [[-1, 1, -1], [1, 1, -1], [1, -1, -1], [-1, -1, -1]]]) this.poly(q.map(v => P(...v)), color);
+  }
+  // 圓柱或圓錐：兩端半徑可不同
+  rod(a, b, r, color, r2 = r, n = 14, cap = true) {
+    a = this.w(a); b = this.w(b); const h = hypot(...add(b, a, -1)); if (h < 1e-9) return;
+    const d = unit(add(b, a, -1)), e = perp(d), f = cross3(d, e), k = (r - r2) / h, m = add([0, 0, 0], d, -1), U = seq(n + 1, i => { const t = i / n * 2 * PI; return add(add([0, 0, 0], e, cos(t)), f, sin(t)); }), N = U.map(v => unit(add(v, d, k)));
+    for (let i = 0; i < n; i++) { const j = i + 1, p = add(a, U[i], r), q = add(a, U[j], r), s = add(b, U[i], r2), t = add(b, U[j], r2); if (r) this.tri([p, q, t], [N[i], N[j], N[j]], color); if (r2) this.tri([p, t, s], [N[i], N[j], N[i]], color); if (cap && r) this.tri([a, q, p], [m, m, m], color); if (cap && r2) this.tri([b, s, t], [d, d, d], color); }
+  }
+  // 橢球：ax 是三個半軸向量
+  ell(c, ax, color, al, n = 18) {
+    c = this.w(c); ax = ax.map(v => mv(this.M, v)); const m = n >> 1, g = (i, j) => { const t = i / m * PI, p = j / n * 2 * PI, k = [sin(t) * cos(p), sin(t) * sin(p), cos(t)]; let q = c, v = [0, 0, 0]; ax.forEach((x, l) => { q = add(q, x, k[l]); v = add(v, x, k[l] / max(1e-9, dot3(x, x))); }); return [q, unit(v)]; };
+    for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const a = g(i, j), b = g(i + 1, j), d = g(i + 1, j + 1), e = g(i, j + 1); if (i < m - 1) this.tri([a[0], b[0], d[0]], [a[1], b[1], d[1]], color, al); if (i) this.tri([a[0], d[0], e[0]], [a[1], d[1], e[1]], color, al); }
+  }
+  ball(p, r, color, al, n = 16) { this.ell(p, [[r, 0, 0], [0, r, 0], [0, 0, r]], color, al, n); }
+  arrow(a, b, color, r = .03) { const d = add(b, a, -1), l = hypot(...d); if (l < r * .5) return; const h = min(l, r * 7), m = add(b, d, -h / l); if (l > h) this.rod(a, m, r, color); this.rod(m, b, r * 2.8, color, 0); }
+  line(p, color, r = .015) { for (let i = 1; i < p.length; i++) this.rod(p[i - 1], p[i], r, color, r, 6, false); }
+  dash(a, b, color, r = .012, n = 12) { const d = add(b, a, -1); for (let i = 0; i < n; i++) this.rod(add(a, d, i / n), add(a, d, (i + .55) / n), r, color, r, 6); }
+  // 圓環；ax 是圓環面朝的軸（0、1、2 = x、y、z）
+  ring(r, color, w = .03, ax = 2) { const [i, j] = [[1, 2], [0, 2], [0, 1]][ax]; this.line(seq(49, k => { const t = k / 48 * 2 * PI, v = [0, 0, 0]; v[i] = r * cos(t); v[j] = r * sin(t); return v; }), color, w); }
+  arm(P, color = C.b, r = .07, tip = C.o) { for (let i = 1; i < P.length; i++) { this.rod(P[i - 1], P[i], r, color); this.ball(P[i - 1], r * 1.5, C.ink); } this.ball(P.at(-1), r * 1.35, tip); }
+  // 地面格線；之後畫的實心物體會有影子
+  ground(n, st = 1, o = [0, 0], z = 0) {
+    const c = '#e4e6e8', r = st * n, w = this.dist * .0014, q = (a, b, d, e) => this.flat([[a, b, z], [d, b, z], [d, e, z], [a, e, z]], c), ox = floor(o[0] / st) * st, oy = floor(o[1] / st) * st;
+    this.under = true; for (let i = -n; i <= n; i++) { q(ox + i * st - w, oy - r, ox + i * st + w, oy + r); q(ox - r, oy + i * st - w, ox + r, oy + i * st + w); }
+    this.under = false; this.shade = z + this.dist * .0006;
+  }
+  // 貼地色帶
+  strip(P, w, color, z) { for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], l = hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-6) continue; const x = -(b[1] - a[1]) / l * w, y = (b[0] - a[0]) / l * w; this.flat([[a[0] + x, a[1] + y, z], [a[0] - x, a[1] - y, z], [b[0] - x, b[1] - y, z], [b[0] + x, b[1] + y, z]], color); } }
+  txt(s, p, o = {}) { const q = this.px(this.w(p)); this.tx.push([s, q[0] + (o.dx || 0), q[1] + (o.dy || 0), o]); }
+  end() {
+    const g = this.g, k = g.k, [vx, vy, vw, vh] = this.v, zs = t => t[0][2] + t[1][2] + t[2][2], N = this.dist * .15; this.B.sort((a, b) => zs(b) - zs(a)); const G0 = GLS();
+    if (G0) {
+      const { c, gl } = G0, W = round(vw * g.s), H = round(vh * g.s); if (c.width < W || c.height < H) { c.width = max(W, c.width); c.height = max(H, c.height); }
+      const F = this.dist * 4, S = [...this.L, ...this.A, ...this.B], d = new Float32Array(S.length * 24), kx = this.f / vw * 2, ky = this.f / vh * 2; let i = 0;
+      for (const t of S) for (const v of t) { d[i] = v[0] * kx; d[i + 1] = v[1] * ky; d[i + 2] = ((F + N) * v[2] - 2 * F * N) / (F - N); d[i + 3] = v[2]; d[i + 4] = v[3]; d[i + 5] = v[4]; d[i + 6] = v[5]; d[i + 7] = v[6]; i += 8; }
+      gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW);
+      const a = (this.L.length + this.A.length) * 3; gl.drawArrays(gl.TRIANGLES, 0, a); if (this.B.length) { gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, a, this.B.length * 3); }
+      k.drawImage(c, 0, c.height - H, W, H, vx, vy, vw, vh);
+    } else {
+      const P = v => [vx + vw / 2 + this.f * v[0] / v[2], vy + vh / 2 - this.f * v[1] / v[2]]; k.save(); k.beginPath(); k.rect(vx, vy, vw, vh); k.clip();
+      for (const t of [...this.L, ...[...this.A, ...this.B].sort((a, b) => zs(b) - zs(a))]) { if (t.some(v => v[2] < N)) continue; const f = `rgba(${[3, 4, 5].map(i => round((t[0][i] + t[1][i] + t[2][i]) / 3 * 255))},${t[0][6]})`; g.path(t.map(P), t[0][6] < 1 ? null : f, .7, null, f, true); }
+      k.restore();
+    }
+    for (const [s, x, y, o] of this.tx) { k.font = (o.b ? '600 ' : '') + (o.z || 13) + 'px system-ui,"Microsoft JhengHei",sans-serif'; k.textAlign = o.a || 'left'; k.textBaseline = 'middle'; k.strokeStyle = 'rgba(255,255,255,.9)'; k.lineWidth = 4; k.strokeText(s, x, y); g.txt(s, x, y, o); }
+  }
+}
+// 建立 3D 畫面：空白處拖動＝轉視角；s.grab(x, y) 可回傳「拖動物體」的函式
+UI.prototype.scene = function (H, o) {
+  const g = this.cv(H), s = this.s3 = new S3(this, g, o), b = document.createElement('button'); let mvf = null, p = null; this.orbit = true; s.begin();
+  b.type = 'button'; b.textContent = '視角還原'; b.onclick = () => { s.reset(); this.dirty = true; kick(); }; this.put(b);
+  this.el.querySelector('p').append('（拖動空白處可轉視角）');
+  this.drag((x, y, e) => { if (e === 'down') { mvf = s.grab ? s.grab(x, y) : null; p = [x, y]; } else if (mvf) { mvf(x, y); this.change(); } else if (p) { s.turn(x - p[0], y - p[1]); p = [x, y]; } this.dirty = true; kick(); });
+  g.c.style.cursor = 'grab';
+  // 手機：按到可拖的物體時才攔住捲動
+  g.c.addEventListener('touchstart', e => { if (!s.grab || e.touches.length > 1) return; const r = g.c.getBoundingClientRect(), t = e.touches[0]; if (s.grab((t.clientX - r.left) / r.width * g.W, (t.clientY - r.top) / r.height * g.H)) e.preventDefault(); }, { passive: false });
+  return s;
+};
 
 D('1.4', '開迴路與閉迴路差在哪', '馬達在第 4 秒突然變重。看看哪一種控制會發現轉速掉了，並把它拉回來。', u => {
   const load = u.range('負載大小', 0, 1, .05, .5), kp = u.range('回授增益', 0, 10, .5, 4), ki = u.range('積分增益', 0, 10, .5, 4), g = u.cv(300);
@@ -191,34 +307,36 @@ D('1.20', '控制更新太慢會怎樣', '控制器每隔一段時間才算一�
   });
 });
 
-// 簡單 3D：旋轉矩陣與投影
-const R3 = { x: t => [[1, 0, 0], [0, cos(t), -sin(t)], [0, sin(t), cos(t)]], y: t => [[cos(t), 0, sin(t)], [0, 1, 0], [-sin(t), 0, cos(t)]], z: t => [[cos(t), -sin(t), 0], [sin(t), cos(t), 0], [0, 0, 1]] };
-const mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0))), mv = (A, v) => A.map(r => r.reduce((s, a, k) => s + a * v[k], 0));
-const proj = (v, cx0, cy0, s) => { const a = -.6, b = .42, x = v[0] * cos(a) - v[1] * sin(a), y = v[0] * sin(a) + v[1] * cos(a); return [cx0 + x * s, cy0 - (v[2] * cos(b) + y * sin(b)) * s]; };
-function axes3(g, R, x, y, s, names = ['x', 'y', 'z']) { [C.b, C.o, C.g].forEach((c, i) => { const p = proj(mv(R, [0, 1, 2].map(k => k === i ? 1 : 0)), x, y, s); g.arrow(x, y, p[0], p[1], c); g.txt(names[i], p[0] + 6, p[1] - 6, { b: 1 }); }); }
-function plane3(g, R, x, y, s) { const P = [[.9, 0, 0], [-.6, .1, 0], [-.6, -.1, 0]], W = [[.15, .7, 0], [-.15, .7, 0], [-.15, -.7, 0], [.15, -.7, 0]], T = [[-.6, 0, 0], [-.45, 0, 0], [-.65, 0, .3]]; for (const [q, c] of [[W, '#9dc8f7'], [P, '#519ced'], [T, '#f47230']]) g.path(q.map(v => proj(mv(R, v), x, y, s)), C.ink, 1.2, null, c, true); }
+// 小飛機：機頭朝 x、左翼朝 y、尾翼朝 z
+function plane3(s, k) {
+  const b = '#519ced', w = '#9dc8f7'; s.rod([-.75 * k, 0, 0], [-.2 * k, 0, 0], .04 * k, b, .13 * k); s.rod([-.2 * k, 0, 0], [.5 * k, 0, 0], .13 * k, b, .12 * k); s.rod([.5 * k, 0, 0], [.85 * k, 0, 0], .12 * k, C.o, 0);
+  s.box(.3 * k, 1.7 * k, .035 * k, w, [.1 * k, 0, 0]); s.box(.16 * k, .6 * k, .03 * k, w, [-.66 * k, 0, 0]); s.box(.2 * k, .03 * k, .32 * k, C.o, [-.66 * k, 0, .17 * k]);
+}
 
 D('2.8', '三個角度轉出一個姿態，以及「卡住」的瞬間', '先把俯仰調到 90°，再分別動滾轉與偏航：兩個滑桿會讓飛機繞同一條軸轉，這就是萬向鎖。', u => {
-  const r = u.range('滾轉', -180, 180, 1, 20, '°'), p = u.range('俯仰', -90, 90, 1, 15, '°'), y = u.range('偏航', -180, 180, 1, 30, '°'); u.btn('俯仰設為 90°', () => p.set(90)); const g = u.cv(320);
+  const r = u.range('滾轉', -180, 180, 1, 20, '°'), p = u.range('俯仰', -90, 90, 1, 15, '°'), y = u.range('偏航', -180, 180, 1, 30, '°'); u.btn('俯仰設為 90°', () => p.set(90)); const s = u.scene(380, { yaw: -50, pitch: 22, rx: 1.75, ry: 1.75 });
   u.draw(() => {
-    const d = PI / 180, R = mm(mm(R3.z(y.v * d), R3.y(p.v * d)), R3.x(r.v * d)), x = g.W / 2; axes3(g, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], x, 170, 60); plane3(g, R, x, 160, 140);
-    // 兩條控制軸：偏航軸是固定 z，滾轉軸是機身 x
-    const roll = mv(R, [1, 0, 0]), al = Math.acos(clamp(abs(roll[2]), 0, 1)) / d; const q = proj(roll, x, 160, 165), z = proj([0, 0, 1], x, 160, 165);
-    g.ln(x, 160, q[0], q[1], C.v, 2, [5, 4]); g.txt('滾轉軸', q[0] + 4, q[1], { z: 12 }); g.ln(x, 160, z[0], z[1], C.mute, 2, [5, 4]); g.txt('偏航軸', z[0] + 6, z[1], { z: 12 });
+    const d = PI / 180, Z = R3.z(y.v * d), ZY = mm(Z, R3.y(p.v * d)), R = mm(ZY, R3.x(r.v * d)), O = [0, 0, 0]; s.begin();
+    // 外環跟著偏航轉，中環再加俯仰，飛機最後加滾轉
+    s.in(Z, O, () => { s.ring(1.4, '#b9bec4', .028, 0); for (const k of [1, -1]) s.rod([0, 1.16 * k, 0], [0, 1.4 * k, 0], .03, C.g); s.txt('俯仰軸', [0, 1.46, 0], { z: 12 }); });
+    s.in(ZY, O, () => s.ring(1.16, '#b7dccf', .028, 2));
+    s.in(R, O, () => { plane3(s, .95); s.dash([-1.16, 0, 0], [-.7, 0, 0], C.v, .022, 5); s.dash([.8, 0, 0], [1.16, 0, 0], C.v, .022, 5); s.txt('滾轉軸', [1.22, 0, 0], { z: 12 }); });
+    s.dash([0, 0, -1.6], [0, 0, 1.55], C.o, .02, 18); s.txt('偏航軸', [0, 0, 1.55], { z: 12, dx: 8 }); s.end();
+    const roll = mv(R, [1, 0, 0]), al = Math.acos(clamp(abs(roll[2]), 0, 1)) / d;
     u.say(`滾轉軸與偏航軸的夾角：${f1(al)}°` + (al < 3 ? '。兩軸重合，少了一個能轉的方向：萬向鎖！' : ''));
   });
 });
 D('2.12', '兩個姿態之間，走哪條路', '同樣的起點和終點。四元數的 SLERP 走最短弧、轉速固定；直接內插歐拉角可能繞路。', u => {
-  const t = u.range('進度', 0, 1, .01, .5), py = u.range('終點俯仰', -80, 80, 1, 70, '°'), yw = u.range('終點偏航', -170, 170, 1, 150, '°'), g = u.cv(330);
+  const t = u.range('進度', 0, 1, .01, .5), py = u.range('終點俯仰', -80, 80, 1, 70, '°'), yw = u.range('終點偏航', -170, 170, 1, 150, '°'), s = u.scene(340, { yaw: -50, pitch: 22, rx: 1.3, ry: 1.3 }), g = s.g;
   const E = (a, b, c) => mm(mm(R3.z(c), R3.y(b)), R3.x(a));
   const q = M => { const tr = M[0][0] + M[1][1] + M[2][2]; let v; if (tr > 0) { const s = sqrt(tr + 1) * 2; v = [s / 4, (M[2][1] - M[1][2]) / s, (M[0][2] - M[2][0]) / s, (M[1][0] - M[0][1]) / s]; } else { const i = M[0][0] > M[1][1] && M[0][0] > M[2][2] ? 0 : M[1][1] > M[2][2] ? 1 : 2, j = (i + 1) % 3, k = (i + 2) % 3, s = sqrt(1 + M[i][i] - M[j][j] - M[k][k]) * 2; v = [0, 0, 0, 0]; v[0] = (M[k][j] - M[j][k]) / s; v[i + 1] = s / 4; v[j + 1] = (M[j][i] + M[i][j]) / s; v[k + 1] = (M[k][i] + M[i][k]) / s; } return v; };
   const m = ([w, x, y, z]) => [[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)], [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)], [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]];
   const slerp = (a, b, t) => { let c = a.reduce((s, v, i) => s + v * b[i], 0); if (c < 0) { b = b.map(v => -v); c = -c; } if (c > .9999) { const v = a.map((x, i) => lerp(x, b[i], t)), n = hypot(...v); return v.map(x => x / n); } const o = Math.acos(c); return a.map((v, i) => (sin((1 - t) * o) * v + sin(t * o) * b[i]) / sin(o)); };
   u.draw(() => {
     const d = PI / 180, A = [0, -20 * d, 0], B = [120 * d, py.v * d, yw.v * d], qa = q(E(...A)), qb = q(E(...B)), es = k => E(...A.map((a, i) => lerp(a, B[i], k))), ss = k => m(slerp(qa, qb, k));
-    [[g.W * .27, es, '歐拉角內插', C.o], [g.W * .74, ss, '四元數 SLERP', C.b]].forEach(([x, f, name, c]) => {
-      let len = 0; const pts = seq(61, i => mv(f(i / 60), [1, 0, 0])); for (let i = 1; i <= 60; i++) { const M = mm(f(i / 60), [0, 1, 2].map(r => [0, 1, 2].map(k => f((i - 1) / 60)[k][r]))); len += Math.acos(clamp((M[0][0] + M[1][1] + M[2][2] - 1) / 2, -1, 1)); }
-      g.circ(x, 165, 115, C.grid, 1.5); g.path(pts.map(v => proj(v, x, 165, 115)), c, 3); plane3(g, f(t.v), x, 165, 95); g.txt(`${name}：總共轉了 ${round(len / d)}°`, x, 316, { a: 'center' });
+    [[0, es, '歐拉角內插', C.o], [g.W / 2, ss, '四元數 SLERP', C.b]].forEach(([x, f, name, c]) => {
+      let len = 0; const pts = seq(61, i => mv(f(i / 60), [1.08, 0, 0])); for (let i = 1; i <= 60; i++) { const M = mm(f(i / 60), [0, 1, 2].map(r => [0, 1, 2].map(k => f((i - 1) / 60)[k][r]))); len += Math.acos(clamp((M[0][0] + M[1][1] + M[2][2] - 1) / 2, -1, 1)); }
+      s.begin([x, 0, g.W / 2, 305]); s.ball([0, 0, 0], 1.08, '#8fa3b5', .13, 48); s.line(pts, c, .025); s.ball(pts[0], .06, C.ink); s.ball(pts[60], .06, C.ink); s.in(f(t.v), [0, 0, 0], () => plane3(s, .88)); s.end(); g.txt(`${name}：總共轉了 ${round(len / d)}°`, x + g.W / 4, 322, { a: 'center' });
     });
     u.say('彩色線是機頭走過的軌跡。');
   });
@@ -235,12 +353,15 @@ D('2.19', '正運動學：關節角度決定手在哪裡', '轉動兩個關節�
     u.say(`x = l1·cos θ1 + l2·cos(θ1+θ2) = ${f1(P[2][0])}　y = l1·sin θ1 + l2·sin(θ1+θ2) = ${f1(P[2][1])}`);
   });
 });
-D('2.21', '逆運動學：手要到那裡，關節怎麼轉', '拖動橘色目標。同一個點常有「肘上」「肘下」兩種解；拉到圈外就無解。', u => {
-  const g = u.cv(420); let T = [120, 90]; const o = () => [g.W / 2, 210]; u.drag((x, y) => { T = [x - o()[0], o()[1] - y]; u.change(); }, true);
+D('2.21', '逆運動學：手要到那裡，關節怎麼轉', '拖動橘球在水平方向移動，用滑桿改高度。同一個點常有「肘上」「肘下」兩種解；拉太遠就無解。', u => {
+  const hz = u.range('目標高度', .1, 2.6, .05, .9), s = u.scene(400, { yaw: -60, pitch: 18, rx: 2.3, ry: 1.85, at: [0, 0, 1] }); let T = [1.1, .5]; const H = .8;
+  s.grab = (x, y) => s.near([...T, hz.v], x, y) && ((x, y) => { const p = s.pick(x, y, hz.v); if (p) T = [clamp(p[0], -2.6, 2.6), clamp(p[1], -2.6, 2.6)]; });
   u.draw(() => {
-    const [ox, oy] = o(); g.circ(ox, oy, L1 + L2, C.axis, 1); g.circ(ox, oy, L1 - L2, C.axis, 1);
-    const s1 = ik(T[0], T[1], 1), s2 = ik(T[0], T[1], -1); g.arm(at2(fk(s2[0], s2[1]), ox, oy), C.pale); g.arm(at2(fk(s1[0], s1[1]), ox, oy)); g.circ(ox + T[0], oy - T[1], 11, C.o, 3);
-    const q = v => round(atan2(sin(v), cos(v)) * 180 / PI) + '°'; u.say(s1[2] ? `深藍解：θ1=${q(s1[0])}, θ2=${q(s1[1])}　淺藍解：θ1=${q(s2[0])}, θ2=${q(s2[1])}` : '目標超出工作空間，只能靠到最近的地方。');
+    const base = atan2(T[1], T[0]), rr = hypot(...T) * 100, zz = (hz.v - H) * 100, s1 = ik(rr, zz, -1), s2 = ik(rr, zz, 1), P = q => fk(q[0], q[1]).map(p => [p[0] / 100 * cos(base), p[0] / 100 * sin(base), H + p[1] / 100]), A = P(s1), B = P(s2);
+    s.begin(); s.ground(6, .5); s.rod([0, 0, 0], [0, 0, .12], .3, '#8a9199'); s.rod([0, 0, .12], [0, 0, H], .12, '#8a9199'); s.dash([...T, 0], [...T, hz.v], C.o, .012, 14);
+    s.arm(B, C.pale, .06, C.pale); s.arm(A, C.b, .07, C.b); s.ball([...T, hz.v], .11, s1[2] ? C.o : C.r); s.end();
+    const q = v => round(atan2(sin(v), cos(v)) * 180 / PI) + '°', hit = [A, B].map(a => a[1][2] < .06 || a[2][2] < .06), un = hit[0] && hit[1] ? '。兩組都會碰到地面' : hit[0] ? '。深藍會碰到地面' : hit[1] ? '。淺藍會碰到地面' : '';
+    u.say(s1[2] ? `底座 ${q(base)}　深藍解：θ1=${q(s1[0])}, θ2=${q(s1[1])}　淺藍解：θ1=${q(s2[0])}, θ2=${q(s2[1])}${un}` : '目標超出工作空間，只能靠到最近的地方。');
   });
 });
 D('2.25', '奇異點：手臂伸直時，有個方向動不了', '拖動末端。橢圓表示關節用同樣力氣轉時，末端往各方向能多快。手臂伸直或完全折回，橢圓就扁成一條線。', u => {
@@ -252,22 +373,21 @@ D('2.25', '奇異點：手臂伸直時，有個方向動不了', '拖動末端�
   });
 });
 D('2.29', '差速輪：兩個輪子就能轉彎', '改變左右輪速度。一樣快就直走，不一樣就轉彎，相反就原地打轉。', u => {
-  const l = u.range('左輪', -1, 1, .05, .5, ' m/s'), r = u.range('右輪', -1, 1, .05, .8, ' m/s'); let s = [0, 0, 0], tr = []; u.btn('重來', () => { s = [0, 0, 0]; tr = []; }); const g = u.cv(340);
+  const l = u.range('左輪', -1, 1, .05, .5, ' m/s'), r = u.range('右輪', -1, 1, .05, .8, ' m/s'); let p = [0, 0, 0], tr = [], wh = [0, 0]; u.btn('重來', () => { p = [0, 0, 0]; tr = []; }); const s = u.scene(360, { yaw: -120, pitch: 35, rx: 1.9, ry: 1.1, at: [0, 0, .1] });
   u.loop(dt => {
-    const v = (l.v + r.v) / 2, w = (r.v - l.v) / .5; s[2] += w * dt; s[0] += v * cos(s[2]) * dt; s[1] += v * sin(s[2]) * dt; tr.push([s[0], s[1]]); if (tr.length > 900) tr.shift();
-    const k = 70, X = g.W / 2, Y = g.H / 2, wr = (a, n) => ((a + n) % (2 * n) + 2 * n) % (2 * n) - n, bx = X / k, by = Y / k; let pv = null; const pts = []; for (const p of tr) { const q = [X + wr(p[0], bx) * k, Y - wr(p[1], by) * k]; if (pv && hypot(q[0] - pv[0], q[1] - pv[1]) > 60) pts.push([NaN, NaN]); pts.push(q); pv = q; } g.path(pts, C.pale, 3);
-    const [x, y] = pv, K = g.k; K.save(); K.translate(x, y); K.rotate(-s[2]); g.rect(-18, -14, 36, 28, C.b); g.rect(-9, -20, 18, 6, C.ink); g.rect(-9, 14, 18, 6, C.ink); g.dot(13, 0, 4, C.o); K.restore();
+    const v = (l.v + r.v) / 2, w = (r.v - l.v) / .5; p[2] += w * dt; p[0] += v * cos(p[2]) * dt; p[1] += v * sin(p[2]) * dt; tr.push([p[0], p[1]]); if (tr.length > 900) tr.shift(); wh[0] += l.v * dt / .12; wh[1] += r.v * dt / .12;
+    s.begin(null, [p[0], p[1], .1]); s.ground(10, .5, p); s.strip(tr, .025, C.pale, .003);
+    s.in(R3.z(p[2]), [p[0], p[1], 0], () => { s.box(.6, .42, .16, C.b, [0, 0, .17]); s.box(.1, .3, .05, C.o, [.26, 0, .27]); s.ball([.22, 0, .05], .05, C.ink); [.25, -.25].forEach((y, i) => { s.rod([0, y - .035, .12], [0, y + .035, .12], .12, '#3a3f45', .12, 20); const a = wh[i], o = y + (y > 0 ? .037 : -.037), k = i ? r.v : l.v; s.rod([0, o, .12], [.1 * sin(a), o, .12 + .1 * cos(a)], .015, '#ffffff', .015, 6); s.arrow([0, y * 1.55, .12], [k * .7, y * 1.55, .12], C.g, .016); }); }); s.end();
     u.say(`前進速度 v = ${f2(v)} m/s，轉彎速度 ω = ${f2(w)} rad/s` + (abs(w) > .01 ? `，轉彎半徑 ${f2(abs(v / w))} m` : '，直線'));
   });
 });
 
 D('3.5', '同樣的重量，離軸越遠越難轉', '兩個系統受同樣的力矩。把重物往外移，右邊那個就轉得比較慢。', u => {
-  const r = u.range('右邊重物的距離', .3, 1, .05, .8, ' m'), g = u.cv(260); let a = [0, 0], w = [0, 0], t = 0; u.btn('重新開始', () => { a = [0, 0]; w = [0, 0]; t = 0; });
-  u.onch = () => { a = [0, 0]; w = [0, 0]; t = 0; };
+  const r = u.range('右邊重物的距離', .3, 1, .05, .8, ' m'), s = u.scene(300, { yaw: -90, pitch: 24, rx: 2.5, ry: 1.1, at: [0, 0, .32] }), g = s.g; let a = [0, 0], w = [0, 0], t = 0; const rs = () => { a = [0, 0]; w = [0, 0]; t = 0; }; u.btn('重新開始', rs); u.onch = rs;
   u.loop(dt => {
-    const R = [.3, r.v]; t += dt; if (t > 8) { a = [0, 0]; w = [0, 0]; t = 0; }
-    R.forEach((q, i) => { const I = 2 * 1 * q * q + .05; w[i] += .4 / I * dt; a[i] += w[i] * dt; const x = g.W * (i ? .72 : .28), y = 115, L = q * 100; g.ln(x - cos(a[i]) * L, y - sin(a[i]) * L, x + cos(a[i]) * L, y + sin(a[i]) * L, C.ink, 4); for (const s of [1, -1]) g.circ(x + s * cos(a[i]) * L, y + s * sin(a[i]) * L, 13, null, 0, i ? C.o : C.b); g.dot(x, y, 5, C.ink); g.txt(`I = ${f2(I)} kg·m²，轉速 ${f1(w[i])} rad/s`, x, 244, { a: 'center' }); });
-    u.say('I = 2mr² + 中心部分：距離變成 2 倍，重物的轉動慣量變成 4 倍。');
+    const R = [.3, r.v], I = R.map(q => 2 * 1 * q * q + .05); t += dt; if (t > 8) rs(); s.begin(); s.ground(6, .5);
+    R.forEach((q, i) => { w[i] += .4 / I[i] * dt; a[i] += w[i] * dt; const x = i ? 1.2 : -1.2; s.rod([x, 0, 0], [x, 0, .06], .28, '#8a9199', .28, 24); s.rod([x, 0, .06], [x, 0, .75], .045, '#8a9199'); s.in(R3.z(a[i]), [x, 0, .62], () => { s.rod([-q, 0, 0], [q, 0, 0], .03, C.ink); for (const k of [1, -1]) s.ball([k * q, 0, 0], .13, i ? C.o : C.b); }); s.txt(`I = ${f2(I[i])}，轉速 ${f1(w[i])} rad/s`, [x, 0, 1], { a: 'center', dy: -6 }); });
+    s.end(); u.say('I = 2mr² + 中心部分（單位 kg·m²）：距離變成 2 倍，重物的轉動慣量變成 4 倍。');
   });
 });
 D('3.9', '彈簧與阻尼：晃幾下才停', '調整質量、彈簧與阻尼。阻尼比 ζ 小於 1 會來回晃，等於 1 最快且不晃，大於 1 會慢慢爬。', u => {
@@ -457,9 +577,18 @@ D('7.42', 'RRT：隨機長出一棵樹找路', '每次隨機挑一點，從最�
     O.forEach(o => g.circ(o[0] * g.W, o[1] * 340, o[2] * 340, null, 0, '#ccc')); T.forEach(t => t.p >= 0 && g.ln(t.x, t.y, T[t.p].x, T[t.p].y, C.pale, 1)); let L = 0; if (best >= 0) { const p = [[goal.x, goal.y]]; let j = best; while (j >= 0) { p.push([T[j].x, T[j].y]); j = T[j].p; } g.path(p, C.o, 4); L = T[best].c + hypot(T[best].x - goal.x, T[best].y - goal.y); } g.dot(g.W * .06, 170, 8, C.g); g.dot(goal.x, goal.y, 9, C.r); u.say(`樹上有 ${T.length} 點，` + (best >= 0 ? `路長 ${round(L)}` : '還在找路'));
   });
 });
-D('7.61', '位能場：簡單，但會卡住', '目標像磁鐵吸引、障礙物像磁鐵排斥。拖動目標，試著讓機器人卡在「推和拉剛好抵消」的地方。', u => {
-  const kr = u.range('排斥強度', 0, 4, .1, 1.5), g = u.cv(340), O = [[0, .6], [0, -.6]], k = 60; let x = [-3, 0], T = [3, 0], tr = []; const sx = v => g.W / 2 + v * k, sy = v => 170 - v * k; u.drag((a, b) => { T = [(a - g.W / 2) / k, (170 - b) / k]; }, true); u.btn('回到起點', () => { x = [-3, 0]; tr = []; });
-  u.loop(dt => { const d = [T[0] - x[0], T[1] - x[1]], n = hypot(...d); let F = n > 1 ? d.map(v => v / n * 1.2) : d.map(v => v * 1.2); for (const o of O) { const e = [x[0] - o[0], x[1] - o[1]], q = max(.05, hypot(...e) - .4); if (q < 1.2) { const s = kr.v * (1 / q - 1 / 1.2) / q / q * .25; F = F.map((v, i) => v + e[i] / hypot(...e) * s); } } const m = hypot(...F), c = m > 1.5 ? 1.5 / m : 1; x = x.map((v, i) => v + F[i] * c * dt); tr.push(x.slice()); if (tr.length > 600) tr.shift(); O.forEach(o => g.circ(sx(o[0]), sy(o[1]), .4 * k, null, 0, '#bbb')); g.path(tr.map(p => [sx(p[0]), sy(p[1])]), C.pale, 3); g.circ(sx(T[0]), sy(T[1]), 10, C.o, 3); g.dot(sx(x[0]), sy(x[1]), 8, C.b); const old = tr[max(0, tr.length - 60)], mv0 = hypot(x[0] - old[0], x[1] - old[1]); u.say(n < .15 ? '到達目標。' : tr.length > 90 && mv0 < .05 ? '卡住了：這裡是局部最小值。把目標往上或往下拖一點試試。' : `距離目標 ${f2(n)} m`); });
+D('7.61', '位能場：簡單，但會卡住', '目標像谷底、障礙物像山峰，機器人往低處走。拖動橘色目標，試著讓它卡在半路的小凹洞。', u => {
+  const kr = u.range('排斥強度', 0, 4, .1, 1.5), O = [[0, .6], [0, -.6]], s = u.scene(360, { yaw: -80, pitch: 52, rx: 5.3, ry: 2.9, at: [0, 0, .6] }); let x = [-3, 0], T = [3, 0], tr = []; u.btn('回到起點', () => { x = [-3, 0]; tr = []; });
+  const U = (a, b) => { const n = hypot(T[0] - a, T[1] - b); let h = n > 1 ? 1.2 * n - .6 : .6 * n * n; for (const o of O) { const q = max(.05, hypot(a - o[0], b - o[1]) - .4); if (q < 1.2) h += min(6, kr.v * .125 * (1 / q - 1 / 1.2) ** 2); } return min(h * .22, 2.6); };
+  s.grab = (a, b) => s.near([...T, .12], a, b) && ((a, b) => { const p = s.pick(a, b, .12); if (p) T = [clamp(p[0], -4, 4), clamp(p[1], -2, 2)]; });
+  u.loop(dt => {
+    const d = [T[0] - x[0], T[1] - x[1]], n = hypot(...d); let F = n > 1 ? d.map(v => v / n * 1.2) : d.map(v => v * 1.2); for (const o of O) { const e = [x[0] - o[0], x[1] - o[1]], q = max(.05, hypot(...e) - .4); if (q < 1.2) { const s = kr.v * (1 / q - 1 / 1.2) / q / q * .25; F = F.map((v, i) => v + e[i] / hypot(...e) * s); } } const m = hypot(...F), c = m > 1.5 ? 1.5 / m : 1; x = x.map((v, i) => v + F[i] * c * dt); tr.push(x.slice()); if (tr.length > 600) tr.shift();
+    s.begin(); const nx = 54, ny = 28, h = 1 / 6, V = seq(nx + 1, i => seq(ny + 1, j => { const a = -4.5 + i * h, b = -2.33 + j * h; return [a, b, U(a, b)]; })), N = V.map((r, i) => r.map((p, j) => unit(cross3(add(V[min(nx, i + 1)][j], V[max(0, i - 1)][j], -1), add(r[min(ny, j + 1)], r[max(0, j - 1)], -1)))));
+    const co = (p, i, j) => { const k = clamp(p[2] / 2.2, 0, 1), g = (i + j) % 2 ? 1 : .965; return O.some(o => hypot(p[0] - o[0], p[1] - o[1]) < .4) ? [.62, .62, .62] : [lerp(.93, .35, k) * g, lerp(.97, .62, k) * g, g]; };
+    s.two = true; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const a = V[i][j], b = V[i + 1][j], e = V[i + 1][j + 1], f = V[i][j + 1], k = co(add(a, add(e, a, -1), .5), i, j); s.tri([a, b, e], [N[i][j], N[i + 1][j], N[i + 1][j + 1]], k); s.tri([a, e, f], [N[i][j], N[i + 1][j + 1], N[i][j + 1]], k); } s.two = false;
+    s.line(tr.filter((_, i) => i % 5 === 0).map(p => [...p, U(...p) + .04]), C.v, .03); s.ball([...T, .12], .16, C.o); s.txt('目標', [...T, .3], { z: 12, dy: -10, a: 'center' }); s.ball([...x, U(...x) + .15], .17, C.b); s.end();
+    const old = tr[max(0, tr.length - 60)], mv0 = hypot(x[0] - old[0], x[1] - old[1]); u.say(n < .15 ? '到達目標。' : tr.length > 90 && mv0 < .05 ? '卡住了：這裡是局部最小值。把目標往旁邊拖一點試試。' : `距離目標 ${f2(n)} m`);
+  });
 });
 D('7.63', 'DWA：試很多種走法，挑最好的', '每一刻列出做得到的速度組合，預測短時間內的弧線，再依距離、方向與速度打分數。紅線會撞到。太怕障礙就會停在原地不敢走。', u => {
   const wh = u.range('朝目標', 0, 3, .1, 1), wc = u.range('離障礙', 0, 3, .1, .5), wv = u.range('開快點', 0, 3, .1, 1.2), g = u.cv(340), O = [[-.8, .3], [.6, -.5], [1.2, 1], [-1, -1.4], [2.4, .2]], k = 58, r = .35; let s; const rs = () => s = [-4, -.2, 0, 0, 0]; rs(); u.btn('重來', rs); const sx = v => g.W / 2 + v * k, sy = v => 170 - v * k;
@@ -471,24 +600,51 @@ D('8.16', '奇異點附近：阻尼能避免關節暴衝', '末端沿直線往�
   const run = lam => { let q = ik(60, 60), a = [q[0], q[1]]; const d = [cos(.6), sin(.6)], P0 = fk(...a)[2]; return sim(4, .004, [0], (x, t, dt) => { const tg = [P0[0] + d[0] * min(t, 3) * 45, P0[1] + d[1] * min(t, 3) * 45], P = fk(...a), e = P[2], v = [(tg[0] - e[0]) * 8 + (t < 3 ? d[0] * 45 : 0), (tg[1] - e[1]) * 8 + (t < 3 ? d[1] * 45 : 0)], J = [[-e[1], P[1][1] - e[1]], [e[0], e[0] - P[1][0]]], A = J[0][0] ** 2 + J[0][1] ** 2 + lam * lam, B = J[0][0] * J[1][0] + J[0][1] * J[1][1], D0 = J[1][0] ** 2 + J[1][1] ** 2 + lam * lam, det = A * D0 - B * B, y = det < 1e-3 ? [0, 0] : [(D0 * v[0] - B * v[1]) / det, (A * v[1] - B * v[0]) / det], w = [J[0][0] * y[0] + J[1][0] * y[1], J[0][1] * y[0] + J[1][1] * y[1]]; a[0] += w[0] * dt; a[1] += w[1] * dt; return [max(abs(w[0]), abs(w[1])), hypot(tg[0] - e[0], tg[1] - e[1])]; }); };
   u.draw(() => { const r = run(l.v), A = g.plot({ ...pane(g, 0), xr: [0, 4], yr: [0, 20], xl: '時間 (s)', yl: '最大關節速度 (rad/s)' }); A.line(col(r, 1), C.b, '速度', 1.5); const B = g.plot({ ...pane(g, 1), xr: [0, 4], yr: [0, 60], xl: '時間 (s)', yl: '末端誤差 (mm)' }); B.line(col(r, 2), C.o, '誤差'); u.say(`最大關節速度 ${f1(max(...r.map(a => a[1])))} rad/s。目標最後超出手臂能到的範圍。`); });
 });
-D('8.18', '速度橢圓與力橢圓', '拖動末端。能動得快的方向，出力就小；能出大力的方向，就動得慢。像腳踏車換檔。', u => {
-  const g = u.cv(420); let q = ik(110, 100); const o = () => [g.W / 2, 230]; u.drag((x, y) => { q = ik(x - o()[0], o()[1] - y); u.change(); }, true);
-  u.draw(() => { const [ox, oy] = o(), P = fk(q[0], q[1]), e = P[2], J = [[-e[1], P[1][1] - e[1]], [e[0], e[0] - P[1][0]]], a = J[0][0] ** 2 + J[0][1] ** 2, b = J[0][0] * J[1][0] + J[0][1] * J[1][1], c = J[1][0] ** 2 + J[1][1] ** 2, t = atan2(2 * b, a - c) / 2, m = (a + c) / 2, r = sqrt(((a - c) / 2) ** 2 + b * b), s1 = sqrt(m + r), s2 = max(6, sqrt(max(0, m - r))); g.arm(at2(P, ox, oy), '#9dc8f7'); g.ell(ox + e[0], oy - e[1], s1 * .4, s2 * .4, -t, C.b, 2.5); g.ell(ox + e[0], oy - e[1], min(150, 2600 / s1), min(150, 2600 / s2), -t, C.o, 2.5); g.ln(14, 18, 34, 18, C.b, 3); g.txt('速度橢圓', 40, 18); g.ln(120, 18, 140, 18, C.o, 3); g.txt('力橢圓', 146, 18); u.say(`長短比 ${f1(s1 / s2)}（越接近 1，各方向越平均）`); });
+D('8.18', '速度橢球與力橢球', '轉動三個關節。能動得快的方向，出力就小；能出大力的方向，就動得慢。像腳踏車換檔。', u => {
+  const a0 = u.range('底座', -180, 180, 1, 20, '°'), a1 = u.range('肩', -20, 120, 1, 65, '°'), a2 = u.range('肘', -150, 0, 1, -75, '°'), sh = u.select('顯示', ['兩個都看', '只看速度', '只看力'], 0), s = u.scene(400, { yaw: -70, pitch: 18, rx: 2.3, ry: 1.75, at: [.3, 0, 1.2] }), H = .5;
+  u.draw(() => {
+    const d = PI / 180, b = a0.v * d, P = fk(a1.v * d, a2.v * d).map(p => [p[0] / 100, p[1] / 100]), e = P[2], rv = [cos(b), sin(b), 0], th = [-sin(b), cos(b), 0], up = [0, 0, 1], W = p => [p[0] * rv[0], p[0] * rv[1], H + p[1]];
+    // 手臂所在平面內是 2×2，水平側向由底座負責
+    const J = [[-e[1], P[1][1] - e[1]], [e[0], e[0] - P[1][0]]], a = J[0][0] ** 2 + J[0][1] ** 2, bb = J[0][0] * J[1][0] + J[0][1] * J[1][1], c = J[1][0] ** 2 + J[1][1] ** 2, t = atan2(2 * bb, a - c) / 2, m = (a + c) / 2, r = hypot((a - c) / 2, bb), sg = [sqrt(m + r), sqrt(max(0, m - r)), abs(e[0])], dir = [add(add([0, 0, 0], rv, cos(t)), up, sin(t)), add(add([0, 0, 0], rv, -sin(t)), up, cos(t)), th], ax = f => dir.map((v, i) => add([0, 0, 0], v, f(sg[i])));
+    s.begin(); s.ground(6, .5); s.rod([0, 0, 0], [0, 0, .1], .3, '#8a9199'); s.rod([0, 0, .1], [0, 0, H], .12, '#8a9199'); s.arm(P.map(W), '#6f7b87');
+    if (sh.v !== 2) s.ell(W(e), ax(x => max(.015, x * .38)), C.b, .34, 28); if (sh.v !== 1) s.ell(W(e), ax(x => min(.95, .2 / max(.01, x))), C.o, .34, 28); s.end();
+    const g = s.g; g.rect(14, 12, 20, 11, C.b); g.txt('速度橢球', 40, 18); g.rect(120, 12, 20, 11, C.o); g.txt('力橢球', 146, 18);
+    const k = max(...sg) / max(.001, min(...sg)); u.say(k > 50 ? '接近奇異點：有個方向幾乎動不了，速度橢球扁成一片。' : `速度橢球長短比 ${f1(k)}（越接近 1，各方向越平均）`);
+  });
 });
-D('8.22', '零空間：手不動，手肘可以動', '三關節手臂在平面上只需兩個自由度就能定位。拖動橘點移動末端，再用滑桿移動手肘，末端不會跑。', u => {
-  const n = u.range('零空間動作', -1, 1, .02, 0), g = u.cv(400); let q = [.4, .9, .6], T = null; const l = [95, 85, 60], o = () => [g.W / 2, 220], F = q => { let a = 0, x = 0, y = 0; return [[0, 0], ...q.map((v, i) => { a += v; x += l[i] * cos(a); y += l[i] * sin(a); return [x, y]; })]; }; T = F(q)[3]; u.drag((x, y) => { T = [x - o()[0], o()[1] - y]; }, true); u.btn('停住', () => n.set(0));
-  u.loop(dt => { const N = 8, h = dt / N; let P; for (let k = 0; k < N; k++) { P = F(q); const e = P[3], J = [0, 1, 2].map(i => [-(e[1] - P[i][1]), e[0] - P[i][0]]), v = [(T[0] - e[0]) * 6, (T[1] - e[1]) * 6], sp = hypot(...v); if (sp > 300) { v[0] *= 300 / sp; v[1] *= 300 / sp; } const A = J.reduce((s, j) => s + j[0] ** 2, 60), B = J.reduce((s, j) => s + j[0] * j[1], 0), D0 = J.reduce((s, j) => s + j[1] ** 2, 60), d = A * D0 - B * B, pin = w => { const y = [(D0 * w[0] - B * w[1]) / d, (A * w[1] - B * w[0]) / d]; return J.map(j => j[0] * y[0] + j[1] * y[1]); }, main = pin(v), z0 = [0, n.v * 1.5, 0], Jz = [J.reduce((s, j, i) => s + j[0] * z0[i], 0), J.reduce((s, j, i) => s + j[1] * z0[i], 0)], bk = pin(Jz); q = q.map((a, i) => a + (main[i] + z0[i] - bk[i]) * h); } const [ox, oy] = o(); g.circ(ox, oy, 240, C.grid, 1); g.arm(at2(P, ox, oy)); g.circ(ox + T[0], oy - T[1], 12, C.o, 3); u.say(`末端誤差 ${f2(hypot(T[0] - P[3][0], T[1] - P[3][1]))} mm，關節角 ${q.map(a => round(a * 180 / PI) + '°').join('、')}`); });
+D('8.22', '零空間：手不動，手肘可以動', '四個關節只要三個就能決定手的位置，多出來的一個能讓手肘繞圈。拖動橘球移動手，再用滑桿移動手肘，手不會跑。', u => {
+  const n = u.range('零空間動作', -1, 1, .02, 0), hz = u.range('手的高度', .3, 1.9, .05, 1), s = u.scene(400, { yaw: -50, pitch: 18, rx: 2, ry: 1.5, at: [.2, 0, 1.05] }), l1 = .9, l2 = .85, S = [0, 0, 1.3]; let q = [.1, .5, .3, 1.5], T = [.95, .25], el = [], first = true; u.btn('停住', () => n.set(0));
+  // 關節：肩偏航、肩俯仰、上臂扭轉、肘
+  const F = q => { const A = mm(mm(R3.z(q[0]), R3.y(q[1])), R3.x(q[2])), B = mm(A, R3.y(-q[3])), E = add(S, mv(A, [l1, 0, 0])); return { P: [S, E, add(E, mv(B, [l2, 0, 0]))], ax: [[0, 0, 1], mv(R3.z(q[0]), [0, 1, 0]), mv(A, [1, 0, 0]), mv(A, [0, -1, 0])], o: [S, S, S, E] }; };
+  s.grab = (x, y) => s.near([...T, hz.v], x, y) && ((x, y) => { const p = s.pick(x, y, hz.v); if (p) T = [p[0], p[1]]; });
+  const solve = (A, b) => { const D0 = M => dot3(M[0], cross3(M[1], M[2])), k = D0(A); return [0, 1, 2].map(i => D0(A.map((r, a) => r.map((v, c) => c === i ? b[a] : v))) / k); };
+  u.loop(dt => {
+    // 目標限制在手臂碰得到的範圍：高度不變，只縮放水平距離
+    const dz = hz.v - S[2], hl = hypot(...T) || 1e-6, k = clamp(hl, sqrt(max(.01, .4 ** 2 - dz * dz)), sqrt(1.62 ** 2 - dz * dz)) / hl; T = [T[0] * k, T[1] * k]; const tg = [...T, hz.v]; let f; const N = first ? 400 : 8, h = first ? .005 : dt / N; first = false;
+    for (let i = 0; i < N; i++) { f = F(q); const J = f.ax.map((a, j) => cross3(a, add(f.P[2], f.o[j], -1))), A = [0, 1, 2].map(a => [0, 1, 2].map(b => J.reduce((s, c) => s + c[a] * c[b], a === b ? 1e-3 : 0))), pin = v => { const y = solve(A, v); return J.map(c => dot3(c, y)); }; let v = add(tg, f.P[2], -1).map(x => x * 8); const sp = hypot(...v); if (sp > 2.5) v = v.map(x => x * 2.5 / sp); const z0 = [0, 0, n.v * 2.2, 0], Jz = J.reduce((s, c, j) => add(s, c, z0[j]), [0, 0, 0]), main = pin(v), bk = pin(Jz); q = q.map((a, j) => a + (main[j] + z0[j] - bk[j]) * h); }
+    f = F(q); if (abs(n.v) > .01) el.push(f.P[1]); else el = []; if (el.length > 400) el.shift();
+    s.begin(); s.ground(6, .5); s.rod([0, 0, 0], [0, 0, 1.3], .09, '#8a9199'); s.rod([0, 0, 0], [0, 0, .06], .3, '#8a9199'); if (el.length > 2) s.line(el.filter((_, i) => i % 3 === 0), C.v, .015); s.dash(S, f.P[2], '#9aa1a8', .01, 16); s.arm(f.P, C.b, .07, C.b); s.ball(tg, .11, C.o); s.txt('手肘', add(f.P[1], [0, 0, .16]), { z: 12 }); s.end();
+    u.say(`末端誤差 ${f2(hypot(...add(tg, f.P[2], -1)) * 1000)} mm，關節角 ${q.map(a => round(atan2(sin(a), cos(a)) * 180 / PI) + '°').join('、')}`);
+  });
 });
-D('8.45', '四顆馬達怎麼分工', '要求升力、滾轉、俯仰、偏航，換算成四顆馬達的推力。紅色代表該馬達超出 0 到 100%。', u => {
-  const T = u.range('升力', 0, 100, 1, 50, '%'), r = u.range('滾轉', -40, 40, 1, 0), p = u.range('俯仰', -40, 40, 1, 0), y = u.range('偏航', -40, 40, 1, 0), g = u.cv(310);
-  u.draw(() => { const M = [[1, -1, 1, 1, '前右', 1], [-1, 1, -1, 1, '後左', 1], [1, 1, 1, -1, '前左', -1], [-1, -1, -1, -1, '後右', -1]], X = g.W / 2, Y = 155; let sat = 0; for (const [fx, , , , nm, dir] of M) { const left = nm.includes('左'), v = T.v + (left ? 1 : -1) * r.v + (fx > 0 ? 1 : -1) * p.v + dir * y.v, x = X + (left ? -110 : 110), q = Y + (fx > 0 ? -75 : 75), bad = v < 0 || v > 100; sat += bad; g.ln(X, Y, x, q, C.axis, 5); g.circ(x, q, 42, C.axis, 1, '#fff'); g.circ(x, q, 42 * sqrt(clamp(v, 0, 100) / 100), null, 0, bad ? C.r : C.pale); g.txt(`${round(v)}%`, x, q, { a: 'center', b: 1 }); g.txt(nm + (dir > 0 ? ' ↺' : ' ↻'), x + (left ? -50 : 50), q, { a: left ? 'right' : 'left', z: 12 }); } g.txt('▲ 機頭', X, 22, { a: 'center', z: 12 }); u.say(sat ? `有 ${sat} 顆超出範圍：這組命令無法完全做到。` : '可以做到。正滾轉＝左邊加力；正俯仰＝前面加力；正偏航＝↺ 那一對加力。'); });
+D('8.45', '四顆馬達怎麼分工', '要求升力、滾轉、俯仰、偏航，換算成四顆馬達的推力。紅色代表該馬達超出 0 到 100%。機身傾斜表示它接下來會往哪邊轉。', u => {
+  const T = u.range('升力', 0, 100, 1, 50, '%'), r = u.range('滾轉', -40, 40, 1, 0), p = u.range('俯仰', -40, 40, 1, 0), y = u.range('偏航', -40, 40, 1, 0), s = u.scene(350, { yaw: 215, pitch: 30, rx: 1.75, ry: 1.3, at: [0, 0, .12] }); let sp = [0, 0, 0, 0];
+  u.loop(dt => {
+    const M = [['前右', 1], ['後左', 1], ['前左', -1], ['後右', -1]], d = PI / 180 * .5; let sat = 0; s.begin(); s.ground(6, .5, [0, 0], -.5);
+    s.in(mm(R3.z(y.v * d), mm(R3.y(-p.v * d), R3.x(r.v * d))), [0, 0, 0], () => {
+      s.box(.5, .32, .16, '#59636e');
+      M.forEach(([nm, dir], i) => { const left = nm.includes('左'), fr = nm.includes('前'), v = T.v + (left ? 1 : -1) * r.v + (fr ? 1 : -1) * p.v + dir * y.v, bad = v < 0 || v > 100, e = [fr ? .72 : -.72, left ? .72 : -.72, 0], k = clamp(v, 0, 100) / 100; sat += bad; sp[i] += dir * dt * 14 * sqrt(k); s.rod([0, 0, 0], e, .04, '#8a9199'); s.rod(add(e, [0, 0, -.06]), add(e, [0, 0, .12]), .07, '#3a3f45'); s.in(R3.z(sp[i]), add(e, [0, 0, .14]), () => s.box(.78, .08, .02, bad ? C.r : '#519ced')); s.in(I3, add(e, [0, 0, .14]), () => s.ring(.4, bad ? '#e9a5a5' : C.pale, .012, 2)); s.arrow(add(e, [0, 0, .16]), add(e, [0, 0, .16 + k * .75]), bad ? C.r : C.o, .026); s.txt(`${nm} ${dir > 0 ? '↺' : '↻'} ${round(v)}%`, add(e, [0, 0, -.1]), { a: 'center', z: 12, dy: 14, b: 1 }); });
+      s.arrow([.25, 0, 0], [.72, 0, 0], C.g, .02); s.txt('機頭', [.78, 0, 0], { z: 12, a: 'center' });
+    }); s.end();
+    u.say(sat ? `有 ${sat} 顆超出範圍：這組命令無法完全做到。` : '可以做到。正滾轉＝左邊加力；正俯仰＝前面加力；正偏航＝↺ 那一對加力。');
+  });
 });
 D('8.48', '不夠用時，先保住什麼', '同一組過大的命令。直接切掉會讓三個姿態命令一起走樣；依優先順序，可先保滾轉俯仰，犧牲偏航與升力。', u => {
   const T = u.range('升力', 10, 100, 1, 80, '%'), r = u.range('滾轉', -50, 50, 1, 35), p = u.range('俯仰', -50, 50, 1, 10), y = u.range('偏航', -50, 50, 1, 30), m = u.select('方式', ['直接切掉', '優先保滾轉俯仰'], 0), g = u.cv(300);
   u.draw(() => { const S = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], want = [T.v, r.v, p.v, y.v]; let a; if (m.v === 0) a = S.map(s => clamp(T.v + s[0] * r.v + s[1] * p.v + s[2] * y.v, 0, 100)); else { const rp = S.map(s => s[0] * r.v + s[1] * p.v), sp = max(...rp) - min(...rp), k = sp > 100 ? 100 / sp : 1; let yk = 1; for (; yk > 0; yk -= .01) { const z = S.map((s, i) => rp[i] * k + s[2] * y.v * yk); if (max(...z) - min(...z) <= 100) break; } const z = S.map((s, i) => rp[i] * k + s[2] * y.v * max(0, yk)), t = clamp(T.v, -min(...z), 100 - max(...z)); a = z.map(v => v + t); } const got = [a.reduce((s, v) => s + v) / 4, ...[0, 1, 2].map(k => a.reduce((s, v, i) => s + v * S[i][k], 0) / 4)], P = g.plot({ ...wide(g), xr: [-.6, 3.6], yr: [-60, 110], yl: '要求（淺）與實際（深）' }); g.rect(P.x - 1, P.y + P.h + 2, P.w + 4, 20, '#fff');['升力', '滾轉', '俯仰', '偏航'].forEach((n, i) => { const z = P.Y(0), w = 30, bar = (x, v, c) => g.rect(x, min(z, P.Y(v)), w, abs(P.Y(v) - z), c); bar(P.X(i) - w - 1, want[i], C.pale); bar(P.X(i) + 1, got[i], C.b); g.txt(n, P.X(i), P.y + P.h + 14, { a: 'center' }); }); u.say('馬達：' + a.map(v => round(v) + '%').join('、') + `。滾轉做到 ${r.v ? round(got[1] / r.v * 100) : 100}%`); });
 });
 D('8.62', '兩隻腳怎麼分擔體重', '拖動質心。用兩個支撐點撐住重量；重心跑到腳外側時，有一隻腳必須「往下拉」，但地面拉不住，所以會倒。', u => {
-  const g = u.cv(330); let x = 0; const fx = u.range('水平推力', -200, 200, 5, 0, ' N'), mu = u.range('摩擦係數', .1, 1, .05, .6), X = v => g.W / 2 + v * 160; u.drag(a => { x = clamp((a - g.W / 2) / 160, -1.3, 1.3); u.change(); }, true);
+  const g = u.cv(330); let x = 0; const fx = u.range('水平推力', -200, 200, 5, 60, ' N'), mu = u.range('摩擦係數', .1, 1, .05, .6), X = v => g.W / 2 + v * 160; u.drag(a => { x = clamp((a - g.W / 2) / 160, -1.3, 1.3); u.change(); }, true);
   u.draw(() => { const m = 500, h = .9, d = .8, M = m * x - fx.v * -h, R = (M / d + m) / 2, L = m - R, rx = fx.v, tot = L + R; g.rect(0, 270, g.W, 4, C.axis); g.path([[X(-d), 270], [X(x), 270 - h * 160], [X(d), 270]], C.ink, 5); g.dot(X(x), 270 - h * 160, 16, C.o); g.arrow(X(x), 270 - h * 160, X(x), 270 - h * 160 + 60, C.mute); if (fx.v) g.arrow(X(x), 126, X(x) + fx.v * .35, 126, C.v); [[-d, L], [d, R]].forEach(([p, f]) => { const c = f < 0 ? C.r : C.b, s = f > 0 ? f / tot : 0; g.arrow(X(p), 270, X(p) - rx * s * .2, 270 - abs(f) * .2, c, 4); g.txt(`${round(f)} N`, X(p), 298, { a: 'center' }); }); const tip = L < 0 || R < 0, slip = abs(rx) > mu.v * tot; u.say(tip ? '有一隻腳需要負的支撐力：會翻倒。' : slip ? '水平力超過摩擦能提供的：會打滑。' : '站得住：兩腳支撐力相加 = 重量 500 N。'); });
 });
 
@@ -497,8 +653,14 @@ D('9.2', '硬碰硬：位置控制遇到牆', '目標放在牆裡面一點點。
   u.draw(() => { const x = kp.v * dp.v / (kp.v + ke.v), F = ke.v * x, X = g.W * .55; g.rect(X, 30, 150, 150, '#ddd'); g.txt('牆', X + 75, 105, { a: 'center' }); const t = X + dp.v * 12; g.ln(t, 25, t, 185, C.o, 2, [5, 4]); g.txt('目標位置', t, 16, { a: 'center', z: 12 }); g.rect(X - 130 + x * 12, 80, 130, 50, C.b); g.arrow(X + 10 + x * 12, 160, X + 10 + x * 12 - min(280, F * .8), 160, C.r, 4); g.txt(`牆的反作用力 ${f1(F)} N`, X + x * 12 - 20, 202, { a: 'right' }); u.say(`實際壓進 ${f2(x)} mm。目標誤差看起來只有 ${f1(dp.v)} mm，力卻有 ${f1(F)} N。`); });
 });
 D('9.7', '摩擦錐：推得太斜就會滑', '力的方向在錐形裡面就不會滑。錐有多寬由摩擦係數決定。', u => {
-  const mu = u.range('摩擦係數 μ', .1, 1.5, .05, .5), a = u.range('力的角度', -70, 70, 1, 20, '°'), g = u.cv(290);
-  u.draw(() => { const X = g.W / 2, Y = 250, t = Math.atan(mu.v), r = 200, q = a.v * PI / 180; g.rect(0, Y, g.W, 5, C.axis); g.path([[X, Y], [X - r * sin(t), Y - r * cos(t)], [X + r * sin(t), Y - r * cos(t)]], C.b, 1.5, null, 'rgba(37,125,224,.12)', true); const ok = abs(q) <= t; g.arrow(X + 180 * sin(q), Y - 180 * cos(q), X, Y, ok ? C.b : C.r, 5); u.say(`${ok ? '✓ 不會滑' : '✗ 會滑'}：切向力 / 正向力 = ${f2(abs(Math.tan(q)))}，上限 μ = ${f2(mu.v)}（錐的半角 ${f1(t * 180 / PI)}°）`); });
+  const mu = u.range('摩擦係數 μ', .1, 1.5, .05, .5), a = u.range('力的角度', -70, 70, 1, 20, '°'), az = u.range('從哪個方向推', 0, 360, 1, 30, '°'), s = u.scene(360, { yaw: -60, pitch: 20, rx: 2.1, ry: 1.35, at: [0, 0, .85] });
+  u.draw(() => {
+    const t = Math.atan(mu.v), q = a.v * PI / 180, f = az.v * PI / 180, ok = abs(q) <= t, L = 1.7, e = [cos(f) * sin(q) * L, sin(f) * sin(q) * L, cos(q) * L], R = 1.7, O = [0, 0, 0], top = [0, 0, R * cos(t)];
+    s.begin(); s.ground(6, .5); s.shade = null; s.two = true; s.alpha = .22; s.rod(O, top, 0, C.b, R * sin(t), 48, false); s.alpha = 1; s.two = false; s.in(I3, top, () => s.ring(R * sin(t), C.b, .014, 2));
+    s.arrow(e, O, ok ? C.b : C.r, .04); s.dash(e, [e[0], e[1], 0], C.mute, .01, 14); s.dash(e, [0, 0, e[2]], C.mute, .01, 10); s.arrow([e[0], e[1], .02], [0, 0, .02], C.o, .022); s.arrow([0, 0, e[2]], O, C.g, .022);
+    s.txt('正向力', [0, 0, e[2]], { z: 12, dy: -12, a: 'center' }); if (abs(a.v) > 8) s.txt('切向力', [e[0] * .6, e[1] * .6, 0], { z: 12, dy: 14, a: 'center' }); s.end();
+    u.say(`${ok ? '✓ 不會滑' : '✗ 會滑'}：切向力 / 正向力 = ${f2(abs(Math.tan(q)))}，上限 μ = ${f2(mu.v)}（錐的半角 ${f1(t * 180 / PI)}°）`);
+  });
 });
 D('9.25', '阻抗控制：把手臂變成彈簧', '用游標拖動末端然後放開。改變剛性、阻尼和虛擬質量，手感完全不同。', u => {
   const k = u.range('剛性 K', 0, 200, 1, 60, ' N/m'), b = u.range('阻尼 B', 0, 60, 1, 8), m = u.range('虛擬質量 M', .3, 5, .1, 1, ' kg'), g = u.cv(270); let x = [1, 0], hand = null, hist = []; const sx = v => g.W / 2 + v * 130; u.drag((a, _, e) => { hand = (a - g.W / 2) / 130; }, true); u.btn('推一下', () => { x[1] += 4; });
@@ -525,16 +687,30 @@ D('10.9', '推車平衡桿子', '控制器只能推車子左右移動。調整�
   u.loop(dt => { const n = 10, h = dt / n; let F = 0; for (let i = 0; i < n; i++) { const [, v, a, w] = s; F = abs(a) < 1.3 ? clamp(ka.v * a + kw.v * w + kx.v * s[0] + kx.v * 1.5 * v, -60, 60) : 0; const M = 1, m = .2, l = .6, c = cos(a), q = sin(a), tmp = (F + m * l * w * w * q) / (M + m), aa = (9.8 * q - c * tmp) / (l * (4 / 3 - m * c * c / (M + m))), xa = tmp - m * l * aa * c / (M + m); s[1] += xa * h; s[0] += s[1] * h; s[3] += aa * h; s[2] += s[3] * h; if (abs(s[2]) > 1.5) { s[2] = sign(s[2]) * 1.5; s[3] = 0; s[1] *= .9; } if (abs(s[0]) > 2.6) { s[0] = sign(s[0]) * 2.6; s[1] = 0; } } const X = g.W / 2 + s[0] * g.W / 6, Y = 235; g.ln(0, Y + 24, g.W, Y + 24, C.axis, 2); g.rect(X - 38, Y - 12, 76, 26, C.b); g.dot(X - 22, Y + 17, 8, C.ink); g.dot(X + 22, Y + 17, 8, C.ink); g.ln(X, Y - 12, X + 180 * sin(s[2]), Y - 12 - 180 * cos(s[2]), C.o, 8); if (abs(F) > .5) g.arrow(X, Y + 45, X + F * 2.5, Y + 45, C.v); u.say(abs(s[2]) > 1.4 ? '倒了！按「扶正」再試。' : `角度 ${f1(s[2] * 180 / PI)}°，推力 ${f1(F)} N，位置 ${f2(s[0])} m`); });
 });
 D('10.14', '支撐多邊形：重心的影子要落在裡面', '拖動四隻腳或橘色重心。重心投影離邊界越近，越容易倒。抬起一隻腳，支撐範圍就變小。', u => {
-  const up = u.select('抬起', ['不抬', '左前', '右前', '右後', '左後'], 0), g = u.cv(340); let F = [[-.3, -.6], [.3, -.6], [.3, .6], [-.3, .6]].map(p => [p[0] * 260, p[1] * 170]), M = [0, 10], k = null; u.drag((x, y, e) => { x -= g.W / 2; y -= 170; if (e === 'down') { const all = [...F, M]; k = 0; all.forEach((p, i) => { if (hypot(p[0] - x, p[1] - y) < hypot(all[k][0] - x, all[k][1] - y)) k = i; }); } const p = k === 4 ? M : F[k]; p[0] = clamp(x, -220, 220); p[1] = clamp(y, -155, 155); u.change(); }, true);
-  u.draw(() => { const o = p => [g.W / 2 + p[0], 170 + p[1]], act = F.filter((_, i) => i !== up.v - 1), s = act.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), H = []; const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); for (const pass of [s, s.slice().reverse()]) { const st = []; for (const p of pass) { while (st.length > 1 && cr(st.at(-2), st.at(-1), p) <= 0) st.pop(); st.push(p); } H.push(...st.slice(0, -1)); } let mr = 1e9; H.forEach((a, i) => { const b = H[(i + 1) % H.length]; mr = min(mr, cr(a, b, M) / hypot(b[0] - a[0], b[1] - a[1])); }); g.path(H.map(o), C.b, 2, null, 'rgba(37,125,224,.14)', true); F.forEach((p, i) => { g.circ(...o(p), 10, C.ink, 2, i === up.v - 1 ? '#fff' : C.b); }); g.dot(...o(M), 10, C.o); u.say(mr > 0 ? `穩定，離最近邊界 ${f1(mr / 4)} cm` : `重心投影在外面 ${f1(-mr / 4)} cm：靜止時會倒。`); });
+  const up = u.select('抬起', ['不抬', '左前', '右前', '右後', '左後'], 0), s = u.scene(380, { yaw: -18, pitch: 30, rx: 62, ry: 42, at: [0, 0, 16] }), Z = 36; let F = [[-19, 26], [19, 26], [19, -26], [-19, -26]], M = [0, -2]; s.sun = [0, 0]; const lift = i => i === up.v - 1 ? 9 : 0;
+  s.grab = (x, y) => { const all = [...F.map((p, i) => [...p, lift(i)]), [...M, Z]], D0 = all.map(p => { const q = s.px(p); return hypot(q[0] - x, q[1] - y); }), k = D0.indexOf(min(...D0)); return D0[k] < 34 && ((x, y) => { const p = s.pick(x, y, all[k][2]), t = k === 4 ? M : F[k]; if (p) { t[0] = clamp(p[0], -50, 50); t[1] = clamp(p[1], -40, 40); } }); };
+  u.draw(() => {
+    const act = F.filter((_, i) => i !== up.v - 1), so = act.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), H = [], cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); for (const pass of [so, so.slice().reverse()]) { const st = []; for (const p of pass) { while (st.length > 1 && cr(st.at(-2), st.at(-1), p) <= 0) st.pop(); st.push(p); } H.push(...st.slice(0, -1)); } let mr = 1e9; H.forEach((a, i) => { const b = H[(i + 1) % H.length]; mr = min(mr, cr(a, b, M) / (hypot(b[0] - a[0], b[1] - a[1]) || 1)); });
+    const ok = mr > 0; s.begin(); s.ground(8, 10); s.shade = null; if (H.length > 2) s.flat(H.map(p => [...p, .15]), ok ? '#cfe2fa' : '#f6d4d4'); s.strip([...H, H[0]], .5, ok ? C.b : C.r, .3);
+    [[-11, 17], [11, 17], [11, -17], [-11, -17]].forEach((p, i) => { const hip = [M[0] + p[0], M[1] + p[1], Z], ft = [...F[i], lift(i)], kn = add(add(hip, add(ft, hip, -1), .5), [0, -5, 3]); s.rod(hip, kn, 1.6, '#6f7b87'); s.rod(kn, ft, 1.3, '#6f7b87'); s.ball(kn, 1.8, C.ink); s.ball(add(ft, [0, 0, 1]), 3, lift(i) ? '#c9ced3' : C.b); });
+    s.in(I3, [...M, Z], () => { s.alpha = .4; s.box(20, 40, 8, '#9dc8f7'); s.box(9, 8, 8, '#9dc8f7', [0, 24, 3]); s.alpha = 1; }); s.ball([...M, Z], 3.6, C.o); s.dash([...M, Z - 3], [...M, .5], C.o, .5, 10); s.in(I3, [...M, .5], () => s.ring(2.6, C.o, .6, 2)); s.txt('重心', [...M, Z + 6], { z: 12, a: 'center', b: 1 }); s.end();
+    u.say(mr > 0 ? `穩定，離最近邊界 ${f1(mr)} cm` : `重心投影在外面 ${f1(-mr)} cm：靜止時會倒。`);
+  });
 });
 D('10.22', '捕捉點：被推了，該往哪裡踩', '人被推一下後，有一個「踩下去就能停住」的位置：x + v/ω。按推，再按踏步，看能不能停下來。', u => {
   const h = u.range('重心高度', .4, 1.5, .05, .9, ' m'), g = u.cv(310); let s, p, auto = u.check('自動踩到捕捉點'); const rs = () => { s = [0, 0]; p = 0; }; rs(); u.btn('輕推', () => s[1] += .4); u.btn('重推', () => s[1] += 1); u.btn('踩到捕捉點', () => { p = s[0] + s[1] / sqrt(9.8 / h.v); }); u.btn('重來', rs);
   u.loop(dt => { const w = sqrt(9.8 / h.v), xi = s[0] + s[1] / w; if (auto.v && abs(xi - p) > .06) p = xi; if (abs(s[0] - p) < 1.1) { const n = 6, q = dt / n; const c = p + clamp((xi - p) * 1.6, -.07, .07); for (let i = 0; i < n; i++) { s[1] += w * w * (s[0] - c) * q; s[0] += s[1] * q; } } const fell = abs(s[0] - p) >= 1.1, shift = auto.v || fell ? s[0] : clamp(s[0], -1, 1) === s[0] ? 0 : s[0], k = g.W / 6, X = v => g.W / 2 + (v - shift) * k, Y = 250; g.ln(0, Y, g.W, Y, C.axis, 2); for (let i = floor(shift) - 4; i < shift + 4; i++) g.ln(X(i), Y, X(i), Y + 6, C.axis, 1); g.ln(X(p), Y, X(s[0]), Y - h.v * 130, C.ink, 5); g.rect(X(p) - .07 * k, Y - 7, .14 * k, 7, C.b); g.dot(X(s[0]), Y - h.v * 130, 18, C.o); g.arrow(X(s[0]), Y - h.v * 130, X(s[0]) + s[1] * 60, Y - h.v * 130, C.v); g.ln(X(xi) - 7, Y + 11, X(xi) + 7, Y + 25, C.r, 3); g.ln(X(xi) - 7, Y + 25, X(xi) + 7, Y + 11, C.r, 3); g.txt('捕捉點', X(xi) + 12, Y + 20, { z: 12 }); u.say(fell ? '倒了。按「重來」。' : abs(xi - p) < .07 ? '捕捉點在腳掌範圍內：不用踏步就能站穩。' : `捕捉點離腳 ${f2(xi - p)} m，必須踏步。`); });
 });
 D('10.29', '步態：四隻腳的踏步節奏', '上方是小狗動畫，下方色條是腳著地的時間。比較不同步態在同一刻有幾隻腳著地。', u => {
-  const m = u.select('步態', ['Walk 走', 'Trot 對角小跑', 'Pace 同側', 'Bound 前後跳', 'Gallop 奔跑'], 1), sp = u.range('步頻', .3, 3, .1, 1, ' Hz'), g = u.cv(360); let t = 0; const N = ['左前', '右前', '左後', '右後'], PH = [[.5, 0, .75, .25], [0, .5, .5, 0], [0, .5, 0, .5], [0, 0, .5, .5], [.6, .5, .1, 0]], DU = [.75, .5, .5, .4, .35];
-  u.loop(dt => { t += dt * sp.v; const ph = PH[m.v], d = DU[m.v], at = (i, o = 0) => ((t + o + ph[i]) % 1 + 1) % 1, X = g.W / 2, Y = 150, b = 95; g.ln(0, Y + 1, g.W, Y + 1, C.axis, 2); let cnt = 0; [1, 3, 0, 2].forEach(i => { const q = at(i), st = q < d, hx = X + (i < 2 ? 85 : -85) + (i % 2 ? 8 : -8), fx = hx + (st ? lerp(28, -28, q / d) : lerp(-28, 28, (q - d) / (1 - d))), fy = Y - (st ? 0 : 24 * sin(PI * (q - d) / (1 - d))), kx = (hx + fx) / 2 - 16, ky = (b + fy) / 2; cnt += st; const c = i % 2 ? '#9dc8f7' : C.b; g.path([[hx, b], [kx, ky], [fx, fy]], c, 6); g.dot(fx, fy, 5, st ? C.o : '#ccc'); }); g.rect(X - 105, 70, 210, 34, '#519ced'); g.rect(X + 100, 48, 42, 30, '#519ced'); const x0 = 62, w = g.W - 80; N.forEach((n, i) => { const y = 190 + i * 34; g.txt(n, 14, y + 12); g.rect(x0, y, w, 24, '#f2f2f2'); for (let k = 0; k < 120; k++) if (at(i, -(119 - k) / 60) < d) g.rect(x0 + w * k / 120, y, w / 120 + .6, 24, C.b); }); g.txt('← 過去　　　　　現在 →', g.W - 18, 342, { a: 'right', z: 11, c: C.mute }); u.say(`現在 ${cnt} 隻腳著地，每隻腳有 ${d * 100}% 的時間踩在地上。`); });
+  const m = u.select('步態', ['Walk 走', 'Trot 對角小跑', 'Pace 同側', 'Bound 前後跳', 'Gallop 奔跑'], 1), sp = u.range('步頻', .3, 3, .1, 1, ' Hz'), s = u.scene(440, { yaw: -62, pitch: 18, rx: 2.1, ry: 1.02, at: [.1, 0, .5] }), g = s.g; let t = 0, go = 0; const N = ['左前', '右前', '左後', '右後'], PH = [[.5, 0, .75, .25], [0, .5, .5, 0], [0, .5, 0, .5], [0, 0, .5, .5], [.6, .5, .1, 0]], DU = [.75, .5, .5, .4, .35];
+  u.loop(dt => {
+    t += dt * sp.v; const ph = PH[m.v], d = DU[m.v], at = (i, o = 0) => ((t + o + ph[i]) % 1 + 1) % 1; go += dt * sp.v * .56 / d; let cnt = 0;
+    // 身體留在原地，地面往後退
+    s.begin([0, 0, g.W, 270]); const off = go % .5, c0 = '#e4e6e8'; for (let i = -6; i <= 6; i++) { const x = i * .5 - off, y = i * .5; s.flat([[x - .008, -1.5, 0], [x + .008, -1.5, 0], [x + .008, 1.5, 0], [x - .008, 1.5, 0]], c0); if (abs(i) <= 3) s.flat([[-3, y - .008, 0], [3, y - .008, 0], [3, y + .008, 0], [-3, y + .008, 0]], c0); } s.shade = .004;
+    [0, 1, 2, 3].forEach(i => { const q = at(i), st = q < d, y = i % 2 ? -.27 : .27, hx = i < 2 ? .72 : -.72, fx = hx + (st ? lerp(.28, -.28, q / d) : lerp(-.28, .28, (q - d) / (1 - d))), fz = .07 + (st ? 0 : .24 * sin(PI * (q - d) / (1 - d))), a = hypot(fx - hx, .85 - fz), k = sqrt(max(0, .25 - a * a / 4)), hip = [hx, y, .85], kn = [(hx + fx) / 2 - k * (.85 - fz) / a, y, (.85 + fz) / 2 + k * (fx - hx) / a * -1]; cnt += st; const c = i % 2 ? '#9dc8f7' : C.b; s.rod(hip, kn, .065, c); s.rod(kn, [fx, y, fz], .05, c); s.ball(kn, .07, C.ink); s.ball(hip, .09, C.ink); s.ball([fx, y, fz], .07, st ? C.o : '#c9ced3'); });
+    s.box(1.75, .42, .26, '#519ced', [0, 0, .95]); s.box(.34, .28, .26, '#519ced', [1, 0, 1.16]); s.box(.05, .2, .08, C.ink, [1.18, 0, 1.18]); s.end();
+    const x0 = 62, w = g.W - 80; N.forEach((n, i) => { const y = 280 + i * 33; g.txt(n, 14, y + 12); g.rect(x0, y, w, 24, '#f2f2f2'); for (let k = 0; k < 120; k++) if (at(i, -(119 - k) / 60) < d) g.rect(x0 + w * k / 120, y, w / 120 + .6, 24, C.b); }); g.txt('← 過去　　　　　現在 →', g.W - 18, 425, { a: 'right', z: 11, c: C.mute }); u.say(`現在 ${cnt} 隻腳著地，每隻腳有 ${d * 100}% 的時間踩在地上。`);
+  });
 });
 D('10.36', '擺動腿軌跡：抬多高、落多快', '腳要離地夠高才不會絆到，又要輕輕落地。', u => {
   const L = u.range('步長', .05, .5, .01, .25, ' m'), h = u.range('抬腳高度', .02, .25, .01, .1, ' m'), ob = u.range('障礙高度', 0, .2, .01, .07, ' m'), T = u.range('擺動時間', .1, .8, .05, .3, ' s'), g = u.cv(310);

@@ -1,0 +1,51 @@
+D('3.5', '同樣的重量，離軸越遠越難轉', '兩個系統受同樣的力矩。把重物往外移，右邊那個就轉得比較慢。', u => {
+  const r = u.range('右邊重物的距離', .3, 1, .05, .8, ' m'), g = u.cv(260); let a = [0, 0], w = [0, 0], t = 0; u.btn('重新開始', () => { a = [0, 0]; w = [0, 0]; t = 0; });
+  u.onch = () => { a = [0, 0]; w = [0, 0]; t = 0; };
+  u.loop(dt => {
+    const R = [.3, r.v]; t += dt; if (t > 8) { a = [0, 0]; w = [0, 0]; t = 0; }
+    R.forEach((q, i) => { const I = 2 * 1 * q * q + .05; w[i] += .4 / I * dt; a[i] += w[i] * dt; const x = g.W * (i ? .72 : .28), y = 115, L = q * 100; g.ln(x - cos(a[i]) * L, y - sin(a[i]) * L, x + cos(a[i]) * L, y + sin(a[i]) * L, C.ink, 4); for (const s of [1, -1]) g.circ(x + s * cos(a[i]) * L, y + s * sin(a[i]) * L, 13, null, 0, i ? C.o : C.b); g.dot(x, y, 5, C.ink); g.txt(`I = ${f2(I)} kg·m²，轉速 ${f1(w[i])} rad/s`, x, 244, { a: 'center' }); });
+    u.say('I = 2mr² + 中心部分：距離變成 2 倍，重物的轉動慣量變成 4 倍。');
+  });
+});
+D('3.9', '彈簧與阻尼：晃幾下才停', '調整質量、彈簧與阻尼。阻尼比 ζ 小於 1 會來回晃，等於 1 最快且不晃，大於 1 會慢慢爬。', u => {
+  const m = u.range('m', .5, 4, .1, 1), k = u.range('k', 5, 80, 1, 30), c = u.range('c', 0, 25, .5, 2), g = u.cv(300);
+  u.draw(() => {
+    const r = sim(6, .002, [1, 0], (x, t, dt) => { x[1] += (-k.v * x[0] - c.v * x[1]) / m.v * dt; x[0] += x[1] * dt; return x[0]; }), z = c.v / 2 / sqrt(k.v * m.v), w = sqrt(k.v / m.v);
+    const P = g.plot({ ...wide(g), xr: [0, 6], yr: [-1, 1], xl: '時間 (s)', yl: '位置' }); P.line(r, C.b, '放手後的位置'); u.say(`自然頻率 ωn = ${f2(w)} rad/s，阻尼比 ζ = ${f2(z)}：${z < .98 ? '會來回晃' : z < 1.03 ? '臨界阻尼' : '不晃但較慢'}`);
+  });
+});
+D('3.16', '先抵消重力，控制就輕鬆了', '手臂要停在目標角度。沒有重力補償時，只靠 PD 會被重力往下拉；加上補償就能停準。', u => {
+  const tg = u.range('目標', -80, 80, 1, 30, '°'), kp = u.range('Kp', 5, 80, 1, 20), gc = u.check('重力補償'), ms = u.range('估計質量 / 實際質量', .5, 1.5, .05, 1), g = u.cv(320); let x = [0, 0];
+  u.loop(dt => {
+    const T = tg.v * PI / 180, n = 10, h = dt / n; let q; for (let i = 0; i < n; i++) { q = kp.v * (T - x[0]) - 6 * x[1] + (gc.v ? 9.8 * ms.v * cos(x[0]) : 0); x[1] += (q - 9.8 * cos(x[0])) * h; x[0] += x[1] * h; }
+    const X = g.W / 2 - 60, Y = 160, L = 130; g.ln(X, Y, X + L * cos(T), Y - L * sin(T), C.o, 3, [6, 5]); g.arm([[X, Y], [X + L * cos(x[0]), Y - L * sin(x[0])]]); g.arrow(X + L * cos(x[0]), Y - L * sin(x[0]), X + L * cos(x[0]), Y - L * sin(x[0]) + 45, C.mute); g.txt('重力', X + L * cos(x[0]) + 8, Y - L * sin(x[0]) + 40, { z: 12 });
+    u.say(`目標 ${tg.v}°，實際 ${f1(x[0] * 180 / PI)}°，差 ${f1(tg.v - x[0] * 180 / PI)}°`);
+  });
+});
+D('3.17', '摩擦力不是一個固定數字', '慢速時摩擦最大（靜摩擦），開始動之後先變小，再隨速度變大。這就是低速容易「一頓一頓」的原因。', u => {
+  const fs = u.range('最大靜摩擦', 1, 4, .1, 2.5), fc = u.range('動摩擦', .5, 3, .1, 1.5), fv = u.range('黏滯係數', 0, 2, .05, .4), vs = u.range('拉動速度', .05, 1.5, .05, .2, ' m/s'), g = u.cv(320);
+  u.draw(() => {
+    const F0 = max(fs.v, fc.v), S = v => fc.v + (F0 - fc.v) * exp(-((v / .15) ** 2)) + fv.v * v, A = g.plot({ ...pane(g, 0), xr: [-2, 2], yr: [-5, 5], xl: '速度', yl: '摩擦力' }); A.line(seq(241, i => { const v = -2 + i / 60; return [v, abs(v) < 1e-9 ? NaN : sign(v) * S(abs(v))]; }), C.b, 'Stribeck 曲線');
+    // 用彈簧等速拉一個物體
+    let x = 0, v = 0; const r = sim(8, .001, [0], (_, t, dt) => { const f = 12 * (vs.v * t - x); if (abs(v) < 1e-3 && abs(f) <= F0) v = 0; else { const s = v !== 0 ? sign(v) : sign(f); const nv = v + (f - s * S(abs(v))) * dt; v = v !== 0 && sign(nv) !== sign(v) ? 0 : nv; } x += v * dt; return v; });
+    const B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [0, 3], xl: '時間 (s)', yl: '物體速度' }); B.line(r, C.o, '實際'); B.hl(vs.v, '拉動速度');
+    u.say(r.slice(4000).some(a => a[1] < .001) ? '低速黏滑：停一下、衝一下。' : '平順移動。');
+  });
+});
+D('3.18', '減速比：太小沒力，太大自己拖自己', '馬達力矩固定。減速比 N 讓力矩變 N 倍，但馬達轉子的慣量在關節端會變成 N² 倍，所以有個最佳點。', u => {
+  const jm = u.range('轉子慣量', .5, 5, .1, 1, '×10⁻⁴'), jl = u.range('負載慣量', .1, 4, .1, 1), n = u.range('減速比 N', 1, 300, 1, 50), g = u.cv(300);
+  u.draw(() => {
+    const A = N => N * .5 / (jl.v + N * N * jm.v * 1e-4), b = sqrt(jl.v / (jm.v * 1e-4)), y = A(b) * 1.15, P = g.plot({ ...wide(g), xr: [1, 300], yr: [0, y], xl: '減速比 N', yl: '關節最大加速度' }); P.fn(A, C.b, '加速度'); if (b < 300) P.vl(b, '最佳 N'); P.pt(n.v, A(n.v), C.o, 6);
+    u.say(`N = ${n.v}：加速度 ${f1(A(n.v))} rad/s²，反射慣量 N²Jm = ${f2(n.v ** 2 * jm.v * 1e-4)}。最佳 N ≈ ${round(b)}`);
+  });
+});
+D('3.31', '兩顆螺旋槳怎麼讓飛機往旁邊飛', '無人機只能往「機身上方」推。想往右，得先右傾，讓推力分一部分去橫向。', u => {
+  const L = u.range('左推力', 0, 10, .1, 4.9, ' N'), R = u.range('右推力', 0, 10, .1, 4.9, ' N'), au = u.check('自動穩住姿態', true), td = u.range('想要的傾角', -30, 30, 1, 0, '°'); let s; const rs = () => s = [0, 0, 0, 0, 0, 0]; rs(); u.btn('回到中央', rs); const g = u.cv(340);
+  u.loop(dt => {
+    let l = L.v, r = R.v; if (au.v) { const m = 1.2 * (td.v * PI / 180 - s[2]) - .5 * s[5], T = 9.8 / max(.5, cos(s[2])) - 1.2 * s[4] - s[1]; l = clamp(T / 2 + m * 2, 0, 10); r = clamp(T / 2 - m * 2, 0, 10); }
+    const F = l + r; s[5] += (l - r) * .2 / .1 * dt; s[3] += (F * sin(s[2]) - .4 * s[3]) * dt; s[4] += (F * cos(s[2]) - 9.8) * dt; s[0] += s[3] * dt; s[1] += s[4] * dt; s[2] += s[5] * dt;
+    if (abs(s[0]) > 5 || abs(s[1]) > 3) { const keep = s[2]; rs(); if (au.v) s[2] = keep; }
+    const x = g.W / 2 + s[0] * g.W / 11, y = 175 - s[1] * 50, c = cos(s[2]), q = sin(s[2]), p = (a, b) => [x + a * c + b * q, y + a * q - b * c]; g.ln(...p(-60, 0), ...p(60, 0), C.ink, 6); for (const [a, f] of [[-60, l], [60, r]]) { g.ln(...p(a - 22, 8), ...p(a + 22, 8), C.b, 4); g.arrow(...p(a, 10), ...p(a, 10 + f * 9), C.o); } g.arrow(x, y, x, y + 70, C.mute); g.txt('重力', x + 6, y + 66, { z: 12 });
+    u.say(`總推力 ${f1(F)} N，傾角 ${f1(s[2] * 180 / PI)}°，水平分力 ${f2(F * sin(s[2]))} N，垂直分力 ${f2(F * cos(s[2]))} N（重力 9.8 N）`);
+  });
+});

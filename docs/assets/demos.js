@@ -1,0 +1,712 @@
+(function(){'use strict';
+// 示範共用工具：控制項、畫布、圖表。
+const REG = {};
+function D(id, title, hint, fn) { REG[id] = { title, hint, fn }; }
+const C = { b: '#257de0', o: '#f47230', g: '#00b894', v: '#6a4ce2', r: '#d03b3b', ink: '#191919', mute: '#666', grid: '#ececec', axis: '#aaa', pale: '#b6d5f8' };
+const { sin, cos, PI, abs, min, max, sqrt, exp, hypot, atan2, sign, floor, round, log10 } = Math;
+const clamp = (x, a, b) => max(a, min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
+const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+function rng(s) { s = s >>> 0; const u = () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; u.n = () => sqrt(-2 * Math.log(1 - u())) * cos(2 * PI * u()); return u; }
+// 複數（頻率響應用）
+const cx = (a, b = 0) => [a, b], cmul = (p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]], cadd = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const cdiv = (p, q) => { const d = q[0] * q[0] + q[1] * q[1]; return [(p[0] * q[0] + p[1] * q[1]) / d, (p[1] * q[0] - p[0] * q[1]) / d]; };
+const cabs = p => hypot(p[0], p[1]), carg = p => atan2(p[1], p[0]);
+const poly = (cs, s) => cs.reduce((a, c) => cadd(cmul(a, s), cx(c)), cx(0));
+
+function nice(r, n) { const s = r / n, m = Math.pow(10, floor(log10(s))), k = s / m; return (k < 1.5 ? 1 : k < 3.5 ? 2 : k < 7.5 ? 5 : 10) * m; }
+
+class G {
+  constructor(c, H) { this.c = c; this.k = c.getContext('2d'); this.H = H; this.hover = null; this.fit(); }
+  fit() {
+    const cw = this.c.clientWidth || 720; this.W = cw < 560 ? 480 : 720;
+    const s = min(3, max(1, cw / this.W * (window.devicePixelRatio || 1)));
+    this.c.width = this.W * s; this.c.height = this.H * s; this.s = s;
+    this.c.style.aspectRatio = this.W + '/' + this.H;
+  }
+  clear() { const k = this.k; k.setTransform(this.s, 0, 0, this.s, 0, 0); k.clearRect(0, 0, this.W, this.H); k.lineJoin = k.lineCap = 'round'; this.plots = []; }
+  path(pts, col = C.ink, w = 2, dash, fill, close) {
+    if (!pts.length) return; const k = this.k; k.beginPath(); let up = true;
+    for (const [x, y] of pts) { if (!isFinite(x) || !isFinite(y)) { up = true; continue; } if (up) k.moveTo(x, y); else k.lineTo(x, y); up = false; }
+    if (close) k.closePath(); if (fill) { k.fillStyle = fill; k.fill(); }
+    if (col) { k.setLineDash(dash || []); k.strokeStyle = col; k.lineWidth = w; k.stroke(); k.setLineDash([]); }
+  }
+  ln(x1, y1, x2, y2, col, w, dash) { this.path([[x1, y1], [x2, y2]], col, w, dash); }
+  dot(x, y, r = 5, col = C.b, ring = true) { const k = this.k; k.beginPath(); k.arc(x, y, r, 0, 7); k.fillStyle = col; k.fill(); if (ring) { k.strokeStyle = '#fff'; k.lineWidth = 2; k.stroke(); } }
+  circ(x, y, r, col = C.ink, w = 2, fill) { const k = this.k; k.beginPath(); k.arc(x, y, max(0, r), 0, 7); if (fill) { k.fillStyle = fill; k.fill(); } if (col) { k.strokeStyle = col; k.lineWidth = w; k.stroke(); } }
+  ell(x, y, a, b, t, col, w = 2) { const k = this.k; k.beginPath(); k.ellipse(x, y, a, b, t, 0, 7); k.strokeStyle = col; k.lineWidth = w; k.stroke(); }
+  rect(x, y, w, h, fill, col) { const k = this.k; if (fill) { k.fillStyle = fill; k.fillRect(x, y, w, h); } if (col) { k.strokeStyle = col; k.lineWidth = 1.5; k.strokeRect(x, y, w, h); } }
+  txt(s, x, y, o = {}) { const k = this.k; k.font = (o.b ? '600 ' : '') + (o.z || 13) + 'px system-ui,"Microsoft JhengHei",sans-serif'; k.textAlign = o.a || 'left'; k.textBaseline = o.v || 'middle'; k.fillStyle = o.c || C.ink; k.fillText(s, x, y); }
+  arrow(x1, y1, x2, y2, col = C.o, w = 3) { const d = hypot(x2 - x1, y2 - y1); if (d < 1) return; const t = atan2(y2 - y1, x2 - x1), h = min(10, d); this.ln(x1, y1, x2 - cos(t) * h * .6, y2 - sin(t) * h * .6, col, w); this.path([[x2, y2], [x2 - h * cos(t - .45), y2 - h * sin(t - .45)], [x2 - h * cos(t + .45), y2 - h * sin(t + .45)]], null, 0, null, col, true); }
+  arm(pts, col = C.b) { this.path(pts, col, 8); pts.forEach((p, i) => this.dot(p[0], p[1], i === pts.length - 1 ? 6 : 7, i === pts.length - 1 ? C.o : C.ink)); }
+  // 座標圖：x,y,w,h 是繪圖區；xr,yr 是數值範圍
+  plot(o) {
+    const g = this, k = this.k, P = { ...o, s: [], g }; P.lg = o.x;
+    const lx = o.log ? log10(o.xr[0]) : o.xr[0], lX = o.log ? log10(o.xr[1]) : o.xr[1];
+    P.X = v => o.x + ((o.log ? log10(v) : v) - lx) / (lX - lx) * o.w;
+    P.Y = v => o.y + o.h - (v - o.yr[0]) / (o.yr[1] - o.yr[0]) * o.h;
+    P.iX = px => { const v = lx + (px - o.x) / o.w * (lX - lx); return o.log ? Math.pow(10, v) : v; };
+    P.iY = py => o.yr[0] + (o.y + o.h - py) / o.h * (o.yr[1] - o.yr[0]);
+    const ys = nice(o.yr[1] - o.yr[0], max(2, o.h / 45)), dec = v => { const d = max(0, -floor(log10(ys) + 1e-9)); return v.toFixed(min(d, 4)); };
+    for (let v = Math.ceil(o.yr[0] / ys - 1e-9) * ys; v <= o.yr[1] + ys * 1e-6; v += ys) { const y = P.Y(v); g.ln(o.x, y, o.x + o.w, y, abs(v) < ys * 1e-6 ? C.axis : C.grid, 1); g.txt(dec(abs(v) < ys * 1e-6 ? 0 : v), o.x - 6, y, { a: 'right', z: 11, c: C.mute }); }
+    if (o.log) { for (let e = Math.ceil(lx); e <= lX + 1e-9; e++) { const x = P.X(Math.pow(10, e)); g.ln(x, o.y, x, o.y + o.h, C.grid, 1); g.txt(String(+Math.pow(10, e).toPrecision(1)), x, o.y + o.h + 11, { a: 'center', z: 11, c: C.mute }); } }
+    else { const xs = nice(o.xr[1] - o.xr[0], max(2, o.w / 75)), dx = max(0, -floor(log10(xs) + 1e-9)); for (let v = Math.ceil(o.xr[0] / xs - 1e-9) * xs; v <= o.xr[1] + xs * 1e-6; v += xs) g.txt((abs(v) < xs * 1e-6 ? 0 : v).toFixed(dx), P.X(v), o.y + o.h + 11, { a: 'center', z: 11, c: C.mute }); }
+    g.ln(o.x, o.y + o.h, o.x + o.w, o.y + o.h, C.axis, 1);
+    if (o.xl) g.txt(o.xl, o.x + o.w, o.y + o.h + 26, { a: 'right', z: 11, c: C.mute });
+    if (o.yl) g.txt(o.yl, o.x - 34, o.y - 12, { z: 11, c: C.mute });
+    P.lg = o.x + (o.yl ? k.measureText(o.yl).width - 18 : 0);
+    P.clip = f => { k.save(); k.beginPath(); k.rect(o.x, o.y - 1, o.w, o.h + 2); k.clip(); f(); k.restore(); };
+    P.line = (pts, col, label, w = 2, dash) => { P.clip(() => g.path(pts.map(p => [P.X(p[0]), P.Y(p[1])]), col, w, dash)); if (label) { P.s.push({ pts, col, label }); g.ln(P.lg, o.y - 12, P.lg + 16, o.y - 12, col, w, dash); g.txt(label, P.lg + 21, o.y - 12, { z: 12 }); P.lg += 34 + k.measureText(label).width; } return P; };
+    P.fn = (f, col, label, w, dash) => P.line(seq(241, i => { const x = P.iX(o.x + o.w * i / 240); return [x, f(x)]; }), col, label, w, dash);
+    P.vl = (v, label, col = C.axis) => { g.ln(P.X(v), o.y, P.X(v), o.y + o.h, col, 1, [4, 4]); if (label) g.txt(label, P.X(v) + 4, o.y + 8, { z: 11, c: C.mute }); };
+    P.hl = (v, label, col = C.axis) => { g.ln(o.x, P.Y(v), o.x + o.w, P.Y(v), col, 1, [4, 4]); if (label) g.txt(label, o.x + o.w - 4, P.Y(v) - 8, { z: 11, c: C.mute, a: 'right' }); };
+    P.pt = (x, y, col, r) => g.dot(P.X(x), P.Y(y), r || 5, col);
+    g.plots.push(P); return P;
+  }
+  cross() {
+    const h = this.hover; if (!h) return;
+    for (const P of this.plots) {
+      if (!P.s.length || h[0] < P.x || h[0] > P.x + P.w || h[1] < P.y || h[1] > P.y + P.h) continue;
+      const xv = P.iX(h[0]), rows = [];
+      for (const s of P.s) { let lo = 0, hi = s.pts.length - 1; if (hi < 1 || s.pts[hi][0] <= s.pts[0][0] || xv < s.pts[0][0] || xv > s.pts[hi][0]) continue; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s.pts[m][0] <= xv) lo = m; else hi = m; } const a = s.pts[lo], b = s.pts[hi], v = a[1] + (b[1] - a[1]) * (b[0] > a[0] ? (xv - a[0]) / (b[0] - a[0]) : 0); if (isFinite(v)) rows.push([s, v]); }
+      if (!rows.length) continue;
+      this.ln(h[0], P.y, h[0], P.y + P.h, C.axis, 1); const num = v => String(+v.toPrecision(3));
+      const L = [(P.xl || 'x') + ' ' + num(xv), ...rows.map(r => r[0].label + '  ' + num(r[1]))];
+      this.txt('', 0, 0, { z: 12 }); const w = max(...L.map(s => this.k.measureText(s).width)) + 16, x = h[0] + w + 14 > this.W ? h[0] - w - 8 : h[0] + 8, y = min(P.y + 4, this.H - L.length * 17 - 8);
+      this.rect(x, y, w, L.length * 17 + 6, 'rgba(255,255,255,.94)', C.axis); L.forEach((s, i) => this.txt(s, x + 8, y + 12 + i * 17, { z: 12 }));
+      rows.forEach(r => { const yy = P.Y(r[1]); if (yy >= P.y && yy <= P.y + P.h) this.dot(h[0], yy, 4, r[0].col); });
+    }
+  }
+}
+
+class UI {
+  constructor(el, id) {
+    const d = REG[id]; this.el = el; el.id = 'demo-' + id.replace('.', '-');
+    const mk = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; el.appendChild(e); return e; };
+    mk('h3', '', '動手試：' + d.title); mk('p', '', d.hint); this.ctl = mk('div', 'ctl'); this.cbox = mk('div'); this.out = mk('p', 'say'); this.out.setAttribute('aria-live', 'off');
+    this.title = d.title; this.dirty = true; this.vis = false;
+  }
+  put(e) { this.ctl.appendChild(e); return e; }
+  change() { this.dirty = true; if (this.onch) this.onch(); kick(); }
+  range(label, a, b, st, v, unit = '') {
+    const o = { v }, l = this.put(document.createElement('label')), i = document.createElement('input'), t = document.createElement('output');
+    i.type = 'range'; i.min = a; i.max = b; i.step = st; i.value = v; const dec = (String(st).split('.')[1] || '').length, show = () => t.textContent = o.v.toFixed(dec) + unit;
+    i.oninput = () => { o.v = +i.value; show(); this.change(); }; o.set = x => { o.v = clamp(x, a, b); i.value = o.v; show(); };
+    l.append(label, i, t); show(); return o;
+  }
+  check(label, v = false) { const o = { v }, l = this.put(document.createElement('label')), i = document.createElement('input'); i.type = 'checkbox'; i.checked = v; i.onchange = () => { o.v = i.checked; this.change(); }; l.append(i, label); return o; }
+  select(label, opts, v = 0) { const o = { v }, l = this.put(document.createElement('label')), s = document.createElement('select'); opts.forEach((t, i) => { const e = document.createElement('option'); e.value = i; e.textContent = t; s.append(e); }); s.value = v; s.onchange = () => { o.v = +s.value; this.change(); }; l.append(label, s); return o; }
+  btn(label, fn) { const b = this.put(document.createElement('button')); b.type = 'button'; b.textContent = label; b.onclick = () => { fn(b); this.change(); }; return b; }
+  cv(H) {
+    const c = document.createElement('canvas'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', this.title + '的示意圖'); this.cbox.append(c); const g = this.g = new G(c, H);
+    const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * g.W, (e.clientY - r.top) / r.height * g.H]; };
+    c.addEventListener('pointermove', e => { g.hover = at(e); if (this.hold && this.dg) { this.dg(...g.hover, 'move'); } this.dirty = true; kick(); });
+    c.addEventListener('pointerleave', () => { g.hover = null; this.dirty = true; kick(); });
+    c.addEventListener('pointerdown', e => { if (!this.dg) return; this.hold = true; try { c.setPointerCapture(e.pointerId); } catch (_) { } this.dg(...at(e), 'down'); this.change(); });
+    const up = () => { this.hold = false; }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    return g;
+  }
+  drag(fn, free) { this.dg = fn; this.g.c.classList.add('drag'); if (free) this.g.c.style.touchAction = 'none'; }
+  say(s) { if (this.out.textContent !== s) this.out.textContent = s; }
+  draw(fn) { this.fn = fn; }
+  loop(fn) { this.fn = fn; this.anim = true; }
+  tick(dt) { if (!this.vis || !this.fn || !(this.anim || this.dirty)) return; this.dirty = false; this.g.clear(); this.fn(dt); this.g.cross(); }
+}
+const ALL = []; let raf = 0, last = 0;
+function frame(t) { raf = 0; const dt = min(.05, (t - last) / 1000 || .016); last = t; let live = false; for (const u of ALL) { u.tick(dt); if (u.vis && u.anim) live = true; } if (live) raf = requestAnimationFrame(frame); }
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+function mount(el) { const id = el.dataset.demo, u = new UI(el, id); el._ui = u; REG[id].fn(u); ALL.push(u); return u; }
+function start() {
+  const els = [...document.querySelectorAll('[data-demo]')];
+  els.forEach(el => el.id = 'demo-' + el.dataset.demo.replace('.', '-'));
+  const io = new IntersectionObserver(es => es.forEach(e => { const el = e.target; if (e.isIntersecting && !el._ui) mount(el); if (el._ui) { el._ui.vis = e.isIntersecting; el._ui.dirty = true; } kick(); }), { rootMargin: '200px' });
+  els.forEach(e => io.observe(e));
+  addEventListener('resize', () => { ALL.forEach(u => { u.g.fit(); u.dirty = true; }); kick(); });
+  addEventListener('beforeprint', () => els.forEach(el => { const u = el._ui || mount(el); u.vis = true; u.dirty = true; u.tick(.016); }));
+  if (location.hash.startsWith('#demo-')) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); }
+  quiz();
+}
+// 章末「觀念複習」表：可先遮住答案自己想
+function quiz() {
+  const h = [...document.querySelectorAll('.body h1')].find(e => /本章觀念複習/.test(e.textContent)); if (!h) return;
+  let t = h.nextElementSibling; while (t && t.tagName !== 'H1' && !t.querySelector('table')) t = t.nextElementSibling;
+  const tb = t && t.querySelector('table'); if (!tb) return;
+  const cells = [...tb.querySelectorAll('tbody tr')].map(r => r.lastElementChild), box = document.createElement('div'); box.className = 'demo quiz'; let on = false;
+  const b = document.createElement('button'); b.type = 'button'; const set = () => { b.textContent = on ? '顯示全部答案' : '遮住答案，自己想想看'; cells.forEach(c => { c.style.color = on ? 'transparent' : ''; c.style.cursor = on ? 'pointer' : ''; c.onclick = on ? () => { c.style.color = ''; } : null; }); };
+  b.onclick = () => { on = !on; set(); }; set(); box.append(b, ' 遮住後，點一格就看那一題的答案。'); t.before(box);
+}
+// 常用模擬：回傳 [t,y] 串列
+function sim(T, dt, x0, step) { const x = x0.slice(), out = []; const n = round(T / dt); for (let i = 0; i <= n; i++) { const t = i * dt, y = step(x, t, dt); out.push([t, ...[].concat(y)]); } return out; }
+const col = (a, i) => a.map(r => [r[0], r[i]]);
+// 左右兩塊版面
+const pane = (g, i, n = 2, o = {}) => { const gap = 58, L = 46, w = (g.W - L - 12 - gap * (n - 1)) / n; return { x: L + i * (w + gap), y: o.y ?? 30, w, h: o.h ?? g.H - (o.y ?? 30) - 36 }; };
+const wide = (g, y = 30, h) => ({ x: 46, y, w: g.W - 60, h: h ?? g.H - y - 36 });
+
+D('1.4', '開迴路與閉迴路差在哪', '馬達在第 4 秒突然變重。看看哪一種控制會發現轉速掉了，並把它拉回來。', u => {
+  const load = u.range('負載大小', 0, 1, .05, .5), kp = u.range('回授增益', 0, 10, .5, 4), ki = u.range('積分增益', 0, 10, .5, 4), g = u.cv(300);
+  u.draw(() => {
+    const go = cl => sim(10, .01, [0, 0], (x, t, dt) => { const e = 1 - x[0]; x[1] += e * dt; const q = 1 + (cl ? kp.v * e + ki.v * x[1] : 0); x[0] += dt * (-x[0] + q - (t > 4 ? load.v : 0)) / .6; return x[0]; });
+    const o = go(0), c = go(1), P = g.plot({ ...wide(g), xr: [0, 10], yr: [0, 1.6], xl: '時間 (s)', yl: '轉速' });
+    P.hl(1, '目標'); P.vl(4, '加上負載'); P.line(o, C.o, '開迴路'); P.line(c, C.b, '閉迴路');
+    u.say(`10 秒時的誤差：開迴路 ${f2(1 - o.at(-1)[1])}，閉迴路 ${f2(1 - c.at(-1)[1])}`);
+  });
+});
+D('1.6', 'P、I、D 各自做了什麼', '推動一個帶彈簧的質量到位置 1。先只用 P，再加 D 壓住晃動，最後加 I 消掉剩下的誤差。', u => {
+  const p = u.range('Kp', 0, 60, 1, 15), i = u.range('Ki', 0, 60, 1, 0), d = u.range('Kd', 0, 15, .5, 0), g = u.cv(300);
+  u.draw(() => {
+    const r = sim(8, .002, [0, 0, 0], (x, t, dt) => { const e = 1 - x[0]; x[2] += e * dt; const a = p.v * e + i.v * x[2] - d.v * x[1] - x[1] - 5 * x[0]; x[1] += a * dt; x[0] += x[1] * dt; return x[0]; });
+    const P = g.plot({ ...wide(g), xr: [0, 8], yr: [0, 2], xl: '時間 (s)', yl: '位置' }); P.hl(1, '目標'); P.line(r, C.b, '實際位置');
+    const top = max(...r.map(a => a[1])), end = r.at(-1)[1], wild = !isFinite(end) || abs(end) > 5 || max(...r.slice(-800).map(a => abs(a[1] - 1))) > .6;
+    u.say(wild ? '已經大幅晃動或失控：Ki 太大，需要更多 Kd 或 Kp。' : `超調 ${f1(max(0, top - 1) * 100)}%，最後誤差 ${f3(1 - end)}`);
+  });
+});
+D('1.12', '拖動極點，看反應怎麼變', '在左圖拖動極點。越往左收得越快；離橫軸越遠晃得越快；跑到右半邊就會失控。', u => {
+  const g = u.cv(320); let re = -1, im = 3; const L = () => pane(g, 0), pl = () => ({ ...L(), xr: [-4, 1], yr: [-6, 6] });
+  u.drag((x, y) => { const o = pl(); re = clamp(o.xr[0] + (x - o.x) / o.w * 5, -4, 1); im = abs(clamp(o.yr[0] + (o.y + o.h - y) / o.h * 12, -6, 6)); u.change(); }, true);
+  u.draw(() => {
+    const A = g.plot({ ...pl(), xl: '實部', yl: '虛部' }); g.rect(A.X(0), A.y, A.x + A.w - A.X(0), A.h, 'rgba(208,59,59,.08)'); A.vl(0, '不穩定 →');
+    for (const s of [1, -1]) { const x = A.X(re), y = A.Y(s * im); g.ln(x - 6, y - 6, x + 6, y + 6, C.b, 3); g.ln(x - 6, y + 6, x + 6, y - 6, C.b, 3); }
+    const w2 = re * re + im * im, r = sim(8, .005, [0, 0], (x, t, dt) => { x[1] += dt * (w2 * (1 - x[0]) + 2 * re * x[1]); x[0] += dt * x[1]; return x[0]; });
+    const B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [-.5, 2.5], xl: '時間 (s)', yl: '步階響應' }); B.hl(1); B.line(r, C.b, '輸出');
+    u.say(re >= 0 ? '實部 ≥ 0：晃動不會消失。' : `極點 ${f2(re)} ± ${f2(im)}j，阻尼比 ζ = ${f2(-re / sqrt(w2))}`);
+  });
+});
+D('1.19', '致動器有極限：要求再大也沒用', '把目標加大，看命令（虛線）超過上限後，實際輸出被切平，反應就變慢了。', u => {
+  const tg = u.range('目標', .2, 5, .1, 1), lim = u.range('輸出上限', .5, 10, .5, 3), g = u.cv(340);
+  u.draw(() => {
+    const r = sim(6, .005, [0, 0], (x, t, dt) => { const q = 12 * (tg.v - x[0]) - 5 * x[1], s = clamp(q, -lim.v, lim.v); x[1] += s * dt; x[0] += x[1] * dt; return [x[0], q, s]; });
+    const A = g.plot({ ...pane(g, 0), xr: [0, 6], yr: [0, 6], xl: '時間 (s)', yl: '位置' }); A.hl(tg.v); A.line(col(r, 1), C.b, '位置');
+    const B = g.plot({ ...pane(g, 1), xr: [0, 6], yr: [-12, 12], xl: '時間 (s)', yl: '控制輸出' }); B.line(col(r, 2), C.o, '命令', 2, [5, 4]); B.line(col(r, 3), C.b, '實際');
+    u.say(`有 ${round(r.filter(a => abs(a[2]) > lim.v).length / r.length * 100)}% 的時間被切到上限。`);
+  });
+});
+D('1.20', '控制更新太慢會怎樣', '控制器每隔一段時間才算一次，中間輸出保持不變。間隔拉長到一定程度，就會開始晃甚至失控。', u => {
+  const Ts = u.range('更新間隔', .01, .5, .01, .05, ' s'), g = u.cv(300);
+  u.draw(() => {
+    let q = 0, next = 0; const r = sim(6, .002, [0, 0], (x, t, dt) => { if (t >= next - 1e-9) { q = 16 * (1 - x[0]) - 6 * x[1]; next += Ts.v; } x[1] += q * dt; x[0] += x[1] * dt; return [x[0], q]; });
+    const A = g.plot({ ...pane(g, 0), xr: [0, 6], yr: [0, 2], xl: '時間 (s)', yl: '位置' }); A.hl(1); A.line(col(r, 1), C.b, '位置');
+    const B = g.plot({ ...pane(g, 1), xr: [0, 2], yr: [-16, 20], xl: '時間 (s)', yl: '控制輸出' }); B.line(col(r, 2), C.o, '輸出（階梯狀）');
+    const w = max(...r.slice(-500).map(a => abs(a[1] - 1))); u.say(w > .5 ? '已經失控。' : w > .02 ? '還在晃動。' : '穩定到達目標。');
+  });
+});
+
+// 簡單 3D：旋轉矩陣與投影
+const R3 = { x: t => [[1, 0, 0], [0, cos(t), -sin(t)], [0, sin(t), cos(t)]], y: t => [[cos(t), 0, sin(t)], [0, 1, 0], [-sin(t), 0, cos(t)]], z: t => [[cos(t), -sin(t), 0], [sin(t), cos(t), 0], [0, 0, 1]] };
+const mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0))), mv = (A, v) => A.map(r => r.reduce((s, a, k) => s + a * v[k], 0));
+const proj = (v, cx0, cy0, s) => { const a = -.6, b = .42, x = v[0] * cos(a) - v[1] * sin(a), y = v[0] * sin(a) + v[1] * cos(a); return [cx0 + x * s, cy0 - (v[2] * cos(b) + y * sin(b)) * s]; };
+function axes3(g, R, x, y, s, names = ['x', 'y', 'z']) { [C.b, C.o, C.g].forEach((c, i) => { const p = proj(mv(R, [0, 1, 2].map(k => k === i ? 1 : 0)), x, y, s); g.arrow(x, y, p[0], p[1], c); g.txt(names[i], p[0] + 6, p[1] - 6, { b: 1 }); }); }
+function plane3(g, R, x, y, s) { const P = [[.9, 0, 0], [-.6, .1, 0], [-.6, -.1, 0]], W = [[.15, .7, 0], [-.15, .7, 0], [-.15, -.7, 0], [.15, -.7, 0]], T = [[-.6, 0, 0], [-.45, 0, 0], [-.65, 0, .3]]; for (const [q, c] of [[W, '#9dc8f7'], [P, '#519ced'], [T, '#f47230']]) g.path(q.map(v => proj(mv(R, v), x, y, s)), C.ink, 1.2, null, c, true); }
+
+D('2.8', '三個角度轉出一個姿態，以及「卡住」的瞬間', '先把俯仰調到 90°，再分別動滾轉與偏航：兩個滑桿會讓飛機繞同一條軸轉，這就是萬向鎖。', u => {
+  const r = u.range('滾轉', -180, 180, 1, 20, '°'), p = u.range('俯仰', -90, 90, 1, 15, '°'), y = u.range('偏航', -180, 180, 1, 30, '°'); u.btn('俯仰設為 90°', () => p.set(90)); const g = u.cv(320);
+  u.draw(() => {
+    const d = PI / 180, R = mm(mm(R3.z(y.v * d), R3.y(p.v * d)), R3.x(r.v * d)), x = g.W / 2; axes3(g, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], x, 170, 60); plane3(g, R, x, 160, 140);
+    // 兩條控制軸：偏航軸是固定 z，滾轉軸是機身 x
+    const roll = mv(R, [1, 0, 0]), al = Math.acos(clamp(abs(roll[2]), 0, 1)) / d; const q = proj(roll, x, 160, 165), z = proj([0, 0, 1], x, 160, 165);
+    g.ln(x, 160, q[0], q[1], C.v, 2, [5, 4]); g.txt('滾轉軸', q[0] + 4, q[1], { z: 12 }); g.ln(x, 160, z[0], z[1], C.mute, 2, [5, 4]); g.txt('偏航軸', z[0] + 6, z[1], { z: 12 });
+    u.say(`滾轉軸與偏航軸的夾角：${f1(al)}°` + (al < 3 ? '。兩軸重合，少了一個能轉的方向：萬向鎖！' : ''));
+  });
+});
+D('2.12', '兩個姿態之間，走哪條路', '同樣的起點和終點。四元數的 SLERP 走最短弧、轉速固定；直接內插歐拉角可能繞路。', u => {
+  const t = u.range('進度', 0, 1, .01, .5), py = u.range('終點俯仰', -80, 80, 1, 70, '°'), yw = u.range('終點偏航', -170, 170, 1, 150, '°'), g = u.cv(330);
+  const E = (a, b, c) => mm(mm(R3.z(c), R3.y(b)), R3.x(a));
+  const q = M => { const tr = M[0][0] + M[1][1] + M[2][2]; let v; if (tr > 0) { const s = sqrt(tr + 1) * 2; v = [s / 4, (M[2][1] - M[1][2]) / s, (M[0][2] - M[2][0]) / s, (M[1][0] - M[0][1]) / s]; } else { const i = M[0][0] > M[1][1] && M[0][0] > M[2][2] ? 0 : M[1][1] > M[2][2] ? 1 : 2, j = (i + 1) % 3, k = (i + 2) % 3, s = sqrt(1 + M[i][i] - M[j][j] - M[k][k]) * 2; v = [0, 0, 0, 0]; v[0] = (M[k][j] - M[j][k]) / s; v[i + 1] = s / 4; v[j + 1] = (M[j][i] + M[i][j]) / s; v[k + 1] = (M[k][i] + M[i][k]) / s; } return v; };
+  const m = ([w, x, y, z]) => [[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)], [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)], [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]];
+  const slerp = (a, b, t) => { let c = a.reduce((s, v, i) => s + v * b[i], 0); if (c < 0) { b = b.map(v => -v); c = -c; } if (c > .9999) { const v = a.map((x, i) => lerp(x, b[i], t)), n = hypot(...v); return v.map(x => x / n); } const o = Math.acos(c); return a.map((v, i) => (sin((1 - t) * o) * v + sin(t * o) * b[i]) / sin(o)); };
+  u.draw(() => {
+    const d = PI / 180, A = [0, -20 * d, 0], B = [120 * d, py.v * d, yw.v * d], qa = q(E(...A)), qb = q(E(...B)), es = k => E(...A.map((a, i) => lerp(a, B[i], k))), ss = k => m(slerp(qa, qb, k));
+    [[g.W * .27, es, '歐拉角內插', C.o], [g.W * .74, ss, '四元數 SLERP', C.b]].forEach(([x, f, name, c]) => {
+      let len = 0; const pts = seq(61, i => mv(f(i / 60), [1, 0, 0])); for (let i = 1; i <= 60; i++) { const M = mm(f(i / 60), [0, 1, 2].map(r => [0, 1, 2].map(k => f((i - 1) / 60)[k][r]))); len += Math.acos(clamp((M[0][0] + M[1][1] + M[2][2] - 1) / 2, -1, 1)); }
+      g.circ(x, 165, 115, C.grid, 1.5); g.path(pts.map(v => proj(v, x, 165, 115)), c, 3); plane3(g, f(t.v), x, 165, 95); g.txt(`${name}：總共轉了 ${round(len / d)}°`, x, 316, { a: 'center' });
+    });
+    u.say('彩色線是機頭走過的軌跡。');
+  });
+});
+const L1 = 110, L2 = 90;
+const fk = (a, b) => [[0, 0], [L1 * cos(a), L1 * sin(a)], [L1 * cos(a) + L2 * cos(a + b), L1 * sin(a) + L2 * sin(a + b)]];
+const ik = (x, y, s = 1) => { const r = hypot(x, y), k = clamp(r, abs(L1 - L2) + .01, L1 + L2 - .01); if (r > 0) { x *= k / r; y *= k / r; } else x = k; const c = clamp((x * x + y * y - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1), b = s * Math.acos(c); return [atan2(y, x) - atan2(L2 * sin(b), L1 + L2 * cos(b)), b, abs(r - k) < .5]; };
+const at2 = (pts, ox, oy) => pts.map(p => [ox + p[0], oy - p[1]]);
+D('2.19', '正運動學：關節角度決定手在哪裡', '轉動兩個關節，觀察末端位置如何由兩段手臂相加得到。', u => {
+  const a = u.range('θ1', -180, 180, 1, 40, '°'), b = u.range('θ2', -180, 180, 1, 50, '°'), g = u.cv(420);
+  u.draw(() => {
+    const d = PI / 180, P = fk(a.v * d, b.v * d), ox = g.W / 2, oy = 210; g.circ(ox, oy, L1 + L2, C.grid, 1.5); g.circ(ox, oy, L1 - L2, C.grid, 1.5); g.ln(ox - 215, oy, ox + 215, oy, C.grid, 1); g.arm(at2(P, ox, oy));
+    g.ln(ox + P[2][0], oy, ox + P[2][0], oy - P[2][1], C.o, 1.5, [4, 4]); g.ln(ox, oy, ox + P[2][0], oy, C.o, 1.5, [4, 4]);
+    u.say(`x = l1·cos θ1 + l2·cos(θ1+θ2) = ${f1(P[2][0])}　y = l1·sin θ1 + l2·sin(θ1+θ2) = ${f1(P[2][1])}`);
+  });
+});
+D('2.21', '逆運動學：手要到那裡，關節怎麼轉', '拖動橘色目標。同一個點常有「肘上」「肘下」兩種解；拉到圈外就無解。', u => {
+  const g = u.cv(420); let T = [120, 90]; const o = () => [g.W / 2, 210]; u.drag((x, y) => { T = [x - o()[0], o()[1] - y]; u.change(); }, true);
+  u.draw(() => {
+    const [ox, oy] = o(); g.circ(ox, oy, L1 + L2, C.axis, 1); g.circ(ox, oy, L1 - L2, C.axis, 1);
+    const s1 = ik(T[0], T[1], 1), s2 = ik(T[0], T[1], -1); g.arm(at2(fk(s2[0], s2[1]), ox, oy), C.pale); g.arm(at2(fk(s1[0], s1[1]), ox, oy)); g.circ(ox + T[0], oy - T[1], 11, C.o, 3);
+    const q = v => round(atan2(sin(v), cos(v)) * 180 / PI) + '°'; u.say(s1[2] ? `深藍解：θ1=${q(s1[0])}, θ2=${q(s1[1])}　淺藍解：θ1=${q(s2[0])}, θ2=${q(s2[1])}` : '目標超出工作空間，只能靠到最近的地方。');
+  });
+});
+D('2.25', '奇異點：手臂伸直時，有個方向動不了', '拖動末端。橢圓表示關節用同樣力氣轉時，末端往各方向能多快。手臂伸直或完全折回，橢圓就扁成一條線。', u => {
+  const g = u.cv(420); let q = ik(90, 110); const o = () => [g.W / 2, 220]; u.drag((x, y) => { q = ik(x - o()[0], o()[1] - y); u.change(); }, true);
+  u.draw(() => {
+    const [ox, oy] = o(), P = fk(q[0], q[1]), e = P[2], J = [[-e[1], -(e[1] - P[1][1])], [e[0], e[0] - P[1][0]]], a = J[0][0] ** 2 + J[0][1] ** 2, b = J[0][0] * J[1][0] + J[0][1] * J[1][1], c = J[1][0] ** 2 + J[1][1] ** 2, t = atan2(2 * b, a - c) / 2, m = (a + c) / 2, r = sqrt(((a - c) / 2) ** 2 + b * b), s1 = sqrt(m + r), s2 = sqrt(max(0, m - r)), w = abs(L1 * L2 * sin(q[1]));
+    g.circ(ox, oy, L1 + L2, C.grid, 1.5); g.arm(at2(P, ox, oy)); g.ell(ox + e[0], oy - e[1], s1 * .4, s2 * .4, -t, w < 1800 ? C.r : C.o, 2.5);
+    u.say(`可操作度 = ${round(w)}，最慢方向只有最快方向的 ${f1(s2 / s1 * 100)}%` + (w < 1800 ? '（接近奇異點）' : ''));
+  });
+});
+D('2.29', '差速輪：兩個輪子就能轉彎', '改變左右輪速度。一樣快就直走，不一樣就轉彎，相反就原地打轉。', u => {
+  const l = u.range('左輪', -1, 1, .05, .5, ' m/s'), r = u.range('右輪', -1, 1, .05, .8, ' m/s'); let s = [0, 0, 0], tr = []; u.btn('重來', () => { s = [0, 0, 0]; tr = []; }); const g = u.cv(340);
+  u.loop(dt => {
+    const v = (l.v + r.v) / 2, w = (r.v - l.v) / .5; s[2] += w * dt; s[0] += v * cos(s[2]) * dt; s[1] += v * sin(s[2]) * dt; tr.push([s[0], s[1]]); if (tr.length > 900) tr.shift();
+    const k = 70, X = g.W / 2, Y = g.H / 2, wr = (a, n) => ((a + n) % (2 * n) + 2 * n) % (2 * n) - n, bx = X / k, by = Y / k; let pv = null; const pts = []; for (const p of tr) { const q = [X + wr(p[0], bx) * k, Y - wr(p[1], by) * k]; if (pv && hypot(q[0] - pv[0], q[1] - pv[1]) > 60) pts.push([NaN, NaN]); pts.push(q); pv = q; } g.path(pts, C.pale, 3);
+    const [x, y] = pv, K = g.k; K.save(); K.translate(x, y); K.rotate(-s[2]); g.rect(-18, -14, 36, 28, C.b); g.rect(-9, -20, 18, 6, C.ink); g.rect(-9, 14, 18, 6, C.ink); g.dot(13, 0, 4, C.o); K.restore();
+    u.say(`前進速度 v = ${f2(v)} m/s，轉彎速度 ω = ${f2(w)} rad/s` + (abs(w) > .01 ? `，轉彎半徑 ${f2(abs(v / w))} m` : '，直線'));
+  });
+});
+
+D('3.5', '同樣的重量，離軸越遠越難轉', '兩個系統受同樣的力矩。把重物往外移，右邊那個就轉得比較慢。', u => {
+  const r = u.range('右邊重物的距離', .3, 1, .05, .8, ' m'), g = u.cv(260); let a = [0, 0], w = [0, 0], t = 0; u.btn('重新開始', () => { a = [0, 0]; w = [0, 0]; t = 0; });
+  u.onch = () => { a = [0, 0]; w = [0, 0]; t = 0; };
+  u.loop(dt => {
+    const R = [.3, r.v]; t += dt; if (t > 8) { a = [0, 0]; w = [0, 0]; t = 0; }
+    R.forEach((q, i) => { const I = 2 * 1 * q * q + .05; w[i] += .4 / I * dt; a[i] += w[i] * dt; const x = g.W * (i ? .72 : .28), y = 115, L = q * 100; g.ln(x - cos(a[i]) * L, y - sin(a[i]) * L, x + cos(a[i]) * L, y + sin(a[i]) * L, C.ink, 4); for (const s of [1, -1]) g.circ(x + s * cos(a[i]) * L, y + s * sin(a[i]) * L, 13, null, 0, i ? C.o : C.b); g.dot(x, y, 5, C.ink); g.txt(`I = ${f2(I)} kg·m²，轉速 ${f1(w[i])} rad/s`, x, 244, { a: 'center' }); });
+    u.say('I = 2mr² + 中心部分：距離變成 2 倍，重物的轉動慣量變成 4 倍。');
+  });
+});
+D('3.9', '彈簧與阻尼：晃幾下才停', '調整質量、彈簧與阻尼。阻尼比 ζ 小於 1 會來回晃，等於 1 最快且不晃，大於 1 會慢慢爬。', u => {
+  const m = u.range('m', .5, 4, .1, 1), k = u.range('k', 5, 80, 1, 30), c = u.range('c', 0, 25, .5, 2), g = u.cv(300);
+  u.draw(() => {
+    const r = sim(6, .002, [1, 0], (x, t, dt) => { x[1] += (-k.v * x[0] - c.v * x[1]) / m.v * dt; x[0] += x[1] * dt; return x[0]; }), z = c.v / 2 / sqrt(k.v * m.v), w = sqrt(k.v / m.v);
+    const P = g.plot({ ...wide(g), xr: [0, 6], yr: [-1, 1], xl: '時間 (s)', yl: '位置' }); P.line(r, C.b, '放手後的位置'); u.say(`自然頻率 ωn = ${f2(w)} rad/s，阻尼比 ζ = ${f2(z)}：${z < .98 ? '會來回晃' : z < 1.03 ? '臨界阻尼' : '不晃但較慢'}`);
+  });
+});
+D('3.16', '先抵消重力，控制就輕鬆了', '手臂要停在目標角度。沒有重力補償時，只靠 PD 會被重力往下拉；加上補償就能停準。', u => {
+  const tg = u.range('目標', -80, 80, 1, 30, '°'), kp = u.range('Kp', 5, 80, 1, 20), gc = u.check('重力補償'), ms = u.range('估計質量 / 實際質量', .5, 1.5, .05, 1), g = u.cv(320); let x = [0, 0];
+  u.loop(dt => {
+    const T = tg.v * PI / 180, n = 10, h = dt / n; let q; for (let i = 0; i < n; i++) { q = kp.v * (T - x[0]) - 6 * x[1] + (gc.v ? 9.8 * ms.v * cos(x[0]) : 0); x[1] += (q - 9.8 * cos(x[0])) * h; x[0] += x[1] * h; }
+    const X = g.W / 2 - 60, Y = 160, L = 130; g.ln(X, Y, X + L * cos(T), Y - L * sin(T), C.o, 3, [6, 5]); g.arm([[X, Y], [X + L * cos(x[0]), Y - L * sin(x[0])]]); g.arrow(X + L * cos(x[0]), Y - L * sin(x[0]), X + L * cos(x[0]), Y - L * sin(x[0]) + 45, C.mute); g.txt('重力', X + L * cos(x[0]) + 8, Y - L * sin(x[0]) + 40, { z: 12 });
+    u.say(`目標 ${tg.v}°，實際 ${f1(x[0] * 180 / PI)}°，差 ${f1(tg.v - x[0] * 180 / PI)}°`);
+  });
+});
+D('3.17', '摩擦力不是一個固定數字', '慢速時摩擦最大（靜摩擦），開始動之後先變小，再隨速度變大。這就是低速容易「一頓一頓」的原因。', u => {
+  const fs = u.range('最大靜摩擦', 1, 4, .1, 2.5), fc = u.range('動摩擦', .5, 3, .1, 1.5), fv = u.range('黏滯係數', 0, 2, .05, .4), vs = u.range('拉動速度', .05, 1.5, .05, .2, ' m/s'), g = u.cv(320);
+  u.draw(() => {
+    const F0 = max(fs.v, fc.v), S = v => fc.v + (F0 - fc.v) * exp(-((v / .15) ** 2)) + fv.v * v, A = g.plot({ ...pane(g, 0), xr: [-2, 2], yr: [-5, 5], xl: '速度', yl: '摩擦力' }); A.line(seq(241, i => { const v = -2 + i / 60; return [v, abs(v) < 1e-9 ? NaN : sign(v) * S(abs(v))]; }), C.b, 'Stribeck 曲線');
+    // 用彈簧等速拉一個物體
+    let x = 0, v = 0; const r = sim(8, .001, [0], (_, t, dt) => { const f = 12 * (vs.v * t - x); if (abs(v) < 1e-3 && abs(f) <= F0) v = 0; else { const s = v !== 0 ? sign(v) : sign(f); const nv = v + (f - s * S(abs(v))) * dt; v = v !== 0 && sign(nv) !== sign(v) ? 0 : nv; } x += v * dt; return v; });
+    const B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [0, 3], xl: '時間 (s)', yl: '物體速度' }); B.line(r, C.o, '實際'); B.hl(vs.v, '拉動速度');
+    u.say(r.slice(4000).some(a => a[1] < .001) ? '低速黏滑：停一下、衝一下。' : '平順移動。');
+  });
+});
+D('3.18', '減速比：太小沒力，太大自己拖自己', '馬達力矩固定。減速比 N 讓力矩變 N 倍，但馬達轉子的慣量在關節端會變成 N² 倍，所以有個最佳點。', u => {
+  const jm = u.range('轉子慣量', .5, 5, .1, 1, '×10⁻⁴'), jl = u.range('負載慣量', .1, 4, .1, 1), n = u.range('減速比 N', 1, 300, 1, 50), g = u.cv(300);
+  u.draw(() => {
+    const A = N => N * .5 / (jl.v + N * N * jm.v * 1e-4), b = sqrt(jl.v / (jm.v * 1e-4)), y = A(b) * 1.15, P = g.plot({ ...wide(g), xr: [1, 300], yr: [0, y], xl: '減速比 N', yl: '關節最大加速度' }); P.fn(A, C.b, '加速度'); if (b < 300) P.vl(b, '最佳 N'); P.pt(n.v, A(n.v), C.o, 6);
+    u.say(`N = ${n.v}：加速度 ${f1(A(n.v))} rad/s²，反射慣量 N²Jm = ${f2(n.v ** 2 * jm.v * 1e-4)}。最佳 N ≈ ${round(b)}`);
+  });
+});
+D('3.31', '兩顆螺旋槳怎麼讓飛機往旁邊飛', '無人機只能往「機身上方」推。想往右，得先右傾，讓推力分一部分去橫向。', u => {
+  const L = u.range('左推力', 0, 10, .1, 4.9, ' N'), R = u.range('右推力', 0, 10, .1, 4.9, ' N'), au = u.check('自動穩住姿態', true), td = u.range('想要的傾角', -30, 30, 1, 0, '°'); let s; const rs = () => s = [0, 0, 0, 0, 0, 0]; rs(); u.btn('回到中央', rs); const g = u.cv(340);
+  u.loop(dt => {
+    let l = L.v, r = R.v; if (au.v) { const m = 1.2 * (td.v * PI / 180 - s[2]) - .5 * s[5], T = 9.8 / max(.5, cos(s[2])) - 1.2 * s[4] - s[1]; l = clamp(T / 2 + m * 2, 0, 10); r = clamp(T / 2 - m * 2, 0, 10); }
+    const F = l + r; s[5] += (l - r) * .2 / .1 * dt; s[3] += (F * sin(s[2]) - .4 * s[3]) * dt; s[4] += (F * cos(s[2]) - 9.8) * dt; s[0] += s[3] * dt; s[1] += s[4] * dt; s[2] += s[5] * dt;
+    if (abs(s[0]) > 5 || abs(s[1]) > 3) { const keep = s[2]; rs(); if (au.v) s[2] = keep; }
+    const x = g.W / 2 + s[0] * g.W / 11, y = 175 - s[1] * 50, c = cos(s[2]), q = sin(s[2]), p = (a, b) => [x + a * c + b * q, y + a * q - b * c]; g.ln(...p(-60, 0), ...p(60, 0), C.ink, 6); for (const [a, f] of [[-60, l], [60, r]]) { g.ln(...p(a - 22, 8), ...p(a + 22, 8), C.b, 4); g.arrow(...p(a, 10), ...p(a, 10 + f * 9), C.o); } g.arrow(x, y, x, y + 70, C.mute); g.txt('重力', x + 6, y + 66, { z: 12 });
+    u.say(`總推力 ${f1(F)} N，傾角 ${f1(s[2] * 180 / PI)}°，水平分力 ${f2(F * sin(s[2]))} N，垂直分力 ${f2(F * cos(s[2]))} N（重力 9.8 N）`);
+  });
+});
+
+D('4.9', 'PWM：快速開關，做出想要的平均電壓', '占空比越大，平均電壓越高。馬達線圈像個緩衝，開關夠快時電流就幾乎是平的。', u => {
+  const d = u.range('占空比', 0, 100, 1, 40, '%'), f = u.range('開關頻率', 1, 40, 1, 4, ' kHz'), g = u.cv(340);
+  u.draw(() => {
+    const T = 1 / f.v, v = t => (t % T) < T * d.v / 100 ? 24 : 0; let i = 24 * d.v / 100; for (let k = 0; k < 4000; k++) i += (v(k * .001) - i) / .3 * .001; const t0 = 4; const a = seq(2001, k => k * .001), I = a.map(t => { const o = i; i += (v(t + t0) - i) / .3 * .001; return [t, o]; }), V = a.map(t => [t, v(t + t0)]);
+    const p = wide(g), A = g.plot({ ...p, h: 110, xr: [0, 2], yr: [0, 26], yl: '電壓 (V)' }); A.line(V, C.b, '開關輸出', 1.5); A.hl(24 * d.v / 100, '平均'); const B = g.plot({ ...p, y: 190, h: 110, xr: [0, 2], yr: [0, 26], xl: '時間 (ms)', yl: '電流 (A)' }); B.line(I, C.o, '電流');
+    const w = I.map(x => x[1]); u.say(`平均電壓 ${f1(24 * d.v / 100)} V，電流起伏 ${f2(max(...w) - min(...w))} A`);
+  });
+});
+D('4.15', '三相電流變成兩個固定數字', '三相電流一直在變，但站在轉子上看（Park 轉換），它是不動的：Id 與 Iq。轉得再快，Iq 也是定值。', u => {
+  const id = u.range('Id', -1, 1, .05, 0), iq = u.range('Iq', -1, 1, .05, .8), w = u.range('轉速', 0, 6, .1, 1.5), er = u.range('角度量測誤差', -60, 60, 1, 0, '°'), g = u.cv(340); let th = 0;
+  u.loop(dt => {
+    th += w.v * dt; const ab = t => [id.v * cos(t) - iq.v * sin(t), id.v * sin(t) + iq.v * cos(t)], abc = t => { const [a, b] = ab(t); return [a, -a / 2 + sqrt(3) / 2 * b, -a / 2 - sqrt(3) / 2 * b]; };
+    const A = g.plot({ ...pane(g, 0), xr: [0, 2 * PI], yr: [-1.5, 1.5], xl: '往前的電氣角 (rad)', yl: '電流' });['a', 'b', 'c'].forEach((n, k) => A.fn(x => abc(th + x)[k], [C.b, C.o, C.g][k], '相 ' + n));
+    const x = g.W * .77, y = 175, s = 85, e = th + er.v * PI / 180, I = ab(th); g.circ(x, y, s, C.grid, 1); g.arrow(x, y, x + 110 * cos(th), y - 110 * sin(th), C.b); g.txt('d 軸', x + 118 * cos(th), y - 118 * sin(th), { a: 'center', z: 12 }); g.arrow(x, y, x - 110 * sin(th), y - 110 * cos(th), C.g); g.txt('q 軸', x - 122 * sin(th), y - 122 * cos(th), { a: 'center', z: 12 }); g.arrow(x, y, x + s * I[0], y - s * I[1], C.o, 4); g.txt('橘色：電流', x, 330, { a: 'center', z: 12 });
+    const D0 = I[0] * cos(e) + I[1] * sin(e), Q = -I[0] * sin(e) + I[1] * cos(e); u.say(`控制器看到：Id = ${f2(D0)}，Iq = ${f2(Q)}` + (er.v ? '（角度有誤差，看到的數字就不對）' : ''));
+  });
+});
+D('4.24', '三層控制：位置 → 速度 → 電流', '內層要比外層快很多才行。把速度環調慢到接近位置環，就會看到位置衝過頭。', u => {
+  const a = u.range('位置環頻寬', 1, 30, 1, 8, ' rad/s'), b = u.range('速度環頻寬', 4, 200, 1, 80, ' rad/s'), c = u.range('電流環頻寬', 20, 1500, 10, 800, ' rad/s'), g = u.cv(310);
+  u.draw(() => {
+    const r = sim(1.5, .0002, [0, 0, 0], (x, t, dt) => { const v = a.v * (1 - x[0]), q = b.v * (v - x[1]); x[2] += c.v * (q - x[2]) * dt; x[1] += x[2] * dt; x[0] += x[1] * dt; return [x[0], x[1]]; }).filter((_, i) => i % 10 === 0);
+    const A = g.plot({ ...pane(g, 0), xr: [0, 1.5], yr: [0, 1.6], xl: '時間 (s)', yl: '位置' }); A.hl(1); A.line(col(r, 1), C.b, '位置'); const m = max(1, ...r.map(x => abs(x[2]))); const B = g.plot({ ...pane(g, 1), xr: [0, 1.5], yr: [-m / 2, m * 1.1], xl: '時間 (s)', yl: '速度' }); B.line(col(r, 2), C.o, '速度');
+    const o = max(...r.map(x => x[1])) - 1; u.say(`速度環是位置環的 ${f1(b.v / a.v)} 倍，電流環是速度環的 ${f1(c.v / b.v)} 倍；` + (!(o < 5) ? '已失控' : `位置超調 ${f1(max(0, o) * 100)}%`));
+  });
+});
+D('4.36', '馬達做得到的範圍', '轉越快，反電動勢越大，能給的力矩越少。藍區可長時間使用，橘線以內只能短時間使用。', u => {
+  const V = u.range('電壓', 12, 60, 1, 24, ' V'), Im = u.range('最大電流', 5, 40, 1, 20, ' A'), n = u.range('工作轉速', 0, 600, 5, 150, ' rad/s'), q = u.range('需要力矩', 0, 4, .05, .8, ' N·m'), g = u.cv(310);
+  u.draw(() => {
+    const K = .1, R = .4, pk = w => max(0, min(K * Im.v, K * (V.v - K * w) / R)), ct = w => min(pk(w), K * Im.v * .4), P = g.plot({ ...wide(g), xr: [0, 600], yr: [0, 4.2], xl: '轉速 (rad/s)', yl: '力矩 (N·m)' }); P.clip(() => g.path([[P.X(0), P.Y(0)], ...seq(121, i => [P.X(i * 5), P.Y(ct(i * 5))]), [P.X(600), P.Y(0)]], null, 0, null, 'rgba(37,125,224,.15)', true)); P.fn(pk, C.o, '短時間上限'); P.fn(ct, C.b, '連續上限'); P.pt(n.v, q.v, C.ink, 7);
+    u.say(q.v <= ct(n.v) ? '✓ 可以長時間運轉。' : q.v <= pk(n.v) ? '△ 只能短時間，久了會過熱。' : '✗ 做不到：超過電流或電壓極限。');
+  });
+});
+D('4.37', '馬達發熱：不是馬上熱，也不是馬上涼', '銅損與電流平方成正比。電流變 2 倍，發熱變 4 倍。試試短時間衝刺再休息。', u => {
+  const i = u.range('衝刺電流', 2, 40, 1, 20, ' A'), on = u.range('衝刺時間', 5, 200, 5, 60, ' s'), off = u.range('休息時間', 0, 200, 5, 60, ' s'), g = u.cv(300);
+  u.draw(() => { const r = sim(1200, 1, [25], (x, t) => { const I = t % (on.v + off.v) < on.v ? i.v : 0; x[0] += (I * I * .1 * (1 + .004 * (x[0] - 25)) - (x[0] - 25) / 1.6) / 120; return x[0]; }); const P = g.plot({ ...wide(g), xr: [0, 1200], yr: [0, 160], xl: '時間 (s)', yl: '溫度 (°C)' }); P.hl(120, '溫度上限', C.r); P.line(r, C.o, '繞組溫度'); const m = max(...r.map(a => a[1])); u.say(`平均電流平方的根 ${f1(i.v * sqrt(on.v / (on.v + off.v)))} A，最高 ${m > 999 ? '超過 999' : round(m)} °C${m > 120 ? '：過熱！' : ''}`); });
+});
+
+D('5.12', '小偏差，積分後變成大錯誤', '陀螺儀完全沒轉，但有一點偏差與雜訊。把角速度加總成角度，錯誤就一直長大。', u => {
+  const b = u.range('固定偏差', -1, 1, .05, .3, ' °/s'), n = u.range('雜訊', 0, 5, .1, 1, ' °/s'); let sd = 1; u.btn('換一組雜訊', () => sd++); const g = u.cv(300);
+  u.draw(() => { const R = rng(sd); let a = 0; const r = seq(601, i => { const w = b.v + n.v * R.n(), o = [i * .1, w, a]; a += w * .1; return o; }); const A = g.plot({ ...pane(g, 0), xr: [0, 60], yr: [-15, 15], xl: '時間 (s)', yl: '角速度 (°/s)' }); A.line(col(r, 1), C.b, '量到的', 1); const B = g.plot({ ...pane(g, 1), xr: [0, 60], yr: [-60, 60], xl: '時間 (s)', yl: '角度 (°)' }); B.line(col(r, 2), C.o, '積分結果'); B.hl(0, '真實角度'); u.say(`60 秒後誤差 ${f1(a)}°，其中約 ${f1(b.v * 60)}° 來自固定偏差。`); });
+});
+D('5.19', '低通濾波：雜訊少了，但反應慢了', '截止頻率越低越平滑，也越落後。找找看你能接受的平衡點。', u => {
+  const fc = u.range('截止頻率', .2, 20, .1, 3, ' Hz'), n = u.range('雜訊', 0, .6, .01, .25), g = u.cv(310);
+  u.draw(() => { const R = rng(5); let y = 0, e1 = 0, e2 = 0; const s = t => (t > 1 ? 1 : 0) + .3 * sin(2 * PI * .5 * t), dt = .005, a = 1 - exp(-2 * PI * fc.v * dt); const r = seq(801, i => { const t = i * dt, m = s(t) + n.v * R.n(); y += a * (m - y); e1 += (m - s(t)) ** 2; e2 += (y - s(t)) ** 2; return [t, m, y, s(t)]; }); const P = g.plot({ ...wide(g), xr: [0, 4], yr: [-1.2, 2.2], xl: '時間 (s)' , yl:'訊號' }); P.line(col(r, 1), C.pale, '量測', 1); P.line(col(r, 3), C.ink, '真實', 1.5, [5, 4]); P.line(col(r, 2), C.b, '濾波後'); u.say(`平均誤差：原始 ${f3(sqrt(e1 / 801))}，濾波後 ${f3(sqrt(e2 / 801))}。時間常數約 ${round(1000 / (2 * PI * fc.v))} ms`); });
+});
+D('5.22', '互補濾波：各取所長', '陀螺儀短時間準但會漂；加速度計不會漂但很抖。α 決定要多相信陀螺儀。', u => {
+  const a = u.range('α', .8, 1, .001, .98), b = u.range('陀螺偏差', 0, 8, .5, 4, ' °/s'), n = u.range('加速度計雜訊', 0, 20, 1, 8, '°'), g = u.cv(320);
+  u.draw(() => { const R = rng(3), dt = .02; let y = 0, gy = 0, e = 0; const th = t => 30 * sin(.8 * t), r = seq(751, i => { const t = i * dt, w = 24 * cos(.8 * t) + b.v + R.n(), ac = th(t) + n.v * R.n(); gy += w * dt; y = a.v * (y + w * dt) + (1 - a.v) * ac; e += (y - th(t)) ** 2; return [t, th(t), gy, ac, y]; }); const P = g.plot({ ...wide(g), xr: [0, 15], yr: [-60, 80], xl: '時間 (s)', yl: '角度 (°)' }); P.line(col(r, 3), '#ddd', '加速度計', 1); P.line(col(r, 2), C.o, '只用陀螺', 2); P.line(col(r, 1), C.ink, '真實', 1.5, [5, 4]); P.line(col(r, 4), C.b, '融合'); u.say(`融合結果平均誤差 ${f2(sqrt(e / 751))}°`); });
+});
+D('5.27', '卡爾曼濾波：Q 和 R 就是「信誰多一點」', 'R 大：不太信量測，曲線平滑但慢。Q 大：不太信模型，跟得快但抖。藍帶是它自己估計的誤差範圍。', u => {
+  const q = u.range('Q（模型不可靠度）', -4, 1, .1, -1.5), r = u.range('R（量測不可靠度）', -2, 2, .1, 0), off = u.check('5–7 秒沒有量測'), g = u.cv(330);
+  u.draw(() => {
+    const Rn = rng(11), dt = .05, Q = 10 ** q.v, Rr = 10 ** r.v; let x = [0, 0], P = [[1, 0], [0, 1]], e = 0; const tr = t => 3 * sin(.6 * t), out = seq(241, i => {
+      const t = i * dt, z = tr(t) + .8 * Rn.n(); x = [x[0] + dt * x[1], x[1]]; P = [[P[0][0] + dt * (P[1][0] + P[0][1]) + dt * dt * P[1][1] + Q * dt ** 3 / 3, P[0][1] + dt * P[1][1] + Q * dt * dt / 2], [P[1][0] + dt * P[1][1] + Q * dt * dt / 2, P[1][1] + Q * dt]]; const has = !(off.v && t > 5 && t < 7);
+      if (has) { const S = P[0][0] + Rr, K = [P[0][0] / S, P[1][0] / S], d = z - x[0]; x = [x[0] + K[0] * d, x[1] + K[1] * d]; P = [[(1 - K[0]) * P[0][0], (1 - K[0]) * P[0][1]], [P[1][0] - K[1] * P[0][0], P[1][1] - K[1] * P[0][1]]]; } e += (x[0] - tr(t)) ** 2; return [t, tr(t), has ? z : NaN, x[0], 2 * sqrt(P[0][0])];
+    });
+    const p = g.plot({ ...wide(g), xr: [0, 12], yr: [-6, 6], xl: '時間 (s)', yl: '位置' }); p.clip(() => { g.path([...out.map(o => [p.X(o[0]), p.Y(o[3] + o[4])]), ...out.slice().reverse().map(o => [p.X(o[0]), p.Y(o[3] - o[4])])], null, 0, null, 'rgba(37,125,224,.15)', true); out.forEach(o => isFinite(o[2]) && g.dot(p.X(o[0]), p.Y(o[2]), 2, '#aaa', false)); }); p.line(col(out, 1), C.ink, '真實', 1.5, [5, 4]); p.line(col(out, 3), C.b, '估計'); u.say(`Q = 10^${f1(q.v)}，R = 10^${f1(r.v)}，平均誤差 ${f2(sqrt(e / 241))}（單次量測雜訊 0.80）`);
+  });
+});
+D('5.32', '粒子濾波：用一群猜測找出自己在哪', '走廊上有三扇一樣的門，機器人只會知道「旁邊有沒有門」。按「往前走」，看猜測如何慢慢集中。', u => {
+  const doors = [2, 3.5, 7.5]; let x, ps, R; const reset = () => { R = rng(7); x = 1; ps = seq(400, () => R() * 10); }; reset(); const near = p => exp(-(min(...doors.map(d => abs(d - p))) ** 2) / .08);
+  const sense = () => { const z = near(x) > .5, w = ps.map(p => z ? .05 + near(p) : 1.05 - near(p)), S = w.reduce((a, b) => a + b), n = []; let c = w[0], j = 0; const s0 = R() / 400; for (let i = 0; i < 400; i++) { const t = (s0 + i / 400) * S; while (c < t && j < 399) c += w[++j]; n.push(ps[j]); } ps = n; };
+  u.btn('往前走 0.5 m 並感測', () => { if (x > 9) return; x += .5; ps = ps.map(p => p + .5 + .08 * R.n()); sense(); }); u.btn('重來', reset); const g = u.cv(250);
+  u.draw(() => { const X = v => 30 + v / 10 * (g.W - 60); g.ln(X(0), 190, X(10), 190, C.ink, 3); doors.forEach(d => { g.rect(X(d) - 14, 130, 28, 60, '#eee', C.axis); g.txt('門', X(d), 160, { a: 'center' }); }); const h = Array(50).fill(0); ps.forEach(p => { const i = floor(p * 5); if (i >= 0 && i < 50) h[i]++; }); h.forEach((c, i) => c && g.rect(X(i / 5) + 1, 120 - c * .6, (g.W - 60) / 50 - 2, c * .6, C.b)); g.dot(X(x), 190, 9, C.o); g.txt('真實位置', X(x), 212, { a: 'center', z: 12 }); g.txt('長條：猜測的數量', 30, 14, { z: 12 }); const m = ps.reduce((a, b) => a + b) / 400, s = sqrt(ps.reduce((a, b) => a + (b - m) ** 2, 0) / 400); u.say(`感測：${near(x) > .5 ? '旁邊有門' : '沒有門'}。平均猜測 ${f2(m)} m，分散程度 ${f2(s)} m，真實 ${f2(x)} m`); });
+});
+D('5.47', '該不該相信這筆怪資料', '有幾筆量測明顯跑掉。用「和預測差太多就丟掉」的門檻擋下來；門檻太小連好的也丟。', u => {
+  const gate = u.range('門檻', .5, 10, .1, 3, ' σ'), use = u.check('啟用檢查', true), g = u.cv(310);
+  u.draw(() => { const R = rng(21); let x = 0, P = 1, k = 0, e = 0, good = 0; const pts = seq(121, i => { const tr = 2 * sin(i * .05), bad = i % 17 === 9, z = tr + .3 * R.n() + (bad ? (i % 2 ? 5 : -5) : 0); P += .02; const S = P + .09, rej = use.v && abs(z - x) > gate.v * sqrt(S); if (!rej) { const K = P / S; x += K * (z - x); P *= 1 - K; } else { k++; if (!bad) good++; } e += (x - tr) ** 2; return [i * .1, tr, z, x, rej]; }); const p = g.plot({ ...wide(g), xr: [0, 12], yr: [-8, 8], xl: '時間 (s)', yl: '位置' }); pts.forEach(o => g.dot(p.X(o[0]), p.Y(clamp(o[2], -8, 8)), o[4] ? 5 : 3, o[4] ? C.r : '#aaa', false)); p.line(col(pts, 1), C.ink, '真實', 1.5, [5, 4]); p.line(col(pts, 3), C.b, '估計'); u.say(`紅點是被丟掉的 ${k} 筆（其中誤丟正常資料 ${good} 筆）。平均誤差 ${f2(sqrt(e / 121))}`); });
+});
+
+D('6.9', '積分飽和：到了目標還煞不住', '輸出有上限時，積分會一直累積。打開 Anti-windup，看它能不能早點收手。', u => {
+  const lim = u.range('輸出上限', 1.1, 5, .1, 1.5), ki = u.range('Ki', .2, 4, .1, 2), aw = u.check('Anti-windup'), g = u.cv(320);
+  u.draw(() => { const r = sim(20, .01, [0, 0], (x, t, dt) => { const e = (t < 14 ? 1 : .3) - x[0], q = 2 * e + x[1], s = clamp(q, -lim.v, lim.v); x[1] += dt * (ki.v * e + (aw.v ? 3 * (s - q) : 0)); x[0] += dt * (s - x[0]) / 2; return [x[0], q, s]; }); const A = g.plot({ ...pane(g, 0), xr: [0, 20], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); A.line([[0, 1], [14, 1], [14, .3], [20, .3]], C.axis, '目標', 1.5, [4, 4]); A.line(col(r, 1), C.b, '實際'); const B = g.plot({ ...pane(g, 1), xr: [0, 20], yr: [-3, 6], xl: '時間 (s)', yl: '控制' }); B.line(col(r, 2), C.o, '算出的命令', 2, [5, 4]); B.line(col(r, 3), C.b, '實際輸出'); u.say(`最大超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%`); });
+});
+D('6.15', '二階系統：ζ 決定晃不晃，ωn 決定快不快', '分別只調一個，看哪個改變形狀、哪個只改變時間快慢。', u => {
+  const z = u.range('阻尼比 ζ', .05, 2, .01, .5), w = u.range('自然頻率 ωn', .5, 6, .1, 2), g = u.cv(300);
+  u.draw(() => { const r = sim(10, .005, [0, 0], (x, t, dt) => { x[1] += dt * (w.v ** 2 * (1 - x[0]) - 2 * z.v * w.v * x[1]); x[0] += dt * x[1]; return x[0]; }); const P = g.plot({ ...wide(g), xr: [0, 10], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); P.hl(1.02); P.hl(.98); P.line(r, C.b, '步階響應'); let k = r.length - 1; while (k > 0 && abs(r[k][1] - 1) < .02) k--; const tb = z.v < 1 ? exp(-PI * z.v / sqrt(1 - z.v ** 2)) * 100 : 0; u.say(`理論超調 ${f1(tb)}%，模擬超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%，` + (k >= r.length - 1 ? '10 秒內還沒停到 ±2%' : `進入 ±2% 要 ${f2(r[k][0])} s`)); });
+});
+D('6.20', 'Bode 圖與裕度：離失控還有多遠', '系統是 K / [s(s+1)(0.2s+1)]，再加時間延遲。相位裕度變成 0 的那一刻，步階響應也開始不收斂。', u => {
+  const K = u.range('增益 K', .1, 12, .1, 1), td = u.range('延遲', 0, .5, .01, 0, ' s'), g = u.cv(430);
+  u.draw(() => {
+    const G0 = w => { const s = [0, w], d = cmul(cmul(s, [1, w]), [1, .2 * w]); return cdiv(cx(K.v), d); }, mg = w => 20 * log10(cabs(G0(w))), ph = w => (-90 - Math.atan(w) * 180 / PI - Math.atan(.2 * w) * 180 / PI - w * td.v * 180 / PI);
+    const bis = f => { let a = .001, b = 1000; for (let i = 0; i < 80; i++) { const m = sqrt(a * b); if (f(m) > 0) a = m; else b = m; } return a; }, wc = bis(mg), wp = bis(w => ph(w) + 180), pm = 180 + ph(wc), gm = -mg(wp);
+    const p = { x: 46, w: g.W * .5 - 60 }, A = g.plot({ ...p, y: 30, h: 150, xr: [.05, 50], log: 1, yr: [-60, 40], yl: '增益 (dB)' }); A.fn(mg, C.b, 'K 的增益'); A.hl(0); A.vl(wc); const B = g.plot({ ...p, y: 235, h: 150, xr: [.05, 50], log: 1, yr: [-360, -60], xl: '頻率 (rad/s)', yl: '相位 (°)' }); B.fn(ph, C.o, '相位'); B.hl(-180); B.vl(wc, '穿越頻率');
+    const dl = Array(round(td.v / .002) + 1).fill(0); const r = sim(15, .002, [0, 0, 0], (x, t, dt) => { dl.push(K.v * (1 - x[0])); const q = dl.shift(); x[2] += dt * 5 * (q - x[2]); x[1] += dt * (x[2] - x[1]); x[0] += dt * x[1]; return x[0]; }).filter((_, i) => i % 5 === 0); const D0 = g.plot({ x: g.W * .5 + 46, w: g.W * .5 - 60, y: 30, h: 355, xr: [0, 15], yr: [-1, 3], xl: '時間 (s)', yl: '步階響應' }); D0.hl(1); D0.line(r, C.b, '輸出');
+    u.say(`相位裕度 ${f1(pm)}°，增益裕度 ${f1(gm)} dB：` + (pm <= 0 || gm <= 0 ? '不穩定' : pm < 30 ? '勉強穩定，很會晃' : '穩定'));
+  });
+});
+D('6.22', '根軌跡：增益變大，極點往哪跑', '開迴路極點在 0、−1、−5。慢慢加大 K，兩個極點會先靠近、再分開成一對，最後跑進右半邊。', u => {
+  const K = u.range('K', 0, 60, .5, 2), g = u.cv(340);
+  const roots = k => { let z = [[.4, .9], [-.65, .72], [-5, .1]]; const c = [1, 6, 5, k]; for (let n = 0; n < 200; n++) z = z.map((a, i) => { let d = cx(1); z.forEach((b, j) => { if (j !== i) d = cmul(d, [a[0] - b[0], a[1] - b[1]]); }); if (cabs(d) < 1e-9) d = [1e-9, 0]; const q = cdiv(poly(c, a), d); return [a[0] - q[0], a[1] - q[1]]; }); return z; };
+  const trail = seq(301, i => roots(i * .2)).flat();
+  u.draw(() => { const A = g.plot({ ...pane(g, 0), xr: [-8, 2], yr: [-5, 5], xl: '實部', yl: '虛部' }); g.rect(A.X(0), A.y, A.x + A.w - A.X(0), A.h, 'rgba(208,59,59,.08)'); A.clip(() => trail.forEach(z => g.dot(A.X(z[0]), A.Y(z[1]), 1.3, C.axis, false))); const z = roots(K.v); A.clip(() => z.forEach(q => g.dot(A.X(q[0]), A.Y(q[1]), 6, C.b))); const r = sim(15, .005, [0, 0, 0], (x, t, dt) => { const a = K.v * (1 - x[0]) - 5 * x[1] - 6 * x[2]; x[2] += a * dt; x[1] += x[2] * dt; x[0] += x[1] * dt; return x[0]; }); const B = g.plot({ ...pane(g, 1), xr: [0, 15], yr: [-1, 3], xl: '時間 (s)', yl: '步階響應' }); B.hl(1); B.line(r, C.b, '輸出'); u.say(`最右邊的極點實部 ${f2(max(...z.map(q => q[0])))}。K 超過 30 就會不穩定。`); });
+});
+D('6.30', 'LQR：用權重表達「你比較在乎什麼」', 'Q 大：想快點到位，不在乎用力。R 大：想省力，慢一點沒關係。增益是解 Riccati 方程算出來的。', u => {
+  const q = u.range('位置權重 Q', -1, 3, .1, 1), r = u.range('控制權重 R', -2, 2, .1, 0), g = u.cv(310);
+  u.draw(() => { const Q = 10 ** q.v, R = 10 ** r.v, k1 = sqrt(Q / R), k2 = sqrt(2 * k1 + .1 / R); let c1 = 0, c2 = 0; const s = sim(8, .001, [1, 0], (x, t, dt) => { const a = -k1 * x[0] - k2 * x[1]; x[1] += a * dt; x[0] += x[1] * dt; c1 += x[0] ** 2 * dt; c2 += a * a * dt; return [x[0], a]; }).filter((_, i) => i % 10 === 0); const A = g.plot({ ...pane(g, 0), xr: [0, 8], yr: [-.3, 1.1], xl: '時間 (s)', yl: '位置誤差' }); A.line(col(s, 1), C.b, '誤差'); const m = max(1, k1) * 1.1, B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [-m, m * .5], xl: '時間 (s)', yl: '控制力' }); B.line(col(s, 2), C.o, 'u'); u.say(`u = −${f2(k1)}·位置 − ${f2(k2)}·速度；誤差累積 ${f2(c1)}，用力累積 ${f2(c2)}`); });
+});
+D('6.38', '滑模控制：先衝到線上，再沿線滑回原點', '左圖橫軸是誤差、縱軸是誤差速度。邊界層太小，控制會高速來回切換（抖振）。', u => {
+  const l = u.range('滑動面斜率 λ', .5, 4, .1, 1.5), k = u.range('切換強度', 1, 10, .5, 5), ph = u.range('邊界層', 0, 1, .02, 0), d = u.range('未知干擾', 0, 4, .1, 1), g = u.cv(330);
+  u.draw(() => { const r = sim(6, .004, [1.5, 0], (x, t, dt) => { const s = x[1] + l.v * x[0], sw = ph.v > 0 ? clamp(s / ph.v, -1, 1) : sign(s), a = -l.v * x[1] - k.v * sw; x[1] += (a + d.v * sin(3 * t)) * dt; x[0] += x[1] * dt; return [x[0], x[1], a]; }); const A = g.plot({ ...pane(g, 0), xr: [-1, 2], yr: [-3, 2], xl: '誤差', yl: '誤差速度' }); A.fn(x => -l.v * x, C.o, '滑動面', 1.5, [5, 4]); A.clip(() => g.path(r.map(a => [A.X(a[1]), A.Y(a[2])]), C.b, 2)); const B = g.plot({ ...pane(g, 1), xr: [0, 6], yr: [-14, 14], xl: '時間 (s)', yl: '控制' }); B.line(col(r, 3), C.b, 'u', 1); u.say(`最後 1 秒最大誤差 ${max(...r.slice(-250).map(a => abs(a[1]))).toFixed(4)}` + (d.v * 1 > k.v ? '；切換強度小於干擾，壓不住' : '')); });
+});
+D('6.50', 'MPC：先看未來，再決定現在', '車子要停在 0，並盡量不超過速度上限（這裡是軟限制，會有一點點超出）。煞車力很小時，預測步數太少會太晚才煞車。', u => {
+  const N = u.range('預測步數', 2, 30, 1, 15), um = u.range('加速度上限', .5, 4, .1, .5), vm = u.range('速度上限', .5, 4, .1, 2), g = u.cv(330), dt = .2; let x, log, plan; const rs = () => { x = [5, 0]; log = [[0, 5, 0, 0]]; plan = []; go(); };
+  // 以投影梯度法解有限步的最佳控制，速度限制用懲罰
+  const solve = s => { let U = Array(N.v).fill(0), M = U.slice(), m = 1; const cost = new Array(N.v), step = .9 / (N.v ** 3 * dt ** 4 * .34 + N.v ** 2 * dt ** 2 * 40 + .4); for (let it = 0; it < 900; it++) { let p = s[0], v = s[1]; const g0 = []; for (let k = 0; k < N.v; k++) { p += v * dt + .5 * M[k] * dt * dt; v += M[k] * dt; g0.push([2 * p * 1, .4 * v + 40 * max(0, abs(v) - vm.v) * sign(v)]); } let lp = 0, lv = 0; for (let k = N.v - 1; k >= 0; k--) { lv = lv + g0[k][1]; lp = lp + g0[k][0]; cost[k] = lp * .5 * dt * dt + lv * dt + .02 * M[k]; lv = lv + lp * dt; } const nU = M.map((a, k) => clamp(a - step * cost[k], -um.v, um.v)), nm = (1 + sqrt(1 + 4 * m * m)) / 2; M = nU.map((a, k) => a + (m - 1) / nm * (a - U[k])); U = nU; m = nm; } return U; };
+  const go = () => { for (let i = 0; i < 50; i++) { const U = solve(x); if (i === 6) { let p = x[0], v = x[1]; plan = [[i * dt, p]]; U.forEach((a, k) => { p += v * dt + .5 * a * dt * dt; v += a * dt; plan.push([(i + k + 1) * dt, p]); }); } x = [x[0] + x[1] * dt + .5 * U[0] * dt * dt, x[1] + U[0] * dt]; log.push([(i + 1) * dt, x[0], x[1], U[0]]); } };
+  u.onch = rs; rs();
+  u.draw(() => { const A = g.plot({ ...pane(g, 0), xr: [0, 10], yr: [-3, 6], xl: '時間 (s)', yl: '位置' }); A.hl(0, '停車點'); A.line(col(log, 1), C.b, '實際'); A.line(plan, C.o, '1.2 秒時的預測', 2, [5, 4]); const B = g.plot({ ...pane(g, 1), xr: [0, 10], yr: [-4, 4], xl: '時間 (s)', yl: '速度/加速度' }); B.hl(-vm.v, '速度上限'); B.line(col(log, 2), C.b, '速度'); B.line(col(log, 3), C.o, '加速度', 1.5); u.say(`10 秒時離停車點 ${f2(abs(log.at(-1)[1]))} m，衝過頭 ${f2(max(0, -min(...log.map(a => a[1]))))} m，最高速度 ${f2(max(...log.map(a => abs(a[2]))))}`); });
+});
+D('6.60', '控制屏障函數：到邊界前自動收手', '拖動橘點當目標，機器人直直衝過去。打開安全濾波後，它只在快撞上時才改變方向。', u => {
+  const on = u.check('安全濾波', true), al = u.range('α（多晚才介入）', .2, 8, .1, 2), g = u.cv(340); let x = [-3, .2], T = [3, 0], tr = []; const k = 48, sx = v => g.W / 2 + v * k, sy = v => 170 - v * k; u.drag((a, b) => { T = [(a - g.W / 2) / k, (170 - b) / k]; }, true); u.btn('回到起點', () => { x = [-3, .2]; tr = []; });
+  u.loop(dt => { const d = [T[0] - x[0], T[1] - x[1]], n = hypot(...d), sp = min(1.5, 1.5 * n), un = n > .01 ? d.map(v => v / n * sp) : [0, 0]; let uu = un.slice(); const h = x[0] ** 2 + x[1] ** 2 - 1, a = [2 * x[0], 2 * x[1]], v = a[0] * un[0] + a[1] * un[1] + al.v * h; let act = false; if (on.v && v < 0) { const q = a[0] ** 2 + a[1] ** 2; uu = un.map((z, i) => z - v / q * a[i]); act = true; } x = x.map((z, i) => z + uu[i] * dt); tr.push(x.slice()); if (tr.length > 800) tr.shift(); g.circ(sx(0), sy(0), k, C.r, 2, 'rgba(208,59,59,.12)'); g.txt('禁區', sx(0), sy(0), { a: 'center' }); g.path(tr.map(p => [sx(p[0]), sy(p[1])]), C.pale, 3); g.circ(sx(T[0]), sy(T[1]), 10, C.o, 3); g.arrow(sx(x[0]), sy(x[1]), sx(x[0] + un[0] * .6), sy(x[1] + un[1] * .6), C.axis); g.arrow(sx(x[0]), sy(x[1]), sx(x[0] + uu[0] * .6), sy(x[1] + uu[1] * .6), C.b); g.dot(sx(x[0]), sy(x[1]), 8, C.b); u.say(`h = ${f2(h)}${h < -.01 ? '：已進入禁區！' : act ? '：濾波器正在修改命令（灰箭頭→藍箭頭）' : ''}`); });
+});
+
+D('7.10', '梯形速度：加速、等速、煞車', '距離太短時還沒到最高速就得煞車，梯形會變成三角形。', u => {
+  const L = u.range('距離', .5, 10, .1, 6, ' m'), V = u.range('最高速度', .5, 4, .1, 2, ' m/s'), A0 = u.range('加速度', .5, 6, .1, 2, ' m/s²'), g = u.cv(300);
+  u.draw(() => { const v = min(V.v, sqrt(L.v * A0.v)), ta = v / A0.v, T = L.v / v + ta, f = t => t < 0 || t > T ? 0 : t < ta ? A0.v * t : t < T - ta ? v : A0.v * (T - t), s = t => t < ta ? A0.v * t * t / 2 : t < T - ta ? v * (t - ta / 2) : t < T ? L.v - A0.v * (T - t) ** 2 / 2 : L.v, e = T * 1.1, A = g.plot({ ...pane(g, 0), xr: [0, e], yr: [0, 4.2], xl: '時間 (s)', yl: '速度' }); A.hl(V.v, '上限'); A.fn(f, C.b, '速度'); const B = g.plot({ ...pane(g, 1), xr: [0, e], yr: [0, 10.5], xl: '時間 (s)', yl: '位置' }); B.fn(s, C.o, '位置'); u.say(`總時間 ${f2(T)} s，${v < V.v - 1e-9 ? '三角形：最高只到 ' + f2(v) + ' m/s' : '梯形：等速 ' + f2(T - 2 * ta) + ' s'}`); });
+});
+D('7.12', 'S 曲線：讓加速度慢慢變，比較不會震', '右圖是末端裝了一支軟桿的晃動。加加速度（Jerk）上限越小，越平順但越慢。', u => {
+  const J = u.range('Jerk 上限', 4, 200, 1, 40, ' m/s³'), g = u.cv(320);
+  u.draw(() => { const am = 4, vm = 2, ta = vm / am, tj = min(am / J.v, 2), Lc = 2, f = t => t < 0 ? 0 : t < ta ? am : t < Lc / vm ? 0 : t < Lc / vm + ta ? -am : 0, n = max(1, round(tj / .002)), q = []; let sm = 0; const e = 4; const r = sim(e, .002, [0, 0], (x, t, dt) => { const a = f(t); q.push(a); sm += a; if (q.length > n) sm -= q.shift(); const s = sm / n; x[1] += dt * (-s - 900 * x[0] - 1.2 * x[1]); x[0] += dt * x[1]; return [s, x[0] * 1000]; }); const A = g.plot({ ...pane(g, 0), xr: [0, e], yr: [-5, 5], xl: '時間 (s)', yl: '加速度' }); A.line(col(r, 1), C.b, '加速度'); const B = g.plot({ ...pane(g, 1), xr: [0, e], yr: [-10, 10], xl: '時間 (s)', yl: '軟桿彎曲 (mm)' }); B.line(col(r, 2), C.o, '晃動', 1.5); const T = Lc / vm + ta + tj; u.say(`動作時間 ${f2(T)} s，停下後最大晃動 ${f2(max(...r.filter(a => a[0] > T).map(a => abs(a[2]))))} mm（加速度緩衝 ${round(tj * 1000)} ms）`); });
+});
+D('7.15', '三次與五次多項式差在哪', '都能從 0 走到 1 且頭尾停住。三次在起點和終點的加速度會突然跳動，五次從 0 開始。', u => {
+  const T = u.range('時間', .5, 3, .1, 1.5, ' s'), g = u.cv(320);
+  u.draw(() => { const t = T.v, A = g.plot({ ...pane(g, 0), xr: [0, t], yr: [0, 2.1 / t], xl: '時間 (s)', yl: '速度' }); A.fn(x => { const s = x / t; return 6 * s * (1 - s) / t; }, C.o, '三次'); A.fn(x => { const s = x / t; return 30 * s * s * (1 - s) ** 2 / t; }, C.b, '五次'); const m = 7 / t / t, B = g.plot({ ...pane(g, 1), xr: [0, t], yr: [-m, m], xl: '時間 (s)', yl: '加速度' }); B.fn(x => (6 - 12 * x / t) / t / t, C.o, '三次'); B.fn(x => { const s = x / t; return (60 * s - 180 * s * s + 120 * s ** 3) / t / t; }, C.b, '五次'); u.say(`最大加速度：三次 ${f2(6 / t / t)}，五次 ${f2(5.7735 / t / t)}。三次一開始就跳到 ${f2(6 / t / t)}。`); });
+});
+D('7.21', 'Bézier 曲線：拖動控制點', '曲線通過頭尾兩點，中間兩點只是「拉」它。灰線示範曲線上一點如何一層一層內插出來。', u => {
+  const t = u.range('t', 0, 1, .01, .4), g = u.cv(340); let P = [[.08, .8], [.25, .12], [.7, .1], [.92, .75]], k = -1; u.drag((x, y, e) => { x /= g.W; y /= g.H; if (e === 'down') { k = 0; P.forEach((p, i) => { if (hypot((p[0] - x) * g.W, (p[1] - y) * g.H) < hypot((P[k][0] - x) * g.W, (P[k][1] - y) * g.H)) k = i; }); } P[k] = [clamp(x, .02, .98), clamp(y, .04, .96)]; u.change(); }, true);
+  u.draw(() => { const S = P.map(p => [p[0] * g.W, p[1] * g.H]), mid = (a, q) => a.slice(1).map((b, i) => [lerp(a[i][0], b[0], q), lerp(a[i][1], b[1], q)]); g.path(S, C.axis, 1, [4, 4]); g.path(seq(101, i => mid(mid(mid(S, i / 100), i / 100), i / 100)[0]), C.b, 3); const a = mid(S, t.v), b = mid(a, t.v), c = mid(b, t.v); g.path(a, '#bbb', 1.5); g.path(b, C.g, 1.5); S.forEach((p, i) => g.dot(p[0], p[1], 8, i % 3 ? C.axis : C.ink)); g.dot(...c[0], 8, C.o); u.say('橘點是 t 時刻的位置。'); });
+});
+D('7.34', 'A* 與 Dijkstra：有方向感就少走冤枉路', '點或拖格子畫牆。兩種方法找到一樣短的路，但 A* 會先往目標方向找，展開的格子較少。', u => {
+  const m = u.select('方法', ['A*', 'Dijkstra'], 0), g = u.cv(340), nx = 24, ny = 14; let wall = new Set(); for (let y = 2; y < 12; y++) wall.add(11 * 100 + y); for (let x = 5; x < 11; x++) wall.add(x * 100 + 11); const S = [2, 7], T = [21, 7]; let put = true; u.btn('清空牆', () => wall.clear()); const z = () => min((g.W - 10) / nx, 24); u.drag((px, py, e) => { const x = floor((px - 5) / z()), y = floor(py / z()); if (x < 0 || y < 0 || x >= nx || y >= ny || (x === S[0] && y === S[1]) || (x === T[0] && y === T[1])) return; const k = x * 100 + y; if (e === 'down') put = !wall.has(k); put ? wall.add(k) : wall.delete(k); u.change(); }, true);
+  const run = as => { const h = (x, y) => as ? abs(x - T[0]) + abs(y - T[1]) : 0, G0 = new Map([[S[0] * 100 + S[1], 0]]), from = new Map(), op = [[h(...S), 0, S[0], S[1]]], cl = new Set(); while (op.length) { let b = 0; for (let i = 1; i < op.length; i++) if (op[i][0] < op[b][0] || (op[i][0] === op[b][0] && op[i][1] > op[b][1])) b = i; const [, c, x, y] = op.splice(b, 1)[0], k = x * 100 + y; if (cl.has(k)) continue; cl.add(k); if (x === T[0] && y === T[1]) { const p = [k]; while (from.has(p[0])) p.unshift(from.get(p[0])); return { cl, p }; } for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, d = y + dy, q = a * 100 + d; if (a < 0 || d < 0 || a >= nx || d >= ny || wall.has(q)) continue; if (c + 1 < (G0.get(q) ?? 1e9)) { G0.set(q, c + 1); from.set(q, k); op.push([c + 1 + h(a, d), c + 1, a, d]); } } } return { cl, p: null }; };
+  u.draw(() => { const r = [run(true), run(false)], q = r[m.v], s = z(); for (let x = 0; x < nx; x++)for (let y = 0; y < ny; y++) { const k = x * 100 + y; g.rect(5 + x * s, y * s, s - 2, s - 2, wall.has(k) ? '#444' : q.cl.has(k) ? '#b6d5f8' : '#f2f2f2'); } if (q.p) g.path(q.p.map(k => [5 + (floor(k / 100) + .5) * s - 1, (k % 100 + .5) * s - 1]), C.o, 4); for (const [p, n, c] of [[S, '起', C.g], [T, '終', C.r]]) { g.rect(5 + p[0] * s, p[1] * s, s - 2, s - 2, c); g.txt(n, 5 + (p[0] + .5) * s - 1, (p[1] + .5) * s, { a: 'center', z: 12, c: '#fff' }); } u.say(`展開格子：A* ${r[0].cl.size}，Dijkstra ${r[1].cl.size}。` + (q.p ? `路長 ${q.p.length - 1} 格` : '沒有路可走')); });
+});
+D('7.42', 'RRT：隨機長出一棵樹找路', '每次隨機挑一點，從最近的樹枝往那裡長一小步。RRT* 還會回頭改接更短的路。', u => {
+  const star = u.check('RRT*（會改善路徑）'), st = u.range('每步長度', 8, 40, 1, 20), g = u.cv(340), O = [[.35, .3, .11], [.5, .75, .13], [.65, .35, .12], [.22, .72, .07]]; let T, R, best, seed = 1; const rs = () => { R = rng(seed++); T = [{ x: g.W * .06, y: 170, p: -1, c: 0 }]; best = -1; }; u.btn('重新開始', rs); u.onch = () => { seed = max(1, seed - 1); rs(); };
+  const bad = (x, y) => x < 3 || y < 3 || x > g.W - 3 || y > 337 || O.some(o => hypot(x - o[0] * g.W, y - o[1] * 340) < o[2] * 340 + 4), hit = (a, b) => { for (let i = 1; i <= 8; i++) if (bad(lerp(a.x, b.x, i / 8), lerp(a.y, b.y, i / 8))) return true; return false; }; rs();
+  u.loop(() => {
+    const goal = { x: g.W * .94, y: 170 }; for (let n = 0; n < 12 && T.length < (star.v ? 1400 : 900) && (star.v || best < 0); n++) { const q = R() < .06 ? goal : { x: R() * g.W, y: R() * 340 }; let i = 0, b = 1e9; T.forEach((t, j) => { const d = hypot(t.x - q.x, t.y - q.y); if (d < b) { b = d; i = j; } }); if (b < 1) continue; const s = min(st.v, b), nd = { x: T[i].x + (q.x - T[i].x) / b * s, y: T[i].y + (q.y - T[i].y) / b * s, p: i, c: T[i].c + s }; if (hit(T[i], nd)) continue; const near = star.v ? T.map((t, j) => j).filter(j => hypot(T[j].x - nd.x, T[j].y - nd.y) < 55) : []; for (const j of near) { const c = T[j].c + hypot(T[j].x - nd.x, T[j].y - nd.y); if (c < nd.c && !hit(T[j], nd)) { nd.c = c; nd.p = j; } } T.push(nd); const id = T.length - 1; for (const j of near) { const c = nd.c + hypot(T[j].x - nd.x, T[j].y - nd.y); if (c < T[j].c - 1e-6 && !hit(nd, T[j])) { const dc = T[j].c - c; T[j].p = id; const q2 = [j]; while (q2.length) { const a = q2.pop(); T[a].c -= dc; T.forEach((t, m) => { if (t.p === a) q2.push(m); }); } } } const gd = j => hypot(T[j].x - goal.x, T[j].y - goal.y); if (gd(id) < st.v && (best < 0 || nd.c + gd(id) < T[best].c + gd(best))) best = id; }
+    O.forEach(o => g.circ(o[0] * g.W, o[1] * 340, o[2] * 340, null, 0, '#ccc')); T.forEach(t => t.p >= 0 && g.ln(t.x, t.y, T[t.p].x, T[t.p].y, C.pale, 1)); let L = 0; if (best >= 0) { const p = [[goal.x, goal.y]]; let j = best; while (j >= 0) { p.push([T[j].x, T[j].y]); j = T[j].p; } g.path(p, C.o, 4); L = T[best].c + hypot(T[best].x - goal.x, T[best].y - goal.y); } g.dot(g.W * .06, 170, 8, C.g); g.dot(goal.x, goal.y, 9, C.r); u.say(`樹上有 ${T.length} 點，` + (best >= 0 ? `路長 ${round(L)}` : '還在找路'));
+  });
+});
+D('7.61', '位能場：簡單，但會卡住', '目標像磁鐵吸引、障礙物像磁鐵排斥。拖動目標，試著讓機器人卡在「推和拉剛好抵消」的地方。', u => {
+  const kr = u.range('排斥強度', 0, 4, .1, 1.5), g = u.cv(340), O = [[0, .6], [0, -.6]], k = 60; let x = [-3, 0], T = [3, 0], tr = []; const sx = v => g.W / 2 + v * k, sy = v => 170 - v * k; u.drag((a, b) => { T = [(a - g.W / 2) / k, (170 - b) / k]; }, true); u.btn('回到起點', () => { x = [-3, 0]; tr = []; });
+  u.loop(dt => { const d = [T[0] - x[0], T[1] - x[1]], n = hypot(...d); let F = n > 1 ? d.map(v => v / n * 1.2) : d.map(v => v * 1.2); for (const o of O) { const e = [x[0] - o[0], x[1] - o[1]], q = max(.05, hypot(...e) - .4); if (q < 1.2) { const s = kr.v * (1 / q - 1 / 1.2) / q / q * .25; F = F.map((v, i) => v + e[i] / hypot(...e) * s); } } const m = hypot(...F), c = m > 1.5 ? 1.5 / m : 1; x = x.map((v, i) => v + F[i] * c * dt); tr.push(x.slice()); if (tr.length > 600) tr.shift(); O.forEach(o => g.circ(sx(o[0]), sy(o[1]), .4 * k, null, 0, '#bbb')); g.path(tr.map(p => [sx(p[0]), sy(p[1])]), C.pale, 3); g.circ(sx(T[0]), sy(T[1]), 10, C.o, 3); g.dot(sx(x[0]), sy(x[1]), 8, C.b); const old = tr[max(0, tr.length - 60)], mv0 = hypot(x[0] - old[0], x[1] - old[1]); u.say(n < .15 ? '到達目標。' : tr.length > 90 && mv0 < .05 ? '卡住了：這裡是局部最小值。把目標往上或往下拖一點試試。' : `距離目標 ${f2(n)} m`); });
+});
+D('7.63', 'DWA：試很多種走法，挑最好的', '每一刻列出做得到的速度組合，預測短時間內的弧線，再依距離、方向與速度打分數。紅線會撞到。太怕障礙就會停在原地不敢走。', u => {
+  const wh = u.range('朝目標', 0, 3, .1, 1), wc = u.range('離障礙', 0, 3, .1, .5), wv = u.range('開快點', 0, 3, .1, 1.2), g = u.cv(340), O = [[-.8, .3], [.6, -.5], [1.2, 1], [-1, -1.4], [2.4, .2]], k = 58, r = .35; let s; const rs = () => s = [-4, -.2, 0, 0, 0]; rs(); u.btn('重來', rs); const sx = v => g.W / 2 + v * k, sy = v => 170 - v * k;
+  u.loop(dt => { const T = [4, .3], cand = []; if (hypot(s[0] - T[0], s[1] - T[1]) > .3) { for (let i = 0; i < 6; i++)for (let j = 0; j < 15; j++) { const v = clamp(s[3] + (i / 5 - .5) * 1, 0, 1.2), w = clamp(s[4] + (j / 14 - .5) * 2.4, -1.8, 1.8); let [x, y, a] = s, dm = 9; const p = [[x, y]]; for (let t = 0; t < 12; t++) { a += w * .12; x += v * cos(a) * .12; y += v * sin(a) * .12; p.push([x, y]); for (const o of O) dm = min(dm, hypot(x - o[0], y - o[1]) - r); } const ang = abs(atan2(sin(atan2(T[1] - y, T[0] - x) - a), cos(atan2(T[1] - y, T[0] - x) - a))); cand.push({ p, v, w, hit: dm < .12, sc: wh.v * (1 - ang / PI) + wc.v * min(dm, 1.2) / 1.2 + wv.v * v / 1.2 }); } } const ok = cand.filter(c => !c.hit), b = ok.reduce((a, c) => !a || c.sc > a.sc ? c : a, null); if (b) { s[3] += clamp(b.v - s[3], -2 * dt, 2 * dt); s[4] += clamp(b.w - s[4], -6 * dt, 6 * dt); } else { s[3] = 0; s[4] = cand.length ? .8 : 0; } s[2] += s[4] * dt; s[0] += s[3] * cos(s[2]) * dt; s[1] += s[3] * sin(s[2]) * dt; O.forEach(o => g.circ(sx(o[0]), sy(o[1]), r * k, null, 0, '#bbb')); cand.forEach(c => g.path(c.p.map(p => [sx(p[0]), sy(p[1])]), c.hit ? 'rgba(208,59,59,.35)' : C.pale, 1)); if (b) g.path(b.p.map(p => [sx(p[0]), sy(p[1])]), C.o, 3); g.circ(sx(T[0]), sy(T[1]), 10, C.g, 3); g.dot(sx(s[0]), sy(s[1]), 8, C.b); u.say(!cand.length ? '到達。' : b ? `速度 ${f2(s[3])} m/s，${ok.length} 條安全、${cand.length - ok.length} 條會撞` : '所有走法都會撞：停下來轉向。'); });
+});
+
+D('8.16', '奇異點附近：阻尼能避免關節暴衝', '末端沿直線往外走到手臂幾乎伸直。阻尼 λ = 0 時關節速度會爆衝；加一點阻尼就溫和，但末端會落後。', u => {
+  const l = u.range('阻尼 λ', 0, 60, 1, 0), g = u.cv(330);
+  const run = lam => { let q = ik(60, 60), a = [q[0], q[1]]; const d = [cos(.6), sin(.6)], P0 = fk(...a)[2]; return sim(4, .004, [0], (x, t, dt) => { const tg = [P0[0] + d[0] * min(t, 3) * 45, P0[1] + d[1] * min(t, 3) * 45], P = fk(...a), e = P[2], v = [(tg[0] - e[0]) * 8 + (t < 3 ? d[0] * 45 : 0), (tg[1] - e[1]) * 8 + (t < 3 ? d[1] * 45 : 0)], J = [[-e[1], P[1][1] - e[1]], [e[0], e[0] - P[1][0]]], A = J[0][0] ** 2 + J[0][1] ** 2 + lam * lam, B = J[0][0] * J[1][0] + J[0][1] * J[1][1], D0 = J[1][0] ** 2 + J[1][1] ** 2 + lam * lam, det = A * D0 - B * B, y = det < 1e-3 ? [0, 0] : [(D0 * v[0] - B * v[1]) / det, (A * v[1] - B * v[0]) / det], w = [J[0][0] * y[0] + J[1][0] * y[1], J[0][1] * y[0] + J[1][1] * y[1]]; a[0] += w[0] * dt; a[1] += w[1] * dt; return [max(abs(w[0]), abs(w[1])), hypot(tg[0] - e[0], tg[1] - e[1])]; }); };
+  u.draw(() => { const r = run(l.v), A = g.plot({ ...pane(g, 0), xr: [0, 4], yr: [0, 20], xl: '時間 (s)', yl: '最大關節速度 (rad/s)' }); A.line(col(r, 1), C.b, '速度', 1.5); const B = g.plot({ ...pane(g, 1), xr: [0, 4], yr: [0, 60], xl: '時間 (s)', yl: '末端誤差 (mm)' }); B.line(col(r, 2), C.o, '誤差'); u.say(`最大關節速度 ${f1(max(...r.map(a => a[1])))} rad/s。目標最後超出手臂能到的範圍。`); });
+});
+D('8.18', '速度橢圓與力橢圓', '拖動末端。能動得快的方向，出力就小；能出大力的方向，就動得慢。像腳踏車換檔。', u => {
+  const g = u.cv(420); let q = ik(110, 100); const o = () => [g.W / 2, 230]; u.drag((x, y) => { q = ik(x - o()[0], o()[1] - y); u.change(); }, true);
+  u.draw(() => { const [ox, oy] = o(), P = fk(q[0], q[1]), e = P[2], J = [[-e[1], P[1][1] - e[1]], [e[0], e[0] - P[1][0]]], a = J[0][0] ** 2 + J[0][1] ** 2, b = J[0][0] * J[1][0] + J[0][1] * J[1][1], c = J[1][0] ** 2 + J[1][1] ** 2, t = atan2(2 * b, a - c) / 2, m = (a + c) / 2, r = sqrt(((a - c) / 2) ** 2 + b * b), s1 = sqrt(m + r), s2 = max(6, sqrt(max(0, m - r))); g.arm(at2(P, ox, oy), '#9dc8f7'); g.ell(ox + e[0], oy - e[1], s1 * .4, s2 * .4, -t, C.b, 2.5); g.ell(ox + e[0], oy - e[1], min(150, 2600 / s1), min(150, 2600 / s2), -t, C.o, 2.5); g.ln(14, 18, 34, 18, C.b, 3); g.txt('速度橢圓', 40, 18); g.ln(120, 18, 140, 18, C.o, 3); g.txt('力橢圓', 146, 18); u.say(`長短比 ${f1(s1 / s2)}（越接近 1，各方向越平均）`); });
+});
+D('8.22', '零空間：手不動，手肘可以動', '三關節手臂在平面上只需兩個自由度就能定位。拖動橘點移動末端，再用滑桿移動手肘，末端不會跑。', u => {
+  const n = u.range('零空間動作', -1, 1, .02, 0), g = u.cv(400); let q = [.4, .9, .6], T = null; const l = [95, 85, 60], o = () => [g.W / 2, 220], F = q => { let a = 0, x = 0, y = 0; return [[0, 0], ...q.map((v, i) => { a += v; x += l[i] * cos(a); y += l[i] * sin(a); return [x, y]; })]; }; T = F(q)[3]; u.drag((x, y) => { T = [x - o()[0], o()[1] - y]; }, true); u.btn('停住', () => n.set(0));
+  u.loop(dt => { const N = 8, h = dt / N; let P; for (let k = 0; k < N; k++) { P = F(q); const e = P[3], J = [0, 1, 2].map(i => [-(e[1] - P[i][1]), e[0] - P[i][0]]), v = [(T[0] - e[0]) * 6, (T[1] - e[1]) * 6], sp = hypot(...v); if (sp > 300) { v[0] *= 300 / sp; v[1] *= 300 / sp; } const A = J.reduce((s, j) => s + j[0] ** 2, 60), B = J.reduce((s, j) => s + j[0] * j[1], 0), D0 = J.reduce((s, j) => s + j[1] ** 2, 60), d = A * D0 - B * B, pin = w => { const y = [(D0 * w[0] - B * w[1]) / d, (A * w[1] - B * w[0]) / d]; return J.map(j => j[0] * y[0] + j[1] * y[1]); }, main = pin(v), z0 = [0, n.v * 1.5, 0], Jz = [J.reduce((s, j, i) => s + j[0] * z0[i], 0), J.reduce((s, j, i) => s + j[1] * z0[i], 0)], bk = pin(Jz); q = q.map((a, i) => a + (main[i] + z0[i] - bk[i]) * h); } const [ox, oy] = o(); g.circ(ox, oy, 240, C.grid, 1); g.arm(at2(P, ox, oy)); g.circ(ox + T[0], oy - T[1], 12, C.o, 3); u.say(`末端誤差 ${f2(hypot(T[0] - P[3][0], T[1] - P[3][1]))} mm，關節角 ${q.map(a => round(a * 180 / PI) + '°').join('、')}`); });
+});
+D('8.45', '四顆馬達怎麼分工', '要求升力、滾轉、俯仰、偏航，換算成四顆馬達的推力。紅色代表該馬達超出 0 到 100%。', u => {
+  const T = u.range('升力', 0, 100, 1, 50, '%'), r = u.range('滾轉', -40, 40, 1, 0), p = u.range('俯仰', -40, 40, 1, 0), y = u.range('偏航', -40, 40, 1, 0), g = u.cv(310);
+  u.draw(() => { const M = [[1, -1, 1, 1, '前右', 1], [-1, 1, -1, 1, '後左', 1], [1, 1, 1, -1, '前左', -1], [-1, -1, -1, -1, '後右', -1]], X = g.W / 2, Y = 155; let sat = 0; for (const [fx, , , , nm, dir] of M) { const left = nm.includes('左'), v = T.v + (left ? 1 : -1) * r.v + (fx > 0 ? 1 : -1) * p.v + dir * y.v, x = X + (left ? -110 : 110), q = Y + (fx > 0 ? -75 : 75), bad = v < 0 || v > 100; sat += bad; g.ln(X, Y, x, q, C.axis, 5); g.circ(x, q, 42, C.axis, 1, '#fff'); g.circ(x, q, 42 * sqrt(clamp(v, 0, 100) / 100), null, 0, bad ? C.r : C.pale); g.txt(`${round(v)}%`, x, q, { a: 'center', b: 1 }); g.txt(nm + (dir > 0 ? ' ↺' : ' ↻'), x + (left ? -50 : 50), q, { a: left ? 'right' : 'left', z: 12 }); } g.txt('▲ 機頭', X, 22, { a: 'center', z: 12 }); u.say(sat ? `有 ${sat} 顆超出範圍：這組命令無法完全做到。` : '可以做到。正滾轉＝左邊加力；正俯仰＝前面加力；正偏航＝↺ 那一對加力。'); });
+});
+D('8.48', '不夠用時，先保住什麼', '同一組過大的命令。直接切掉會讓三個姿態命令一起走樣；依優先順序，可先保滾轉俯仰，犧牲偏航與升力。', u => {
+  const T = u.range('升力', 10, 100, 1, 80, '%'), r = u.range('滾轉', -50, 50, 1, 35), p = u.range('俯仰', -50, 50, 1, 10), y = u.range('偏航', -50, 50, 1, 30), m = u.select('方式', ['直接切掉', '優先保滾轉俯仰'], 0), g = u.cv(300);
+  u.draw(() => { const S = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], want = [T.v, r.v, p.v, y.v]; let a; if (m.v === 0) a = S.map(s => clamp(T.v + s[0] * r.v + s[1] * p.v + s[2] * y.v, 0, 100)); else { const rp = S.map(s => s[0] * r.v + s[1] * p.v), sp = max(...rp) - min(...rp), k = sp > 100 ? 100 / sp : 1; let yk = 1; for (; yk > 0; yk -= .01) { const z = S.map((s, i) => rp[i] * k + s[2] * y.v * yk); if (max(...z) - min(...z) <= 100) break; } const z = S.map((s, i) => rp[i] * k + s[2] * y.v * max(0, yk)), t = clamp(T.v, -min(...z), 100 - max(...z)); a = z.map(v => v + t); } const got = [a.reduce((s, v) => s + v) / 4, ...[0, 1, 2].map(k => a.reduce((s, v, i) => s + v * S[i][k], 0) / 4)], P = g.plot({ ...wide(g), xr: [-.6, 3.6], yr: [-60, 110], yl: '要求（淺）與實際（深）' }); g.rect(P.x - 1, P.y + P.h + 2, P.w + 4, 20, '#fff');['升力', '滾轉', '俯仰', '偏航'].forEach((n, i) => { const z = P.Y(0), w = 30, bar = (x, v, c) => g.rect(x, min(z, P.Y(v)), w, abs(P.Y(v) - z), c); bar(P.X(i) - w - 1, want[i], C.pale); bar(P.X(i) + 1, got[i], C.b); g.txt(n, P.X(i), P.y + P.h + 14, { a: 'center' }); }); u.say('馬達：' + a.map(v => round(v) + '%').join('、') + `。滾轉做到 ${r.v ? round(got[1] / r.v * 100) : 100}%`); });
+});
+D('8.62', '兩隻腳怎麼分擔體重', '拖動質心。用兩個支撐點撐住重量；重心跑到腳外側時，有一隻腳必須「往下拉」，但地面拉不住，所以會倒。', u => {
+  const g = u.cv(330); let x = 0; const fx = u.range('水平推力', -200, 200, 5, 0, ' N'), mu = u.range('摩擦係數', .1, 1, .05, .6), X = v => g.W / 2 + v * 160; u.drag(a => { x = clamp((a - g.W / 2) / 160, -1.3, 1.3); u.change(); }, true);
+  u.draw(() => { const m = 500, h = .9, d = .8, M = m * x - fx.v * -h, R = (M / d + m) / 2, L = m - R, rx = fx.v, tot = L + R; g.rect(0, 270, g.W, 4, C.axis); g.path([[X(-d), 270], [X(x), 270 - h * 160], [X(d), 270]], C.ink, 5); g.dot(X(x), 270 - h * 160, 16, C.o); g.arrow(X(x), 270 - h * 160, X(x), 270 - h * 160 + 60, C.mute); if (fx.v) g.arrow(X(x), 126, X(x) + fx.v * .35, 126, C.v); [[-d, L], [d, R]].forEach(([p, f]) => { const c = f < 0 ? C.r : C.b, s = f > 0 ? f / tot : 0; g.arrow(X(p), 270, X(p) - rx * s * .2, 270 - abs(f) * .2, c, 4); g.txt(`${round(f)} N`, X(p), 298, { a: 'center' }); }); const tip = L < 0 || R < 0, slip = abs(rx) > mu.v * tot; u.say(tip ? '有一隻腳需要負的支撐力：會翻倒。' : slip ? '水平力超過摩擦能提供的：會打滑。' : '站得住：兩腳支撐力相加 = 重量 500 N。'); });
+});
+
+D('9.2', '硬碰硬：位置控制遇到牆', '目標放在牆裡面一點點。位置控制越「硬」，推牆的力越大，因為它一直想到達那個到不了的位置。', u => {
+  const dp = u.range('目標超過牆面', 0, 10, .1, 3, ' mm'), kp = u.range('控制器剛性', .5, 50, .5, 20, ' N/mm'), ke = u.range('牆的剛性', 5, 500, 5, 200, ' N/mm'), g = u.cv(240);
+  u.draw(() => { const x = kp.v * dp.v / (kp.v + ke.v), F = ke.v * x, X = g.W * .55; g.rect(X, 30, 150, 150, '#ddd'); g.txt('牆', X + 75, 105, { a: 'center' }); const t = X + dp.v * 12; g.ln(t, 25, t, 185, C.o, 2, [5, 4]); g.txt('目標位置', t, 16, { a: 'center', z: 12 }); g.rect(X - 130 + x * 12, 80, 130, 50, C.b); g.arrow(X + 10 + x * 12, 160, X + 10 + x * 12 - min(280, F * .8), 160, C.r, 4); g.txt(`牆的反作用力 ${f1(F)} N`, X + x * 12 - 20, 202, { a: 'right' }); u.say(`實際壓進 ${f2(x)} mm。目標誤差看起來只有 ${f1(dp.v)} mm，力卻有 ${f1(F)} N。`); });
+});
+D('9.7', '摩擦錐：推得太斜就會滑', '力的方向在錐形裡面就不會滑。錐有多寬由摩擦係數決定。', u => {
+  const mu = u.range('摩擦係數 μ', .1, 1.5, .05, .5), a = u.range('力的角度', -70, 70, 1, 20, '°'), g = u.cv(290);
+  u.draw(() => { const X = g.W / 2, Y = 250, t = Math.atan(mu.v), r = 200, q = a.v * PI / 180; g.rect(0, Y, g.W, 5, C.axis); g.path([[X, Y], [X - r * sin(t), Y - r * cos(t)], [X + r * sin(t), Y - r * cos(t)]], C.b, 1.5, null, 'rgba(37,125,224,.12)', true); const ok = abs(q) <= t; g.arrow(X + 180 * sin(q), Y - 180 * cos(q), X, Y, ok ? C.b : C.r, 5); u.say(`${ok ? '✓ 不會滑' : '✗ 會滑'}：切向力 / 正向力 = ${f2(abs(Math.tan(q)))}，上限 μ = ${f2(mu.v)}（錐的半角 ${f1(t * 180 / PI)}°）`); });
+});
+D('9.25', '阻抗控制：把手臂變成彈簧', '用游標拖動末端然後放開。改變剛性、阻尼和虛擬質量，手感完全不同。', u => {
+  const k = u.range('剛性 K', 0, 200, 1, 60, ' N/m'), b = u.range('阻尼 B', 0, 60, 1, 8), m = u.range('虛擬質量 M', .3, 5, .1, 1, ' kg'), g = u.cv(270); let x = [1, 0], hand = null, hist = []; const sx = v => g.W / 2 + v * 130; u.drag((a, _, e) => { hand = (a - g.W / 2) / 130; }, true); u.btn('推一下', () => { x[1] += 4; });
+  u.loop(dt => { let F = 0; if (!u.hold) hand = null; const n = 20, h = dt / n; for (let i = 0; i < n; i++) { F = hand === null ? 0 : 300 * (clamp(hand, -2.4, 2.4) - x[0]) - 15 * x[1]; x[1] += h * (F - k.v * x[0] - b.v * x[1]) / m.v; x[0] += h * x[1]; } if (abs(x[0]) > 3) x = [sign(x[0]) * 3, 0]; hist.push(x[0]); if (hist.length > 240) hist.shift(); g.ln(sx(0), 10, sx(0), 110, C.axis, 1, [4, 4]); g.txt('平衡點', sx(0) + 4, 16, { z: 12 }); const l = 20, r = sx(x[0]) - 24; g.path(seq(25, i => [l + (r - l) * i / 24, 60 + (i && i < 24 ? (i % 2 ? 12 : -12) : 0)]), C.mute, 2); g.rect(sx(x[0]) - 24, 36, 48, 48, C.b); if (F) g.arrow(sx(x[0]), 60, sx(x[0]) + clamp(F, -150, 150), 60, C.o); const P = g.plot({ ...wide(g, 140, 95), xr: [0, 4], yr: [-2, 2], xl: '最近幾秒' }); P.line(hist.map((v, i) => [i / 60, v]), C.b); const z = b.v / 2 / sqrt(max(.01, k.v) * m.v); u.say(`位移 ${f2(x[0])} m，外力 ${f1(F)} N，阻尼比 ζ = ${k.v ? f2(z) : '—'}${k.v === 0 ? '（剛性 0：放手停在哪就在哪，像零力控制）' : ''}`); });
+});
+D('9.37', '阻抗與導納：接觸硬的或軟的，誰比較好用', '這裡的阻抗是「量位置、給力」，導納是「量力、給位置」。加上延遲，看誰在硬環境先晃起來。', u => {
+  const ke = u.range('環境剛性（10 的次方）', 1, 4.5, .05, 2.5), d = u.range('延遲', 0, 20, 1, 10, ' ms'), g = u.cv(310);
+  u.draw(() => {
+    const K = 10 ** ke.v, dt = .0005, n = round(d.v / 1000 / dt), mk = adm => { const q = Array(n + 1).fill(0); let c = 0, cv = 0; return sim(1.5, dt, [-.01, .05], (x, t) => { const fe = x[0] > 0 ? K * x[0] + 20 * max(0, x[1]) : 0; let a; if (adm) { q.push(fe); const f = q.shift(); cv += dt * (-f - 40 * cv - 200 * (c - .01)) / 2; c += cv * dt; a = 10000 * (c - x[0]) + 200 * (cv - x[1]) - fe; } else { q.push(200 * (.01 - x[0]) - 30 * x[1]); a = q.shift() - fe; } x[1] += a * dt; x[0] += x[1] * dt; return fe; }).filter((_, i) => i % 4 === 0); };
+    const a = mk(false), b = mk(true), P = g.plot({ ...wide(g), xr: [0, 1.5], yr: [0, 12], xl: '時間 (s)', yl: '接觸力 (N)' }); P.line(b, C.o, '導納'); P.line(a, C.b, '阻抗'); const ws = r => { const z = r.slice(-250).map(p => p[1]), w = max(...z) - min(...z); return w > .5 ? '持續彈跳' : '穩定'; }; u.say(`環境剛性 ${round(K)} N/m：阻抗${ws(a)}，導納${ws(b)}。`);
+  });
+});
+D('9.40', '混合控制：一個方向管位置，一個方向管力', '擦桌子：沿桌面控制位置，垂直桌面控制力。桌面不平時，純位置控制會壓太重或離開桌面。', u => {
+  const m = u.select('垂直方向', ['控制力', '控制位置'], 0), am = u.range('桌面起伏', 0, 20, 1, 8, ' mm'), fd = u.range('想要的力', 2, 20, 1, 8, ' N'), g = u.cv(340);
+  u.draw(() => { const s = x => am.v * sin(x * .6) * .5 + am.v * .4 * sin(x * 1.7); let z = 0, I = 0; const r = seq(1201, i => { const t = i / 100, ke = 2, F = max(0, ke * (s(t) - z)); if (m.v === 0) { const e = fd.v - F; z -= e * .01 * 12 / ke; } else z = -fd.v / ke; return [t, F, s(t), z]; }); const p = wide(g), A = g.plot({ ...p, h: 110, xr: [0, 12], yr: [-25, 25], yl: '高度 (mm)' }); A.line(col(r, 2), C.mute, '桌面'); A.line(col(r, 3), C.b, '工具目標', 2, [5, 4]); const B = g.plot({ ...p, y: 190, h: 110, xr: [0, 12], yr: [0, 45], xl: '時間 (s)', yl: '接觸力 (N)' }); B.hl(fd.v, '目標'); B.line(col(r, 1), C.o, '實際力'); const w = r.slice(200).map(a => a[1]); u.say(`接觸力 ${f1(min(...w))}～${f1(max(...w))} N` + (min(...w) < .01 ? '：有時完全離開桌面。' : '')); });
+});
+D('9.48', '環境越硬，力控制越容易晃', '同一組力控制增益，碰軟的沒問題，碰硬的就跳起來，因為整圈的增益也被環境剛性放大了。', u => {
+  const ke = u.range('環境剛性', .5, 250, .5, 5, ' N/mm'), ki = u.range('力控制增益', .02, 1, .02, .3), d = u.range('延遲', 0, 60, 2, 20, ' ms'), g = u.cv(300);
+  u.draw(() => { const dt = .001, q = Array(d.v + 1).fill(0); let x = 0, v = 0; const r = sim(3, dt, [0], () => { const F = max(0, ke.v * x); q.push(F); const f = q.shift(); v += dt * 60 * (ki.v * (10 - f) - v); x += v * dt; x = clamp(x, -5, 60); return F; }), P = g.plot({ ...wide(g), xr: [0, 3], yr: [0, 40], xl: '時間 (s)', yl: '接觸力 (N)' }); P.hl(10, '目標'); P.line(r, C.b, '實際力'); const z = r.slice(-800).map(a => a[1]), w = max(...z) - min(...z); u.say(`環境剛性 × 增益 = ${f2(ke.v * ki.v)} /s：` + (w > 4 ? '持續振盪或彈跳' : abs(z.at(-1) - 10) > 1 ? '很慢，還沒到' : '穩定')); });
+});
+
+D('10.9', '推車平衡桿子', '控制器只能推車子左右移動。調整增益，再按「推一下」看它救不救得回來。', u => {
+  const ka = u.range('角度增益', 0, 120, 1, 60), kw = u.range('角速度增益', 0, 30, .5, 12), kx = u.range('位置增益', 0, 10, .5, 3), g = u.cv(310); let s; const rs = () => s = [0, 0, .12, 0]; rs(); u.btn('推一下', () => s[3] += .8); u.btn('扶正', rs);
+  u.loop(dt => { const n = 10, h = dt / n; let F = 0; for (let i = 0; i < n; i++) { const [, v, a, w] = s; F = abs(a) < 1.3 ? clamp(ka.v * a + kw.v * w + kx.v * s[0] + kx.v * 1.5 * v, -60, 60) : 0; const M = 1, m = .2, l = .6, c = cos(a), q = sin(a), tmp = (F + m * l * w * w * q) / (M + m), aa = (9.8 * q - c * tmp) / (l * (4 / 3 - m * c * c / (M + m))), xa = tmp - m * l * aa * c / (M + m); s[1] += xa * h; s[0] += s[1] * h; s[3] += aa * h; s[2] += s[3] * h; if (abs(s[2]) > 1.5) { s[2] = sign(s[2]) * 1.5; s[3] = 0; s[1] *= .9; } if (abs(s[0]) > 2.6) { s[0] = sign(s[0]) * 2.6; s[1] = 0; } } const X = g.W / 2 + s[0] * g.W / 6, Y = 235; g.ln(0, Y + 24, g.W, Y + 24, C.axis, 2); g.rect(X - 38, Y - 12, 76, 26, C.b); g.dot(X - 22, Y + 17, 8, C.ink); g.dot(X + 22, Y + 17, 8, C.ink); g.ln(X, Y - 12, X + 180 * sin(s[2]), Y - 12 - 180 * cos(s[2]), C.o, 8); if (abs(F) > .5) g.arrow(X, Y + 45, X + F * 2.5, Y + 45, C.v); u.say(abs(s[2]) > 1.4 ? '倒了！按「扶正」再試。' : `角度 ${f1(s[2] * 180 / PI)}°，推力 ${f1(F)} N，位置 ${f2(s[0])} m`); });
+});
+D('10.14', '支撐多邊形：重心的影子要落在裡面', '拖動四隻腳或橘色重心。重心投影離邊界越近，越容易倒。抬起一隻腳，支撐範圍就變小。', u => {
+  const up = u.select('抬起', ['不抬', '左前', '右前', '右後', '左後'], 0), g = u.cv(340); let F = [[-.3, -.6], [.3, -.6], [.3, .6], [-.3, .6]].map(p => [p[0] * 260, p[1] * 170]), M = [0, 10], k = null; u.drag((x, y, e) => { x -= g.W / 2; y -= 170; if (e === 'down') { const all = [...F, M]; k = 0; all.forEach((p, i) => { if (hypot(p[0] - x, p[1] - y) < hypot(all[k][0] - x, all[k][1] - y)) k = i; }); } const p = k === 4 ? M : F[k]; p[0] = clamp(x, -220, 220); p[1] = clamp(y, -155, 155); u.change(); }, true);
+  u.draw(() => { const o = p => [g.W / 2 + p[0], 170 + p[1]], act = F.filter((_, i) => i !== up.v - 1), s = act.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), H = []; const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); for (const pass of [s, s.slice().reverse()]) { const st = []; for (const p of pass) { while (st.length > 1 && cr(st.at(-2), st.at(-1), p) <= 0) st.pop(); st.push(p); } H.push(...st.slice(0, -1)); } let mr = 1e9; H.forEach((a, i) => { const b = H[(i + 1) % H.length]; mr = min(mr, cr(a, b, M) / hypot(b[0] - a[0], b[1] - a[1])); }); g.path(H.map(o), C.b, 2, null, 'rgba(37,125,224,.14)', true); F.forEach((p, i) => { g.circ(...o(p), 10, C.ink, 2, i === up.v - 1 ? '#fff' : C.b); }); g.dot(...o(M), 10, C.o); u.say(mr > 0 ? `穩定，離最近邊界 ${f1(mr / 4)} cm` : `重心投影在外面 ${f1(-mr / 4)} cm：靜止時會倒。`); });
+});
+D('10.22', '捕捉點：被推了，該往哪裡踩', '人被推一下後，有一個「踩下去就能停住」的位置：x + v/ω。按推，再按踏步，看能不能停下來。', u => {
+  const h = u.range('重心高度', .4, 1.5, .05, .9, ' m'), g = u.cv(310); let s, p, auto = u.check('自動踩到捕捉點'); const rs = () => { s = [0, 0]; p = 0; }; rs(); u.btn('輕推', () => s[1] += .4); u.btn('重推', () => s[1] += 1); u.btn('踩到捕捉點', () => { p = s[0] + s[1] / sqrt(9.8 / h.v); }); u.btn('重來', rs);
+  u.loop(dt => { const w = sqrt(9.8 / h.v), xi = s[0] + s[1] / w; if (auto.v && abs(xi - p) > .06) p = xi; if (abs(s[0] - p) < 1.1) { const n = 6, q = dt / n; const c = p + clamp((xi - p) * 1.6, -.07, .07); for (let i = 0; i < n; i++) { s[1] += w * w * (s[0] - c) * q; s[0] += s[1] * q; } } const fell = abs(s[0] - p) >= 1.1, shift = auto.v || fell ? s[0] : clamp(s[0], -1, 1) === s[0] ? 0 : s[0], k = g.W / 6, X = v => g.W / 2 + (v - shift) * k, Y = 250; g.ln(0, Y, g.W, Y, C.axis, 2); for (let i = floor(shift) - 4; i < shift + 4; i++) g.ln(X(i), Y, X(i), Y + 6, C.axis, 1); g.ln(X(p), Y, X(s[0]), Y - h.v * 130, C.ink, 5); g.rect(X(p) - .07 * k, Y - 7, .14 * k, 7, C.b); g.dot(X(s[0]), Y - h.v * 130, 18, C.o); g.arrow(X(s[0]), Y - h.v * 130, X(s[0]) + s[1] * 60, Y - h.v * 130, C.v); g.ln(X(xi) - 7, Y + 11, X(xi) + 7, Y + 25, C.r, 3); g.ln(X(xi) - 7, Y + 25, X(xi) + 7, Y + 11, C.r, 3); g.txt('捕捉點', X(xi) + 12, Y + 20, { z: 12 }); u.say(fell ? '倒了。按「重來」。' : abs(xi - p) < .07 ? '捕捉點在腳掌範圍內：不用踏步就能站穩。' : `捕捉點離腳 ${f2(xi - p)} m，必須踏步。`); });
+});
+D('10.29', '步態：四隻腳的踏步節奏', '上方是小狗動畫，下方色條是腳著地的時間。比較不同步態在同一刻有幾隻腳著地。', u => {
+  const m = u.select('步態', ['Walk 走', 'Trot 對角小跑', 'Pace 同側', 'Bound 前後跳', 'Gallop 奔跑'], 1), sp = u.range('步頻', .3, 3, .1, 1, ' Hz'), g = u.cv(360); let t = 0; const N = ['左前', '右前', '左後', '右後'], PH = [[.5, 0, .75, .25], [0, .5, .5, 0], [0, .5, 0, .5], [0, 0, .5, .5], [.6, .5, .1, 0]], DU = [.75, .5, .5, .4, .35];
+  u.loop(dt => { t += dt * sp.v; const ph = PH[m.v], d = DU[m.v], at = (i, o = 0) => ((t + o + ph[i]) % 1 + 1) % 1, X = g.W / 2, Y = 150, b = 95; g.ln(0, Y + 1, g.W, Y + 1, C.axis, 2); let cnt = 0; [1, 3, 0, 2].forEach(i => { const q = at(i), st = q < d, hx = X + (i < 2 ? 85 : -85) + (i % 2 ? 8 : -8), fx = hx + (st ? lerp(28, -28, q / d) : lerp(-28, 28, (q - d) / (1 - d))), fy = Y - (st ? 0 : 24 * sin(PI * (q - d) / (1 - d))), kx = (hx + fx) / 2 - 16, ky = (b + fy) / 2; cnt += st; const c = i % 2 ? '#9dc8f7' : C.b; g.path([[hx, b], [kx, ky], [fx, fy]], c, 6); g.dot(fx, fy, 5, st ? C.o : '#ccc'); }); g.rect(X - 105, 70, 210, 34, '#519ced'); g.rect(X + 100, 48, 42, 30, '#519ced'); const x0 = 62, w = g.W - 80; N.forEach((n, i) => { const y = 190 + i * 34; g.txt(n, 14, y + 12); g.rect(x0, y, w, 24, '#f2f2f2'); for (let k = 0; k < 120; k++) if (at(i, -(119 - k) / 60) < d) g.rect(x0 + w * k / 120, y, w / 120 + .6, 24, C.b); }); g.txt('← 過去　　　　　現在 →', g.W - 18, 342, { a: 'right', z: 11, c: C.mute }); u.say(`現在 ${cnt} 隻腳著地，每隻腳有 ${d * 100}% 的時間踩在地上。`); });
+});
+D('10.36', '擺動腿軌跡：抬多高、落多快', '腳要離地夠高才不會絆到，又要輕輕落地。', u => {
+  const L = u.range('步長', .05, .5, .01, .25, ' m'), h = u.range('抬腳高度', .02, .25, .01, .1, ' m'), ob = u.range('障礙高度', 0, .2, .01, .07, ' m'), T = u.range('擺動時間', .1, .8, .05, .3, ' s'), g = u.cv(310);
+  u.draw(() => { const px = s => L.v * (10 * s ** 3 - 15 * s ** 4 + 6 * s ** 5), pz = s => h.v * 64 * s ** 3 * (1 - s) ** 3, vz = s => h.v * 64 * 3 * s * s * (1 - s) ** 2 * (1 - 2 * s) / T.v, r = seq(101, i => [px(i / 100), pz(i / 100)]), A = g.plot({ ...pane(g, 0), xr: [-.05, .55], yr: [0, .3], xl: '前後 (m)', yl: '高度 (m)' }), o = L.v / 2; let hit = false; seq(301, i => { const s = i / 300; if (abs(px(s) - o) < .025 && pz(s) < ob.v) hit = true; }); g.rect(A.X(o - .025), A.Y(ob.v), A.X(o + .025) - A.X(o - .025), A.Y(0) - A.Y(ob.v), hit ? '#f3b5b5' : '#ddd'); A.clip(() => g.path(r.map(p => [A.X(p[0]), A.Y(p[1])]), C.b, 3)); const B = g.plot({ ...pane(g, 1), xr: [0, T.v], yr: [-4, 4], xl: '時間 (s)', yl: '垂直速度 (m/s)' }); B.fn(x => vz(x / T.v), C.o, '速度'); u.say(hit ? '會踢到障礙物！把腳抬高。' : `可以跨過。最快垂直速度 ${f2(max(...seq(101, i => abs(vz(i / 100)))))} m/s，落地瞬間為 0。`); });
+});
+D('10.44', '單腳跳：落腳點控制速度', '踩在「中立點」會維持速度；踩得比較前面會減速，比較後面會加速。', u => {
+  const v = u.range('目標速度', -1.5, 1.5, .1, .6, ' m/s'), kv = u.range('速度修正增益', 0, .2, .005, .06), g = u.cv(320); let s, ft, st, fall, al, hist; const rs = () => { s = [0, 1.15, 0, 0]; ft = 0; st = false; fall = false; al = 0; hist = []; }; rs(); u.btn('重來', rs); const l0 = .8, K = 2200, m = 10;
+  u.loop(dt => { if (!fall) { const n = 40, h = dt / n; for (let i = 0; i < n; i++) { if (!st) { const Ts = PI * sqrt(m / K), x = clamp(s[2] * Ts / 2 + kv.v * (s[2] - v.v), -.5, .5); al = Math.asin(x / l0); s[3] -= 9.8 * h; s[0] += s[2] * h; s[1] += s[3] * h; if (s[3] < 0 && s[1] <= l0 * cos(al)) { st = true; ft = s[0] + l0 * sin(al); } } else { const dx = s[0] - ft, l = hypot(dx, s[1]), f = K * (l0 - l) / m; s[2] += f * dx / l * h; s[3] += (f * s[1] / l - 9.8) * h; s[0] += s[2] * h; s[1] += s[3] * h; if (l >= l0 && s[3] > 0) { st = false; const want = sqrt(2 * 9.8 * max(0, 1.15 - s[1])); s[3] = lerp(s[3], want, .5); } } if (s[1] < .25) { fall = true; break; } } hist.push(s[2]); if (hist.length > 360) hist.shift(); } const k = 110, X = x => g.W / 2 + (x - s[0]) * k, Y = 190; g.ln(0, Y, g.W, Y, C.axis, 2); for (let i = floor(s[0]) - 4; i < s[0] + 4; i++) { g.ln(X(i), Y, X(i), Y + 8, C.axis, 2); } const fx = st ? ft : s[0] + l0 * sin(al), fy = st ? 0 : s[1] - l0 * cos(al); g.ln(X(s[0]), Y - s[1] * k, X(fx), Y - fy * k, C.ink, 5); g.dot(X(s[0]), Y - s[1] * k, 20, C.b); g.dot(X(fx), Y - fy * k, 6, C.o); const P = g.plot({ ...wide(g, 225, 60), xr: [0, 6], yr: [-2, 2], yl: '' }); P.hl(v.v, '目標速度'); P.line(hist.map((q, i) => [i / 60, q]), C.b); u.say(fall ? '跌倒了，按「重來」。' : `目前速度 ${f2(s[2])} m/s，目標 ${f1(v.v)} m/s`); });
+});
+
+D('11.17', 'Chirp：從低音掃到高音，問出系統的脾氣', '輸入頻率慢慢升高。系統在某個頻率會反應特別大，那就是共振。', u => {
+  const fn = u.range('共振頻率', 1, 8, .1, 4, ' Hz'), z = u.range('阻尼比', .01, .5, .01, .08), fe = u.range('掃到幾 Hz', 2, 15, .5, 10), g = u.cv(330);
+  u.draw(() => { const w = 2 * PI * fn.v, r = sim(20, .002, [0, 0], (x, t, dt) => { const q = sin(2 * PI * (.5 * t + (fe.v - .5) * t * t / 40)); x[1] += dt * (w * w * (q - x[0]) - 2 * z.v * w * x[1]); x[0] += dt * x[1]; return [q, x[0]]; }).filter((_, i) => i % 3 === 0), p = wide(g), A = g.plot({ ...p, h: 75, xr: [0, 20], yr: [-1.2, 1.2], yl: '輸入' }); A.line(col(r, 1), C.b, '', 1); const m = max(1.2, ...r.map(a => abs(a[2]))) * 1.1, B = g.plot({ ...p, y: 150, h: 140, xr: [0, 20], yr: [-m, m], xl: '時間 (s)', yl: '輸出' }); B.line(col(r, 2), C.o, '', 1); const tc = (fn.v - .5) / (fe.v - .5) * 20; if (tc < 20) B.vl(tc, '掃到共振頻率'); else u.say(''); u.say(tc < 20 ? `在 ${f1(tc)} s 掃到 ${fn.v.toFixed(1)} Hz，最大輸出 ${f1(m / 1.1)} 倍` : '掃描範圍沒有涵蓋共振，這次實驗看不到它。'); });
+});
+D('11.38', '混疊：取樣太慢，會看到假訊號', '藍線是真的，橘點是取樣。取樣頻率不到訊號頻率的 2 倍時，橘點連起來像另一個慢訊號。', u => {
+  const f = u.range('訊號頻率', 1, 30, .5, 9, ' Hz'), fs = u.range('取樣頻率', 4, 60, 1, 10, ' Hz'), g = u.cv(290);
+  u.draw(() => { const P = g.plot({ ...wide(g), xr: [0, 1], yr: [-1.2, 1.2], xl: '時間 (s)', yl: '訊號' }); P.line(seq(1001, i => [i / 1000, sin(2 * PI * f.v * i / 1000 + .6)]), C.pale, '真實', 1.5); const s = seq(floor(fs.v) + 1, i => [i / fs.v, sin(2 * PI * f.v * i / fs.v + .6)]); P.line(s, C.o, '取樣看到的'); s.forEach(a => P.pt(...a, C.o, 4)); const al = abs(f.v - round(f.v / fs.v) * fs.v); u.say(fs.v > 2 * f.v ? '取樣夠快，頻率正確。' : `取樣不足：${f.v} Hz 看起來像 ${f1(al)} Hz。`); });
+});
+D('11.43', '最小平方法：找出最合的直線', '拖動點，或放一個離譜的點。虛線是每點的誤差，直線會讓「誤差平方」總和最小。', u => {
+  const rb = u.check('抗離群值（Huber 加權）'), g = u.cv(330); let pts = [], k = 0; const rs = () => { const R = rng(4); pts = seq(9, i => [.6 + i, 1 + .55 * (i + .6) + .4 * R.n()]); }; rs(); u.btn('加入離譜的點', () => { pts[7][1] = .5; }); u.btn('重來', rs); const o = () => ({ ...wide(g), xr: [0, 10], yr: [0, 8] }); u.drag((x, y, e) => { const p = o(), a = [(x - p.x) / p.w * 10, (p.y + p.h - y) / p.h * 8]; if (e === 'down') { k = 0; pts.forEach((q, i) => { if (hypot(q[0] - a[0], q[1] - a[1]) < hypot(pts[k][0] - a[0], pts[k][1] - a[1])) k = i; }); } pts[k] = [clamp(a[0], 0, 10), clamp(a[1], 0, 8)]; u.change(); }, true);
+  u.draw(() => { let w = pts.map(() => 1), a = 0, b = 0; for (let n = 0; n < (rb.v ? 40 : 1); n++) { const S = w.reduce((s, v) => s + v, 0), mx = pts.reduce((s, p, i) => s + w[i] * p[0], 0) / S, my = pts.reduce((s, p, i) => s + w[i] * p[1], 0) / S; b = pts.reduce((s, p, i) => s + w[i] * (p[0] - mx) * (p[1] - my), 0) / (pts.reduce((s, p, i) => s + w[i] * (p[0] - mx) ** 2, 0) || 1); a = my - b * mx; w = pts.map(p => { const e = abs(p[1] - a - b * p[0]); return e < .4 ? 1 : .4 / e; }); } const P = g.plot({ ...o(), xl: '輸入', yl: '輸出' }); pts.forEach(p => g.ln(P.X(p[0]), P.Y(p[1]), P.X(p[0]), P.Y(a + b * p[0]), C.o, 1.5, [3, 3])); P.fn(x => a + b * x, C.b); pts.forEach(p => P.pt(...p, C.ink, 7)); u.say(`y = ${f2(a)} + ${f2(b)}x，誤差平方和 ${f2(pts.reduce((s, p) => s + (p[1] - a - b * p[0]) ** 2, 0))}`); });
+});
+D('11.49', '遺忘因子：要不要記得很久以前的資料', '第 10 秒質量突然改變。λ 越接近 1 記得越久，比較穩但反應慢。', u => {
+  const l = u.range('遺忘因子 λ', .85, 1, .005, .97), n = u.range('量測雜訊', 0, 3, .1, 1), g = u.cv(310);
+  u.draw(() => { const R = rng(8); let m = 1, P = 100; const r = seq(401, i => { const t = i * .05, tr = t < 10 ? 2 : 3, a = 2 * sin(1.7 * t) + sin(4.1 * t), F = tr * a + n.v * R.n(), K = P * a / (l.v + a * P * a); m += K * (F - m * a); P = min(1e5, (P - K * a * P) / l.v); return [t, tr, m]; }), p = g.plot({ ...wide(g), xr: [0, 20], yr: [0, 5], xl: '時間 (s)', yl: '質量 (kg)' }); p.line(col(r, 1), C.ink, '真實', 1.5, [5, 4]); p.line(col(r, 2), C.b, '估計'); u.say(`最後估計 ${f2(m)} kg（真實 3.00）。大約記得最近 ${l.v >= 1 ? '全部' : round(1 / (1 - l.v)) + ' 筆'}資料。`); });
+});
+D('11.86', 'Ziegler–Nichols：先調到剛好一直晃', '加大增益，找到振幅不變的那一點（臨界增益 Ku），再用公式換算 PID。', u => {
+  const k = u.range('P 增益', .5, 12, .1, 3); let pid = false; u.btn('套用 ZN 公式 / 回到只用 P', () => pid = !pid); const g = u.cv(310), Ku = 8, Tu = 2 * PI / sqrt(3);
+  u.draw(() => { const Kp = pid ? .6 * Ku : k.v, Ki = pid ? 1.2 * Ku / Tu : 0, Kd = pid ? .075 * Ku * Tu : 0, r = sim(20, .005, [0, 0, 0, 0], (x, t, dt) => { const e = 1 - x[0]; x[3] += e * dt; const q = Kp * e + Ki * x[3] - Kd * (x[1] - x[0]); x[2] += dt * (q - x[2]); x[1] += dt * (x[2] - x[1]); x[0] += dt * (x[1] - x[0]); return x[0]; }), P = g.plot({ ...wide(g), xr: [0, 20], yr: [-1, 3], xl: '時間 (s)', yl: '輸出' }); P.hl(1); P.line(r, C.b, '輸出'); u.say(pid ? `ZN 結果：Kp=${f2(Kp)}、Ki=${f2(Ki)}、Kd=${f2(Kd)}。通常反應快但超調偏大，還要再微調。` : k.v < 7.8 ? '晃動會慢慢消失，再加大。' : k.v <= 8.2 ? `找到了：Ku ≈ 8，週期 Tu ≈ ${f2(Tu)} s` : '晃動越來越大：超過臨界增益。'); });
+});
+D('11.117', '過度擬合：背答案不等於學會', '多項式次數太高會穿過每個訓練點，但在新資料上錯得離譜。', u => {
+  const d = u.range('多項式次數', 1, 11, 1, 3), g = u.cv(330), R = rng(12), F = x => sin(2.2 * x) + .3 * x, tr = seq(12, i => { const x = -2 + 4 * (i + .5) / 12; return [x, F(x) + .25 * R.n()]; }), te = seq(60, i => { const x = -2 + 4 * (i + .5) / 60; return [x, F(x) + .25 * R.n()]; });
+  // 用 Chebyshev 基底與正交化最小平方
+  const bas = (x, n) => { const z = x / 2, T = [1, z]; for (let k = 2; k <= n; k++) T.push(2 * z * T[k - 1] - T[k - 2]); return T.slice(0, n + 1); };
+  const fit = n => { const A = tr.map(p => bas(p[0], n)), m = n + 1, Q = [], Rr = seq(m, () => Array(m).fill(0)); for (let j = 0; j < m; j++) { let v = A.map(r => r[j]); for (let k = 0; k < j; k++) { Rr[k][j] = Q[k].reduce((s, q, i) => s + q * v[i], 0); v = v.map((a, i) => a - Rr[k][j] * Q[k][i]); } Rr[j][j] = hypot(...v); Q.push(v.map(a => a / Rr[j][j])); } const c = Q.map(q => q.reduce((s, a, i) => s + a * tr[i][1], 0)), w = Array(m).fill(0); for (let j = m - 1; j >= 0; j--) { w[j] = c[j]; for (let k = j + 1; k < m; k++) w[j] -= Rr[j][k] * w[k]; w[j] /= Rr[j][j]; } return x => bas(x, n).reduce((s, b, i) => s + b * w[i], 0); };
+  const rm = (f, a) => sqrt(a.reduce((s, p) => s + (f(p[0]) - p[1]) ** 2, 0) / a.length), E = seq(11, i => { const f = fit(i + 1); return [i + 1, rm(f, tr), rm(f, te)]; });
+  u.draw(() => { const f = fit(d.v), A = g.plot({ ...pane(g, 0), xr: [-2, 2], yr: [-3, 3], xl: '輸入', yl: '輸出' }); te.forEach(p => A.pt(...p, '#ddd', 4)); A.fn(f, C.b, '模型'); tr.forEach(p => A.pt(...p, C.ink, 5)); const B = g.plot({ ...pane(g, 1), xr: [1, 11], yr: [0, 1.2], xl: '次數', yl: '誤差' }); B.line(col(E, 1), C.b, '訓練'); B.line(col(E, 2), C.o, '新資料'); B.vl(d.v); u.say(`訓練誤差 ${f2(E[d.v - 1][1])}，新資料誤差 ${f2(E[d.v - 1][2])}`); });
+});
+
+D('12.16', '水床效應：這邊壓下去，那邊就凸起來', '想在低頻更能抵抗干擾（曲線壓低），高頻某處就一定會變差（凸起超過 0 dB）。', u => {
+  const k = u.range('控制頻寬', .5, 20, .5, 4, ' rad/s'), t = u.range('延遲', 0, .1, .005, .03, ' s'), g = u.cv(310);
+  u.draw(() => { const S = w => { const L = cmul(cdiv(cx(k.v), cmul([0, w], [1, w * .02])), [cos(w * t.v), -sin(w * t.v)]); return 20 * log10(1 / cabs(cadd(cx(1), L))); }, P = g.plot({ ...wide(g), xr: [.1, 200], log: 1, yr: [-40, 20], xl: '干擾頻率 (rad/s)', yl: '干擾剩下多少 (dB)' }); const px = seq(241, i => P.x + P.w * i / 240); P.clip(() => { for (const s of [1, -1]) g.path([[px[0], P.Y(0)], ...px.map(x => [x, P.Y(s > 0 ? max(0, S(P.iX(x))) : min(0, S(P.iX(x))))]), [px.at(-1), P.Y(0)]], null, 0, null, s > 0 ? 'rgba(244,114,48,.25)' : 'rgba(37,125,224,.15)', true); }); P.hl(0); P.fn(S, C.b, '靈敏度 |S|'); const m = max(...px.map(x => S(P.iX(x)))); u.say(`最糟的頻率會把干擾放大 ${f2(10 ** (m / 20))} 倍` + (k.v * (t.v + .02) > 1 ? '，裕度已經很小' : '')); });
+});
+D('12.22', '干擾觀測器：猜出外力，直接抵消', '有一個突然的固定力加上正弦力。打開 DOB，比較位置誤差；Q 濾波頻寬越高抵消越快，但雜訊也越多。', u => {
+  const on = u.check('DOB', true), q = u.range('Q 濾波頻寬', 1, 100, 1, 25, ' rad/s'), n = u.range('量測雜訊', 0, 3, .1, .5), g = u.cv(330);
+  u.draw(() => { const R = rng(2); let dh = 0, uu = 0, z = 0; const r = sim(8, .002, [0, 0], (x, t, dt) => { const d = (t > 1 ? 4 : 0) + (t > 3 ? 2 * sin(3 * t) : 0), vm = x[1] + n.v * .01 * R.n(); dh = on.v ? q.v * vm - z : 0; z += dt * q.v * (uu + dh); uu = -25 * x[0] - 10 * vm - dh; x[1] += dt * (uu + d); x[0] += dt * x[1]; return [x[0] * 100, d, dh]; }).filter((_, i) => i % 5 === 0); const A = g.plot({ ...pane(g, 0), xr: [0, 8], yr: [-15, 30], xl: '時間 (s)', yl: '位置誤差 (cm)' }); A.line(col(r, 1), C.b, '誤差'); const B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [-4, 10], xl: '時間 (s)', yl: '外力 (N)' }); B.line(col(r, 3), C.o, '估計', 1.5); B.line(col(r, 2), C.ink, '真實', 1.5, [5, 4]); u.say(`最大誤差 ${f1(max(...r.map(a => abs(a[1]))))} cm`); });
+});
+D('12.63', '陷波濾波：只挖掉那個討厭的頻率', '馬達在 80 Hz 震動。陷波對準它，就能幾乎只消掉震動；低通則連有用訊號也延遲。', u => {
+  const f0 = u.range('陷波頻率', 40, 140, 1, 60, ' Hz'), Q = u.range('Q（越大越窄）', .5, 10, .1, 2), m = u.select('濾波器', ['陷波', '低通 30 Hz'], 0), g = u.cv(330);
+  u.draw(() => { const fs = 2000, w = 2 * PI * f0.v / fs, al = sin(w) / 2 / Q.v, a0 = 1 + al, b = [1 / a0, -2 * cos(w) / a0, 1 / a0], a = [-2 * cos(w) / a0, (1 - al) / a0]; let x1 = 0, x2 = 0, y1 = 0, y2 = 0, lp = 0; const k = 1 - exp(-2 * PI * 30 / fs), r = seq(1001, i => { const t = i / fs, s = sin(2 * PI * 4 * t), x = s + .6 * sin(2 * PI * 80 * t); let y; if (m.v) { lp += k * (x - lp); y = lp; } else { y = b[0] * x + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; } return [t, x, y, s]; }); const A = g.plot({ ...pane(g, 0), xr: [0, .5], yr: [-2, 2], xl: '時間 (s)', yl: '訊號' }); A.line(col(r, 1), '#ddd', '量測', 1); A.line(col(r, 3), C.ink, '真實', 1.5, [5, 4]); A.line(col(r, 2), C.b, '濾波後'); const H = f => { if (m.v) return -10 * log10(1 + (f / 30) ** 2); const z = [cos(2 * PI * f / fs), -sin(2 * PI * f / fs)], z2 = cmul(z, z), n = cadd(cadd(cx(b[0]), cmul(cx(b[1]), z)), cmul(cx(b[2]), z2)), d = cadd(cadd(cx(1), cmul(cx(a[0]), z)), cmul(cx(a[1]), z2)); return 20 * log10(max(1e-3, cabs(cdiv(n, d)))); }, B = g.plot({ ...pane(g, 1), xr: [1, 300], log: 1, yr: [-50, 10], xl: '頻率 (Hz)', yl: '增益 (dB)' }); B.fn(H, C.o, '濾波器'); B.vl(80, '震動'); const e = r.slice(400); u.say(`濾波後誤差 ${f3(sqrt(e.reduce((s, q) => s + (q[2] - q[3]) ** 2, 0) / e.length))}，80 Hz 衰減 ${f1(H(80))} dB`); });
+});
+D('12.75', '調諧質量阻尼器：用小重物幫大樓止晃', '在主體上加一個調好頻率的小重物，它會代替主體晃。頻率沒調準就沒效果。', u => {
+  const mu = u.range('小重物比例', 0, .2, .01, .05), f = u.range('小重物頻率 / 主體頻率', .6, 1.4, .01, .95), z = u.range('小重物阻尼比', .01, .4, .01, .13), g = u.cv(310);
+  u.draw(() => { const H = w => { const a = [1 - w * w, 2 * .01 * w]; if (mu.v < 1e-9) return 1 / cabs(a); const kz = [f.v ** 2, 2 * z.v * f.v * w], den = [kz[0] - w * w, kz[1]], add = cmul(cx(mu.v), cdiv(cmul(cx(-w * w), kz), den)); return 1 / cabs(cadd(a, add)); }, P = g.plot({ ...wide(g), xr: [.5, 1.5], yr: [0, 25], xl: '外力頻率 / 主體頻率', yl: '晃動倍數' }); P.fn(w => 1 / cabs([1 - w * w, .02 * w]), C.axis, '沒有小重物', 2, [5, 4]); P.fn(H, C.b, '有小重物'); u.say(`最大晃動 ${f1(max(...seq(501, i => H(.5 + i / 500))))} 倍（沒裝時 50 倍）`); });
+});
+D('12.79', 'ZV 整形：分兩步走，晃動互相抵消', '吊車急停會讓貨物晃。把一次動作拆成相隔半個週期的兩次，後一次的晃動剛好抵消前一次。', u => {
+  const on = u.check('啟用 ZV 整形'), er = u.range('頻率估計誤差', -40, 40, 1, 0, '%'), g = u.cv(380); let t = 0; u.btn('再走一次', () => t = 0); const W = 2 * PI * .5;
+  const sh = () => PI / (W * (1 + er.v / 100)), bas = x => x < 0 ? 0 : x < 1 ? x / 1 : 1, cart = x => on.v ? .5 * bas(x) + .5 * bas(x - sh()) : bas(x);
+  u.loop(dt => { t += dt; if (t > 9) t = 0; const r = sim(8, .01, [0, 0], (x, q, h) => { const a = (cart(q + h) - 2 * cart(q) + cart(q - h)) / h / h; x[1] += h * (-W * W * x[0] - a * .6); x[0] += h * x[1]; return [cart(q), x[0]]; }), i = min(800, floor(t * 100)), X = 80 + r[i][1] * (g.W - 160), a = clamp(r[i][2] * 1.2, -1, 1); g.ln(20, 24, g.W - 20, 24, C.axis, 3); g.rect(X - 25, 14, 50, 20, C.b); const lx = X + 140 * sin(a), ly = 34 + 140 * cos(a); g.ln(X, 34, lx, ly, C.ink, 2); g.rect(lx - 16, ly, 32, 26, C.o); const P = g.plot({ ...wide(g, 240, 100), xr: [0, 8], yr: [-.6, .6], xl: '時間 (s)', yl: '擺動' }); P.line(col(r, 2), C.b, '貨物擺動'); P.vl(min(8, t)); const e = r.filter(q => q[0] > 3); u.say(`停下後最大擺動 ${f3(max(...e.map(q => abs(q[2]))))}`); });
+});
+D('12.94', '抖振：控制器切換太快', '理想的滑模會不停左右切換。用一個小的邊界層換成平滑控制，會少抖很多，但留下一點誤差。', u => {
+  const ph = u.range('邊界層厚度', 0, .5, .01, 0), d = u.range('致動器延遲', 0, 40, 2, 10, ' ms'), g = u.cv(320);
+  u.draw(() => { const q = Array(d.v + 1).fill(0), r = sim(3, .001, [1, 0], (x, t, dt) => { const s = x[1] + 3 * x[0], c = -8 * (ph.v > 0 ? clamp(s / ph.v, -1, 1) : sign(s)); q.push(c); const a = q.shift(); x[1] += dt * (a + 2); x[0] += dt * x[1]; return [x[0], a]; }).filter((_, i) => i % 2 === 0), A = g.plot({ ...pane(g, 0), xr: [0, 3], yr: [-.3, 1.1], xl: '時間 (s)', yl: '誤差' }); A.line(col(r, 1), C.b, '誤差'); const B = g.plot({ ...pane(g, 1), xr: [0, 3], yr: [-10, 10], xl: '時間 (s)', yl: '控制' }); B.line(col(r, 2), C.o, 'u', 1); let n = 0; for (let i = 1; i < r.length; i++) if (r[i][2] * r[i - 1][2] < 0) n++; u.say(`3 秒內方向切換 ${n} 次，最後誤差 ${f3(r.at(-1)[1])}`); });
+});
+D('12.143', '蒙地卡羅：隨機換參數試 200 次', '真實機器人每台都有差。讓質量、阻尼、延遲隨機變動，看同一組控制器有幾次失敗。', u => {
+  const kp = u.range('Kp', 2, 40, 1, 16), kd = u.range('Kd', 1, 20, .5, 5), v = u.range('參數變動', 0, 60, 1, 30, '%'); let sd = 1; u.btn('重新抽樣', () => sd++); const g = u.cv(320);
+  u.draw(() => { const R = rng(sd); let bad = 0, os = [], A = g.plot({ ...wide(g), xr: [0, 5], yr: [-.5, 2.5], xl: '時間 (s)', yl: '步階響應' }); A.hl(1); for (let k = 0; k < 200; k++) { const j = () => 1 + v.v / 100 * (2 * R() - 1), m = j(), b = .5 * j(), n = round(8 * j()), q = Array(n + 1).fill(0), r = sim(5, .01, [0, 0], (x, t, dt) => { q.push(kp.v * (1 - x[0]) - kd.v * x[1]); x[1] += dt * (q.shift() - b * x[1]) / m; x[0] += dt * x[1]; return x[0]; }); const o = max(...r.map(a => a[1])) - 1, ok = isFinite(r.at(-1)[1]) && o < .5 && max(...r.slice(-100).map(a => abs(a[1] - 1))) < .05; if (!ok) bad++; os.push(o); A.clip(() => g.path(r.filter((_, i) => i % 3 === 0).map(a => [A.X(a[0]), A.Y(clamp(a[1], -9, 9))]), ok ? 'rgba(37,125,224,.18)' : 'rgba(208,59,59,.35)', 1)); } os.sort((a, b) => a - b); u.say(`200 次中失敗 ${bad} 次（紅線：超調超過 50% 或沒停穩）；95% 的情況超調小於 ${os[190] > 10 ? '極大' : round(max(0, os[190]) * 100) + '%'}`); });
+});
+
+D('13.12', '延遲與抖動：晚一點、忽快忽慢，會怎樣', '同一組控制增益，只改時間品質。晃動變大不一定是增益錯，可能是資料來得太晚。', u => {
+  const d = u.range('延遲', 0, 60, 1, 5, ' ms'), j = u.range('Jitter', 0, 40, 1, 0, ' ms'), g = u.cv(310);
+  u.draw(() => { const R = rng(6), H = []; let uq = 0, next = 0, y0 = 0; const r = sim(4, .001, [0, 0], (x, t, dt) => { H.push(x.slice()); if (t >= next - 1e-9) { const o = H[max(0, H.length - 1 - round(d.v + j.v * R()))]; uq = 225 * (1 - o[0]) - 22 * o[1]; next += .01 + j.v / 1000 * R(); } x[1] += uq * dt; x[0] += x[1] * dt; return [x[0], uq]; }).filter((_, i) => i % 4 === 0), A = g.plot({ ...wide(g), xr: [0, 4], yr: [0, 2], xl: '時間 (s)', yl: '位置' }); A.hl(1); A.line(col(r, 1), C.b, '位置'); const w = max(...r.slice(-250).map(a => abs(a[1] - 1))); u.say(`最後 1 秒的晃動 ${w > 5 ? '已失控' : f3(w)}`); });
+});
+D('13.37', '排班：誰先用 CPU', '三個工作各有週期與所需時間。RMS 讓週期短的優先；EDF 讓期限最近的優先。紅框代表趕不上期限。', u => {
+  const a = u.range('A 所需（週期 4）', .5, 3, .25, 1, ' ms'), b = u.range('B 所需（週期 6）', .5, 4, .25, 2, ' ms'), c = u.range('C 所需（週期 12）', .5, 6, .25, 3, ' ms'), m = u.select('方法', ['RMS', 'EDF'], 0), g = u.cv(250);
+  u.draw(() => { const T = [4, 6, 12], E = [a.v, b.v, c.v], q = .25, jobs = [], cl = [C.b, C.o, C.g], X = t => 40 + t / 24 * (g.W - 60), miss = []; for (let i = 0; i <= 24; i += 4) { g.ln(X(i), 10, X(i), 205, C.grid, 1); g.txt(i + ' ms', X(i), 220, { a: 'center', z: 11, c: C.mute }); } T.forEach((_, i) => { g.txt('ABC'[i], 16, 40 + i * 65, { b: 1 }); g.ln(40, 65 + i * 65, g.W - 20, 65 + i * 65, C.axis, 1); }); for (let k = 0; k < 24 / q; k++) { const t = k * q; T.forEach((p, i) => { if (abs(t / p - round(t / p)) < 1e-9) { const old = jobs.find(j => j.i === i && j.left > 1e-9); if (old) { miss.push([i, t]); old.left = 0; } jobs.push({ i, left: E[i], dl: t + p }); g.ln(X(t), 65 + i * 65, X(t), 28 + i * 65, cl[i], 2); } }); const rd = jobs.filter(j => j.left > 1e-9).sort((x, y) => m.v ? x.dl - y.dl || x.i - y.i : x.i - y.i); if (rd[0]) { g.rect(X(t), 40 + rd[0].i * 65, X(q) - X(0) + .5, 25, cl[rd[0].i]); rd[0].left -= q; } } jobs.filter(j => j.dl <= 24 && j.left > 1e-9).forEach(j => miss.push([j.i, 24])); miss.forEach(([i, t]) => { g.rect(X(t) - 9, 30 + i * 65, 18, 36, null, C.r); g.txt('✗', X(t), 24 + i * 65, { a: 'center', c: C.r }); }); const U = E.reduce((s, e, i) => s + e / T[i], 0); u.say(`CPU 使用率 ${round(U * 100)}%，${miss.length ? `有 ${miss.length} 次超過期限` : '全部準時'}。EDF 在 100% 以內都排得下；RMS 只保證約 78%（三個工作）。`); });
+});
+D('13.39', '優先權反轉：重要的反而等最久', '低優先工作拿著鑰匙，高優先在等它；這時中優先插隊，高優先就被拖累。打開「優先權繼承」解決。', u => {
+  const pi = u.check('優先權繼承'), ml = u.range('中優先工作長度', 1, 10, 1, 6, ' ms'), g = u.cv(250);
+  u.draw(() => { const q = .5, J = [{ n: '高', r: 3, e: [1, 2, 1], c: C.b }, { n: '中', r: 4, e: [ml.v, 0, 0], c: C.o }, { n: '低', r: 0, e: [1, 4, 1], c: C.g }], X = t => 46 + t / 24 * (g.W - 62); let lock = null, fin = null; J.forEach((j, i) => { j.s = 0; j.l = j.e[0]; g.txt(j.n, 16, 40 + i * 65, { b: 1 }); g.ln(46, 60 + i * 65, g.W - 16, 60 + i * 65, C.axis, 1); g.ln(X(j.r), 60 + i * 65, X(j.r), 18 + i * 65, j.c, 2); }); for (let t = 0; t < 24; t += q) { for (const j of J) while (j.s < 3 && j.l <= 1e-9) { if (j.s === 1 && lock === j) lock = null; j.s++; j.l = j.e[j.s] || 0; } if (J[0].s >= 3 && fin === null) fin = t; const rd = J.filter(j => j.r <= t && j.s < 3), blk = j => j.s === 1 && lock && lock !== j, pr = j => pi.v && lock === j && rd.some(h => blk(h) && J.indexOf(h) < J.indexOf(j)) ? -1 : J.indexOf(j); const run = rd.filter(j => !blk(j)).sort((x, y) => pr(x) - pr(y))[0]; rd.filter(blk).forEach(j => g.rect(X(t), 35 + J.indexOf(j) * 65, X(q) - X(0) + .5, 25, '#f3b5b5')); if (run) { if (run.s === 1) lock = run; const i = J.indexOf(run); g.rect(X(t), 35 + i * 65, X(q) - X(0) + .5, 25, run.c); if (run.s === 1) g.rect(X(t), 35 + i * 65, X(q) - X(0) + .5, 6, C.ink); run.l -= q; } } if (fin === null && J[0].s >= 3) fin = 24; g.txt('黑邊＝拿著鑰匙　淡紅＝被卡住', 46, 232, { z: 12, c: C.mute }); u.say(`高優先工作從第 3 ms 開始，花了 ${f1((fin ?? 24) - 3)} ms 才完成（不受干擾只要 4 ms）。`); });
+});
+D('13.52', 'CAN 仲裁：數字越小越先講', '三個節點同時送訊息，從最高位元開始比。送 1 卻看到匯流排是 0 的節點就自動退出。', u => {
+  const ids = [u.range('節點 A', 0, 2047, 1, 1320), u.range('節點 B', 0, 2047, 1, 1285), u.range('節點 C', 0, 2047, 1, 1289)], g = u.cv(240);
+  u.draw(() => { const bits = ids.map(i => seq(11, k => i.v >> (10 - k) & 1)), on = [1, 1, 1], lost = [], w = (g.W - 90) / 11; seq(11, k => { const b = min(...bits.map((x, i) => on[i] ? x[k] : 1)); bits.forEach((x, i) => { const X = 76 + k * w, Y = 20 + i * 48; if (on[i]) { g.rect(X, Y, w - 3, 34, x[k] ? '#fff' : C.pale, C.axis); g.txt(x[k], X + w / 2 - 1, Y + 17, { a: 'center' }); if (x[k] > b) { on[i] = 0; lost[i] = k; g.rect(X, Y, w - 3, 34, null, C.r); } } }); g.rect(76 + k * w, 172, w - 3, 34, b ? '#fff' : C.b, C.axis); g.txt(b, 76 + k * w + w / 2 - 1, 189, { a: 'center', c: b ? C.ink : '#fff' }); });['節點 A', '節點 B', '節點 C'].forEach((n, i) => g.txt(n, 8, 37 + i * 48)); g.txt('匯流排', 8, 189, { b: 1 }); const win = 'ABC'.split('').filter((_, i) => on[i]); u.say(win.length > 1 ? `${win.join('、')} 的 ID 相同：真實系統不允許這樣設定。` : `節點 ${win[0]} 獲勝（ID 最小）。` + lost.map((k, i) => k !== undefined ? ` ${'ABC'[i]} 在第 ${k + 1} 位退出。` : '').join('')); });
+});
+D('13.124', '安全狀態機：出事時該怎麼辦', '按按鈕製造事件。注意：有些錯誤只降速，有些要受控停止；停止後必須人工重設才能再動。', u => {
+  const S = ['待機', '運轉', '降級', '受控停止', '緊急停止'], P = [[.12, .5], [.36, .5], [.62, .22], [.62, .72], [.88, .5]]; let s = 0, log = '系統待機中。'; const go = (f, t, m) => () => { if (f.includes(s)) { s = t; log = m; } else log = `目前是「${S[s]}」，這個事件不改變狀態。`; };
+  u.btn('啟動', go([0], 1, '自檢通過，開始運轉。')); u.btn('溫度偏高', go([1], 2, '降低速度繼續工作。')); u.btn('溫度恢復', go([2], 1, '恢復正常速度。')); u.btn('通訊中斷', go([1, 2], 3, '收不到命令，沿安全軌跡減速停下。')); u.btn('急停', go([0, 1, 2, 3], 4, '按下急停：立刻執行停止程序。')); u.btn('人工檢查後重設', go([3, 4], 0, '確認安全，回到待機。')); const g = u.cv(250), E = [[0, 1], [1, 2], [1, 3], [2, 3], [2, 4], [1, 4], [3, 4]];
+  u.draw(() => { const o = i => [P[i][0] * g.W, P[i][1] * 230 + 8]; E.forEach(([a, b]) => { const p = o(a), q = o(b), d = hypot(q[0] - p[0], q[1] - p[1]), k = 46 / d; g.arrow(lerp(p[0], q[0], k), lerp(p[1], q[1], k), lerp(q[0], p[0], k), lerp(q[1], p[1], k), C.axis, 1.5); }); S.forEach((n, i) => { const [x, y] = o(i); g.circ(x, y, 42, i === s ? C.ink : C.axis, i === s ? 3 : 1, i === s ? ['#eee', '#bfe8d9', '#ffe6b3', '#ffd0b5', '#f3b5b5'][i] : '#fff'); g.txt(n, x, y, { a: 'center', b: i === s }); }); u.say(`狀態：${S[s]}。${log}`); });
+});
+D('13.137', '停止距離：反應時間也要算進去', '速度變 2 倍，煞車距離變 4 倍。還要加上感測與運算延遲那段時間走的路。', u => {
+  const v = u.range('速度', .2, 4, .1, 1.5, ' m/s'), a = u.range('煞車能力', .5, 5, .1, 2, ' m/s²'), t = u.range('反應時間', 0, 1, .05, .3, ' s'), d = u.range('障礙距離', .5, 8, .1, 2.5, ' m'), g = u.cv(190);
+  u.draw(() => { const r = v.v * t.v, b = v.v ** 2 / 2 / a.v, k = (g.W - 110) / 10, X = x => 80 + x * k; g.ln(20, 110, g.W - 10, 110, C.axis, 2); g.rect(20, 75, 60, 34, C.b); g.rect(X(0), 118, r * k, 16, C.o); g.rect(X(r), 118, b * k, 16, C.v); if (r * k > 60) g.txt('反應', X(r / 2), 148, { a: 'center', z: 12 }); if (b * k > 30) g.txt('煞車', X(r + b / 2), 148, { a: 'center', z: 12 }); g.rect(X(d.v), 40, 12, 70, '#888'); g.txt('障礙', X(d.v) + 6, 28, { a: 'center', z: 12 }); u.say(`反應 ${f2(r)} + 煞車 ${f2(b)} = ${f2(r + b)} m：${r + b < d.v ? `停得下來，剩 ${f2(d.v - r - b)} m` : '會撞上！最高只能開 ' + f2(-a.v * t.v + sqrt((a.v * t.v) ** 2 + 2 * a.v * d.v)) + ' m/s'}`); });
+});
+
+D('14.6', '神經網路控制器：只是一個能彎來彎去的函數', '一層三個神經元，輸入誤差、輸出命令。調權重看曲線怎麼變；和 P 控制的直線比較。', u => {
+  const w = seq(3, i => u.range('權重 ' + (i + 1), -4, 4, .1, [2, -1, 3][i])), b = seq(3, i => u.range('偏差 ' + (i + 1), -4, 4, .1, [0, 1.5, -2][i])), o = seq(3, i => u.range('輸出 ' + (i + 1), -2, 2, .1, [1, -.4, .6][i])), g = u.cv(300);
+  u.draw(() => { const P = g.plot({ ...wide(g), xr: [-2, 2], yr: [-4, 4], xl: '誤差 o', yl: '命令 a' }); P.fn(x => 1.2 * x, C.axis, 'P 控制', 2, [5, 4]); w.forEach((q, i) => P.fn(x => o[i].v * Math.tanh(q.v * x + b[i].v), '#dcdcdc', '', 1.5)); P.fn(x => w.reduce((s, q, i) => s + o[i].v * Math.tanh(q.v * x + b[i].v), 0), C.b, '神經網路'); u.say('灰線是三個神經元各自的輸出，藍線是加總。'); });
+});
+D('14.14', '折扣因子：眼前的糖，還是之後的大餐', '捷徑每步都有小獎勵；跨過障礙要先吃虧，但之後每步拿更多。γ 改變「划不划算」的答案。', u => {
+  const y = u.range('γ', 0, .99, .01, .7), n = u.range('跨越要幾步', 1, 15, 1, 5), g = u.cv(300);
+  u.draw(() => { const A = k => .5, B = k => k < n.v ? -.3 : 1.2, N = 40; let a = 0, b = 0, ra = [], rb = []; seq(N, k => { const d = y.v ** k; a += d * A(k); b += d * B(k); ra.push([k, a]); rb.push([k, b]); }); const tail = y.v ** N / (1 - y.v), Ga = a + .5 * tail, Gb = b + 1.2 * tail, m = max(1, ...ra.map(p => p[1]), ...rb.map(p => p[1])) * 1.1, P = g.plot({ ...wide(g), xr: [0, 39], yr: [-3, m], xl: '步數', yl: '累積折扣獎勵' }); P.line(ra, C.o, '留在原路'); P.line(rb, C.b, '跨越障礙'); u.say(`長期回報 G：原路 ${f2(Ga)}，跨越 ${f2(Gb)} → 會選「${Gb > Ga ? '跨越障礙' : '留在原路'}」`); });
+});
+D('14.17', 'Bellman：價值像水一樣從目標流回來', '點格子放障礙。每按一次「更新」，每格用「這步獎勵 + 鄰居的價值」重算一次。箭頭指向最值得走的方向。', u => {
+  const ga = u.range('γ', .5, .99, .01, .9), g = u.cv(300), nx = 10, ny = 6; let V, wall = new Set([32, 33, 34]), it = 0; const rs = () => { V = Array(60).fill(0); it = 0; }; rs(); const id = (x, y) => y * nx + x, T = id(9, 2), step = () => { const o = V.slice(); it++; for (let y = 0; y < ny; y++)for (let x = 0; x < nx; x++) { const k = id(x, y); if (k === T) { V[k] = 1; continue; } if (wall.has(k)) continue; V[k] = -.02 + ga.v * max(...nb(x, y).map(j => o[j])); } }, nb = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => { const p = x + a, q = y + b; return p < 0 || q < 0 || p >= nx || q >= ny || wall.has(id(p, q)) ? id(x, y) : id(p, q); }); for (let i = 0; i < 3; i++) step(); let gl = ga.v; u.onch = () => { if (ga.v !== gl) { gl = ga.v; const n = it; rs(); for (let i = 0; i < n; i++) step(); } }; u.btn('更新一次', step); u.btn('更新 50 次', () => { for (let i = 0; i < 50; i++) step(); }); u.btn('歸零', rs); const z = () => (g.W - 10) / nx; u.drag((x, y, e) => { if (e !== 'down') return; const a = floor((x - 5) / z()), b = floor(y / 48); if (a < 0 || b < 0 || a >= nx || b >= ny || id(a, b) === T) return; const k = id(a, b); wall.has(k) ? wall.delete(k) : wall.add(k); rs(); });
+  u.draw(() => { const s = z(); for (let y = 0; y < ny; y++)for (let x = 0; x < nx; x++) { const k = id(x, y), v = V[k]; g.rect(5 + x * s, y * 48, s - 2, 46, wall.has(k) ? '#555' : k === T ? '#bfe8d9' : v > 0 ? `rgba(37,125,224,${(clamp(v, 0, 1) * .6).toFixed(3)})` : '#f4f4f4'); if (wall.has(k)) continue; g.txt(k === T ? '目標' : v.toFixed(2), 5 + x * s + s / 2, y * 48 + 13, { a: 'center', z: 12 }); if (k !== T && it) { const n = nb(x, y), b = n.reduce((a, j) => V[j] > V[a] + 1e-9 ? j : a, k); if (b !== k) { const dx = b % nx - x, dy = floor(b / nx) - y, X = 5 + x * s + s / 2, Y = y * 48 + 32; g.arrow(X - dx * 9, Y - dy * 8, X + dx * 10, Y + dy * 9, C.ink, 2); } } } u.say(`已更新 ${it} 次`); });
+});
+D('14.23', 'PPO 裁切：不准一次改太多', '橫軸是新策略和舊策略的比例 ρ。超過 1±ε 之後曲線變平，繼續改也沒有額外好處。', u => {
+  const e = u.range('ε', .05, .5, .01, .2), A0 = u.range('Advantage', -2, 2, .1, 1), r = u.range('目前 ρ', 0, 2, .01, 1.4), g = u.cv(300);
+  u.draw(() => { const L = x => min(x * A0.v, clamp(x, 1 - e.v, 1 + e.v) * A0.v), P = g.plot({ ...wide(g), xr: [0, 2], yr: [-4, 4], xl: '比例 ρ', yl: '目標函數' }); P.vl(1 - e.v, '1−ε'); P.vl(1 + e.v, '1+ε'); P.fn(x => x * A0.v, C.axis, '不裁切', 2, [5, 4]); P.fn(L, C.b, 'PPO-Clip'); P.pt(r.v, L(r.v), C.o, 7); const s = (L(r.v + .001) - L(r.v - .001)) / .002; u.say(abs(s) < .01 ? '這裡是平的：沒有動力再往前改。' : `這裡有斜率 ${f2(s)}：會往 ρ ${s > 0 ? '變大' : '變小'}的方向改。`); });
+});
+D('14.37', 'Action Scale：AI 說的 1，是真實的多少', 'AI 輸出 a（−1 到 1）會乘上 Action Scale 變成關節目標，再由底層 PD 控制去追。', u => {
+  const s = u.range('Action Scale', .05, 1.5, .05, .25, ' rad'), kp = u.range('Kp', 5, 150, 5, 40), kd = u.range('Kd', 0, 10, .1, 2), lim = u.range('力矩上限', 2, 40, 1, 15, ' N·m'), g = u.cv(320);
+  u.draw(() => { const a = t => floor(t / .5) % 2 ? -.8 : .8, r = sim(3, .001, [0, 0], (x, t, dt) => { const q = s.v * a(t), tau = clamp(kp.v * (q - x[0]) - kd.v * x[1], -lim.v, lim.v); x[1] += dt * tau / .1; x[0] += dt * x[1]; return [q, x[0], tau]; }).filter((_, i) => i % 4 === 0), A = g.plot({ ...pane(g, 0), xr: [0, 3], yr: [-1.6, 1.6], xl: '時間 (s)', yl: '關節角 (rad)' }); A.line(col(r, 1), C.axis, '目標', 1.5, [5, 4]); A.line(col(r, 2), C.b, '實際'); const B = g.plot({ ...pane(g, 1), xr: [0, 3], yr: [-45, 45], xl: '時間 (s)', yl: '力矩 (N·m)' }); B.line(col(r, 3), C.o, '力矩', 1.5); u.say(`力矩有 ${round(r.filter(p => abs(p[3]) > lim.v - .001).length / r.length * 100)}% 的時間頂到上限`); });
+});
+D('14.46', '動作變化懲罰：不要一直抖', '策略想跟上帶雜訊的理想動作，同時不想變化太大。權重越大越平順，但遇到突發狀況也越慢。', u => {
+  const w = u.range('懲罰權重', 0, 60, 1, 0), g = u.cv(300);
+  u.draw(() => { const R = rng(9); let a = 0, j = 0, p = 0; const k = 1 / (1 + w.v), r = seq(301, i => { const t = i * .02, s = t > 3 ? 1 : 0, n = s + .25 * R.n(); a = a + k * (n - a); j += (a - p) ** 2; p = a; return [t, n, a, s]; }), P = g.plot({ ...wide(g), xr: [0, 6], yr: [-1, 2], xl: '時間 (s)', yl: '動作' }); P.line(col(r, 1), '#ddd', '無懲罰時的動作', 1); P.line(col(r, 2), C.b, '有懲罰'); P.vl(3, '突然被推'); const h = r.find(x => x[0] > 3 && x[2] > .63); u.say(`動作抖動量 ${f2(j)}；反應到 63% 花了 ${h ? round((h[0] - 3) * 1000) + ' ms' : '超過 3 s'}`); });
+});
+D('14.48', '獎勵漏洞：你給什麼分，它就鑽什麼', '七種走法的表現都列出來。改變獎勵權重，看分數最高的是不是你真正想要的。', u => {
+  const N = [['穩定行走', .7, 1, .3, 1, .2], ['快速小跑', 1, .9, .6, 1, .3], ['向前飛撲跌倒', 1.5, 0, .5, 0, .6], ['站著不動', 0, 1, .02, 1, 0], ['高抬腿亂踢', .5, .8, .9, 1, 1], ['趴著不動', 0, 0, 0, 0, 0], ['破壞性狂奔', 1.4, .5, 1.6, .7, .7]], W = [u.range('速度', 0, 3, .1, 1), u.range('直立', 0, 3, .1, 0), u.range('省力', 0, 3, .1, 0), u.range('不跌倒', 0, 3, .1, 0), u.range('抬腳', 0, 3, .1, 0)], g = u.cv(290);
+  u.draw(() => { const S = N.map(n => [n[0], W[0].v * n[1] + W[1].v * n[2] - W[2].v * n[3] + W[3].v * n[4] + W[4].v * n[5]]), b = S.reduce((a, s) => s[1] > a[1] ? s : a), m = max(1, ...S.map(s => abs(s[1]))), neg = min(0, ...S.map(s => s[1])), X0 = 130 - neg / m * 80, sc = (g.W - X0 - 70) / m; S.forEach((s, i) => { const y = 14 + i * 38; g.txt(s[0], 8, y + 12, { b: s === b }); const w = s[1] * (s[1] < 0 ? 80 / m : sc); g.rect(X0 + min(0, w), y, abs(w), 24, s === b ? C.b : C.pale); g.txt(f2(s[1]), X0 + max(0, w) + 6, y + 12, { z: 12 }); }); u.say(`AI 會選：「${b[0]}」${['穩定行走', '快速小跑'].includes(b[0]) ? '。看起來合理！' : '。這真的是你要的嗎？'}`); });
+});
+D('14.54', '模仿學習會越錯越遠，DAgger 怎麼補救', '學生只看過老師走在路中央的樣子。風把它吹偏後就不會了。按 DAgger：讓老師教它「走偏時該怎麼辦」。', u => {
+  let data, round0, runs; const path = t => 60 * sin(t * .8), g = u.cv(320); const wd = u.range('側風', 0, 60, 1, 30), expert = e => -3 * e; const rs = () => { const R = rng(3); data = seq(80, () => { const e = 3 * R.n(); return [e, expert(e)]; }); round0 = 0; roll(); };
+  const pol = e => { let a = 0, b = .02; for (const [x, y] of data) { const k = exp(-((x - e) ** 2) / 18); a += k * y; b += k; } return a / b; }, roll = () => { const R = rng(17); let e = 0; runs = seq(301, i => { const t = i * .03, o = [t, e]; const w = wd.v * (sin(t * 1.1) + (t > 3 && t < 5 ? 1.2 : 0)) + 8 * R.n(); e = clamp(e + (pol(e) + w) * .03, -150, 150); return o; }); };
+  u.btn('DAgger 一輪', () => { runs.filter((_, i) => i % 5 === 0).forEach(([, e]) => data.push([e, expert(e)])); round0++; roll(); }); u.btn('重來', rs); u.onch = () => roll(); rs();
+  u.draw(() => { const A = { ...pane(g, 0) }; const P = g.plot({ ...A, xr: [0, 9], yr: [-150, 150], xl: '時間 (s)', yl: '位置' }); P.fn(path, C.axis, '老師路線', 2, [5, 4]); P.line(runs.map(([t, e]) => [t, path(t) + e]), C.b, '學生'); const B = g.plot({ ...pane(g, 1), xr: [-80, 80], yr: [-200, 200], xl: '偏離多少', yl: '修正動作' }); B.fn(expert, C.axis, '老師', 2, [5, 4]); B.clip(() => data.forEach(d => g.dot(B.X(d[0]), B.Y(d[1]), 3, '#9dc8f7', false))); B.fn(pol, C.o, '學生學到的'); u.say(`DAgger ${round0} 輪，資料 ${data.length} 筆，最大偏離 ${f1(max(...runs.map(r => abs(r[1]))))}`); });
+});
+D('14.60', '平均兩個對的答案，可能得到錯的', '繞左或繞右都對。只學平均值，就會直直撞上中間。', u => {
+  const m = u.select('學習方式', ['平方誤差（學平均）', '學整個分布再抽一個'], 0), bias = u.range('示範中繞左的比例', 0, 100, 5, 50, '%'); let sd = 1; u.btn('再產生一次', () => sd++); const g = u.cv(310);
+  u.draw(() => { const R = rng(1), X = s => 50 + s * (g.W - 100), Y = v => 155 - v * 100, sh = (a, s) => a * sin(PI * s), D0 = seq(20, i => (i < bias.v / 5 ? 1 : -1) * (1 + .12 * R.n())); D0.forEach(a => g.path(seq(41, i => [X(i / 40), Y(sh(a, i / 40))]), '#cfe1f8', 1.5)); g.circ(X(.5), 155, 48, null, 0, '#ccc'); g.txt('障礙', X(.5), 155, { a: 'center' }); const q = rng(sd * 31 + 7), a = m.v ? D0[floor(q() * 20)] + .05 * q.n() : D0.reduce((s, v) => s + v) / 20, hit = seq(101, i => hypot((i / 100 - .5) * (g.W - 100), sh(a, i / 100) * 100)).some(d => d < 48); g.path(seq(41, i => [X(i / 40), Y(sh(a, i / 40))]), hit ? C.r : C.b, 4); g.dot(X(0), 155, 8, C.g); g.dot(X(1), 155, 8, C.o); u.say(hit ? '撞上了：平均動作其實沒人示範過。' : '成功繞過。'); });
+});
+D('14.61', '一次想好多步：執行多少再看一次', '目標在中途突然移動。一次執行太多步才重新觀察，就會繼續走向舊目標。', u => {
+  const H = u.range('一次規劃', 2, 40, 1, 20, ' 步'), E = u.range('執行幾步再看', 1, 40, 1, 20), g = u.cv(310);
+  u.draw(() => { const tg = t => t < 1.5 ? 1 : -.6; let x = 0, plan = [], n = 0, calls = 0, seen = []; const ex = min(E.v, H.v), r = seq(101, i => { const t = i * .04; if (n % ex === 0) { const g0 = tg(t); plan = seq(H.v, k => x + (g0 - x) * (1 - exp(-(k + 1) / 8))); n = 0; calls++; seen.push([t, x]); } x = plan[n++]; return [t, x, tg(t)]; }), P = g.plot({ ...wide(g), xr: [0, 4], yr: [-1.2, 1.4], xl: '時間 (s)', yl: '位置' }); P.line(col(r, 2), C.axis, '目標', 1.5, [5, 4]); P.line(col(r, 1), C.b, '實際'); seen.forEach(s => P.pt(...s, C.o, 5)); const re = seen.find(s => s[0] >= 1.5 - 1e-9); u.say(`橘點＝重新觀察，共推論 ${calls} 次。目標移動後 ${re ? round((re[0] - 1.5) * 1000) + ' ms' : '一直沒有'}才發現。`); });
+});
+// 已知資料分布（兩團：繞左 +1、繞右 −1，標準差 σ）時，去雜訊可精確計算
+const GEN = { s: .12, post: (x, a, n) => { const v = a * a * GEN.s ** 2 + n * n, l = -((x - a) ** 2) / 2 / v, r = -((x + a) ** 2) / 2 / v, m = max(l, r), p = exp(l - m) / (exp(l - m) + exp(r - m)), q = a * GEN.s ** 2 / v; return p * (1 + q * (x - a)) + (1 - p) * (-1 + q * (x + a)); } };
+D('14.64', '擴散：從一團亂，慢慢變成可行動作', '每條線是一串動作。從純雜訊開始一步步去雜訊，最後分成繞左和繞右兩群，不會停在中間。', u => {
+  const k = u.range('去雜訊進度', 0, 100, 1, 0, '%'), n = u.range('去雜訊步數', 1, 50, 1, 30); let sd = 1, play = false; u.btn('播放', () => { k.set(0); play = true; }); u.btn('換一組雜訊', () => sd++); const g = u.cv(330);
+  u.loop(dt => { if (play) { k.set(k.v + dt * 40); if (k.v >= 100) play = false; } const R = rng(sd), ab = q => cos(q * PI / 2), N = n.v, upto = k.v / 100 * N, X = s => 40 + s * (g.W - 80), Y = v => 165 - v * 95; let up = 0; g.circ(X(.5), 165, 44, null, 0, '#ddd'); g.txt('障礙', X(.5), 165, { a: 'center' }); for (let m = 0; m < 14; m++) { let z = R.n(); const nz = seq(21, () => R.n()); let x = z, a = ab(1), b = sin(PI / 2); for (let i = 0; i < floor(upto); i++) { const t = 1 - i / N, t2 = 1 - (i + 1) / N; a = ab(t); b = sqrt(1 - a * a); const x0 = GEN.post(x, a, b), e = (x - a * x0) / max(b, 1e-6); a = ab(t2); b = sqrt(max(0, 1 - a * a)); x = a * x0 + b * e; } if (floor(upto) === 0) b = 1; const c = floor(upto) >= N ? (x > 0 ? C.b : C.o) : C.axis; up += x > 0; g.path(seq(21, i => [X(i / 20), Y(x * sin(PI * i / 20) + b * nz[i] * .45)]), c, 1.8); } g.dot(X(0), 165, 7, C.g); g.dot(X(1), 165, 7, C.g); u.say(`進度 ${round(k.v)}%：${k.v >= 100 ? `完成，${up} 條繞上方、${14 - up} 條繞下方` : '還在去雜訊'}。（此處用已知分布精確計算，真實系統由神經網路估計）`); });
+});
+D('14.66', '流匹配：順著箭頭流過去', '每個點從隨機起點出發，順著「速度場」走到兩個可行動作其中之一。橫軸是生成時間，不是機器人的時間。', u => {
+  const n = u.range('積分步數', 1, 40, 1, 20); let sd = 1; u.btn('換一組起點', () => sd++); const g = u.cv(320);
+  u.draw(() => { const vel = (x, l) => { const a = l, b = max(1 - l, 1e-3), x0 = GEN.post(x, a, b); return (x0 - x) / b; }, P = g.plot({ ...wide(g), xr: [0, 1], yr: [-2.6, 2.6], xl: '生成時間 λ', yl: '動作' }); for (let i = 0; i < 12; i++)for (let j = 0; j < 11; j++) { const l = .04 + i * .08, x = -2.4 + j * .48, v = vel(x, l), dx = .035 * P.w, dy = -v * .035 * P.h / 5.2, s = min(1, 18 / hypot(dx, dy)); g.arrow(P.X(l), P.Y(x), P.X(l) + dx * s, P.Y(x) + dy * s, '#cfcfcf', 1); } const R = rng(sd); let bad = 0; seq(24, () => { let x = R.n(); const tr = [[0, x]]; for (let i = 0; i < n.v; i++) { x += vel(x, i / n.v) / n.v; tr.push([(i + 1) / n.v, x]); } if (abs(abs(x) - 1) > .4) bad++; P.line(tr, x > 0 ? C.b : C.o, '', 1.5); P.pt(1, x, x > 0 ? C.b : C.o, 4); }); P.hl(1, '繞左'); P.hl(-1, '繞右'); u.say(`24 個起點中有 ${bad} 個沒到達可行動作。步數太少會算不準。`); });
+});
+D('14.78', '高斯程序：沒看過的地方，會老實說不確定', '在圖上點一下新增資料。藍帶是「可能範圍」；離資料越遠越寬。', u => {
+  const l = u.range('平滑程度', .2, 3, .1, 1), s = u.range('雜訊', .01, .5, .01, .1), g = u.cv(330); let pts = [[-3, -.5], [-1.5, .8], [0, .3]]; u.btn('清空', () => pts = []); const o = () => ({ ...wide(g), xr: [-5, 5], yr: [-3, 3] }); u.drag((x, y, e) => { if (e !== 'down') return; const p = o(), a = (x - p.x) / p.w * 10 - 5, b = (p.y + p.h - y) / p.h * 6 - 3; if (abs(a) < 5 && abs(b) < 3 && pts.length < 40) pts.push([a, b]); u.change(); });
+  u.draw(() => { const k = (a, b) => exp(-((a - b) ** 2) / 2 / l.v ** 2), n = pts.length, L = seq(n, () => Array(n).fill(0)); for (let i = 0; i < n; i++)for (let j = 0; j <= i; j++) { let v = k(pts[i][0], pts[j][0]) + (i === j ? s.v ** 2 + 1e-8 : 0); for (let m = 0; m < j; m++) v -= L[i][m] * L[j][m]; L[i][j] = i === j ? sqrt(max(1e-9, v)) : v / L[j][j]; } const fw = b => { const y = []; for (let i = 0; i < n; i++) { let v = b[i]; for (let j = 0; j < i; j++) v -= L[i][j] * y[j]; y[i] = v / L[i][i]; } return y; }, yv = fw(pts.map(p => p[1])), out = seq(161, i => { const x = -5 + i / 16, v = fw(pts.map(p => k(p[0], x))); return [x, v.reduce((a, q, j) => a + q * yv[j], 0), 2 * sqrt(max(0, 1 - v.reduce((a, q) => a + q * q, 0)))]; }), P = g.plot({ ...o(), xl: '狀態', yl: '未知動態' }); P.clip(() => g.path([...out.map(p => [P.X(p[0]), P.Y(p[1] + p[2])]), ...out.slice().reverse().map(p => [P.X(p[0]), P.Y(p[1] - p[2])])], null, 0, null, 'rgba(37,125,224,.15)', true)); P.line(col(out, 1), C.b); pts.forEach(p => P.pt(...p, C.ink, 5)); const w = out.reduce((a, p) => p[2] > a[2] ? p : a); u.say(`共 ${n} 筆資料。最不確定在狀態 ${f1(w[0])} 附近（±${f2(w[2])}）`); });
+});
+D('14.88', '域隨機化：練習時多換幾種機器人', '控制器在指定的質量範圍內挑出平均最好的增益，再拿去不同質量測試。範圍太窄換個機器人就變差；太寬則處處普通。', u => {
+  const w = u.range('訓練時質量變動', 0, 80, 5, 0, '%'), re = u.range('真實質量', .3, 2.2, .05, 1.5, ' kg'), g = u.cv(310); const cost = (kp, kd, m) => { let x = 0, v = 0, c = 0; const q = [0, 0, 0, 0]; for (let i = 0; i < 150; i++) { q.push(clamp(kp * (1 - x) - kd * v, -25, 25)); const f = q.shift(); v += .02 * (f / m); x += .02 * v; c += .02 * ((1 - x) ** 2 + .0006 * f * f); if (abs(x) > 8) return 8; } return c; }, KP = seq(12, i => 2 + i * 2.5), KD = seq(12, i => .6 + i * .7), cache = {};
+  const train = r => cache[r] ||= (() => { const M = r ? seq(7, i => 1 + r / 100 * (i / 3 - 1)) : [1]; let b = [1e9]; for (const p of KP) for (const d of KD) { const c = M.reduce((s, m) => s + cost(p, d, m), 0) / M.length; if (c < b[0]) b = [c, p, d]; } return b; })();
+  u.draw(() => { const b = train(w.v), n = train(0), f = t => seq(61, i => { const m = .2 + i * .035; return [m, min(3, cost(t[1], t[2], m))]; }), P = g.plot({ ...wide(g), xr: [.2, 2.3], yr: [0, 2], xl: '真實質量 (kg)', yl: '成本（越低越好）' }); g.rect(P.X(max(.2, 1 - w.v / 100)), P.y, P.X(1 + w.v / 100) - P.X(max(.2, 1 - w.v / 100)), P.h, 'rgba(0,184,148,.12)'); P.line(f(n), C.axis, '只練 1 kg', 2, [5, 4]); P.line(f(b), C.b, '隨機化訓練'); P.vl(re.v, '真實'); u.say(`選出增益 Kp=${f1(b[1])}, Kd=${f1(b[2])}。在 ${f2(re.v)} kg：隨機化 ${f2(cost(b[1], b[2], re.v))}，只練 1 kg ${f2(cost(n[1], n[2], re.v))}。綠區是練過的範圍。`); });
+});
+D('14.119', 'AI 當助手：飛控照舊，AI 補差額', '側風吹歪無人機。基本控制器留著，AI 只加一點補償，並限制它最多能加多少。', u => {
+  const on = u.check('AI 補償', true), lim = u.range('AI 補償上限', 0, 4, .1, 2), wd = u.range('側風', 0, 5, .1, 2), bad = u.check('AI 出錯（方向相反）'), g = u.cv(320);
+  u.draw(() => { let h = 0; const r = sim(12, .005, [0, 0], (x, t, dt) => { const d = (t > 2 ? wd.v : 0) * (1 + .3 * sin(2 * t)); h += dt * 4 * (d - h); const ai = on.v ? clamp((bad.v ? 1 : -1) * h * .95, -lim.v, lim.v) : 0, u0 = -5 * x[0] - 3.5 * x[1]; x[1] += dt * (u0 + ai + d); x[0] += dt * x[1]; return [x[0], u0, ai]; }).filter((_, i) => i % 4 === 0), A = g.plot({ ...pane(g, 0), xr: [0, 12], yr: [-1, 2.5], xl: '時間 (s)', yl: '偏離 (m)' }); A.hl(0); A.line(col(r, 1), C.b, '偏離'); const B = g.plot({ ...pane(g, 1), xr: [0, 12], yr: [-10, 6], xl: '時間 (s)', yl: '命令' }); B.line(col(r, 2), C.b, '基本控制'); B.line(col(r, 3), C.o, 'AI 補償'); u.say(`最後偏離 ${f2(r.at(-1)[1])} m。${bad.v ? 'AI 幫倒忙時，上限決定它能造成多大傷害。' : '（這裡用簡單估測代替訓練好的 AI）'}`); });
+});
+D('14.128', '安全濾波：AI 想衝，濾波器踩煞車', 'AI 一直想全速前進。濾波器用 ḣ + α h ≥ 0 修改加速度，讓車停在牆前 0.3 m 的安全線。', u => {
+  const on = u.check('安全濾波', true), al = u.range('α', .3, 5, .1, 1.5), am = u.range('煞車能力', 1, 10, .5, 4, ' m/s²'); let s = [0, 0], hist = [], t = 0; const rs = () => { s = [0, 0]; hist = []; t = 0; }; u.btn('重來', rs); u.onch = rs; const g = u.cv(310);
+  u.loop(dt => { if (t < 6) { const n = 5, q = dt / n; for (let i = 0; i < n; i++) { const ai = 2 * (3 - s[1]), d = 7.7 - s[0], dd = max(.001, d), h = sqrt(2 * am.v * dd) * .8 - s[1]; let a = ai; if (on.v) { const lim = al.v * h - .8 * sqrt(am.v / 2 / dd) * s[1]; a = min(ai, lim); } a = clamp(a, -am.v, 4); s[1] = max(0, s[1] + a * q); s[0] += s[1] * q; t += q; if (s[0] >= 8) { s[0] = 8; s[1] = 0; hist.push([t, 0, 1]); t = 99; break; } } if (t < 90) hist.push([t, s[1]]); } const hit = t >= 90, X = 30 + s[0] / 8 * (g.W - 140); g.ln(0, 90, g.W, 90, C.axis, 2); g.rect(X, 55, 60, 30, hit ? C.r : C.b); g.rect(g.W - 48, 20, 16, 70, '#777'); const P = g.plot({ ...wide(g, 140, 125), xr: [0, 6], yr: [0, 4], xl: '時間 (s)', yl: '速度 (m/s)' }); P.hl(3, 'AI 想要'); P.line(hist, C.b); u.say(hit ? '撞牆了！' : `離牆 ${f2(8 - s[0])} m，速度 ${f2(s[1])} m/s`); });
+});
+D('14.130', '執行期保護：AI 出包就換備援', '左右平衡任務由 AI 控制。按按鈕讓 AI 出錯，看監督器多快換成備援控制器。', u => {
+  const sup = u.check('啟用監督器', true), th = u.range('切換角度', 5, 40, 1, 15, '°'); let s = [.05, 0], f = 0, bk = false, why = '', hist = []; const rs = () => { s = [.05, 0]; f = 0; bk = false; why = ''; hist = []; }; const fault = k => () => { f = k; }; u.btn('輸出 NaN', fault(1)); u.btn('推論卡住', fault(2)); u.btn('輸出亂跳', fault(3)); u.btn('重來', rs); const g = u.cv(300), R = rng(5); let t = 0, stuck = 0, age = 0;
+  u.loop(dt => { if (dt <= 0) return; t += dt; let a = -30 * s[0] - 8 * s[1] + .5 * sin(9 * t); if (f === 1) a = NaN; if (f === 2) { a = 5; age += dt; } else age = 0; if (f === 3) a = 40 * sin(3 * t) + 8 * R.n(); if (sup.v && !bk) { if (!isFinite(a)) { bk = true; why = '輸出不是數字'; } else if (age > .1) { bk = true; why = '推論逾時'; } else if (abs(s[0]) > th.v * PI / 180) { bk = true; why = '角度超過範圍'; } } if (bk) a = -35 * s[0] - 9 * s[1]; if (!isFinite(a)) a = 0; a = clamp(a, -25, 25); const n = 5; for (let i = 0; i < n; i++) { s[1] += dt / n * (9.8 * sin(s[0]) + a); s[0] += dt / n * s[1]; if (abs(s[0]) > 1.5) { s[0] = sign(s[0]) * 1.5; s[1] = 0; } } hist.push(s[0] * 180 / PI); if (hist.length > 300) hist.shift(); const X = g.W * .2, Y = 240; g.ln(X - 90, Y, X + 90, Y, C.axis, 2); g.ln(X, Y, X + 170 * sin(s[0]), Y - 170 * cos(s[0]), bk ? C.o : C.b, 9); const P = g.plot({ x: g.W * .42, y: 30, w: g.W * .55, h: 215, xr: [0, 5], yr: [-90, 90], xl: '最近幾秒', yl: '角度 (°)' }); P.hl(th.v); P.hl(-th.v); P.line(hist.map((v, i) => [i / 60, v]), C.b); u.say(abs(s[0]) > 1.4 ? '倒了。' + (bk ? '切換得太晚，備援也救不回來。' : '沒有監督器保護。') : bk ? `已切換備援（原因：${why}）` : 'AI 控制中。'); });
+});
+D('14.136', '推論時間：平均快，不代表每次都快', '平均值很漂亮，但只要偶爾有一次太慢，就會錯過更新期限。', u => {
+  const m = u.range('平常推論', .5, 8, .1, 2, ' ms'), p = u.range('變慢的機率', 0, 10, .1, 1, '%'), big = u.range('變慢時', 5, 30, 1, 15, ' ms'), dl = u.range('期限', 2, 20, .5, 10, ' ms'), g = u.cv(300);
+  u.draw(() => { const R = rng(13), N = 2000, v = seq(N, () => 2 + (R() < p.v / 100 ? big.v * (1 + .1 * R.n()) : max(.2, m.v * (1 + .15 * R.n())))), s = v.slice().sort((a, b) => a - b), h = Array(64).fill(0); v.forEach(x => { const i = floor(x * 2); if (i >= 0 && i < 64) h[i]++; }); const P = g.plot({ ...wide(g), xr: [0, 32], yr: [0, 4], xl: '整條控制鏈時間 (ms)', yl: '次數（10 的幾次方）' }); h.forEach((c, i) => { if (c) { const y = P.Y(min(4, log10(c + 1))); g.rect(P.X(i / 2) + 1, y, P.w / 64 - 2, P.Y(0) - y, i / 2 >= dl.v ? C.r : C.b); } }); P.vl(dl.v, '期限'); const miss = v.filter(x => x > dl.v).length; u.say(`平均 ${f2(v.reduce((a, b) => a + b) / N)} ms，99% 在 ${f1(s[floor(N * .99)])} ms 內，最大 ${f1(s.at(-1))} ms；2000 次中逾時 ${miss} 次（每秒更新 100 次的話，約每 ${miss ? f1(20 / miss) : '∞'} 秒一次）`); });
+});
+
+start();
+})();

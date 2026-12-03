@@ -1,0 +1,16 @@
+{
+  "name": "control-theory",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-text.mjs",
+    "test": "node scripts/test-claims.mjs && node scripts/test-demos.mjs"
+  },
+  "devDependencies": {
+    "katex": "^0.19.1",
+    "markdown-it": "^15.0.3",
+    "markdown-it-cjk-friendly": "^3.0.0",
+    "playwright": "^1.65.2"
+  }
+}

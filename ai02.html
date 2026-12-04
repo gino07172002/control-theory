@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 篇　第二章　親手訓練強化學習｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">AI 篇　第二章　親手訓練強化學習</p><ul><li><a href="#sA2-0">A2.0 本章導論</a></li><li class="part"><a href="#h3">第一部分　從試錯中學習</a></li><li><a href="#sA2-1">A2.1 沒有正確答案，只有分數</a></li><li><a href="#sA2-2">A2.2 拉霸機：試新的，還是選已知最好的？</a><span title="有互動示範"> ●</span></li><li><a href="#sA2-3">A2.3 分數會晚到：折扣</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h4">第二部分　走迷宮</a></li><li><a href="#sA2-4">A2.4 迷宮的規則</a></li><li><a href="#sA2-5">A2.5 Q 表：替每個「位置加方向」打分數</a></li><li><a href="#sA2-6">A2.6 看 Q 表一格一格學起來</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h5">第三部分　獎勵設計</a></li><li><a href="#sA2-7">A2.7 只有終點給分，為什麼學得慢？</a></li><li><a href="#sA2-8">A2.8 AI 會鑽漏洞</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h6">第四部分　學會控制倒立擺</a></li><li><a href="#sA2-9">A2.9 狀態太多，表格放不下</a></li><li><a href="#sA2-10">A2.10 看小車學會平衡</a><span title="有互動示範"> ●</span></li><li><a href="#sA2-11">A2.11 練了幾千次：真機器人做得到嗎？</a></li><li><a href="#sA2-12">A2.12 換一台機器人，還站得住嗎？</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h7">第五部分　安全上路</a></li><li><a href="#sA2-13">A2.13 訓練時的安全</a></li><li><a href="#sA2-14">A2.14 學到的控制器上線前要檢查什麼</a></li><li><a href="#sA2-15">A2.15 常見錯誤</a></li><li><a href="#sA2-16">A2.16 本章觀念複習</a></li><li><a href="#sA2-17">A2.17 本章重點</a></li><li class="part"><a href="#h8">本章參考資料</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">AI 篇　第二章　親手訓練強化學習</h1>
+<h2 id="h2">Reinforcement Learning by Hand</h2>
+<hr>
+<h1 id="sA2-0">A2.0 本章導論</h1>
+<p>AI 篇第一章的神經網路，每一題都有正確答案。</p>
+<p>強化學習不一樣：<strong>沒有人告訴它正確答案，只有分數。</strong></p>
+<pre><code class="language-text">看看現在的狀態
+      ↓
+做一個動作
+      ↓
+拿到分數（可能是 0）
+      ↓
+調整做法：拿到高分的動作，以後多做一點
+      ↓
+回到第一步，重複很多次
+</code></pre>
+<p>第十四章 14.9～14.29 已經介紹了強化學習的理論。本章不重複理論，而是在網頁上親手訓練，看它怎麼學會、在哪裡出問題。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>你會學到</th>
+<th>對應小節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>試錯學習的基本做法</td>
+<td>A2.1～A2.3</td>
+</tr>
+<tr>
+<td>走迷宮：一格一格學起來</td>
+<td>A2.4～A2.6</td>
+</tr>
+<tr>
+<td>給分方式會被鑽漏洞</td>
+<td>A2.7～A2.8</td>
+</tr>
+<tr>
+<td>學會控制倒立擺，並換一台機器人測試</td>
+<td>A2.9～A2.12</td>
+</tr>
+<tr>
+<td>安全上路</td>
+<td>A2.13～A2.14</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="h3">第一部分　從試錯中學習</h1>
+<h1 id="sA2-1">A2.1 沒有正確答案，只有分數</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th></th>
+<th>第一章的神經網路</th>
+<th>強化學習</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資料從哪裡來</td>
+<td>事先準備好的題目和答案</td>
+<td>自己動手試出來</td>
+</tr>
+<tr>
+<td>每次得到什麼</td>
+<td>正確答案</td>
+<td>一個分數</td>
+</tr>
+<tr>
+<td>分數什麼時候來</td>
+<td>立刻</td>
+<td>常常要很多步以後</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>模仿專家控制器</td>
+<td>自己摸索怎麼讓倒立擺站穩</td>
+</tr>
+</tbody>
+</table></div><p>本章會用到幾個詞：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>詞</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>狀態（State）</td>
+<td>現在的情況，例如位置、角度</td>
+</tr>
+<tr>
+<td>動作（Action）</td>
+<td>這一步要做什麼</td>
+</tr>
+<tr>
+<td>獎勵（Reward）</td>
+<td>做完這一步拿到的分數</td>
+</tr>
+<tr>
+<td>回合（Episode）</td>
+<td>從開始到結束的一次嘗試</td>
+</tr>
+<tr>
+<td>策略（Policy）</td>
+<td>「什麼狀態做什麼動作」的規則，也就是控制器</td>
+</tr>
+</tbody>
+</table></div><p>強化學習的目標：<strong>找到一個策略，讓整個回合拿到的分數越多越好。</strong></p>
+<hr>
+<h1 id="sA2-2">A2.2 拉霸機：試新的，還是選已知最好的？</h1>
+<p>先看最簡單的情況：三台拉霸機，中獎率分別是 30%、50%、70%，但 AI 不知道。</p>
+<p>AI 每次要選一台來拉，總共 500 次，希望中獎越多越好。</p>
+<p>它面臨一個兩難：</p>
+<ul>
+<li>一直拉目前覺得最好的那台：可能錯過其實更好的機器。</li>
+<li>一直換機器試：知道哪台好了也不用，浪費機會。</li>
+</ul>
+<p>常見的做法叫 <strong>ε-greedy</strong>：每次先擲骰子，有 ε 的機會隨便挑一台試試，其他時候選目前估計最好的那台。</p>
+<p>每一個 ε 都重複 2000 局，示範算出的結果：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>ε</th>
+<th>每次平均得分</th>
+<th>找到最好那台的局數比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0（從不隨便試）</td>
+<td>0.55</td>
+<td>44.0%</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>0.65</td>
+<td>87.7%</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0.66</td>
+<td>94.9%</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>0.65</td>
+<td>98.1%</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.60</td>
+<td>99.8%</td>
+</tr>
+<tr>
+<td>1（永遠隨便試）</td>
+<td>0.50</td>
+<td>35.5%</td>
+</tr>
+</tbody>
+</table></div><p>「找到」的意思是：500 次裡，拉最多次的正是中獎率 70% 那台。</p>
+<p>看懂這張表：</p>
+<ul>
+<li><strong>ε = 0</strong>：一開始哪台先中獎，就一直拉那台。運氣不好，就會死守一台差的機器。</li>
+<li><strong>ε = 1</strong>：每台拉的次數差不多，平均得分就是三台的平均 0.5。</li>
+<li><strong>中間的 ε</strong>：大部分時間選最好的，偶爾試別的，得分最高。</li>
+</ul>
+<p>這就是第十四章 14.20 說的<strong>探索與利用</strong>（Exploration 與 Exploitation）。</p>
+<section class="demo" data-demo="A2.2"></section>
+<hr>
+<h1 id="sA2-3">A2.3 分數會晚到：折扣</h1>
+<p>拉霸機拉完就知道有沒有中獎。但很多任務的分數要很久以後才來，例如走迷宮，走到終點才給分。</p>
+<p>強化學習把整個回合的分數加起來，但<strong>越晚拿到的分數，算得越少</strong>：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>r</mi><mn>0</mn></msub><mo>+</mo><mi>γ</mi><mtext> </mtext><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><msub><mi>r</mi><mn>2</mn></msub><mo>+</mo><msup><mi>γ</mi><mn>3</mn></msup><msub><mi>r</mi><mn>3</mn></msub><mo>+</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">G=r_0+\gamma\,r_1+\gamma^2r_2+\gamma^3r_3+\cdots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.313em;"></span><span class="minner">⋯</span></span></span></span></span></p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span>（gamma）叫做<strong>折扣</strong>，介於 0 和 1 之間。這就是第十四章 14.14 的 Return。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span></th>
+<th>10 步以後的 1 分，現在算幾分</th>
+<th>粗略地說，看得到幾步以內</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>只看這一步</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>約 0.001</td>
+<td>2 步</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>0.35</td>
+<td>10 步</td>
+</tr>
+<tr>
+<td>0.99</td>
+<td>0.90</td>
+<td>100 步</td>
+</tr>
+</tbody>
+</table></div><p>「看得到幾步」用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(1-\gamma)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mclose">)</span></span></span></span> 粗估，只是方便記憶的說法。</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span> 太小，AI 會短視近利；<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span> 接近 1，AI 會在乎很久以後的事，但通常也學得比較慢。</p>
+<section class="demo" data-demo="A2.3"></section>
+<hr>
+<h1 id="h4">第二部分　走迷宮</h1>
+<h1 id="sA2-4">A2.4 迷宮的規則</h1>
+<p>本章的迷宮有 5 列、7 行：</p>
+<pre><code class="language-text">. . . # . . G
+. # . # . X X
+. # . . . # .
+. # # # . # .
+S . . . . X .
+</code></pre>
+<div class="tbl"><table><thead>
+<tr>
+<th>符號</th>
+<th>意思</th>
+<th>走進去拿到的分數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>起點</td>
+<td>0</td>
+</tr>
+<tr>
+<td>G</td>
+<td>終點，回合結束</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>X</td>
+<td>坑，回合結束</td>
+<td>−1</td>
+</tr>
+<tr>
+<td>#</td>
+<td>牆，走不進去，留在原地</td>
+<td>0</td>
+</tr>
+<tr>
+<td>.</td>
+<td>空地</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div><p>AI 每一步可以往上、下、左、右走一格。一回合最多 100 步。</p>
+<p>從起點到終點，最短要走 10 步：先往右走 4 格，再往上走 4 格，最後往右 2 格。</p>
+<p>AI 一開始什麼都不知道，只能亂走，直到某一次碰巧走到終點，才第一次拿到分數。</p>
+<hr>
+<h1 id="sA2-5">A2.5 Q 表：替每個「位置加方向」打分數</h1>
+<p>AI 把學到的東西記在一張表裡，叫做 <strong>Q 表</strong>。</p>
+<p>每一格、每一個方向都有一個分數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>，意思是：</p>
+<blockquote>
+<p>「在這一格往這個方向走，之後都照最好的走法，總共能拿到多少分（打過折扣）？」</p>
+</blockquote>
+<p>這就是第十四章 14.16 的 Action Value Function。</p>
+<p>每走一步，就用這個規則更新一次：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>←</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>α</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">[</mo><mtext> </mtext><mi>r</mi><mo>+</mo><mi>γ</mi><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></munder><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">]</mo></mrow><annotation encoding="application/x-tex">Q(s,a)\leftarrow Q(s,a)+\alpha\Big[\,r+\gamma\max_{a&#x27;}Q(s&#x27;,a&#x27;)-Q(s,a)\,\Big]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="delimsizing size2">[</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.5459em;vertical-align:-0.744em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.356em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6828em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.744em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size2">]</span></span></span></span></span></span></p>
+<p>用白話說：</p>
+<ol>
+<li><strong>新的估計</strong> ＝ 這一步拿到的分數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> ＋ <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span> × 下一格最好方向的分數。</li>
+<li>舊的估計往新的估計移動一部分。本章用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\alpha=0.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span>，也就是移動一半。</li>
+</ol>
+<p>這個方法叫做 <strong>Q-learning</strong>。</p>
+<p>舉例：終點左邊那一格，往右走會拿到 +1 並結束回合。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>第幾次走這一步</th>
+<th>新的估計</th>
+<th>更新後的 Q</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 次</td>
+<td>1</td>
+<td>0 → 0.5</td>
+</tr>
+<tr>
+<td>第 2 次</td>
+<td>1</td>
+<td>0.5 → 0.75</td>
+</tr>
+<tr>
+<td>第 3 次</td>
+<td>1</td>
+<td>0.75 → 0.875</td>
+</tr>
+</tbody>
+</table></div><p>這一格學會之後，它左邊那一格往右走時，新的估計就是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>0.9</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">0+0.9\times</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.9</span><span class="mord">×</span></span></span></span> 這一格的分數。</p>
+<p><strong>分數就這樣從終點一格一格往回傳</strong>，最後傳到起點。</p>
+<hr>
+<h1 id="sA2-6">A2.6 看 Q 表一格一格學起來</h1>
+<p>在示範的設定下（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\gamma=0.9</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.9</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0.1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.1</span></span></span></span>）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>已訓練回合</th>
+<th>照目前學到的走</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>在起點就不知道該往哪走</td>
+</tr>
+<tr>
+<td>110</td>
+<td>走 10 步到終點（最短的路）</td>
+</tr>
+</tbody>
+</table></div><p>剛開始的回合常常走滿 100 步，因為 AI 還在亂走。分數傳回起點之後，每回合大多走 10 步左右就到終點。偶爾多走幾步，或沒幾步就掉進坑裡，是因為 ε 讓它隨便試了幾步。</p>
+<p>把 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span> 調成 0 再訓練，不管練多久，起點都學不到東西：</p>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 時，新的估計只剩「這一步的分數」。</li>
+<li>只有終點和坑旁邊的格子拿得到分數，分數傳不回去。</li>
+</ul>
+<p>這就是 A2.3 說的「只看這一步」。</p>
+<section class="demo" data-demo="A2.6"></section>
+<hr>
+<h1 id="h5">第三部分　獎勵設計</h1>
+<h1 id="sA2-7">A2.7 只有終點給分，為什麼學得慢？</h1>
+<p>迷宮只有走到終點才給分。前面幾十回合，AI 幾乎都在亂走，大部分的嘗試什麼也沒學到。</p>
+<p>這種「很久才拿到一次分數」的情況，叫做<strong>稀疏獎勵</strong>。</p>
+<p>很自然的想法是：<strong>多給一點提示分數</strong>，例如「靠近終點就加分」。</p>
+<p>這叫做<strong>獎勵塑形</strong>（Reward Shaping）。它常常有用，但也很危險，下一節就會看到。</p>
+<hr>
+<h1 id="sA2-8">A2.8 AI 會鑽漏洞</h1>
+<p>示範比較三種給分方式，都訓練 300 回合（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">\gamma=0.95</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.95</span></span></span></span>）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>給分方式</th>
+<th>換 5 組亂數訓練的結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有到終點給分</td>
+<td>5 組都走 10 步到終點</td>
+</tr>
+<tr>
+<td>靠近終點就加 0.2 分</td>
+<td>5 組都在中途開始來回繞圈，<strong>永遠不進終點</strong></td>
+</tr>
+<tr>
+<td>靠近加 0.2 分，遠離扣 0.2 分</td>
+<td>5 組都走到終點，其中 2 組走了 14 步</td>
+</tr>
+</tbody>
+</table></div><p>第二種為什麼會繞圈？</p>
+<ul>
+<li>退一步：0 分。</li>
+<li>再靠近一步：+0.2 分。</li>
+<li>來回一次就賺 0.2 分，而且可以一直賺下去。</li>
+<li>進終點只拿 1 分，回合就結束了。</li>
+</ul>
+<p><strong>這不是 AI 學壞了。</strong> 如果不靠試錯，直接把每種走法的總分算出來比較，分數最高的就是繞圈。AI 完全照分數做事，是我們的給分方式寫錯了。</p>
+<p>第三種為什麼修好了？因為來回一次，加的和扣的幾乎抵消，繞圈沒有好處。Ng 等人在 1999 年證明：只要提示分數照某種固定的規則設計，就不會改變最好的走法。本章的第三種給分方式，是這個規則的簡化版。</p>
+<p>至於走了 14 步的那 2 組：直接把總分算出來比較，這種給分方式下分數最高的，仍然是 10 步那條路。AI 只靠試錯，<strong>不保證一定找到最好的路</strong>。</p>
+<p>在真實的機器人上，這種事情一樣會發生：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>想要的行為</th>
+<th>寫出來的分數</th>
+<th>可能鑽的漏洞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>走得快</td>
+<td>身體往前移動就加分</td>
+<td>往前撲倒，或用奇怪的姿勢滑行</td>
+</tr>
+<tr>
+<td>不要跌倒</td>
+<td>跌倒就扣分</td>
+<td>乾脆站著不動</td>
+</tr>
+<tr>
+<td>把東西放進盒子</td>
+<td>東西靠近盒子就加分</td>
+<td>把東西推到盒子旁邊就停</td>
+</tr>
+</tbody>
+</table></div><p><strong>AI 只會把你寫的分數衝高，不會理解你心裡想要什麼。</strong> 所以訓練完一定要看它實際的行為，不能只看分數。</p>
+<section class="demo" data-demo="A2.8"></section>
+<hr>
+<h1 id="h6">第四部分　學會控制倒立擺</h1>
+<h1 id="sA2-9">A2.9 狀態太多，表格放不下</h1>
+<p>迷宮只有 35 格，每格 4 個方向，Q 表只要 140 個數字。</p>
+<p>倒立擺的狀態是連續的：角度可以是 0.1、0.11、0.111……，表格根本放不下。</p>
+<p>常見的兩種解法：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>做法</th>
+<th>意思</th>
+<th>第十四章的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用神經網路代替 Q 表</td>
+<td>輸入狀態，網路算出每個動作的分數</td>
+<td>14.28 DQN</td>
+</tr>
+<tr>
+<td>直接調整控制器的參數</td>
+<td>不記分數表，直接把控制器往「分數變高」的方向改</td>
+<td>14.19 Policy Gradient、14.23 PPO</td>
+</tr>
+</tbody>
+</table></div><p>下一節用第二種，而且用最簡單的控制器：四個增益。</p>
+<hr>
+<h1 id="sA2-10">A2.10 看小車學會平衡</h1>
+<p>這是第十章 10.9 的小車倒立擺：小車在軌道上左右移動，車上立著一根擺。</p>
+<p>狀態有四個數字：小車位置 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>、小車速度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>、擺的角度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span>、擺的角速度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span>。</p>
+<p>控制器長這樣：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>k</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>k</mi><mn>2</mn></msub><mi>v</mi><mo>+</mo><msub><mi>k</mi><mn>3</mn></msub><mi>θ</mi><mo>+</mo><msub><mi>k</mi><mn>4</mn></msub><mi>ω</mi></mrow><annotation encoding="application/x-tex">u=k_1x+k_2v+k_3\theta+k_4\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span></span></p>
+<p>這就是第六章 6.28 的全狀態回授。第六章用 LQR（6.30）<strong>算出</strong>四個增益；這裡改成<strong>試出</strong>四個增益。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>規則</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每一步</td>
+<td>0.02 秒</td>
+</tr>
+<tr>
+<td>一回合</td>
+<td>最多 10 秒（500 步）</td>
+</tr>
+<tr>
+<td>倒下</td>
+<td>擺傾斜超過 12 度，或小車跑出軌道 ±2.4 公尺</td>
+</tr>
+<tr>
+<td>分數</td>
+<td>撐了多久</td>
+</tr>
+<tr>
+<td>推力上限</td>
+<td>±10 牛頓</td>
+</tr>
+</tbody>
+</table></div><p>學習的方法叫做<strong>隨機搜尋</strong>（Random Search）：</p>
+<pre><code class="language-text">目前的四個增益
+      ↓
+隨機選 8 個方向，每個方向往正、反兩邊各推一點
+      ↓
+每一邊都試 3 個回合，看撐得多久
+      ↓
+哪一邊撐得久，就往那一邊多移動一點
+      ↓
+回到第一步（這叫「一輪」）
+</code></pre>
+<p>它不用算斜率，直接「試試看往哪邊改比較好」。PPO 等方法做的是同一件事，只是用更聰明的方式估計該往哪邊改。</p>
+<p>示範中，每練一輪後用同樣 20 個起點測試，平均撐的時間：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>訓練輪數</th>
+<th>平均撐幾秒（滿分 10 秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>10</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>20</td>
+<td>6.2</td>
+</tr>
+<tr>
+<td>30</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>40</td>
+<td>9.7</td>
+</tr>
+</tbody>
+</table></div><p>注意兩件事：</p>
+<ul>
+<li>分數會上上下下，不是每一輪都進步。例如第 29 輪是 8.7 秒，第 30 輪反而掉到 8.0 秒。</li>
+<li>學出來的東西只有四個數字，可以拿來和第六章算出來的增益比較。<strong>強化學習學到的，常常就是一個普通的控制器。</strong></li>
+</ul>
+<section class="demo" data-demo="A2.10"></section>
+<hr>
+<h1 id="sA2-11">A2.11 練了幾千次：真機器人做得到嗎？</h1>
+<p>示範練了 40 輪，每輪試 48 個回合，總共 1920 個回合，大約是 170 分鐘的模擬時間。</p>
+<p>如果用真的機器人來練：</p>
+<ul>
+<li>每次倒下，都要有人把擺扶起來。就算每次只花 30 秒，1920 次也要 16 個小時。</li>
+<li>機器會磨損，亂試的動作可能撞壞東西。</li>
+<li>這還只是一個很簡單的問題。</li>
+</ul>
+<p>所以機器人強化學習通常<strong>先在模擬器裡練</strong>。例如 Rudin 等人在 2021 年用一張顯示卡同時模擬幾千隻四足機器人，平地走路不到 4 分鐘就練好，不平的地面約 20 分鐘，再把結果放到真機器人上測試。</p>
+<p>但模擬器畢竟不是真的世界，下一節看看會發生什麼事。</p>
+<hr>
+<h1 id="sA2-12">A2.12 換一台機器人，還站得住嗎？</h1>
+<p>模擬器和真的機器人一定有差別。示範用兩種差別來測試：</p>
+<ul>
+<li><strong>擺的長度</strong>：0.5 公尺到 4 公尺。</li>
+<li><strong>馬達延遲</strong>：命令送出後，要等 0 到 80 毫秒才生效。</li>
+</ul>
+<p>7 種擺長 × 5 種延遲，共 35 種情況。每種情況從 20 個起點測試，20 次都撐滿 10 秒才算「站得住」。</p>
+<p>兩種訓練方式，都練 80 輪：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>訓練方式</th>
+<th>35 種情況中站得住的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只在一種設定下訓練（擺長 1 公尺、沒有延遲）</td>
+<td>10 種</td>
+</tr>
+<tr>
+<td>每輪隨機換 6 種設定（擺長 0.5～2.5 公尺、延遲 0～60 毫秒）</td>
+<td>24 種</td>
+</tr>
+</tbody>
+</table></div><p>第二種做法叫做<strong>領域隨機化</strong>（Domain Randomization），第十四章 14.88 介紹過。它讓控制器學到「在很多種機器人上都管用」的增益。</p>
+<p>從示範的格子可以看到三件事：</p>
+<ol>
+<li><strong>只在一種設定下練，換個樣子就容易倒。</strong></li>
+<li><strong>隨機化範圍內大多站得住，但不是全部</strong>：最短的擺（0.5 公尺）加上 40 毫秒以上的延遲，還是會倒。</li>
+<li><strong>超出隨機化範圍，沒有保證</strong>：4 公尺的擺，全部都倒。</li>
+</ol>
+<p>換 5 組亂數重新訓練，結果會變，但結論不變：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>訓練方式</th>
+<th>5 組亂數，35 種情況中站得住的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只在一種設定下訓練</td>
+<td>0～11 種</td>
+</tr>
+<tr>
+<td>每輪隨機換 6 種設定</td>
+<td>15～26 種</td>
+</tr>
+</tbody>
+</table></div><p>站得住 0 種的那一組，連訓練時用的設定都沒過：20 次裡有 1 次只撐了 9.88 秒。</p>
+<p><strong>隨機化的範圍，要涵蓋真實機器人可能的樣子。</strong> 範圍外面，和第一章 A1.14 說的一樣：沒看過的情況，沒有保證。</p>
+<section class="demo" data-demo="A2.12"></section>
+<hr>
+<h1 id="h7">第五部分　安全上路</h1>
+<h1 id="sA2-13">A2.13 訓練時的安全</h1>
+<p>強化學習靠試錯，「錯」本身就是危險的來源。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>風險</th>
+<th>常見做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>亂試的動作撞壞機器或傷到人</td>
+<td>先在模擬器裡練，真機只做最後的微調</td>
+</tr>
+<tr>
+<td>輸出太大或變化太快</td>
+<td>限制輸出大小與變化速度（第十三章）</td>
+</tr>
+<tr>
+<td>走進危險區域</td>
+<td>安全監督器在 AI 之外獨立檢查，必要時接手或停機</td>
+</tr>
+<tr>
+<td>鑽獎勵的漏洞</td>
+<td>看實際行為的影片和紀錄，不是只看分數</td>
+</tr>
+<tr>
+<td>模擬和真實不一樣</td>
+<td>領域隨機化，並在真機上小範圍測試</td>
+</tr>
+</tbody>
+</table></div><p>和第一章 A1.16 一樣：<strong>AI 是系統的一部分，不是整個系統。</strong></p>
+<hr>
+<h1 id="sA2-14">A2.14 學到的控制器上線前要檢查什麼</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>檢查項目</th>
+<th>要確認的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>實際行為</td>
+<td>分數高，是不是因為鑽了漏洞？</td>
+</tr>
+<tr>
+<td>換一組亂數</td>
+<td>同樣的設定重新訓練幾次，結果穩定嗎？</td>
+</tr>
+<tr>
+<td>換一台機器人</td>
+<td>參數改變（質量、長度、延遲、摩擦）時還能用嗎？</td>
+</tr>
+<tr>
+<td>測試次數</td>
+<td>是否依照 AI 篇第四章，測了足夠多次並附上誤差範圍？</td>
+</tr>
+<tr>
+<td>可以解釋嗎</td>
+<td>如果是簡單的控制器（例如四個增益），能和傳統設計比較嗎？</td>
+</tr>
+<tr>
+<td>備援</td>
+<td>出問題時，有沒有傳統控制器可以接手？</td>
+</tr>
+</tbody>
+</table></div><p>本章就看到：同樣的設定換一組亂數，結果可能差很多（A2.8 的步數、A2.12 的 15～26 種）。Henderson 等人在 2017 年也指出，強化學習的成績對亂數和實作細節非常敏感，報告時要多跑幾組。</p>
+<hr>
+<h1 id="sA2-15">A2.15 常見錯誤</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>常見錯誤</th>
+<th>應該怎麼做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只看分數，不看行為</td>
+<td>看實際動作，檢查有沒有鑽漏洞</td>
+</tr>
+<tr>
+<td>隨手加提示分數</td>
+<td>確認繞圈或原地不動不能賺分</td>
+</tr>
+<tr>
+<td>ε 設成 0，從不探索</td>
+<td>保留一些隨便試的機會</td>
+</tr>
+<tr>
+<td>只跑一組亂數就下結論</td>
+<td>多跑幾組，報告範圍</td>
+</tr>
+<tr>
+<td>只在一種模擬設定下訓練</td>
+<td>隨機改變參數，範圍要涵蓋真實機器人</td>
+</tr>
+<tr>
+<td>直接在真機上亂試</td>
+<td>先在模擬器練，真機加限制與監督</td>
+</tr>
+<tr>
+<td>以為學到的東西很神秘</td>
+<td>簡單的問題，學出來的常常就是普通控制器</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA2-16">A2.16 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>強化學習和第一章的訓練最大的差別？</td>
+<td>沒有正確答案，只有分數</td>
+</tr>
+<tr>
+<td>ε-greedy 的 ε 是什麼？</td>
+<td>隨便挑一個動作試試的機會</td>
+</tr>
+<tr>
+<td>ε = 0 有什麼問題？</td>
+<td>可能一直死守一個不好的選擇</td>
+</tr>
+<tr>
+<td>折扣 γ 是做什麼的？</td>
+<td>讓越晚拿到的分數算得越少</td>
+</tr>
+<tr>
+<td>γ = 0 會怎樣？</td>
+<td>只看這一步，分數傳不回去</td>
+</tr>
+<tr>
+<td>Q 表記的是什麼？</td>
+<td>每個位置往每個方向走，之後能拿到多少分</td>
+</tr>
+<tr>
+<td>分數怎麼傳回起點？</td>
+<td>每次更新都用下一格的分數，一格一格往回傳</td>
+</tr>
+<tr>
+<td>為什麼「靠近就加分」會出問題？</td>
+<td>來回繞圈可以一直賺分</td>
+</tr>
+<tr>
+<td>隨機搜尋怎麼學？</td>
+<td>往兩邊各推一點，往撐得久的那邊改</td>
+</tr>
+<tr>
+<td>領域隨機化解決什麼問題？</td>
+<td>模擬器和真實機器人不一樣</td>
+</tr>
+<tr>
+<td>隨機化範圍外會怎樣？</td>
+<td>沒有保證</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA2-17">A2.17 本章重點</h1>
+<ol>
+<li>強化學習沒有正確答案，只能從分數中摸索。</li>
+<li>要在「試新的」和「選已知最好的」之間取得平衡。</li>
+<li>折扣 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span> 決定 AI 看得多遠。</li>
+<li>Q-learning 讓分數從終點一格一格往回傳。</li>
+<li>AI 會鑽給分方式的漏洞，所以要看行為，不能只看分數。</li>
+<li>簡單的控制問題，強化學習學到的常常就是一組普通的增益。</li>
+<li>真機器人練不起幾千次，所以先在模擬器練。</li>
+<li>領域隨機化讓控制器適應更多種機器人，但範圍外仍然沒有保證。</li>
+</ol>
+<p><strong>最重要的一句話：強化學習只會把你給的分數衝高，不會理解你心裡想要什麼。</strong></p>
+<hr>
+<h1 id="h8">本章參考資料</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料</th>
+<th>本章使用的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction</a>（Sutton、Barto，第二版，2018）</td>
+<td>免費線上教科書：拉霸機、折扣、Q-learning</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/BF00992698">Q-learning</a>（Watkins、Dayan，1992）</td>
+<td>Q-learning</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/TSMC.1983.6313077">Neuronlike Adaptive Elements That Can Solve Difficult Learning Control Problems</a>（Barto、Sutton、Anderson，1983）</td>
+<td>小車倒立擺的學習問題</td>
+</tr>
+<tr>
+<td><a href="https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf">Policy Invariance under Reward Transformations</a>（Ng、Harada、Russell，1999）</td>
+<td>照固定規則設計的提示分數，不會改變最好的走法</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a>（Amodei 等，2016）</td>
+<td>鑽獎勵漏洞的問題</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1803.07055">Simple Random Search Provides a Competitive Approach to Reinforcement Learning</a>（Mania、Guy、Recht，2018）</td>
+<td>隨機搜尋</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1710.06537">Sim-to-Real Transfer of Robotic Control with Dynamics Randomization</a>（Peng 等，2018）</td>
+<td>隨機改變物理參數，讓模擬練的控制器用在真機上</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2109.11978">Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</a>（Rudin 等，2021）</td>
+<td>同時模擬幾千隻機器人，幾分鐘學會走路</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters</a>（Henderson 等，2017）</td>
+<td>成績受亂數影響，要多跑幾組</td>
+</tr>
+</tbody>
+</table></div><p>本章示範中的數字，例如 A2.2 的得分、A2.10 的秒數、A2.12 的通過數，都來自示範本身的計算，只用來說明原理。示範的倒立擺參數（小車 1 公斤、擺 0.1 公斤）沿用 Barto 等人的經典設定。</p>
+</div>
+</article>
+<nav class="pn"><a href="ai01.html">← AI 篇　第一章　神經網路從零開始</a><a href="ai04.html">AI 篇　第四章　AI 可靠度測試 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

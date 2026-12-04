@@ -6,8 +6,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 900 } });
 let cur = '', bad = 0, n = 0;
 async function open(id) {
-  const ch = id.split('.')[0].padStart(2, '0');
-  if (cur !== ch) { await pg.goto(pathToFileURL(path.join(ROOT, `docs/ch${ch}.html`)).href); cur = ch; }
+  const k = id.split('.')[0], ch = k[0] === 'A' ? 'ai' + k.slice(1).padStart(2, '0') : 'ch' + k.padStart(2, '0');
+  if (cur !== ch) { await pg.goto(pathToFileURL(path.join(ROOT, `docs/${ch}.html`)).href); cur = ch; }
   const el = await pg.$(`[data-demo="${id}"]`); await el.scrollIntoViewIfNeeded(); await pg.waitForFunction(e => e._ui && e._ui.vis, el);
   // 停掉自動播放，改成測試自己推進時間，結果才可重複
   await el.evaluate(e => { if (!e._ui.manual) { e._ui.manual = true; const f = e._ui.fn; e._ui.step = s => { for (let i = 0; i < s * 60; i++) { e._ui.g.clear(); f(1 / 60); } }; if (e._ui.anim) e._ui.fn = () => { }; } });
@@ -93,4 +93,15 @@ await T('沒有 WebGL 也畫得出 3D', async () => {
   for (const id of ['2.8', '7.61', '8.18', '10.29']) { await p2.goto(pathToFileURL(path.join(ROOT, `docs/ch${id.split('.')[0].padStart(2, '0')}.html`)).href); const el = await p2.$(`[data-demo="${id}"]`); await el.scrollIntoViewIfNeeded(); await p2.waitForTimeout(400); if (process.argv[2]) await el.screenshot({ path: path.join(process.argv[2], `nogl-${id}.png`) }); ink.push(await el.evaluate(e => { const c = e.querySelector('canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) s++; return s / d.length * 4; })); }
   await p2.close(); return !er.length && ink.every(v => v > .02) || [er, ink];
 });
+// AI 篇第四章
+await T('A4.4 考很多次會散開，題數多就收斂', async () => { const d = await open('A4.4'); await d.btn('再考 200'); const w = s => { const m = s.match(/最低 ([\d.]+)%，最高 ([\d.]+)%/); return m[2] - m[1]; }; const a = w(await d.say()); await d.set(1, 200); await d.btn('再考 200'); const c = w(await d.say()); return a > 30 && c < a / 2 || [a, c]; });
+await T('A4.5 測 4 倍次數，寬度約減半', async () => { const d = await open('A4.5'); const w = s => +s.match(/寬 ([\d.]+)/)[1]; await d.btn('再測 10 '); for (let i = 0; i < 8; i++) await d.btn('再測 10 '); const a = w(await d.say()); for (let i = 0; i < 3; i++) await d.btn('再測 100'); const c = w(await d.say()); return c / a > .4 && c / a < .6 || [a, c]; });
+await T('A4.6 Wilson 比簡單算法更接近 95%', async () => { const d = await open('A4.6'); const f = s => +s.match(/平均 ([\d.]+)%/)[1]; const a = f(await d.say()); await d.sel(1); const c = f(await d.say()); return Math.abs(a - 95) < 3 && c < 85 || [a, c]; });
+await T('A4.7 與內文表格一致', async () => { const d = await open('A4.7'), r = []; for (const [n, v] of [[10, 25.9], [30, 9.5], [100, 3], [300, 1]]) { await d.set(0, n); r.push([+(await d.say()).match(/高達 ([\d.]+)%/)[1], v]); } return r.every(q => Math.abs(q[0] - q[1]) < .051) || r; });
+await T('A4.9 與內文表格一致', async () => { const d = await open('A4.9'), r = []; for (const [n, v, t] of [[10, 22, 18], [20, 18, 11], [50, 10, 5], [100, 4, 2]]) { await d.set(2, n); const m = (await d.say()).match(/甲成績較高 ([\d.]+)%，平手 ([\d.]+)%/); r.push([Math.round(m[1]) - v, Math.round(m[2]) - t]); } return r.flat().every(x => x === 0) || r; });
+await T('A4.10 難度差異大時配對較穩；沒有差異時差不多', async () => { const d = await open('A4.10'); const f = s => { const m = s.match(/不同題目 ±([\d.]+)，同一份題目 ±([\d.]+)/); return m[2] / m[1]; }; const a = f(await d.say()); await d.set(0, 0); const c = f(await d.say()); return a < .8 && c > .9 && c < 1.1 || [a, c]; });
+await T('A4.11 先後分開偏差最大，隨機為零', async () => { const d = await open('A4.11'), v = []; for (const i of [0, 1, 2]) { await d.sel(i); v.push(+(await d.say()).match(/高 (-?[\d.]+)/)[1]); } return v[0] > 10 && v[1] > 0 && v[1] < 2 && v[2] === 0 || v; });
+await T('A4.12 偷看 10 次約兩成，看一次約 5%', async () => { const d = await open('A4.12'); const m = (await d.say()).match(/次是 ([\d.]+)%；只在最後看一次是 ([\d.]+)%/); return m[1] > 15 && m[1] < 25 && m[2] > 3 && m[2] < 8 || m.slice(1); });
+await T('A4.13 與內文表格一致', async () => { const d = await open('A4.13'), r = []; for (const [k, v] of [[1, 60], [5, 72], [10, 76], [20, 80]]) { await d.set(0, k); r.push([+(await d.say()).match(/會報告 ([\d.]+)%/)[1], v]); } return r.every(q => Math.abs(q[0] - q[1]) <= .51) || r; });
+await T('A4.15 比例不同會反轉，相同就一致', async () => { const d = await open('A4.15'); const a = await d.say(); await d.btn('讓比例'); const c = await d.say(); return /甲 67.0%，乙 82.0%.*相反/.test(a) && /一致/.test(c) || [a, c]; });
 await b.close(); console.log(`結論測試 ${n} 項，失敗 ${bad}`); process.exit(bad ? 1 : 0);

@@ -40,7 +40,7 @@ function sourceText(src) {
 }
 const b = await chromium.launch(), pg = await b.newPage({ javaScriptEnabled: true });
 let bad = 0, total = 0;
-for (const f of fs.readdirSync(path.join(ROOT, 'content')).filter(f => /^ch\d+\.md$/.test(f)).sort()) {
+for (const f of fs.readdirSync(path.join(ROOT, 'content')).filter(f => /^(ch|ai)\d+\.md$/.test(f)).sort()) {
   const src = fs.readFileSync(path.join(ROOT, 'content', f), 'utf8').replace(/\r\n/g, '\n');
   await pg.route('**/*.js', r => r.abort());
   await pg.goto(pathToFileURL(path.join(ROOT, 'docs', f.replace('.md', '.html'))).href);

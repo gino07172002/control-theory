@@ -44,7 +44,7 @@ npm run check    逐字比對網頁與原稿，少一個字就會失敗
 npm test         用真的瀏覽器操作每個示範
 ```
 
-新增章節：把 Markdown 放成 `content/ch15.md`，再執行 `npm run build`。
+新增章節：把 Markdown 放成 `content/ch15.md`，再執行 `npm run build`。AI 篇用 `content/ai04.md` 這種檔名，小節編號寫成 `A4.1`。
 
 ## 關於內容
 

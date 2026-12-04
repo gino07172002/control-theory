@@ -153,7 +153,7 @@ export function build() {
     side: '<p class="t">目錄</p><ul>' + chapters.map(c => `<li><a href="${c.out}">${esc(c.title)}</a></li>`).join('') + '</ul>',
     body: `<h1>${BOOK}</h1>\n<p><em>${BOOK_EN}</em></p>\n${cover ? figBox(cover) : ''}
 <p>全書十四章，內文保留原稿全文。小節末尾的藍框是可以動手操作的示範；數值只用來說明原理，不代表特定產品。</p>
-<ol class="chapters">\n${list(chapters.filter(c => !c.ai))}\n</ol>${chapters.some(c => c.ai) ? `\n<h2>AI 篇（試寫）</h2>\n<ul class="chapters">\n${list(chapters.filter(c => c.ai))}\n</ul>` : ''}` }));
+<ol class="chapters">\n${list(chapters.filter(c => !c.ai))}\n</ol>${chapters.some(c => c.ai) ? `\n<h2>AI 篇（新增中）</h2>\n<p>這一篇不是原稿，由 Claude 撰寫，數字與來源都附在各章。</p>\n<ul class="chapters">\n${list(chapters.filter(c => c.ai))}\n</ul>` : ''}` }));
   console.log(`${chapters.length} 章，${demoIds.length} 個示範，${figs.length} 張圖`);
   return { chapters, demoIds, figs };
 }

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 篇　第三章　教機器人做事：示範資料與模仿學習｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">AI 篇　第三章　教機器人做事：示範資料與模仿學習</p><ul><li><a href="#sA3-0">A3.0 本章導論</a></li><li class="part"><a href="#h3">第一部分　示範給機器人看</a></li><li><a href="#sA3-1">A3.1 示範資料長什麼樣子</a></li><li><a href="#sA3-2">A3.2 最簡單的模仿：找最像的情況</a></li><li><a href="#sA3-3">A3.3 自己示範看看</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h4">第二部分　為什麼越開越偏</a></li><li><a href="#sA3-4">A3.4 小錯變大錯</a></li><li><a href="#sA3-5">A3.5 示範要包含「偏了怎麼拉回來」</a><span title="有互動示範"> ●</span></li><li><a href="#sA3-6">A3.6 DAgger：讓 AI 自己開，專家在旁邊補答案</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h5">第三部分　示範的品質</a></li><li><a href="#sA3-7">A3.7 什麼是好的示範資料？</a></li><li><a href="#sA3-8">A3.8 同一個地方，兩種做法</a><span title="有互動示範"> ●</span></li><li><a href="#sA3-9">A3.9 動作和畫面的時間要對齊</a><span title="有互動示範"> ●</span></li><li><a href="#sA3-10">A3.10 其他常見的資料問題</a></li><li class="part"><a href="#h6">第四部分　收集示範</a></li><li><a href="#sA3-11">A3.11 怎麼遙控機器人示範</a></li><li><a href="#sA3-12">A3.12 收集時要記下什麼</a></li><li><a href="#sA3-13">A3.13 要收多少條？</a></li><li><a href="#sA3-14">A3.14 常見錯誤</a></li><li><a href="#sA3-15">A3.15 本章觀念複習</a></li><li><a href="#sA3-16">A3.16 本章重點</a></li><li class="part"><a href="#h7">本章參考資料</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">AI 篇　第三章　教機器人做事：示範資料與模仿學習</h1>
+<h2 id="h2">Learning from Demonstrations</h2>
+<hr>
+<h1 id="sA3-0">A3.0 本章導論</h1>
+<p>前兩章看過兩種讓機器人學會動作的方法：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>章</th>
+<th>方法</th>
+<th>資料從哪裡來</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 篇第一章</td>
+<td>模仿一個寫好的控制器</td>
+<td>控制器算出來的答案</td>
+</tr>
+<tr>
+<td>AI 篇第二章</td>
+<td>強化學習</td>
+<td>自己試錯，拿分數</td>
+</tr>
+<tr>
+<td>本章</td>
+<td>模仿學習</td>
+<td><strong>人示範給它看</strong></td>
+</tr>
+</tbody>
+</table></div><p>很多事情，人做得到，卻很難寫成控制器，例如摺衣服、把電池塞進插槽。最直接的辦法，就是<strong>人先做幾次給機器人看，再讓它照著學</strong>。</p>
+<p>第十四章 14.51～14.54 已經介紹了模仿學習的理論。本章在網頁上親手示範、親手訓練，看它在哪裡會出問題，以及收集示範資料時要注意什麼。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>你會學到</th>
+<th>對應小節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>示範資料長什麼樣子、怎麼模仿</td>
+<td>A3.1～A3.3</td>
+</tr>
+<tr>
+<td>為什麼 AI 會越開越偏，怎麼救</td>
+<td>A3.4～A3.6</td>
+</tr>
+<tr>
+<td>什麼樣的示範資料才是好資料</td>
+<td>A3.7～A3.10</td>
+</tr>
+<tr>
+<td>實際怎麼收集示範</td>
+<td>A3.11～A3.13</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="h3">第一部分　示範給機器人看</h1>
+<h1 id="sA3-1">A3.1 示範資料長什麼樣子</h1>
+<p>一條示範，就是人做一次任務時，<strong>每一個瞬間「看到什麼」和「做了什麼」</strong>的紀錄。</p>
+<p>本章的例子是一台從上往下看的小車：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>項目</th>
+<th>本章的小車</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看到什麼（狀態）</td>
+<td>位置、車頭朝哪個方向</td>
+</tr>
+<tr>
+<td>做了什麼（動作）</td>
+<td>方向盤這一步轉多少</td>
+</tr>
+<tr>
+<td>多久記一筆</td>
+<td>每 0.1 秒</td>
+</tr>
+<tr>
+<td>任務</td>
+<td>沿著彎彎的路開到終點，不能開出路外</td>
+</tr>
+</tbody>
+</table></div><p>所以一條示範長這樣：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>時間</th>
+<th>往右偏了多少</th>
+<th>往前開了多遠</th>
+<th>車頭往右偏幾度</th>
+<th>這一步再往右轉幾度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0 秒</td>
+<td>0.00 公尺</td>
+<td>0.00 公尺</td>
+<td>0°</td>
+<td>9°</td>
+</tr>
+<tr>
+<td>0.1 秒</td>
+<td>0.02 公尺</td>
+<td>0.10 公尺</td>
+<td>9°</td>
+<td>9°</td>
+</tr>
+<tr>
+<td>0.2 秒</td>
+<td>0.05 公尺</td>
+<td>0.19 公尺</td>
+<td>17°</td>
+<td>9°</td>
+</tr>
+<tr>
+<td>0.3 秒</td>
+<td>0.09 公尺</td>
+<td>0.28 公尺</td>
+<td>26°</td>
+<td>3°</td>
+</tr>
+<tr>
+<td>……</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p>這條路一開始往右彎，所以示範的人一出發就往右轉。每一步最多只能轉 9°。</p>
+<p>真正的機器人手臂也一樣，只是記得更多：相機畫面、每個關節的角度、夾爪開多大，以及操作的人下的命令。</p>
+<hr>
+<h1 id="sA3-2">A3.2 最簡單的模仿：找最像的情況</h1>
+<p>有了示範資料，要怎麼「照著學」？本章用最簡單、也最容易看懂的方法：</p>
+<pre><code class="language-text">看看現在的情況（位置、車頭方向）
+      ↓
+在所有示範資料裡，找出 5 筆最像現在的
+      ↓
+把這 5 筆的方向盤動作平均
+      ↓
+照這個平均來轉方向盤
+</code></pre>
+<p>這種方法叫做 <strong>k 最近鄰居</strong>（k-Nearest Neighbors），這裡 k = 5。</p>
+<p>真正的系統，通常用 AI 篇第一章的神經網路，學「情況 → 動作」的對應，這就是第十四章 14.52 的<strong>行為複製</strong>（Behavior Cloning）。本章改用「找最像的」，是因為它一算就好，又很容易看出 AI 為什麼這樣做。本章看到的問題，第十四章 14.53、14.60 也說明過，用神經網路一樣會遇到。</p>
+<hr>
+<h1 id="sA3-3">A3.3 自己示範看看</h1>
+<p>在下面的示範裡，用滑鼠（或手指）在地圖上畫一條路線，小車就會沿著這條線開一次，變成一條示範。</p>
+<p>AI 學完後，會從 20 個<strong>稍微偏一點</strong>的起點出發，自己開開看。真實世界裡，機器人每次出發的位置都不會完全一樣，開的時候也會有一點點誤差，所以測試時故意加上這些偏差。</p>
+<p>試試看：</p>
+<ul>
+<li>只畫一條沿著路中間、很平順的線，AI 能開到終點幾次？</li>
+<li>多畫幾條，有的偏左、有的偏右，結果有沒有變？</li>
+</ul>
+<p>在示範程式裡，用一條正好沿著路中間的線當示範，20 次只有 1 次到終點。如果改按「加一條電腦示範」，按 1 次是 2 次到終點，按 2 次是 12 次，按 3 次就有 19 次。</p>
+<p>下一部分來看：為什麼一條很完美的示範，反而學不好？</p>
+<section class="demo" data-demo="A3.3"></section>
+<hr>
+<h1 id="h4">第二部分　為什麼越開越偏</h1>
+<h1 id="sA3-4">A3.4 小錯變大錯</h1>
+<p>AI 不可能完全模仿得一模一樣，總會有一點點誤差。問題是，<strong>一點點誤差會讓它跑到示範裡沒出現過的地方</strong>：</p>
+<pre><code class="language-text">AI 的方向盤稍微轉錯一點
+      ↓
+小車有點偏離示範走過的路線
+      ↓
+這個位置，示範資料裡沒有
+      ↓
+AI 只能照抄「不太像」的示範，轉得更不對
+      ↓
+偏得更遠，最後開出路外
+</code></pre>
+<p>這就是第十四章 14.53 說的<strong>累積誤差</strong>（Compounding Error）。</p>
+<p>示範的人如果每次都開得很穩、走在正中間，資料裡就<strong>從來沒有「偏了要怎麼拉回來」</strong>。AI 一偏，就不知道該怎麼辦。</p>
+<p>開得太好，反而是問題。</p>
+<hr>
+<h1 id="sA3-5">A3.5 示範要包含「偏了怎麼拉回來」</h1>
+<p>解決方法之一：示範的時候，<strong>故意讓車偏一點，再示範怎麼拉回來</strong>。資料裡就有了「偏了之後該怎麼轉」的例子。</p>
+<p>示範中的兩種做法：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>做法</th>
+<th>怎麼示範</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>開得很穩</td>
+<td>每次都從正中間出發，一路走在正中間</td>
+</tr>
+<tr>
+<td>故意偏再拉回來</td>
+<td>每次出發的位置不太一樣；開的時候，方向盤會被故意推偏一點，示範的人再把它拉回來</td>
+</tr>
+</tbody>
+</table></div><p>第二種做法記下來的，一律是示範的人「想要怎麼轉」，而不是被推偏後實際轉了多少。Laskey 等人在 2017 年把這種做法叫做 DART。</p>
+<p>示範算出的結果（20 次裡開到終點的次數）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>示範條數</th>
+<th>開得很穩</th>
+<th>故意偏再拉回來</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>20</td>
+</tr>
+<tr>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+</tr>
+<tr>
+<td>20</td>
+<td>19</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div><p>看懂這張表：</p>
+<ul>
+<li><strong>示範太少，兩種都不行</strong>：只有 1 條，資料太少了。</li>
+<li><strong>同樣 3 條，差很多</strong>：故意偏再拉回來，20 次全到終點；開得很穩只有 9 次。</li>
+<li><strong>很穩的示範收再多，也只是慢慢追上</strong>：20 條才有 19 次。資料大多擠在路中間，偏掉的情況還是很少。</li>
+</ul>
+<p>換 5 組亂數重新收集 3 條示範：開得很穩的到終點 4～11 次，故意偏再拉回來的 5 組都是 20 次。</p>
+<p>真實世界也有一樣的做法。NVIDIA 在 2016 年訓練自動駕駛時，車上除了正前方，還裝了左、右兩台相機。左右相機看到的畫面，就像「車子偏到旁邊了」，訓練時就配上「要轉回來」的方向盤角度，教網路偏了怎麼拉回來。</p>
+<section class="demo" data-demo="A3.5"></section>
+<hr>
+<h1 id="sA3-6">A3.6 DAgger：讓 AI 自己開，專家在旁邊補答案</h1>
+<p>另一個方法是 Ross 等人在 2011 年提出的 <strong>DAgger</strong>（第十四章 14.54）：</p>
+<pre><code class="language-text">用目前的示範資料學一個 AI
+      ↓
+讓 AI 自己開幾趟
+      ↓
+專家看著 AI 走過的每個位置，告訴它「這時候應該怎麼轉」
+      ↓
+把這些答案加進資料
+      ↓
+重新學，回到第二步（這叫「一輪」）
+</code></pre>
+<p>重點是：AI 自己開，就會跑到它自己容易犯錯的地方，<strong>專家就專門替這些地方補答案</strong>。</p>
+<p>示範從 3 條開得很穩的示範開始，每輪讓 AI 開 3 趟：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>第幾輪</th>
+<th>20 次裡開到終點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0（還沒補）</td>
+<td>9</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div><p>不是每一輪都進步：第 1、2 輪反而變少，補到第 3 輪才全部到終點。所以補資料之後，每一輪都要重新測試。</p>
+<p>DAgger 的代價：</p>
+<ul>
+<li>每一輪都要專家在旁邊標答案，很花人力。</li>
+<li>讓還沒學好的 AI 自己開真機器人，可能撞壞東西，要有安全措施（第十三章、AI 篇第二章 A2.13）。</li>
+</ul>
+<section class="demo" data-demo="A3.6"></section>
+<hr>
+<h1 id="h5">第三部分　示範的品質</h1>
+<h1 id="sA3-7">A3.7 什麼是好的示範資料？</h1>
+<p>模仿學習只會學<strong>資料裡有的東西</strong>，資料有什麼問題，AI 就學到什麼問題。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料的問題</th>
+<th>會發生什麼事</th>
+<th>本章哪裡看得到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有完美的示範</td>
+<td>偏了就不知道怎麼辦</td>
+<td>A3.5</td>
+</tr>
+<tr>
+<td>同一個情況，有人這樣做、有人那樣做</td>
+<td>AI 把不同做法平均，變成一個錯的動作</td>
+<td>A3.8</td>
+</tr>
+<tr>
+<td>動作和畫面的時間沒對齊</td>
+<td>AI 學到早了或晚了的動作</td>
+<td>A3.9</td>
+</tr>
+<tr>
+<td>示範的人不熟練、做錯或失敗</td>
+<td>AI 連錯誤一起學</td>
+<td>A3.10</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA3-8">A3.8 同一個地方，兩種做法</h1>
+<p>路中間有一顆石頭，從左邊或右邊繞過去都可以。</p>
+<p>如果一半的示範往左繞、一半往右繞，<strong>在石頭正前方，資料裡會同時有「往左轉」和「往右轉」</strong>。AI 把它們平均起來，就變成「不太轉」，直直撞上石頭。</p>
+<p>示範算出的結果（10 條示範，20 次裡開到終點的次數）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>示範</th>
+<th>20 次裡開到終點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 條往左繞、5 條往右繞</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10 條都往左繞</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div><p>換 8 組亂數重新收集：左右各半的是 0～12 次，都往左的是 19～20 次。</p>
+<p>兩個解決方向：</p>
+<ol>
+<li><strong>讓示範一致</strong>：大家約好同一種情況用同一種做法。最便宜，但不是每種任務都能約定。</li>
+<li><strong>用能記住「好幾種做法」的模型</strong>：第十四章 14.60～14.63 介紹的 Diffusion Policy、ACT，會從幾種做法中<strong>選一種</strong>做到底，而不是把它們平均。Chi 等人在 2023 年提出 Diffusion Policy 時，示範的就是這個能力：同一個任務從左邊或右邊都可以，模型每一次會選定一邊做下去。</li>
+</ol>
+<section class="demo" data-demo="A3.8"></section>
+<hr>
+<h1 id="sA3-9">A3.9 動作和畫面的時間要對齊</h1>
+<p>一筆示範資料，要把「那一瞬間看到的」和「那一瞬間做的」記在一起。</p>
+<p>但真實的機器人上，相機、關節感測器、遙控器各有各的時間，記錄的時候很容易差一點：</p>
+<ul>
+<li>相機畫面要先壓縮、傳輸，送到電腦時已經晚了一點。</li>
+<li>不同的裝置用不同的時鐘。</li>
+<li>有人把動作往前或往後挪了一格，自己卻沒發現。</li>
+</ul>
+<p>示範中的 10 條示範都是好的，只是把動作和狀態錯開幾步（每步 0.1 秒）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>動作記錄和狀態差了多少</th>
+<th>20 次裡開到終點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早了 0.3 秒</td>
+<td>0</td>
+</tr>
+<tr>
+<td>早了 0.2 秒</td>
+<td>0</td>
+</tr>
+<tr>
+<td>早了 0.1 秒</td>
+<td>17</td>
+</tr>
+<tr>
+<td>對齊</td>
+<td>20</td>
+</tr>
+<tr>
+<td>晚了 0.1 秒</td>
+<td>19</td>
+</tr>
+<tr>
+<td>晚了 0.2 秒</td>
+<td>0</td>
+</tr>
+<tr>
+<td>晚了 0.3 秒</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div><p>只差 0.2 秒，就從 20 次變成 0 次。換 5 組亂數重新收集：差 0.1 秒是 6～20 次，差 0.2 秒是 0～13 次，差 0.3 秒是 0～1 次。</p>
+<p>怎麼抓出這種問題：<strong>把動作和畫面畫在同一條時間軸上對照</strong>，看動作是不是在對的時間發生。示範下方的圖就是這樣：橘色虛線和灰線錯開，就表示時間沒對齊。</p>
+<section class="demo" data-demo="A3.9"></section>
+<hr>
+<h1 id="sA3-10">A3.10 其他常見的資料問題</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>例子</th>
+<th>常見做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>示範的人不熟練</td>
+<td>動作猶豫、繞遠路、常常停下來</td>
+<td>先練習再收集；檢查每條示範，挑掉品質差的</td>
+</tr>
+<tr>
+<td>失敗的示範混進來</td>
+<td>東西沒抓到、撞到東西</td>
+<td>每條示範都標記成功或失敗，訓練前先檢查</td>
+</tr>
+<tr>
+<td>每個人習慣不同</td>
+<td>有人從上面抓，有人從旁邊抓</td>
+<td>先約定做法，或記下是誰示範的</td>
+</tr>
+<tr>
+<td>情況太單一</td>
+<td>杯子永遠放在同一個位置</td>
+<td>改變物體位置、光線、背景，讓資料涵蓋真正會遇到的情況</td>
+</tr>
+</tbody>
+</table></div><p>Mandlekar 等人在 2021 年的研究（robomimic）請 6 位熟練程度不同的人收集示範，發現：<strong>用熟練的人的示範訓練出來的 AI，成功率比較高</strong>。示範資料不是越多越好，品質也很重要。</p>
+<hr>
+<h1 id="h6">第四部分　收集示範</h1>
+<h1 id="sA3-11">A3.11 怎麼遙控機器人示範</h1>
+<p>人要怎麼「示範」給機器人看？常見的方式：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>方式</th>
+<th>怎麼做</th>
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鍵盤、搖桿</td>
+<td>用按鍵或搖桿控制機器人移動</td>
+<td>便宜、容易上手</td>
+<td>很難做精細的動作</td>
+</tr>
+<tr>
+<td>3D 滑鼠</td>
+<td>可以推、拉、轉的特殊滑鼠，控制手臂末端</td>
+<td>比搖桿直覺</td>
+<td>還是要練習</td>
+</tr>
+<tr>
+<td>VR 頭盔與手把</td>
+<td>人的手怎麼動，機器人的手就怎麼動</td>
+<td>很直覺</td>
+<td>感覺不到東西的重量和觸感</td>
+</tr>
+<tr>
+<td>主從手臂</td>
+<td>人握著一支和機器人一樣的「主手臂」，機器人照著動</td>
+<td>精細的動作也做得到</td>
+<td>要多做一套手臂</td>
+</tr>
+<tr>
+<td>手持夾爪</td>
+<td>人拿著裝了相機的夾爪直接做，不需要機器人在旁邊</td>
+<td>到哪裡都能收集</td>
+<td>人的動作，機器人不一定做得到</td>
+</tr>
+</tbody>
+</table></div><p>主從手臂的例子是 Zhao 等人在 2023 年做的 ALOHA，整套系統用現成的機器手臂和 3D 列印零件，花費不到 2 萬美元。手持夾爪的例子是 Chi 等人在 2024 年做的 UMI。</p>
+<hr>
+<h1 id="sA3-12">A3.12 收集時要記下什麼</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>要記錄的</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每一筆資料的時間</td>
+<td>A3.9：時間沒對齊，AI 就學錯</td>
+</tr>
+<tr>
+<td>相機畫面、關節角度、夾爪狀態</td>
+<td>AI 要看的東西，都要記下來</td>
+</tr>
+<tr>
+<td>操作的人下的命令</td>
+<td>這就是要模仿的「動作」</td>
+</tr>
+<tr>
+<td>一秒記幾筆</td>
+<td>訓練和實際使用時要相同</td>
+</tr>
+<tr>
+<td>這一條成功還是失敗</td>
+<td>A3.10：失敗的示範要能挑出來</td>
+</tr>
+<tr>
+<td>誰示範的、在什麼環境</td>
+<td>出問題時才找得到原因</td>
+</tr>
+</tbody>
+</table></div><p>很多團隊會用共通的資料格式，方便分享和訓練。例如 Hugging Face 的 LeRobot，把每一回合的動作、狀態與時間存成表格檔（Parquet），相機畫面存成影片檔，並記下一秒記幾筆。</p>
+<p>收集完不要急著訓練，先<strong>看幾條示範的影片和圖表</strong>：動作和畫面對得上嗎？有沒有失敗的？有沒有奇怪的停頓？</p>
+<hr>
+<h1 id="sA3-13">A3.13 要收多少條？</h1>
+<p>沒有固定答案，要看任務多難、模型多大、資料品質多好。一個參考例子：</p>
+<p>Zhao 等人在 2023 年用 ALOHA 和 ACT（第十四章 14.62），只用<strong>大約 10 分鐘的示範</strong>，就讓機器人學會 6 種精細的雙手任務，例如打開半透明的醬料杯、把電池塞進插槽，成功率 80～90%。</p>
+<p>但本章的示範也提醒我們：</p>
+<ul>
+<li><strong>數量不能取代涵蓋範圍</strong>：A3.5 中，開得很穩的示範收 20 條，還比不上故意偏再拉回來的 3 條。</li>
+<li><strong>資料要一致、時間要對齊</strong>：A3.8、A3.9 中，資料再多，有問題一樣學不好。</li>
+</ul>
+<p>比較實際的做法是：先收一小批，訓練、測試，看 AI 在哪裡失敗，再<strong>針對失敗的情況補收示範</strong>。這和 DAgger 是同一個想法。測試要測幾次才算數，請看 AI 篇第四章。</p>
+<hr>
+<h1 id="sA3-14">A3.14 常見錯誤</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>常見錯誤</th>
+<th>應該怎麼做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只收很完美的示範</td>
+<td>也要示範「偏了怎麼拉回來」</td>
+</tr>
+<tr>
+<td>每個人用不同做法示範同一件事</td>
+<td>先約定做法，或改用能處理多種做法的模型</td>
+</tr>
+<tr>
+<td>沒檢查時間有沒有對齊</td>
+<td>把動作和畫面畫在同一條時間軸上看</td>
+</tr>
+<tr>
+<td>失敗的示範也拿去訓練</td>
+<td>每條示範標記成功或失敗，先檢查再訓練</td>
+</tr>
+<tr>
+<td>以為收越多越好</td>
+<td>看 AI 在哪裡失敗，針對那裡補資料</td>
+</tr>
+<tr>
+<td>測試時起點和示範一模一樣</td>
+<td>測試時加上偏差，才知道偏了能不能拉回來</td>
+</tr>
+<tr>
+<td>讓沒學好的 AI 直接開真機器人</td>
+<td>先在模擬器測試，真機加上限制與監督</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA3-15">A3.15 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一筆示範資料包含什麼？</td>
+<td>那一瞬間看到什麼、做了什麼</td>
+</tr>
+<tr>
+<td>「找最像的 5 筆」怎麼決定動作？</td>
+<td>找 5 筆最像現在的示範，把它們的動作平均</td>
+</tr>
+<tr>
+<td>為什麼 AI 會越開越偏？</td>
+<td>小錯讓它跑到示範沒去過的地方，在那裡又做錯</td>
+</tr>
+<tr>
+<td>為什麼很穩的示範反而學不好？</td>
+<td>資料裡沒有「偏了怎麼拉回來」</td>
+</tr>
+<tr>
+<td>示範時故意偏一點，記下的是什麼動作？</td>
+<td>示範的人想要拉回來的動作</td>
+</tr>
+<tr>
+<td>DAgger 怎麼補資料？</td>
+<td>讓 AI 自己開，專家替它走過的地方補答案</td>
+</tr>
+<tr>
+<td>左繞和右繞的示範混在一起會怎樣？</td>
+<td>平均起來不太轉，直直撞上去</td>
+</tr>
+<tr>
+<td>動作記錄晚了 0.2 秒會怎樣？</td>
+<td>本章示範中，20 次全部開出路外</td>
+</tr>
+<tr>
+<td>怎麼發現時間沒對齊？</td>
+<td>把動作和畫面畫在同一條時間軸上對照</td>
+</tr>
+<tr>
+<td>示範要收多少？</td>
+<td>沒有固定答案；先收一小批，看哪裡失敗再補</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA3-16">A3.16 本章重點</h1>
+<ol>
+<li>示範資料記錄的是每一瞬間「看到什麼」和「做了什麼」。</li>
+<li>模仿學習只會學資料裡有的東西。</li>
+<li>小錯會讓 AI 跑到沒看過的地方，越開越偏。</li>
+<li>示範要包含「偏了怎麼拉回來」；DAgger 讓專家替 AI 走過的地方補答案。</li>
+<li>同一個情況有好幾種做法時，簡單的平均會變成錯的動作。</li>
+<li>動作和畫面的時間要對齊，差一點點就可能完全學不會。</li>
+<li>示範的品質和涵蓋範圍，比條數更重要。</li>
+</ol>
+<p><strong>最重要的一句話：AI 只會模仿你示範的，不會模仿你沒示範的。</strong></p>
+<hr>
+<h1 id="h7">本章參考資料</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料</th>
+<th>本章使用的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://proceedings.neurips.cc/paper/1988/hash/812b4ba287f5ee0bc9d43bbf5bbe87fb-Abstract.html">ALVINN: An Autonomous Land Vehicle in a Neural Network</a>（Pomerleau，1989）</td>
+<td>很早期的模仿學習：用神經網路從相機畫面學開車</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v15/ross11a.html">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</a>（Ross、Gordon、Bagnell，2011）</td>
+<td>DAgger</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1604.07316">End to End Learning for Self-Driving Cars</a>（Bojarski 等，2016）</td>
+<td>用左右相機的畫面，教網路偏了怎麼拉回來</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1703.09327">DART: Noise Injection for Robust Imitation Learning</a>（Laskey 等，2017）</td>
+<td>示範時故意加入偏差</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation</a>（Mandlekar 等，2021）</td>
+<td>示範的人熟不熟練，會影響 AI 的成功率</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a>（Zhao 等，2023）</td>
+<td>ALOHA 主從手臂、ACT；約 10 分鐘示範學會 6 種任務</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a>（Chi 等，2023）</td>
+<td>能處理「好幾種做法」的模型</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2402.10329">Universal Manipulation Interface</a>（Chi 等，2024）</td>
+<td>手持夾爪收集示範</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0</a>（Hugging Face 文件）</td>
+<td>示範資料的共通格式</td>
+</tr>
+</tbody>
+</table></div><p>本章示範中的數字，例如 A3.5 的到終點次數、A3.9 的時間差結果，都來自示範本身的計算，只用來說明原理。</p>
+</div>
+</article>
+<nav class="pn"><a href="ai02.html">← AI 篇　第二章　親手訓練強化學習</a><a href="ai04.html">AI 篇　第四章　AI 可靠度測試 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

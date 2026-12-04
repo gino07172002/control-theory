@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 篇　第六章　世界模型與數學保證（選讀）｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">AI 篇　第六章　世界模型與數學保證（選讀）</p><ul><li><a href="#sA6-0">A6.0 本章導論</a></li><li class="part"><a href="#h3">第一部分　世界模型：先在腦中想</a></li><li><a href="#sA6-1">A6.1 什麼是世界模型？</a></li><li><a href="#sA6-2">A6.2 預測越遠，錯越多</a><span title="有互動示範"> ●</span></li><li><a href="#sA6-3">A6.3 為什麼會越錯越多？</a></li><li><a href="#sA6-4">A6.4 先在腦中試，再動手</a><span title="有互動示範"> ●</span></li><li><a href="#sA6-5">A6.5 AI 也會鑽世界模型的漏洞</a></li><li class="part"><a href="#h4">第二部分　知道自己沒把握</a></li><li><a href="#sA6-6">A6.6 5 個模型一起猜</a><span title="有互動示範"> ●</span></li><li><a href="#sA6-7">A6.7 意見一致，不代表答對</a></li><li class="part"><a href="#h5">第三部分　數學保證</a></li><li><a href="#sA6-8">A6.8 為什麼要保證？</a></li><li><a href="#sA6-9">A6.9 能量一直下降，就一定扶得起來</a><span title="有互動示範"> ●</span></li><li><a href="#sA6-10">A6.10 讓神經網路來找「能量」</a></li><li><a href="#sA6-11">A6.11 保證的前提</a></li><li><a href="#sA6-12">A6.12 常見錯誤</a></li><li><a href="#sA6-13">A6.13 本章觀念複習</a></li><li><a href="#sA6-14">A6.14 本章重點</a></li><li class="part"><a href="#h6">本章參考資料</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">AI 篇　第六章　世界模型與數學保證（選讀）</h1>
+<h2 id="h2">World Models and Guarantees</h2>
+<hr>
+<h1 id="sA6-0">A6.0 本章導論</h1>
+<p>本章是選讀，會用到第六章 6.35 的 Lyapunov 穩定性。</p>
+<p>前幾章的 AI，看到什麼就直接做什麼。本章看兩個更進一步的問題：</p>
+<ol>
+<li><strong>能不能先在腦中想一想，再動手？</strong> 這要靠「世界模型」：一個能預測「我這樣做，接下來會發生什麼」的模型。</li>
+<li><strong>能不能證明它一定不會出事？</strong> 這要靠數學保證，例如「能量一直下降，就一定會停在目標」。</li>
+</ol>
+<div class="tbl"><table><thead>
+<tr>
+<th>你會學到</th>
+<th>對應小節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>世界模型怎麼預測，為什麼會越預測越不準</td>
+<td>A6.1～A6.3</td>
+</tr>
+<tr>
+<td>先在腦中試很多種做法，再動手</td>
+<td>A6.4～A6.5</td>
+</tr>
+<tr>
+<td>怎麼知道模型「沒把握」</td>
+<td>A6.6～A6.7</td>
+</tr>
+<tr>
+<td>怎麼證明控制器一定扶得起來，以及這種保證的限制</td>
+<td>A6.8～A6.11</td>
+</tr>
+</tbody>
+</table></div><p>本章示範都用同一種擺錘：一根桿子繞著一個軸轉，馬達可以出力推它。</p>
+<hr>
+<h1 id="h3">第一部分　世界模型：先在腦中想</h1>
+<h1 id="sA6-1">A6.1 什麼是世界模型？</h1>
+<p>世界模型回答一個問題：</p>
+<pre><code class="language-text">現在的狀態 ＋ 我要做的動作
+      ↓ 世界模型
+下一刻的狀態
+</code></pre>
+<p>一步一步接下去，就能預測很久以後的事。</p>
+<p>第十一章的系統辨識，其實就是在做世界模型：用資料找出系統的公式。第十四章 14.76、14.82 介紹的神經網路模型、從畫面預測未來，也是同一件事，只是更大、更複雜。</p>
+<p>本章的世界模型很簡單：用資料學一條「下一刻的角度與速度」的公式。資料只收集了<strong>擺動在 ±0.5 弧度（約 ±29°）以內</strong>的情況。</p>
+<hr>
+<h1 id="sA6-2">A6.2 預測越遠，錯越多</h1>
+<p>示範中，擺錘從某個角度放手，比較模型預測的擺動和真正的擺動。兩種模型：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>模型</th>
+<th>公式長什麼樣子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直線模型</td>
+<td>下一刻的角度與速度，只用現在角度、速度、出力的直線組合</td>
+</tr>
+<tr>
+<td>多給一個 sin 特徵</td>
+<td>多給它一個「sin(角度)」可以用；真正的物理裡，重力就是和 sin(角度) 有關</td>
+</tr>
+</tbody>
+</table></div><p>示範算出的結果（預測最多差幾弧度）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>模型</th>
+<th>放手角度</th>
+<th>前 1 秒內</th>
+<th>前 5 秒內</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直線模型</td>
+<td>0.3 弧度</td>
+<td>0.00</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>直線模型</td>
+<td>1 弧度</td>
+<td>0.09</td>
+<td>0.43</td>
+</tr>
+<tr>
+<td>直線模型</td>
+<td>2 弧度</td>
+<td>0.93</td>
+<td>2.99</td>
+</tr>
+<tr>
+<td>多給一個 sin 特徵</td>
+<td>1 弧度</td>
+<td>0.01</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>多給一個 sin 特徵</td>
+<td>2 弧度</td>
+<td>0.08</td>
+<td>0.47</td>
+</tr>
+</tbody>
+</table></div><p>看懂這張表：</p>
+<ul>
+<li><strong>預測得越遠，錯得越多。</strong></li>
+<li><strong>離資料越遠，錯得越多</strong>：資料只到 ±0.5 弧度，2 弧度遠遠超出範圍。</li>
+<li><strong>模型的形式選對，幫助很大</strong>：多給一個 sin 特徵，誤差小很多；但預測得夠遠，還是會慢慢偏掉。</li>
+</ul>
+<section class="demo" data-demo="A6.2"></section>
+<hr>
+<h1 id="sA6-3">A6.3 為什麼會越錯越多？</h1>
+<p>世界模型一步一步預測，<strong>每一步都拿上一步的預測當作起點</strong>：</p>
+<pre><code class="language-text">第 1 步：預測有一點點錯
+      ↓
+第 2 步：從「有一點錯的位置」再預測，又多錯一點
+      ↓
+第 3 步：錯上加錯
+      ↓
+……越來越偏
+</code></pre>
+<p>這和 AI 篇第三章的「小錯變大錯」是同一個道理：一旦走到沒看過的地方，就只能亂猜。</p>
+<p>所以用世界模型時，通常只預測一小段時間，而且常常用新的感測資料重新開始。</p>
+<hr>
+<h1 id="sA6-4">A6.4 先在腦中試，再動手</h1>
+<p>有了世界模型，機器人就可以「先想再做」：</p>
+<pre><code class="language-text">隨便想出很多種出力方式（示範中是 200 種，每種 1 秒）
+      ↓
+每一種都用世界模型預測：這樣做會怎樣
+      ↓
+挑預測結果最接近目標的那一種
+      ↓
+照著做一小段，然後再想一次
+</code></pre>
+<p>這就是第六章 MPC 的想法，只是預測用的模型是從資料學來的。</p>
+<p>示範的目標：把擺錘抬到 1.2 弧度並停住。1.2 弧度超出了模型看過的範圍。</p>
+<p>換 10 組亂數，2～4 秒之間平均離目標幾弧度：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>世界模型</th>
+<th>每 0.05 秒重新想</th>
+<th>每 1 秒才重新想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多給一個 sin 特徵</td>
+<td>0.03～0.10</td>
+<td>0.12～0.65</td>
+</tr>
+<tr>
+<td>直線模型</td>
+<td>0.07～3.83</td>
+<td>0.12～10.20</td>
+</tr>
+</tbody>
+</table></div><p>直線模型那一列，10 組裡有幾組<strong>把擺錘甩過了最高點</strong>：每 0.05 秒重新想的有 4 組，每 1 秒重新想的有 2 組。示範中按「換一組亂數」可以看到。</p>
+<p>看懂這張表：</p>
+<ul>
+<li><strong>模型好，又常常重新想，就停得準。</strong></li>
+<li><strong>想得太少，就算模型好，也停不準</strong>：計畫做到一半，已經偏了也不知道。</li>
+<li><strong>模型錯，計畫就錯</strong>：要讓擺錘停在 1.2 弧度，直線模型以為要出力 11.7，其實 9.3 就夠了。它用力過猛，有時就把擺錘甩過頭。這種錯誤有時發生、有時不發生，很難事先發現。</li>
+</ul>
+<section class="demo" data-demo="A6.4"></section>
+<hr>
+<h1 id="sA6-5">A6.5 AI 也會鑽世界模型的漏洞</h1>
+<p>AI 篇第二章看過：強化學習會鑽給分方式的漏洞。用世界模型時，也會鑽<strong>模型的漏洞</strong>。</p>
+<p>Ha 與 Schmidhuber 在 2018 年做過一個實驗：讓 AI 完全在世界模型「想像出來的遊戲」裡練習。他們發現，AI 會利用模型的錯誤，學到在想像中很厲害、在真的遊戲裡卻行不通的做法。他們的解法之一，是讓想像的世界多一點不確定，讓 AI 不能太依賴模型的小錯誤。</p>
+<p>近年的方法已經做得更好。例如 Hafner 等人的 DreamerV3（2025 年發表在 Nature），先學世界模型，再在模型想像出來的未來裡訓練控制器，同一組設定就能在 150 多種任務上表現很好。</p>
+<p>但原則不變：<strong>在模型裡表現好，要在真實世界再驗證一次。</strong></p>
+<hr>
+<h1 id="h4">第二部分　知道自己沒把握</h1>
+<h1 id="sA6-6">A6.6 5 個模型一起猜</h1>
+<p>模型錯了不要緊，怕的是<strong>錯了自己卻不知道</strong>。</p>
+<p>一個常用的辦法：同樣的資料，訓練好幾個起始亂數不同的模型，看它們的答案一不一樣。</p>
+<ul>
+<li>有資料的地方：大家都學得差不多，答案很接近。</li>
+<li>沒資料的地方：每個模型各猜各的，答案分得很開。</li>
+</ul>
+<p><strong>答案分得越開，表示越沒把握。</strong> Chua 等人在 2018 年的 PETS 就用好幾個模型一起預測，並把「意見不一」考慮進規劃裡。</p>
+<p>示範中，用 AI 篇第一章的小網路，訓練 5 個模型：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料範圍</th>
+<th>範圍內：5 個模型最多差</th>
+<th>範圍內：答案最多錯</th>
+<th>範圍外：5 個模型最多差</th>
+<th>範圍外：答案最多錯</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>±1</td>
+<td>0.01</td>
+<td>0.02</td>
+<td>0.99</td>
+<td>2.07</td>
+</tr>
+<tr>
+<td>±2</td>
+<td>0.01</td>
+<td>0.00</td>
+<td>0.85</td>
+<td>2.45</td>
+</tr>
+<tr>
+<td>±3</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.28</td>
+<td>2.27</td>
+</tr>
+</tbody>
+</table></div><p>前兩列看起來很好：範圍外，5 個模型分得很開，正好提醒「這裡沒把握」。</p>
+<section class="demo" data-demo="A6.6"></section>
+<hr>
+<h1 id="sA6-7">A6.7 意見一致，不代表答對</h1>
+<p>再看上表最後一列：資料範圍 ±3 時，範圍外 5 個模型只差 0.28，看起來很有把握，<strong>答案卻錯了 2.27</strong>。</p>
+<p>原因：5 個模型看的是同一份資料，用的是同一種網路，它們可能<strong>用同樣的方式猜錯</strong>。</p>
+<p>所以：</p>
+<ul>
+<li>意見分歧，是「沒把握」的好提醒。</li>
+<li>意見一致，<strong>不能</strong>當作「一定對」的證明。</li>
+<li>最可靠的還是：知道資料涵蓋了哪些情況，超出範圍就小心（AI 篇第一章 A1.14）。</li>
+</ul>
+<hr>
+<h1 id="h5">第三部分　數學保證</h1>
+<h1 id="sA6-8">A6.8 為什麼要保證？</h1>
+<p>測試再多次（AI 篇第四章），也只能說「測過的情況沒出事」。</p>
+<p>有些地方需要更強的說法：<strong>只要從這個範圍出發，一定會回到目標。</strong> 這就是數學保證。</p>
+<p>第六章 6.35 介紹過 Lyapunov 的想法，用白話說：</p>
+<pre><code class="language-text">找一個「能量」V：離目標越遠，V 越大；在目標時 V = 0
+      ↓
+如果在某個範圍裡，不管在哪一點，V 都在下降
+      ↓
+從這個範圍裡出發，能量只會越來越小，最後一定回到目標
+</code></pre>
+<p>就像一顆球在碗裡，只要它一直往下滾，最後一定停在碗底。</p>
+<hr>
+<h1 id="sA6-9">A6.9 能量一直下降，就一定扶得起來</h1>
+<p>示範是一個倒立擺：要把桿子扶到正上方、停住。</p>
+<ul>
+<li>控制器是第六章的全狀態回授：出力 = −(30 × 角度 + 8 × 轉動速度)。</li>
+<li>但馬達出力有上限，超過就只能出到上限。</li>
+<li>能量 V 用第六章 6.35 的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>T</mi></msup><mi>P</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x^TPx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal">x</span></span></span></span>，P 從控制器在正上方附近的直線近似算出來。</li>
+</ul>
+<p>畫面的橫軸是角度、縱軸是轉動速度，每一點代表一種「擺錘現在的樣子」：</p>
+<ul>
+<li><strong>紅色</strong>：這裡的能量會上升，不保證。</li>
+<li><strong>綠色橢圓</strong>：橢圓裡每一點的能量都在下降。從這裡面出發，一定扶得起來。</li>
+</ul>
+<p>示範算出的結果（從靜止放手）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>馬達最大出力</th>
+<th>保證扶得起來</th>
+<th>實際模擬能扶起來</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>11° 以內</td>
+<td>30° 以內</td>
+</tr>
+<tr>
+<td>10</td>
+<td>22° 以內</td>
+<td>86° 以內</td>
+</tr>
+<tr>
+<td>20</td>
+<td>44° 以內</td>
+<td>180° 以內（倒吊也拉得起來）</td>
+</tr>
+</tbody>
+</table></div><p>另外，在每種出力上限下，各從綠色橢圓裡隨機選 2000 個起點實際模擬，全部都扶起來了。</p>
+<p>看懂這張表：</p>
+<ul>
+<li><strong>馬達越有力，保證的範圍越大。</strong></li>
+<li><strong>保證的範圍比實際小很多</strong>：這種保證很<strong>保守</strong>，它只說「這裡面一定行」，沒說「外面一定不行」。</li>
+<li>保證的範圍大小，和「能量」選得好不好很有關係。</li>
+</ul>
+<section class="demo" data-demo="A6.9"></section>
+<hr>
+<h1 id="sA6-10">A6.10 讓神經網路來找「能量」</h1>
+<p>A6.9 的能量是用公式算出來的，形狀只能是橢圓，所以保證的範圍很小。</p>
+<p>Chang、Roohi、Gao 在 2019 年提出 <strong>Neural Lyapunov Control</strong>：</p>
+<pre><code class="language-text">用神經網路當作「能量」，同時訓練控制器
+      ↓
+用專門的數學工具，找找看有沒有「能量沒有下降」的點
+      ↓
+找到了：把這個點加進訓練，再學一次
+      ↓
+找不到：在這個範圍內證明成立
+</code></pre>
+<p>他們的結果，保證的範圍比傳統方法（例如 LQR）大很多。</p>
+<p>另一種做法是第十三章 13.134～13.138 的<strong>安全過濾器</strong>（CBF）：不管 AI 控制器輸出什麼，都先經過一個數學檢查；會離開安全範圍的命令，就被修改。</p>
+<hr>
+<h1 id="sA6-11">A6.11 保證的前提</h1>
+<p>數學保證很強，但它是<strong>有條件的</strong>：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>前提</th>
+<th>如果不成立</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型是對的</td>
+<td>保證是對「模型」的，不一定是對真正的機器人</td>
+</tr>
+<tr>
+<td>每一點都檢查過</td>
+<td>示範只檢查格子上的點，格子之間沒檢查，嚴格來說不算證明；真正的方法要用專門的數學工具檢查整個範圍</td>
+</tr>
+<tr>
+<td>在保證的範圍內出發</td>
+<td>範圍外沒有保證</td>
+</tr>
+<tr>
+<td>感測器、馬達都正常</td>
+<td>延遲、雜訊、壞掉的感測器都不在模型裡</td>
+</tr>
+</tbody>
+</table></div><p>所以實務上，數學保證要和第十三章的安全架構、AI 篇第四章的大量測試<strong>一起用</strong>，不能只靠其中一種。</p>
+<hr>
+<h1 id="sA6-12">A6.12 常見錯誤</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>常見錯誤</th>
+<th>應該怎麼做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用世界模型一次預測很久</td>
+<td>只預測一小段，常常用新的感測資料重新開始</td>
+</tr>
+<tr>
+<td>計畫做完才重新想</td>
+<td>做一小段就重新想一次</td>
+</tr>
+<tr>
+<td>在模型裡表現好，就直接上真機</td>
+<td>模型可能被鑽漏洞，要在真實世界再驗證</td>
+</tr>
+<tr>
+<td>好幾個模型意見一致，就當作一定對</td>
+<td>一致不代表對；看資料涵蓋了哪些情況</td>
+</tr>
+<tr>
+<td>以為「有保證」就是到處都安全</td>
+<td>保證只在範圍內、在前提成立時有效</td>
+</tr>
+<tr>
+<td>只檢查格子上的點就說「證明了」</td>
+<td>用專門的數學工具檢查整個範圍</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA6-13">A6.13 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>世界模型在預測什麼？</td>
+<td>現在這樣做，下一刻會變成怎樣</td>
+</tr>
+<tr>
+<td>為什麼預測越遠越不準？</td>
+<td>每一步都拿上一步的預測當起點，錯上加錯</td>
+</tr>
+<tr>
+<td>先在腦中試再動手，要注意什麼？</td>
+<td>模型要夠好，而且要常常重新想</td>
+</tr>
+<tr>
+<td>直線模型為什麼會把擺錘甩過頭？</td>
+<td>它在沒看過的大角度算錯了重力，用力過猛</td>
+</tr>
+<tr>
+<td>怎麼知道模型沒把握？</td>
+<td>訓練好幾個模型，看答案分得開不開</td>
+</tr>
+<tr>
+<td>好幾個模型意見一致，就一定對嗎？</td>
+<td>不一定，它們可能用同樣的方式猜錯</td>
+</tr>
+<tr>
+<td>Lyapunov 保證的意思？</td>
+<td>某個範圍裡能量都在下降，從裡面出發一定回到目標</td>
+</tr>
+<tr>
+<td>保證的範圍和實際能救回的範圍，哪個大？</td>
+<td>實際的通常大很多，保證比較保守</td>
+</tr>
+<tr>
+<td>數學保證有什麼前提？</td>
+<td>模型對、整個範圍都檢查過、從範圍內出發、硬體正常</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA6-14">A6.14 本章重點</h1>
+<ol>
+<li>世界模型預測「這樣做會怎樣」，讓機器人可以先想再做。</li>
+<li>預測得越遠、離資料越遠，錯得越多。</li>
+<li>用世界模型規劃，要常常用新的感測資料重新想。</li>
+<li>AI 會鑽世界模型的漏洞，模型裡的好表現要在真實世界驗證。</li>
+<li>好幾個模型意見不一，代表沒把握；但意見一致不代表對。</li>
+<li>能量一直下降，就能保證回到目標，但保證只在範圍內、在前提成立時有效。</li>
+</ol>
+<p><strong>最重要的一句話：模型和保證都是工具，用之前要先知道它們在哪裡不成立。</strong></p>
+<hr>
+<h1 id="h6">本章參考資料</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料</th>
+<th>本章使用的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/1803.10122">World Models</a>（Ha、Schmidhuber，2018）</td>
+<td>在世界模型想像的環境裡練習；AI 會利用模型的錯誤</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2301.04104">Mastering Diverse Domains through World Models</a>（Hafner 等，2023；2025 年發表於 Nature）</td>
+<td>DreamerV3：在模型想像的未來裡訓練控制器</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models</a>（Chua 等，2018）</td>
+<td>PETS：好幾個模型一起預測，考慮「意見不一」</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2005.00611">Neural Lyapunov Control</a>（Chang、Roohi、Gao，2019）</td>
+<td>用神經網路找能量函數，並用數學工具檢查</td>
+</tr>
+</tbody>
+</table></div><p>本章示範中的數字，例如 A6.2 的預測誤差、A6.9 的保證角度，都來自示範本身的計算，只用來說明原理。</p>
+</div>
+</article>
+<nav class="pn"><a href="ai05.html">← AI 篇　第五章　VLA 與語言模型：讓機器人聽懂指令</a><span></span></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

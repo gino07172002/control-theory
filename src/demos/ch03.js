@@ -7,10 +7,14 @@ D('3.5', '同樣的重量，離軸越遠越難轉', '兩個系統受同樣的力
   });
 });
 D('3.9', '彈簧與阻尼：晃幾下才停', '調整質量、彈簧與阻尼。阻尼比 ζ 小於 1 會來回晃，等於 1 最快且不晃，大於 1 會慢慢爬。', u => {
-  const m = u.range('m', .5, 4, .1, 1), k = u.range('k', 5, 80, 1, 30), c = u.range('c', 0, 25, .5, 2), g = u.cv(300);
-  u.draw(() => {
-    const r = sim(6, .002, [1, 0], (x, t, dt) => { x[1] += (-k.v * x[0] - c.v * x[1]) / m.v * dt; x[0] += x[1] * dt; return x[0]; }), z = c.v / 2 / sqrt(k.v * m.v), w = sqrt(k.v / m.v);
-    const P = g.plot({ ...wide(g), xr: [0, 6], yr: [-1, 1], xl: '時間 (s)', yl: '位置' }); P.line(r, C.b, '放手後的位置'); u.say(`自然頻率 ωn = ${f2(w)} rad/s，阻尼比 ζ = ${f2(z)}：${z < .98 ? '會來回晃' : z < 1.03 ? '臨界阻尼' : '不晃但較慢'}`);
+  const m = u.range('m', .5, 4, .1, 1), k = u.range('k', 5, 80, 1, 30), c = u.range('c', 0, 25, .5, 2), g = u.cv(360); let t = 0, key = '', r; u.onch = () => { t = 0; }; u.btn('重新放手', () => { });
+  u.loop(dt => {
+    const q = m.v + ',' + k.v + ',' + c.v; if (q !== key) { key = q; r = sim(6, .002, [1, 0], (x, t, dt) => { x[1] += (-k.v * x[0] - c.v * x[1]) / m.v * dt; x[0] += x[1] * dt; return x[0]; }); } const z = c.v / 2 / sqrt(k.v * m.v), w = sqrt(k.v / m.v);
+    t += dt; if (t > 7) t = 0; const tt = min(t, 6), x = r[min(r.length - 1, round(tt / .002))][1], A = min(110, g.W * .15), X0 = 24, e0 = X0 + 2 * A + 90, bl = e0 + x * A, p = bl - 40, c0 = X0 + A + 40, c1 = X0 + 3 * A + 60;
+    g.rect(X0 - 12, 18, 12, 82, '#ddd'); g.ln(X0, 18, X0, 100, C.ink, 2); g.ln(X0, 82, g.W - 20, 82, C.axis, 1); g.ln(e0 + 25, 22, e0 + 25, 100, C.axis, 1, [4, 4]); g.txt('平衡點', e0 + 29, 14, { z: 11, c: C.mute });
+    g.path(seq(17, i => [X0 + (bl - X0) * i / 16, 47 + (i && i < 16 ? (i % 2 ? -7 : 7) : 0)]), C.mute, 2); g.ln(X0, 70, c0, 70, C.mute, 2); g.path([[c1, 62], [c0, 62], [c0, 78], [c1, 78]], C.mute, 2); g.ln(p, 64, p, 76, C.ink, 3); g.ln(p, 70, bl, 70, C.ink, 2);
+    g.rect(bl, 35, 50, 46, C.b); g.txt('m', bl + 25, 58, { a: 'center', c: '#fff', b: 1 }); g.txt('彈簧 k', X0 + 8, 30, { z: 11, c: C.mute }); g.txt('阻尼 c', X0 + 8, 94, { z: 11, c: C.mute });
+    const P = g.plot({ ...wide(g, 150), xr: [0, 6], yr: [-1, 1], xl: '時間 (s)', yl: '位置' }); P.line(r, C.b, '放手後的位置'); P.vl(tt); P.pt(tt, x, C.o); u.say(`自然頻率 ωn = ${f2(w)} rad/s，阻尼比 ζ = ${f2(z)}：${z < .98 ? '會來回晃' : z < 1.03 ? '臨界阻尼' : '不晃但較慢'}`);
   });
 });
 D('3.16', '先抵消重力，控制就輕鬆了', '手臂要停在目標角度。沒有重力補償時，只靠 PD 會被重力往下拉；加上補償就能停準。', u => {

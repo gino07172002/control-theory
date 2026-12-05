@@ -1,9 +1,13 @@
 D('1.4', '開迴路與閉迴路差在哪', '馬達在第 4 秒突然變重。看看哪一種控制會發現轉速掉了，並把它拉回來。', u => {
-  const load = u.range('負載大小', 0, 1, .05, .5), kp = u.range('回授增益', 0, 10, .5, 4), ki = u.range('積分增益', 0, 10, .5, 4), g = u.cv(300);
-  u.draw(() => {
+  const load = u.range('負載大小', 0, 1, .05, .5), kp = u.range('回授增益', 0, 10, .5, 4), ki = u.range('積分增益', 0, 10, .5, 4), g = u.cv(410); let p = 0, an = [0, 0], key = '', o, c; u.onch = () => { p = 0; an = [0, 0]; };
+  u.loop(dt => {
     const go = cl => sim(10, .01, [0, 0], (x, t, dt) => { const e = 1 - x[0]; x[1] += e * dt; const q = 1 + (cl ? kp.v * e + ki.v * x[1] : 0); x[0] += dt * (-x[0] + q - (t > 4 ? load.v : 0)) / .6; return x[0]; });
-    const o = go(0), c = go(1), P = g.plot({ ...wide(g), xr: [0, 10], yr: [0, 1.6], xl: '時間 (s)', yl: '轉速' });
-    P.hl(1, '目標'); P.vl(4, '加上負載'); P.line(o, C.o, '開迴路'); P.line(c, C.b, '閉迴路');
+    const q = load.v + ',' + kp.v + ',' + ki.v; if (q !== key) { key = q; o = go(0); c = go(1); }
+    p += dt * 2; if (p > 12) { p = 0; an = [0, 0]; } const tt = min(p, 10), i = min(o.length - 1, round(tt / .01)), w = [o[i][1], c[i][1]];
+    [0, 1].forEach(j => { const x0 = g.W * (j ? .7 : .3), y0 = 62, cl = j ? C.b : C.o; an[j] += w[j] * PI * dt * 2; g.circ(x0, y0, 36, C.ink, 2, '#fff'); for (let k = 0; k < 3; k++) { const b = an[j] + k * 2 * PI / 3; g.ln(x0, y0, x0 + 32 * cos(b), y0 + 32 * sin(b), cl, 3); } g.dot(x0, y0, 5, C.ink, false); g.txt(`${j ? '閉迴路' : '開迴路'}　轉速 ${f2(w[j])}`, x0, 14, { a: 'center', z: 12 }); if (tt > 4) { g.rect(x0 + 38, y0 - 14, 22, 28, '#888'); g.txt('負載', x0 + 49, y0 + 26, { a: 'center', z: 11, c: C.mute }); } });
+    g.txt(`時間 ${f1(tt)} s`, g.W / 2, 62, { a: 'center', z: 12, c: C.mute });
+    const P = g.plot({ ...wide(g, 140), xr: [0, 10], yr: [0, 1.6], xl: '時間 (s)', yl: '轉速' });
+    P.hl(1, '目標'); P.vl(4, '加上負載'); P.line(o, C.o, '開迴路'); P.line(c, C.b, '閉迴路'); P.vl(tt); P.pt(tt, w[0], C.o); P.pt(tt, w[1], C.b);
     u.say(`10 秒時的誤差：開迴路 ${f2(1 - o.at(-1)[1])}，閉迴路 ${f2(1 - c.at(-1)[1])}`);
   });
 });

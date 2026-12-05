@@ -1176,6 +1176,15 @@ D('6.9', '積分飽和：到了目標還煞不住', '輸出有上限時，積分
     [['算出的命令', o[2], C.o], ['實際輸出', o[3], C.b], ['積分累積', o[4], C.v]].forEach(([n, v, cl], i) => { const y = 14 + i * 26; g.txt(n, 12, y + 7, { z: 12 }); g.rect(L, y, R - L, 14, '#f2f2f2'); g.rect(min(V(0), V(v)), y, abs(V(v) - V(0)), 14, cl); }); g.ln(V(0), 8, V(0), 84, C.axis, 1); g.ln(V(lim.v), 8, V(lim.v), 84, C.r, 1.5, [4, 3]); g.ln(V(-lim.v), 8, V(-lim.v), 84, C.r, 1.5, [4, 3]); g.txt(`輸出上限 ±${f1(lim.v)}`, V(lim.v) + 4, 96, { z: 11, c: C.r });
     const A = g.plot({ ...pane(g, 0, 2, { y: 130 }), xr: [0, 20], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); A.line([[0, 1], [14, 1], [14, .3], [20, .3]], C.axis, '目標', 1.5, [4, 4]); A.line(col(r, 1), C.b, '實際'); A.vl(tt); A.pt(tt, o[1], C.b); const B = g.plot({ ...pane(g, 1, 2, { y: 130 }), xr: [0, 20], yr: [-3, 6], xl: '時間 (s)', yl: '控制' }); B.line(col(r, 2), C.o, '算出的命令', 2, [5, 4]); B.line(col(r, 3), C.b, '實際輸出'); B.vl(tt); B.pt(tt, clamp(o[2], -3, 6), C.o); u.say(`最大超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%`); });
 });
+D('6.11', '數位 PD：控制週期與編碼器解析度', '電腦每隔一個控制週期才看一次、算一次。週期太長會晃，甚至失控；週期很短時，編碼器每跳一格，微分項就猛跳一下。（為了看清楚 D 項，這裡只用 P 和 D。）', u => {
+  const ts = u.range('控制週期', .1, 40, .1, 1, ' ms'), qs = u.select('編碼器解析度', ['無限細', '0.001 rad', '0.01 rad'], 1), fl = u.check('D 項先濾波'), g = u.cv(320);
+  u.draw(() => {
+    const q = [0, .001, .01][qs.v], h = .00005, n = max(1, round(ts.v / 1000 / h)), Ts = n * h, Kp = 400, Kd = 40, N = round(1.5 / h), r = []; let th = 0, w = 0, uc = 0, yp = 0, df = 0, mx = 0, s = 0, c = 0, um = 0;
+    for (let i = 0; i <= N; i++) { if (i % n === 0) { const y = q ? round(th / q) * q : th, dr = i ? -Kd * (y - yp) / Ts : 0; df = fl.v ? df + (dr - df) * Ts / (.003 + Ts) : dr; uc = Kp * (1 - y) + df; yp = y; if (i * h < .5) { s += (df + Kd * w) ** 2; c++; } } if (abs(uc) > abs(um)) um = uc; w += uc * h; th += w * h; mx = max(mx, th); if (i % 20 === 19) { r.push([i * h, th, um]); um = 0; } if (abs(th) > 50) break; }
+    const A = g.plot({ ...pane(g, 0), xr: [0, 1.5], yr: [0, 1.6], xl: '時間 (s)', yl: '位置 (rad)' }); A.hl(1, '目標'); A.line(col(r, 1), C.b, '位置'); const B = g.plot({ ...pane(g, 1), xr: [0, 1.5], yr: [-300, 500], xl: '時間 (s)', yl: '命令' }); B.line(col(r, 2), C.o, '命令 u', 1.5);
+    u.say(mx > 2 ? `控制週期 ${f1(ts.v)} ms 太長：系統失控。` : `超調 ${f1(max(0, mx - 1) * 100)}%。前 0.5 秒，D 項和用真正速度算的差（雜訊）約 ${f1(sqrt(s / c))}。`);
+  });
+});
 D('6.15', '二階系統：ζ 決定晃不晃，ωn 決定快不快', '分別只調一個，看哪個改變形狀、哪個只改變時間快慢。', u => {
   const z = u.range('阻尼比 ζ', .05, 2, .01, .5), w = u.range('自然頻率 ωn', .5, 6, .1, 2), g = u.cv(300);
   u.draw(() => { const r = sim(10, .005, [0, 0], (x, t, dt) => { x[1] += dt * (w.v ** 2 * (1 - x[0]) - 2 * z.v * w.v * x[1]); x[0] += dt * x[1]; return x[0]; }); const P = g.plot({ ...wide(g), xr: [0, 10], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); P.hl(1.02); P.hl(.98); P.line(r, C.b, '步階響應'); let k = r.length - 1; while (k > 0 && abs(r[k][1] - 1) < .02) k--; const tb = z.v < 1 ? exp(-PI * z.v / sqrt(1 - z.v ** 2)) * 100 : 0; u.say(`理論超調 ${f1(tb)}%，模擬超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%，` + (k >= r.length - 1 ? '10 秒內還沒停到 ±2%' : `進入 ±2% 要 ${f2(r[k][0])} s`)); });
@@ -1399,6 +1408,15 @@ D('11.17', 'Chirp：從低音掃到高音，問出系統的脾氣', '輸入頻�
   const fn = u.range('共振頻率', 1, 8, .1, 4, ' Hz'), z = u.range('阻尼比', .01, .5, .01, .08), fe = u.range('掃到幾 Hz', 2, 15, .5, 10), g = u.cv(330);
   u.draw(() => { const w = 2 * PI * fn.v, r = sim(20, .002, [0, 0], (x, t, dt) => { const q = sin(2 * PI * (.5 * t + (fe.v - .5) * t * t / 40)); x[1] += dt * (w * w * (q - x[0]) - 2 * z.v * w * x[1]); x[0] += dt * x[1]; return [q, x[0]]; }).filter((_, i) => i % 3 === 0), p = wide(g), A = g.plot({ ...p, h: 75, xr: [0, 20], yr: [-1.2, 1.2], yl: '輸入' }); A.line(col(r, 1), C.b, '', 1); const m = max(1.2, ...r.map(a => abs(a[2]))) * 1.1, B = g.plot({ ...p, y: 150, h: 140, xr: [0, 20], yr: [-m, m], xl: '時間 (s)', yl: '輸出' }); B.line(col(r, 2), C.o, '', 1); const tc = (fn.v - .5) / (fe.v - .5) * 20; if (tc < 20) B.vl(tc, '掃到共振頻率'); else u.say(''); u.say(tc < 20 ? `在 ${f1(tc)} s 掃到 ${fn.v.toFixed(1)} Hz，最大輸出 ${f1(m / 1.1)} 倍` : '掃描範圍沒有涵蓋共振，這次實驗看不到它。'); });
 });
+D('11.23', '從階躍響應讀出 K、T、L', '灰點是一次階躍測試（輸入 1 V）的量測。調三個數字，讓藍線貼住灰點。打開輔助線，可以照內文的方法直接讀出答案。', u => {
+  const K = u.range('K（最後變多少）', .5, 3, .05, 1.5), T = u.range('T（變得多快）', .05, .6, .01, .4, ' s'), L = u.range('L（多久才開始變）', 0, .2, .005, 0, ' s'), hp = u.check('顯示讀法輔助線'), g = u.cv(300), R = rng(23), data = seq(121, i => { const t = i * .01; return [t, (t < .05 ? 0 : 2 * (1 - exp(-(t - .05) / .2))) + .03 * R.n()]; });
+  u.draw(() => {
+    const m = t => t < L.v ? 0 : K.v * (1 - exp(-(t - L.v) / T.v)), e = sqrt(data.reduce((s, p) => s + (m(p[0]) - p[1]) ** 2, 0) / data.length), P = g.plot({ ...wide(g), xr: [0, 1.2], yr: [-.2, 3], xl: '時間 (s)', yl: '輸出' });
+    if (hp.v) { P.hl(2, '最後停在 2，所以 K = 2'); P.hl(1.264, '63.2%：1.264'); P.vl(.05, 'L = 0.05'); P.vl(.25, '到 63.2%：0.25 s'); }
+    data.forEach(p => P.pt(p[0], p[1], '#aaa', 3)); P.fn(m, C.b, '模型');
+    u.say(`和量測的平均差距 ${f3(e)}${e < .05 ? '，貼得很好' : ''}。L / T = ${f2(L.v / T.v)}${L.v / T.v > .5 ? '，延遲相對大，比較難控制' : ''}。`);
+  });
+});
 D('11.38', '混疊：取樣太慢，會看到假訊號', '藍線是真的，橘點是取樣。取樣頻率不到訊號頻率的 2 倍時，橘點連起來像另一個慢訊號。', u => {
   const f = u.range('訊號頻率', 1, 30, .5, 9, ' Hz'), fs = u.range('取樣頻率', 4, 60, 1, 10, ' Hz'), g = u.cv(290);
   u.draw(() => { const P = g.plot({ ...wide(g), xr: [0, 1], yr: [-1.2, 1.2], xl: '時間 (s)', yl: '訊號' }); P.line(seq(1001, i => [i / 1000, sin(2 * PI * f.v * i / 1000 + .6)]), C.pale, '真實', 1.5); const s = seq(floor(fs.v) + 1, i => [i / fs.v, sin(2 * PI * f.v * i / fs.v + .6)]); P.line(s, C.o, '取樣看到的'); s.forEach(a => P.pt(...a, C.o, 4)); const al = abs(f.v - round(f.v / fs.v) * fs.v); u.say(fs.v > 2 * f.v ? '取樣夠快，頻率正確。' : `取樣不足：${f.v} Hz 看起來像 ${f1(al)} Hz。`); });
@@ -1431,6 +1449,17 @@ D('12.16', '水床效應：這邊壓下去，那邊就凸起來', '想在低頻�
 D('12.22', '干擾觀測器：猜出外力，直接抵消', '有一個突然的固定力加上正弦力。打開 DOB，比較位置誤差；Q 濾波頻寬越高抵消越快，但雜訊也越多。', u => {
   const on = u.check('DOB', true), q = u.range('Q 濾波頻寬', 1, 100, 1, 25, ' rad/s'), n = u.range('量測雜訊', 0, 3, .1, .5), g = u.cv(330);
   u.draw(() => { const R = rng(2); let dh = 0, uu = 0, z = 0; const r = sim(8, .002, [0, 0], (x, t, dt) => { const d = (t > 1 ? 4 : 0) + (t > 3 ? 2 * sin(3 * t) : 0), vm = x[1] + n.v * .01 * R.n(); dh = on.v ? q.v * vm - z : 0; z += dt * q.v * (uu + dh); uu = -25 * x[0] - 10 * vm - dh; x[1] += dt * (uu + d); x[0] += dt * x[1]; return [x[0] * 100, d, dh]; }).filter((_, i) => i % 5 === 0); const A = g.plot({ ...pane(g, 0), xr: [0, 8], yr: [-15, 30], xl: '時間 (s)', yl: '位置誤差 (cm)' }); A.line(col(r, 1), C.b, '誤差'); const B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [-4, 10], xl: '時間 (s)', yl: '外力 (N)' }); B.line(col(r, 3), C.o, '估計', 1.5); B.line(col(r, 2), C.ink, '真實', 1.5, [5, 4]); u.say(`最大誤差 ${f1(max(...r.map(a => abs(a[1]))))} cm`); });
+});
+D('12.52', 'ILC：同一個動作做很多次，越做越準', '機器人每次走同一條軌跡，中間 0.6～1.2 秒有一段固定的負載拖住它。每做完一次，就用這次的誤差修正下一次的前饋。一開始先自動做 6 次；改學習增益會從頭重新學。', u => {
+  const Lg = u.range('學習增益 L', .2, 3, .1, 1), rd = u.check('每次再加不一樣的隨機外力'), g = u.cv(320), dt = .005, N = 400, R = rng(5), rf = t => (1 - cos(PI * t)) / 2; let uff, hist, last, prev, rv = false, lv = 1;
+  const run = () => { const ph = [R() * 6, R() * 6, R() * 6], y = [], e = []; let x = 0; for (let k = 0; k <= N; k++) { const t = k * dt, r = rf(t); y.push([t, x]); e.push(r - x); const d = (t > .6 && t < 1.2 ? -.5 : 0) + (rd.v ? .8 * (sin(3 * t + ph[0]) + sin(7 * t + ph[1]) + sin(11 * t + ph[2])) / 3 : 0); x += dt * (-x + 3 * (r - x) + uff[k] + d) / .1; } prev = last; last = y; hist.push(sqrt(e.reduce((s, v) => s + v * v, 0) / (N + 1))); uff = uff.map((q, k) => q + Lg.v * e[min(N, k + 10)]); };
+  const reset = () => { uff = seq(N + 1, () => 0); hist = []; last = prev = null; for (let i = 0; i < 6; i++) run(); }; reset();
+  u.btn('再做一次', run); u.btn('連做 5 次', () => { for (let i = 0; i < 5; i++) run(); }); u.btn('重來', reset);
+  u.draw(() => {
+    if (rd.v !== rv || Lg.v !== lv) { rv = rd.v; lv = Lg.v; reset(); } const n = hist.length, A = g.plot({ ...pane(g, 0), xr: [0, 2], yr: [-.1, 1.2], xl: '時間 (s)', yl: '位置' }); A.vl(.6, '負載'); A.vl(1.2); A.fn(rf, C.axis, '目標', 2, [5, 4]); if (prev) A.line(prev, C.pale, '上一次'); A.line(last, C.b, `第 ${n} 次`);
+    const B = g.plot({ ...pane(g, 1), xr: [1, max(10, n)], yr: [0, max(.25, ...hist) * 1.1], xl: '第幾次', yl: '誤差' }); B.line(hist.map((v, i) => [i + 1, v]), C.o, '每次的誤差'); hist.forEach((v, i) => B.pt(i + 1, v, C.o, 3));
+    u.say(`第 ${n} 次：誤差 ${f3(hist[n - 1])}（第 1 次是 ${f3(hist[0])}）${n > 3 && hist[n - 1] > hist[n - 2] * 1.05 ? '。誤差又變大了：學習增益太大' : ''}`);
+  });
 });
 D('12.63', '陷波濾波：只挖掉那個討厭的頻率', '馬達在 80 Hz 震動。陷波對準它，就能幾乎只消掉震動；低通則連有用訊號也延遲。', u => {
   const f0 = u.range('陷波頻率', 40, 140, 1, 60, ' Hz'), Q = u.range('Q（越大越窄）', .5, 10, .1, 2), m = u.select('濾波器', ['陷波', '低通 30 Hz'], 0), g = u.cv(330);
@@ -1472,6 +1501,22 @@ D('13.52', 'CAN 仲裁：數字越小越先講', '三個節點同時送訊息，
   const ids = [u.range('節點 A', 0, 2047, 1, 1320), u.range('節點 B', 0, 2047, 1, 1285), u.range('節點 C', 0, 2047, 1, 1289)], g = u.cv(240); let pl = 0; u.onch = () => { pl = 0; }; u.btn('重播', () => { });
   u.loop(dt => { pl += dt; if (pl > 8.6) pl = 0; const sh = min(11, floor(pl / .6)), bits = ids.map(i => seq(11, k => i.v >> (10 - k) & 1)), on = [1, 1, 1], lost = [], w = (g.W - 90) / 11; seq(11, k => { const b = min(...bits.map((x, i) => on[i] ? x[k] : 1)); bits.forEach((x, i) => { const X = 76 + k * w, Y = 20 + i * 48; if (k >= sh) { if (on[i] && x[k] > b) { on[i] = 0; lost[i] = k; } return; } if (!on[i] && k === lost[i] + 1) g.txt('退出', X + 4, Y + 17, { z: 12, c: C.r }); if (on[i]) { g.rect(X, Y, w - 3, 34, x[k] ? '#fff' : C.pale, C.axis); g.txt(x[k], X + w / 2 - 1, Y + 17, { a: 'center' }); if (x[k] > b) { on[i] = 0; lost[i] = k; g.rect(X, Y, w - 3, 34, null, C.r); } } }); if (k >= sh) return; g.rect(76 + k * w, 172, w - 3, 34, b ? '#fff' : C.b, C.axis); g.txt(b, 76 + k * w + w / 2 - 1, 189, { a: 'center', c: b ? C.ink : '#fff' }); if (k === sh - 1 && sh < 11) g.rect(74 + k * w, 14, w + 1, 196, null, C.o); }); g.txt(sh < 11 ? `已比 ${sh} 位（共 11 位）` : '11 位都比完了', 76, 226, { z: 12, c: C.mute });['節點 A', '節點 B', '節點 C'].forEach((n, i) => g.txt(n, 8, 37 + i * 48)); g.txt('匯流排', 8, 189, { b: 1 }); const win = 'ABC'.split('').filter((_, i) => on[i]); u.say(win.length > 1 ? `${win.join('、')} 的 ID 相同：真實系統不允許這樣設定。` : `節點 ${win[0]} 獲勝（ID 最小）。` + lost.map((k, i) => k !== undefined ? ` ${'ABC'[i]} 在第 ${k + 1} 位退出。` : '').join('')); });
 });
+D('13.103', '心跳：還活著，不代表還在正常工作', '三個關節控制器每 0.5 秒送一次心跳給監控端。試試讓 2 號斷線，或讓 3 號程式卡住、心跳照送。', u => {
+  const to = u.range('逾時門檻', .6, 3, .1, 1.5, ' s'), fr = u.check('也檢查資料有沒有更新'), g = u.cv(250); let T, md, nx, hb, dc, sq, seen, pk;
+  const reset = () => { T = 0; md = [0, 0, 0]; nx = [.1, .27, .43]; hb = [0, 0, 0]; dc = [0, 0, 0]; sq = [0, 0, 0]; seen = [0, 0, 0]; pk = []; }; reset();
+  u.btn('2 號斷線', () => { md[1] = 1; }); u.btn('3 號卡住（心跳照送）', () => { md[2] = 2; }); u.btn('全部恢復', () => { md = [0, 0, 0]; });
+  u.loop(dt => {
+    T += dt; for (let i = 0; i < 3; i++) if (T >= nx[i]) { nx[i] += .5; if (md[i] !== 1) { if (md[i] === 0) sq[i]++; pk.push({ i, t0: T, s: sq[i] }); } }
+    pk = pk.filter(p => { if (T - p.t0 < .3) return true; hb[p.i] = T; if (p.s !== seen[p.i]) { seen[p.i] = p.s; dc[p.i] = T; } return false; });
+    const sx = g.W - 190, ys = [45, 125, 205], st = [0, 1, 2].map(i => T - hb[i] > to.v ? 2 : fr.v && T - dc[i] > to.v ? 1 : 0), name = ['正常', '有心跳但資料沒更新', '逾時'];
+    g.rect(sx, 12, 175, 226, '#f6f6f6', C.axis); g.txt('監控端', sx + 10, 26, { b: 1, z: 12 });
+    ys.forEach((y, i) => { g.rect(16, y - 22, 112, 44, '#fff', C.axis); g.txt(`關節控制器 ${i + 1}`, 24, y - 7, { z: 12 }); g.txt(['運作中', '斷線', '程式卡住'][md[i]], 24, y + 10, { z: 11, c: md[i] ? C.r : C.mute }); g.ln(128, y, sx, y, C.grid, 2);
+      g.txt(name[st[i]], sx + 10, y - 4, { z: 12, b: 1, c: [C.g, C.o, C.r][st[i]] }); g.txt(`心跳 ${f1(T - hb[i])} s 前${fr.v ? `，資料 ${f1(T - dc[i])} s 前` : ''}`, sx + 10, y + 13, { z: 11, c: C.mute }); });
+    pk.forEach(p => g.dot(lerp(128, sx, (T - p.t0) / .3), ys[p.i], 5, p.s === seen[p.i] && md[p.i] === 2 ? C.o : C.b));
+    const hid = [0, 1, 2].filter(i => md[i] === 2 && st[i] === 0).map(i => i + 1 + ' 號');
+    u.say('監控端判斷：' + st.map((s, i) => i + 1 + ' 號' + name[s]).join('，') + (hid.length ? `。${hid.join('、')}其實卡住了，只看心跳發現不了。` : '。'));
+  });
+});
 D('13.124', '安全狀態機：出事時該怎麼辦', '按按鈕製造事件。注意：有些錯誤只降速，有些要受控停止；停止後必須人工重設才能再動。', u => {
   const S = ['待機', '運轉', '降級', '受控停止', '緊急停止'], P = [[.12, .5], [.36, .5], [.62, .22], [.62, .72], [.88, .5]]; let s = 0, log = '系統待機中。'; const go = (f, t, m) => () => { if (f.includes(s)) { s = t; log = m; } else log = `目前是「${S[s]}」，這個事件不改變狀態。`; };
   u.btn('啟動', go([0], 1, '自檢通過，開始運轉。')); u.btn('溫度偏高', go([1], 2, '降低速度繼續工作。')); u.btn('溫度恢復', go([2], 1, '恢復正常速度。')); u.btn('通訊中斷', go([1, 2], 3, '收不到命令，沿安全軌跡減速停下。')); u.btn('急停', go([0, 1, 2, 3], 4, '按下急停：立刻執行停止程序。')); u.btn('人工檢查後重設', go([3, 4], 0, '確認安全，回到待機。')); const g = u.cv(250), E = [[0, 1], [1, 2], [1, 3], [2, 3], [2, 4], [1, 4], [3, 4]];
@@ -1497,6 +1542,19 @@ D('14.17', 'Bellman：價值像水一樣從目標流回來', '點格子放障礙
 D('14.23', 'PPO 裁切：不准一次改太多', '橫軸是新策略和舊策略的比例 ρ。超過 1±ε 之後曲線變平，繼續改也沒有額外好處。', u => {
   const e = u.range('ε', .05, .5, .01, .2), A0 = u.range('Advantage', -2, 2, .1, 1), r = u.range('目前 ρ', 0, 2, .01, 1.4), g = u.cv(300);
   u.draw(() => { const L = x => min(x * A0.v, clamp(x, 1 - e.v, 1 + e.v) * A0.v), P = g.plot({ ...wide(g), xr: [0, 2], yr: [-4, 4], xl: '比例 ρ', yl: '目標函數' }); P.vl(1 - e.v, '1−ε'); P.vl(1 + e.v, '1+ε'); P.fn(x => x * A0.v, C.axis, '不裁切', 2, [5, 4]); P.fn(L, C.b, 'PPO-Clip'); P.pt(r.v, L(r.v), C.o, 7); const s = (L(r.v + .001) - L(r.v - .001)) / .002; u.say(abs(s) < .01 ? '這裡是平的：沒有動力再往前改。' : `這裡有斜率 ${f2(s)}：會往 ρ ${s > 0 ? '變大' : '變小'}的方向改。`); });
+});
+D('14.30', '經驗回放：舊資料能幫忙，也可能扯後腿', '機器人一段時間只在某個範圍探索（藍點是最新的資料）。只用最新一筆學，會忘掉別的範圍；從緩衝區隨機抽舊資料一起學，就記得住。按「硬體改版」，看看舊資料太多時會怎樣。', u => {
+  const md = u.select('學習方式', ['只用最新一筆', '回放緩衝區'], 1), cap = u.range('緩衝區大小', 300, 6000, 100, 3000, ' 筆'), g = u.cv(320), fs = [x => sin(2.5 * x), x => .6 * sin(2.5 * x) + .3]; let R, w, buf, T, ver, tot, acc;
+  const reset = () => { R = rng(3); w = seq(6, () => 0); buf = []; T = 0; ver = 0; tot = 0; acc = 0; }; reset();
+  u.btn('硬體改版', () => { ver = 1; }); u.btn('重來', reset);
+  const pr = x => w.reduce((a, v, k) => a + v * x ** k, 0);
+  u.loop(dt => {
+    acc = min(acc + dt, 4 / 60); while (acc >= 1 / 60 - 1e-9) { acc -= 1 / 60; T += 1 / 60; for (let k = 0; k < 3; k++) { const x = clamp(.85 * sin(2 * PI * T / 20) + .08 * R.n(), -1, 1); buf.push([x, fs[ver](x) + .05 * R.n(), ver]); tot++; } while (buf.length > cap.v) buf.shift(); for (let k = 0; k < 8; k++) { const d = md.v ? buf[floor(R() * buf.length)] : buf.at(-1), e = pr(d[0]) - d[1]; w = w.map((v, j) => v - .15 * e * d[0] ** j); } }
+    const err = sqrt(seq(41, i => (pr(-1 + i / 20) - fs[ver](-1 + i / 20)) ** 2).reduce((a, b) => a + b) / 41), old = buf.filter(d => d[2] !== ver).length, P = g.plot({ ...wide(g), xr: [-1, 1], yr: [-1.5, 1.5], xl: '狀態', yl: '結果' }), k = Math.ceil(buf.length / 600);
+    if (md.v) buf.forEach((d, i) => { if (i % k === 0) P.pt(d[0], d[1], d[2] !== ver ? '#f4b183' : '#aaa', 2.5); }); buf.slice(-3).forEach(d => P.pt(d[0], d[1], C.b, 4)); P.fn(fs[ver], C.ink, '真正的關係', 1.5, [5, 4]); P.fn(pr, C.b, '模型');
+    if (old) g.txt('橘點＝改版前的舊資料', P.x + P.w - 4, P.y + P.h - 10, { a: 'right', z: 11, c: C.mute });
+    u.say(`已收到 ${tot} 筆。${md.v ? `緩衝區有 ${buf.length} 筆${old ? `，其中 ${old} 筆是改版前的舊資料` : ''}。` : '只用最新一筆。'}模型在整個範圍的誤差 ${f3(err)}`);
+  });
 });
 D('14.37', 'Action Scale：AI 說的 1，是真實的多少', 'AI 輸出 a（−1 到 1）會乘上 Action Scale 變成關節目標，再由底層 PD 控制去追。', u => {
   const s = u.range('Action Scale', .05, 1.5, .05, .25, ' rad'), kp = u.range('Kp', 5, 150, 5, 40), kd = u.range('Kd', 0, 10, .1, 2), lim = u.range('力矩上限', 2, 40, 1, 15, ' N·m'), g = u.cv(320);

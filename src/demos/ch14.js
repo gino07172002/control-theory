@@ -31,6 +31,18 @@ D('14.37', 'Action Scale：AI 說的 1，是真實的多少', 'AI 輸出 a（−
   const s = u.range('Action Scale', .05, 1.5, .05, .25, ' rad'), kp = u.range('Kp', 5, 150, 5, 40), kd = u.range('Kd', 0, 10, .1, 2), lim = u.range('力矩上限', 2, 40, 1, 15, ' N·m'), g = u.cv(320);
   u.draw(() => { const a = t => floor(t / .5) % 2 ? -.8 : .8, r = sim(3, .001, [0, 0], (x, t, dt) => { const q = s.v * a(t), tau = clamp(kp.v * (q - x[0]) - kd.v * x[1], -lim.v, lim.v); x[1] += dt * tau / .1; x[0] += dt * x[1]; return [q, x[0], tau]; }).filter((_, i) => i % 4 === 0), A = g.plot({ ...pane(g, 0), xr: [0, 3], yr: [-1.6, 1.6], xl: '時間 (s)', yl: '關節角 (rad)' }); A.line(col(r, 1), C.axis, '目標', 1.5, [5, 4]); A.line(col(r, 2), C.b, '實際'); const B = g.plot({ ...pane(g, 1), xr: [0, 3], yr: [-45, 45], xl: '時間 (s)', yl: '力矩 (N·m)' }); B.line(col(r, 3), C.o, '力矩', 1.5); u.say(`力矩有 ${round(r.filter(p => abs(p[3]) > lim.v - .001).length / r.length * 100)}% 的時間頂到上限`); });
 });
+D('14.38', '觀測值正規化：訓練和部署要用同一把尺', '上面是內文表格的四個數值：原始大小差很多，正規化後都在 1 左右。下面是用正規化數值訓練好的倒單擺策略；部署時如果正規化不一致，同一組權重就變成完全不同的控制器。', u => {
+  const md = u.select('部署時', ['和訓練一樣的正規化', '忘了正規化（直接用原始數值）', '角度單位用錯（度，不是弧度）'], 0), g = u.cv(380);
+  u.draw(() => {
+    const nm = ['關節角度', '關節速度', '馬達電流', '機體位置'], raw = [1, 20, 30, 100], mu = [0, 0, 10, 80], sd = [.8, 15, 15, 20], L = 90, mid = g.W / 2 + 20, w1 = mid - L - 30, w2 = g.W - mid - 70;
+    g.txt('原始數值', L, 12, { z: 12, c: C.mute }); g.txt('正規化後', mid, 12, { z: 12, c: C.mute });
+    nm.forEach((n, i) => { const y = 26 + i * 24, z = (raw[i] - mu[i]) / sd[i]; g.txt(n, 12, y + 8, { z: 12 }); g.rect(L, y, raw[i] / 100 * w1, 16, C.o); g.txt(String(raw[i]), L + raw[i] / 100 * w1 + 4, y + 8, { z: 11 }); g.rect(mid, y, z / 2 * w2, 16, C.b); g.txt(f2(z), mid + z / 2 * w2 + 4, y + 8, { z: 11 }); });
+    const dt = .001, r = []; let th = .1, w = 0, q = 0, fell = false;
+    for (let i = 0; i <= 5000; i++) { if (i % 20 === 0) { const a = md.v === 2 ? th * 180 / PI : th, o1 = md.v === 1 ? a : a / .2, o2 = md.v === 1 ? w : w / 2; q = clamp(-(12 * o1 + 20 * o2), -200, 200); } w += dt * (20 * sin(th) + q); th += w * dt; if (i % 10 === 0) r.push([i * dt, th * 180 / PI]); if (abs(th) > PI / 2) { fell = true; break; } }
+    const P = g.plot({ ...wide(g, 150), xr: [0, 5], yr: [-90, 90], xl: '時間 (s)', yl: '擺錘傾斜 (°)' }); P.hl(0); P.line(r, C.b, '傾斜角');
+    const e = r.at(-1)[1]; u.say(fell ? '擺錘倒了：角度用度，數值大了 57 倍，同一組權重變得太猛，來回越修越大。' : abs(e) < 1 ? `擺錘扶正了（最後 ${f1(e)}°）。` : `沒倒，但歪在 ${f1(e)}° 撐住：沒有除以標準差，角度的影響小了 5 倍，力氣不夠拉回來。`);
+  });
+});
 D('14.46', '動作變化懲罰：不要一直抖', '策略想跟上帶雜訊的理想動作，同時不想變化太大。權重越大越平順，但遇到突發狀況也越慢。', u => {
   const w = u.range('懲罰權重', 0, 60, 1, 0), g = u.cv(300);
   u.draw(() => { const R = rng(9); let a = 0, j = 0, p = 0; const k = 1 / (1 + w.v), r = seq(301, i => { const t = i * .02, s = t > 3 ? 1 : 0, n = s + .25 * R.n(); a = a + k * (n - a); j += (a - p) ** 2; p = a; return [t, n, a, s]; }), P = g.plot({ ...wide(g), xr: [0, 6], yr: [-1, 2], xl: '時間 (s)', yl: '動作' }); P.line(col(r, 1), '#ddd', '無懲罰時的動作', 1); P.line(col(r, 2), C.b, '有懲罰'); P.vl(3, '突然被推'); const h = r.find(x => x[0] > 3 && x[2] > .63); u.say(`動作抖動量 ${f2(j)}；反應到 63% 花了 ${h ? round((h[0] - 3) * 1000) + ' ms' : '超過 3 s'}`); });

@@ -27,6 +27,17 @@ D('11.86', 'Ziegler–Nichols：先調到剛好一直晃', '加大增益，找�
   const k = u.range('P 增益', .5, 12, .1, 3); let pid = false; u.btn('套用 ZN 公式 / 回到只用 P', () => pid = !pid); const g = u.cv(310), Ku = 8, Tu = 2 * PI / sqrt(3);
   u.draw(() => { const Kp = pid ? .6 * Ku : k.v, Ki = pid ? 1.2 * Ku / Tu : 0, Kd = pid ? .075 * Ku * Tu : 0, r = sim(20, .005, [0, 0, 0, 0], (x, t, dt) => { const e = 1 - x[0]; x[3] += e * dt; const q = Kp * e + Ki * x[3] - Kd * (x[1] - x[0]); x[2] += dt * (q - x[2]); x[1] += dt * (x[2] - x[1]); x[0] += dt * (x[1] - x[0]); return x[0]; }), P = g.plot({ ...wide(g), xr: [0, 20], yr: [-1, 3], xl: '時間 (s)', yl: '輸出' }); P.hl(1); P.line(r, C.b, '輸出'); u.say(pid ? `ZN 結果：Kp=${f2(Kp)}、Ki=${f2(Ki)}、Kd=${f2(Kd)}。通常反應快但超調偏大，還要再微調。` : k.v < 7.8 ? '晃動會慢慢消失，再加大。' : k.v <= 8.2 ? `找到了：Ku ≈ 8，週期 Tu ≈ ${f2(Tu)} s` : '晃動越來越大：超過臨界增益。'); });
 });
+D('11.87', '繼電器自動調參：讓系統自己晃給你看', '控制器只輸出 +d 或 −d，系統就會穩定地來回振盪。量出振幅 a 和週期 Pu，算出 Ku = 4d ÷ (πa)，再套公式得到 PID。這個系統真正的 Ku = 8、Pu = 3.63 s。', u => {
+  const d = u.range('繼電器大小 d', .2, 2, .1, 1), rl = u.select('調參公式', ['Ziegler–Nichols（積極）', 'Tyreus–Luyben（保守）'], 0), g = u.cv(320);
+  u.draw(() => {
+    const h = .002, s = [], x = [0, 0, 0], ups = []; let uu = -d.v, hi = -9, lo = 9;
+    for (let i = 0; i <= 15000; i++) { const t = i * h, y = x[2], nu = y < 0 ? d.v : -d.v; if (nu > 0 && uu < 0) ups.push(t); uu = nu; x[0] += h * (-x[0] + uu); x[1] += h * (-x[1] + x[0]); x[2] += h * (-x[2] + x[1]); if (t > 15) { hi = max(hi, y); lo = min(lo, y); } if (i % 10 === 0) s.push([t, y]); }
+    const Pu = (ups.at(-1) - ups.at(-5)) / 4, a = (hi - lo) / 2, Ku = 4 * d.v / PI / a, [Kp, Ti, Td] = rl.v ? [Ku / 2.2, 2.2 * Pu, Pu / 6.3] : [.6 * Ku, Pu / 2, Pu / 8], z = [0, 0, 0], st = []; let I = 0, yp = 0, mx = 0;
+    for (let i = 0; i <= 10000; i++) { const y = z[2], e = 1 - y; I += e * h; const q = Kp * (e + I / Ti - Td * (y - yp) / h); yp = y; z[0] += h * (-z[0] + q); z[1] += h * (-z[1] + z[0]); z[2] += h * (-z[2] + z[1]); mx = max(mx, y); if (i % 10 === 0) st.push([i * h, y]); }
+    const A = g.plot({ ...pane(g, 0), xr: [0, 30], yr: [-.4, .4], xl: '時間 (s)', yl: '繼電器測試' }); A.line(s, C.o, '輸出 y'); A.hl(a, '振幅 a'); const B = g.plot({ ...pane(g, 1), xr: [0, 20], yr: [0, 1.8], xl: '時間 (s)', yl: '用算出的 PID' }); B.hl(1, '目標'); B.line(st, C.b, '階躍響應');
+    u.say(`振幅 a = ${f3(a)}，週期 Pu = ${f2(Pu)} s → Ku = ${f2(Ku)}。得到 Kp = ${f2(Kp)}、Ti = ${f2(Ti)} s、Td = ${f2(Td)} s，階躍超調 ${f1(max(0, mx - 1) * 100)}%。`);
+  });
+});
 D('11.117', '過度擬合：背答案不等於學會', '多項式次數太高會穿過每個訓練點，但在新資料上錯得離譜。', u => {
   const d = u.range('多項式次數', 1, 11, 1, 3), g = u.cv(330), R = rng(12), F = x => sin(2.2 * x) + .3 * x, tr = seq(12, i => { const x = -2 + 4 * (i + .5) / 12; return [x, F(x) + .25 * R.n()]; }), te = seq(60, i => { const x = -2 + 4 * (i + .5) / 60; return [x, F(x) + .25 * R.n()]; });
   // 用 Chebyshev 基底與正交化最小平方

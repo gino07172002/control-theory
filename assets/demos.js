@@ -1433,6 +1433,17 @@ D('11.86', 'Ziegler–Nichols：先調到剛好一直晃', '加大增益，找�
   const k = u.range('P 增益', .5, 12, .1, 3); let pid = false; u.btn('套用 ZN 公式 / 回到只用 P', () => pid = !pid); const g = u.cv(310), Ku = 8, Tu = 2 * PI / sqrt(3);
   u.draw(() => { const Kp = pid ? .6 * Ku : k.v, Ki = pid ? 1.2 * Ku / Tu : 0, Kd = pid ? .075 * Ku * Tu : 0, r = sim(20, .005, [0, 0, 0, 0], (x, t, dt) => { const e = 1 - x[0]; x[3] += e * dt; const q = Kp * e + Ki * x[3] - Kd * (x[1] - x[0]); x[2] += dt * (q - x[2]); x[1] += dt * (x[2] - x[1]); x[0] += dt * (x[1] - x[0]); return x[0]; }), P = g.plot({ ...wide(g), xr: [0, 20], yr: [-1, 3], xl: '時間 (s)', yl: '輸出' }); P.hl(1); P.line(r, C.b, '輸出'); u.say(pid ? `ZN 結果：Kp=${f2(Kp)}、Ki=${f2(Ki)}、Kd=${f2(Kd)}。通常反應快但超調偏大，還要再微調。` : k.v < 7.8 ? '晃動會慢慢消失，再加大。' : k.v <= 8.2 ? `找到了：Ku ≈ 8，週期 Tu ≈ ${f2(Tu)} s` : '晃動越來越大：超過臨界增益。'); });
 });
+D('11.87', '繼電器自動調參：讓系統自己晃給你看', '控制器只輸出 +d 或 −d，系統就會穩定地來回振盪。量出振幅 a 和週期 Pu，算出 Ku = 4d ÷ (πa)，再套公式得到 PID。這個系統真正的 Ku = 8、Pu = 3.63 s。', u => {
+  const d = u.range('繼電器大小 d', .2, 2, .1, 1), rl = u.select('調參公式', ['Ziegler–Nichols（積極）', 'Tyreus–Luyben（保守）'], 0), g = u.cv(320);
+  u.draw(() => {
+    const h = .002, s = [], x = [0, 0, 0], ups = []; let uu = -d.v, hi = -9, lo = 9;
+    for (let i = 0; i <= 15000; i++) { const t = i * h, y = x[2], nu = y < 0 ? d.v : -d.v; if (nu > 0 && uu < 0) ups.push(t); uu = nu; x[0] += h * (-x[0] + uu); x[1] += h * (-x[1] + x[0]); x[2] += h * (-x[2] + x[1]); if (t > 15) { hi = max(hi, y); lo = min(lo, y); } if (i % 10 === 0) s.push([t, y]); }
+    const Pu = (ups.at(-1) - ups.at(-5)) / 4, a = (hi - lo) / 2, Ku = 4 * d.v / PI / a, [Kp, Ti, Td] = rl.v ? [Ku / 2.2, 2.2 * Pu, Pu / 6.3] : [.6 * Ku, Pu / 2, Pu / 8], z = [0, 0, 0], st = []; let I = 0, yp = 0, mx = 0;
+    for (let i = 0; i <= 10000; i++) { const y = z[2], e = 1 - y; I += e * h; const q = Kp * (e + I / Ti - Td * (y - yp) / h); yp = y; z[0] += h * (-z[0] + q); z[1] += h * (-z[1] + z[0]); z[2] += h * (-z[2] + z[1]); mx = max(mx, y); if (i % 10 === 0) st.push([i * h, y]); }
+    const A = g.plot({ ...pane(g, 0), xr: [0, 30], yr: [-.4, .4], xl: '時間 (s)', yl: '繼電器測試' }); A.line(s, C.o, '輸出 y'); A.hl(a, '振幅 a'); const B = g.plot({ ...pane(g, 1), xr: [0, 20], yr: [0, 1.8], xl: '時間 (s)', yl: '用算出的 PID' }); B.hl(1, '目標'); B.line(st, C.b, '階躍響應');
+    u.say(`振幅 a = ${f3(a)}，週期 Pu = ${f2(Pu)} s → Ku = ${f2(Ku)}。得到 Kp = ${f2(Kp)}、Ti = ${f2(Ti)} s、Td = ${f2(Td)} s，階躍超調 ${f1(max(0, mx - 1) * 100)}%。`);
+  });
+});
 D('11.117', '過度擬合：背答案不等於學會', '多項式次數太高會穿過每個訓練點，但在新資料上錯得離譜。', u => {
   const d = u.range('多項式次數', 1, 11, 1, 3), g = u.cv(330), R = rng(12), F = x => sin(2.2 * x) + .3 * x, tr = seq(12, i => { const x = -2 + 4 * (i + .5) / 12; return [x, F(x) + .25 * R.n()]; }), te = seq(60, i => { const x = -2 + 4 * (i + .5) / 60; return [x, F(x) + .25 * R.n()]; });
   // 用 Chebyshev 基底與正交化最小平方
@@ -1464,6 +1475,18 @@ D('12.52', 'ILC：同一個動作做很多次，越做越準', '機器人每次�
 D('12.63', '陷波濾波：只挖掉那個討厭的頻率', '馬達在 80 Hz 震動。陷波對準它，就能幾乎只消掉震動；低通則連有用訊號也延遲。', u => {
   const f0 = u.range('陷波頻率', 40, 140, 1, 60, ' Hz'), Q = u.range('Q（越大越窄）', .5, 10, .1, 2), m = u.select('濾波器', ['陷波', '低通 30 Hz'], 0), g = u.cv(330);
   u.draw(() => { const fs = 2000, w = 2 * PI * f0.v / fs, al = sin(w) / 2 / Q.v, a0 = 1 + al, b = [1 / a0, -2 * cos(w) / a0, 1 / a0], a = [-2 * cos(w) / a0, (1 - al) / a0]; let x1 = 0, x2 = 0, y1 = 0, y2 = 0, lp = 0; const k = 1 - exp(-2 * PI * 30 / fs), r = seq(1001, i => { const t = i / fs, s = sin(2 * PI * 4 * t), x = s + .6 * sin(2 * PI * 80 * t); let y; if (m.v) { lp += k * (x - lp); y = lp; } else { y = b[0] * x + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; } return [t, x, y, s]; }); const A = g.plot({ ...pane(g, 0), xr: [0, .5], yr: [-2, 2], xl: '時間 (s)', yl: '訊號' }); A.line(col(r, 1), '#ddd', '量測', 1); A.line(col(r, 3), C.ink, '真實', 1.5, [5, 4]); A.line(col(r, 2), C.b, '濾波後'); const H = f => { if (m.v) return -10 * log10(1 + (f / 30) ** 2); const z = [cos(2 * PI * f / fs), -sin(2 * PI * f / fs)], z2 = cmul(z, z), n = cadd(cadd(cx(b[0]), cmul(cx(b[1]), z)), cmul(cx(b[2]), z2)), d = cadd(cadd(cx(1), cmul(cx(a[0]), z)), cmul(cx(a[1]), z2)); return 20 * log10(max(1e-3, cabs(cdiv(n, d)))); }, B = g.plot({ ...pane(g, 1), xr: [1, 300], log: 1, yr: [-50, 10], xl: '頻率 (Hz)', yl: '增益 (dB)' }); B.fn(H, C.o, '濾波器'); B.vl(80, '震動'); const e = r.slice(400); u.say(`濾波後誤差 ${f3(sqrt(e.reduce((s, q) => s + (q[2] - q[3]) ** 2, 0) / e.length))}，80 Hz 衰減 ${f1(H(80))} dB`); });
+});
+D('12.66', '動態陷波：跟著轉速移動的濾波器', '陀螺儀量到的 = 機身真正的慢動作 + 螺旋槳的振動。這 2 秒內轉速從 80 Hz 加到 200 Hz。固定的陷波只擋得住 100 Hz 附近；動態陷波依照轉速估測移動中心頻率。', u => {
+  const m = u.select('濾波方式', ['不濾波', '固定陷波 100 Hz', '動態陷波（跟著轉速）'], 2), er = u.range('轉速估測誤差', -30, 30, 1, 0, ' %'), g = u.cv(320);
+  u.draw(() => {
+    const fs = 2000, Q = 4, r = [], fr = [], nc = []; let x1 = 0, x2 = 0, y1 = 0, y2 = 0, ph = 0, s = 0, c = 0;
+    for (let i = 0; i < 4000; i++) { const t = i / fs, fv = 80 + 60 * t, tr = .5 * sin(2 * PI * 2 * t); ph += 2 * PI * fv / fs; const xin = tr + .4 * sin(ph); let y = xin, f0 = 0;
+      if (m.v) { f0 = m.v === 1 ? 100 : fv * (1 + er.v / 100); const w0 = 2 * PI * f0 / fs, al = sin(w0) / (2 * Q), a0 = 1 + al, k = -2 * cos(w0) / a0; y = (xin + x2) / a0 + k * x1 - k * y1 - (1 - al) / a0 * y2; x2 = x1; x1 = xin; y2 = y1; y1 = y; }
+      if (t > .1) { s += (y - tr) ** 2; c++; } if (i % 4 === 0) { r.push([t, y]); fr.push([t, fv]); nc.push([t, f0]); } }
+    const A = g.plot({ ...pane(g, 0), xr: [0, 2], yr: [-1.2, 1.2], xl: '時間 (s)', yl: '陀螺儀訊號' }); A.line(r, C.b, m.v ? '濾波後' : '原始', 1); A.fn(t => .5 * sin(2 * PI * 2 * t), C.ink, '機身真正的動作', 2, [5, 4]);
+    const B = g.plot({ ...pane(g, 1), xr: [0, 2], yr: [0, 260], xl: '時間 (s)', yl: '頻率 (Hz)' }); B.line(fr, C.o, '螺旋槳振動'); if (m.v) B.line(nc, C.b, '陷波中心', 2, [5, 4]);
+    u.say(`殘留振動（濾波後和真正動作的差）約 ${f3(sqrt(s / c))}` + (m.v === 2 && er.v ? '。轉速估錯，陷波就對不準振動。' : '。'));
+  });
 });
 D('12.75', '調諧質量阻尼器：用小重物幫大樓止晃', '在主體上加一個調好頻率的小重物，它會代替主體晃。頻率沒調準就沒效果。', u => {
   const mu = u.range('小重物比例', 0, .2, .01, .05), f = u.range('小重物頻率 / 主體頻率', .6, 1.4, .01, .95), z = u.range('小重物阻尼比', .01, .4, .01, .13), w0 = u.range('外力頻率 / 主體頻率', .5, 1.5, .01, 1), g = u.cv(440); let ph = 0;
@@ -1501,6 +1524,19 @@ D('13.52', 'CAN 仲裁：數字越小越先講', '三個節點同時送訊息，
   const ids = [u.range('節點 A', 0, 2047, 1, 1320), u.range('節點 B', 0, 2047, 1, 1285), u.range('節點 C', 0, 2047, 1, 1289)], g = u.cv(240); let pl = 0; u.onch = () => { pl = 0; }; u.btn('重播', () => { });
   u.loop(dt => { pl += dt; if (pl > 8.6) pl = 0; const sh = min(11, floor(pl / .6)), bits = ids.map(i => seq(11, k => i.v >> (10 - k) & 1)), on = [1, 1, 1], lost = [], w = (g.W - 90) / 11; seq(11, k => { const b = min(...bits.map((x, i) => on[i] ? x[k] : 1)); bits.forEach((x, i) => { const X = 76 + k * w, Y = 20 + i * 48; if (k >= sh) { if (on[i] && x[k] > b) { on[i] = 0; lost[i] = k; } return; } if (!on[i] && k === lost[i] + 1) g.txt('退出', X + 4, Y + 17, { z: 12, c: C.r }); if (on[i]) { g.rect(X, Y, w - 3, 34, x[k] ? '#fff' : C.pale, C.axis); g.txt(x[k], X + w / 2 - 1, Y + 17, { a: 'center' }); if (x[k] > b) { on[i] = 0; lost[i] = k; g.rect(X, Y, w - 3, 34, null, C.r); } } }); if (k >= sh) return; g.rect(76 + k * w, 172, w - 3, 34, b ? '#fff' : C.b, C.axis); g.txt(b, 76 + k * w + w / 2 - 1, 189, { a: 'center', c: b ? C.ink : '#fff' }); if (k === sh - 1 && sh < 11) g.rect(74 + k * w, 14, w + 1, 196, null, C.o); }); g.txt(sh < 11 ? `已比 ${sh} 位（共 11 位）` : '11 位都比完了', 76, 226, { z: 12, c: C.mute });['節點 A', '節點 B', '節點 C'].forEach((n, i) => g.txt(n, 8, 37 + i * 48)); g.txt('匯流排', 8, 189, { b: 1 }); const win = 'ABC'.split('').filter((_, i) => on[i]); u.say(win.length > 1 ? `${win.join('、')} 的 ID 相同：真實系統不允許這樣設定。` : `節點 ${win[0]} 獲勝（ID 最小）。` + lost.map((k, i) => k !== undefined ? ` ${'ABC'[i]} 在第 ${k + 1} 位退出。` : '').join('')); });
 });
+D('13.67', '環形緩衝區：寫到底就繞回開頭', '一方把資料寫進格子，另一方依序拿走，寫到最後一格就繞回第一格。寫得比讀得快時緩衝區會滿；滿了要怎麼辦，必須事先決定。', u => {
+  const wr = u.range('寫入速度', .5, 8, .5, 3, ' 筆/秒'), rr = u.range('讀取速度', .5, 8, .5, 2, ' 筆/秒'), pol = u.select('滿了怎麼辦', ['覆蓋最舊的', '丟掉新的', '報錯並停止'], 0), g = u.cv(270), n = 8; let S;
+  const reset = () => { S = { buf: Array(n).fill(null), w: 0, r: 0, cnt: 0, seq: 0, ta: 0, tb: 0, got: 0, lo: 0, ln: 0, err: false, last: null }; }; reset(); u.btn('清空重來', reset);
+  u.loop(dt => {
+    if (!S.err) { S.ta += dt * wr.v; S.tb += dt * rr.v; while (S.ta >= 1) { S.ta--; S.seq++; if (S.cnt === n) { if (pol.v === 0) { S.r = (S.r + 1) % n; S.cnt--; S.lo++; } else if (pol.v === 1) { S.ln++; continue; } else { S.err = true; break; } } S.buf[S.w] = S.seq; S.w = (S.w + 1) % n; S.cnt++; } while (S.tb >= 1) { S.tb--; if (S.cnt) { S.last = S.buf[S.r]; S.buf[S.r] = null; S.r = (S.r + 1) % n; S.cnt--; S.got++; } } }
+    const cx0 = g.W * .27, cy = 135, R0 = 88, at = i => -PI / 2 + i * 2 * PI / n;
+    for (let i = 0; i < n; i++) { const x = cx0 + R0 * cos(at(i)), y = cy + R0 * sin(at(i)), v = S.buf[i]; g.rect(x - 22, y - 15, 44, 30, v === null ? '#fff' : C.pale, C.axis); g.txt(v === null ? '' : '#' + v, x, y, { a: 'center', z: 12 }); g.txt(String(i), x, y + (sin(at(i)) > .3 ? 26 : -24), { a: 'center', z: 10, c: C.mute }); }
+    const ptr = (i, lab, col, k) => { const x = cx0 + (R0 - 44 - k * 14) * cos(at(i)), y = cy + (R0 - 44 - k * 14) * sin(at(i)); g.arrow(cx0 + (R0 - 70) * cos(at(i)) * (k ? .2 : 1), cy + (R0 - 70) * sin(at(i)) * (k ? .2 : 1), x, y, col, 2); g.txt(lab, x + (k ? -10 : 10), y, { a: 'center', z: 11, b: 1, c: col }); };
+    ptr(S.w, '寫', C.o, 0); ptr(S.r, '讀', C.b, 1);
+    const X = g.W * .56; [[`已寫入 ${S.seq} 筆`, C.ink], [`已讀出 ${S.got} 筆${S.last ? `（最後讀到 #${S.last}）` : ''}`, C.ink], [`被覆蓋的舊資料 ${S.lo} 筆`, S.lo ? C.r : C.mute], [`被丟掉的新資料 ${S.ln} 筆`, S.ln ? C.r : C.mute], [S.err ? '狀態：已滿，報錯並停止' : `狀態：${S.cnt} / ${n} 格有資料`, S.err ? C.r : C.ink]].forEach(([t, c], i) => g.txt(t, X, 60 + i * 30, { z: 13, c }));
+    u.say(`寫入 ${S.seq} 筆、讀出 ${S.got} 筆。` + (S.err ? '緩衝區滿了，系統報錯並停止，要處理後才能再開始。' : pol.v === 0 ? (S.lo ? `讀到的都是比較新的資料，但有 ${S.lo} 筆舊資料還沒被讀就被蓋掉了。` : '目前沒有資料遺失。') : (S.ln ? `緩衝區保留舊資料，新來的 ${S.ln} 筆被丟掉，讀到的資料會越來越舊。` : '目前沒有資料遺失。')));
+  });
+});
 D('13.103', '心跳：還活著，不代表還在正常工作', '三個關節控制器每 0.5 秒送一次心跳給監控端。試試讓 2 號斷線，或讓 3 號程式卡住、心跳照送。', u => {
   const to = u.range('逾時門檻', .6, 3, .1, 1.5, ' s'), fr = u.check('也檢查資料有沒有更新'), g = u.cv(250); let T, md, nx, hb, dc, sq, seen, pk;
   const reset = () => { T = 0; md = [0, 0, 0]; nx = [.1, .27, .43]; hb = [0, 0, 0]; dc = [0, 0, 0]; sq = [0, 0, 0]; seen = [0, 0, 0]; pk = []; }; reset();
@@ -1525,6 +1561,19 @@ D('13.124', '安全狀態機：出事時該怎麼辦', '按按鈕製造事件。
 D('13.137', '停止距離：反應時間也要算進去', '速度變 2 倍，煞車距離變 4 倍。還要加上感測與運算延遲那段時間走的路。', u => {
   const v = u.range('速度', .2, 4, .1, 1.5, ' m/s'), a = u.range('煞車能力', .5, 5, .1, 2, ' m/s²'), t = u.range('反應時間', 0, 1, .05, .3, ' s'), d = u.range('障礙距離', .5, 8, .1, 2.5, ' m'), g = u.cv(200); let pl = 0; u.onch = () => { pl = 0; };
   u.loop(dt => { const r = v.v * t.v, b = v.v ** 2 / 2 / a.v, k = (g.W - 110) / 10, X = x => 80 + x * k, ts = v.v / a.v; pl += dt; if (pl > t.v + ts + 1.5) pl = 0; const t2 = clamp(pl - t.v, 0, ts), x = min(d.v, pl < t.v ? v.v * pl : r + v.v * t2 - a.v * t2 * t2 / 2), hit = x >= d.v - 1e-9, sp = hit ? 0 : pl < t.v ? v.v : v.v - a.v * t2; g.ln(20, 110, g.W - 10, 110, C.axis, 2); g.rect(X(0), 118, r * k, 16, C.o); g.rect(X(r), 118, b * k, 16, C.v); if (r * k > 60) g.txt('反應', X(r / 2), 148, { a: 'center', z: 12 }); if (b * k > 30) g.txt('煞車', X(r + b / 2), 148, { a: 'center', z: 12 }); g.rect(X(d.v), 40, 12, 70, '#888'); g.txt('障礙', X(d.v) + 6, 28, { a: 'center', z: 12 }); g.rect(X(x) - 60, 75, 60, 34, C.b); if (hit) g.txt('撞上！', X(d.v) - 4, 62, { a: 'right', c: C.r, b: 1 }); g.txt(`${hit ? '撞上了' : pl < t.v ? '看到障礙，還沒反應過來' : sp > 1e-9 ? '煞車中' : '停住了'}　速度 ${f2(sp)} m/s`, 20, 178, { z: 12, c: C.mute }); u.say(`反應 ${f2(r)} + 煞車 ${f2(b)} = ${f2(r + b)} m：${r + b < d.v ? `停得下來，剩 ${f2(d.v - r - b)} m` : '會撞上！最高只能開 ' + f2(-a.v * t.v + sqrt((a.v * t.v) ** 2 + 2 * a.v * d.v)) + ' m/s'}`); });
+});
+D('13.141', 'Simplex：平常用快的，快出事時換穩的', '小車要停在牆前 0.5 m。按「讓高性能控制器失常」，它會一直全力往前推。決策模組隨時檢查「現在開始煞車，還停得住嗎」，停不住之前就切換到備援控制器。', u => {
+  const on = u.check('啟用 Simplex 切換', true), mg = u.range('安全餘裕', 0, .6, .05, .2, ' m'), g = u.cv(340), W = 5, A = 3; let S;
+  const reset = () => { S = { x: 0, v: 0, bk: false, fault: false, crash: false, tr: [], sw: 0 }; }; reset();
+  u.btn('讓高性能控制器失常', () => { S.fault = true; }); u.btn('重來', reset);
+  u.loop(dt => {
+    for (let k = 0; k < 10 && !S.crash; k++) { const h = dt / 10; let a = S.fault ? A : clamp(4 * (4.5 - S.x) - 4 * S.v, -A, A); if (on.v && !S.bk && S.x + S.v * S.v / (2 * A) + S.v * .05 > W - mg.v) { S.bk = true; S.sw = S.x; } if (S.bk) S.v = max(0, S.v - A * h); else S.v += a * h; S.x += S.v * h; if (S.x >= W) { S.x = W; S.crash = true; } }
+    if (S.tr.length < 3000) S.tr.push([S.x, S.v, S.bk]);
+    const k = (g.W - 80) / 5.4, X = x => 30 + x * k; g.ln(20, 80, g.W - 10, 80, C.axis, 2); g.rect(X(W), 20, 12, 60, '#888'); g.txt('牆', X(W) + 6, 12, { a: 'center', z: 12 }); g.ln(X(4.5), 30, X(4.5), 80, C.g, 2, [4, 3]); g.txt('目標', X(4.5), 92, { a: 'center', z: 11, c: C.mute });
+    g.rect(X(S.x) - 40, 52, 40, 26, S.bk ? C.o : C.b); g.txt(S.crash ? '撞牆！' : S.bk ? '備援控制器' : S.fault ? '高性能（失常）' : '高性能控制器', X(S.x) - 20, 40, { a: 'center', z: 12, c: S.crash ? C.r : C.ink, b: S.crash });
+    const P = g.plot({ ...wide(g, 140), xr: [0, 5.4], yr: [0, 4], xl: '位置 (m)', yl: '速度 (m/s)' }), L = W - mg.v; P.fn(x => x > L ? NaN : (-.05 + sqrt(.0025 + 4 / 6 * (L - x))) * 3, C.r, '來得及煞住的邊界', 1.5, [5, 4]); P.vl(W, '牆'); P.line(S.tr.filter(p => !p[2]), C.b, '高性能'); const bt = S.tr.filter(p => p[2]); if (bt.length) P.line(bt, C.o, '備援');
+    u.say(S.crash ? '撞到牆了。' : S.bk ? `在 ${f2(S.sw)} m 處切換到備援控制器，停在 ${f2(S.x)} m，離牆 ${f2(W - S.x)} m。` : S.fault ? '高性能控制器失常，一直往前推……' : `高性能控制器正常運作，位置 ${f2(S.x)} m。`);
+  });
 });
 
 D('14.6', '神經網路控制器：只是一個能彎來彎去的函數', '一層三個神經元，輸入誤差、輸出命令。調權重看曲線怎麼變；和 P 控制的直線比較。', u => {
@@ -1559,6 +1608,18 @@ D('14.30', '經驗回放：舊資料能幫忙，也可能扯後腿', '機器人�
 D('14.37', 'Action Scale：AI 說的 1，是真實的多少', 'AI 輸出 a（−1 到 1）會乘上 Action Scale 變成關節目標，再由底層 PD 控制去追。', u => {
   const s = u.range('Action Scale', .05, 1.5, .05, .25, ' rad'), kp = u.range('Kp', 5, 150, 5, 40), kd = u.range('Kd', 0, 10, .1, 2), lim = u.range('力矩上限', 2, 40, 1, 15, ' N·m'), g = u.cv(320);
   u.draw(() => { const a = t => floor(t / .5) % 2 ? -.8 : .8, r = sim(3, .001, [0, 0], (x, t, dt) => { const q = s.v * a(t), tau = clamp(kp.v * (q - x[0]) - kd.v * x[1], -lim.v, lim.v); x[1] += dt * tau / .1; x[0] += dt * x[1]; return [q, x[0], tau]; }).filter((_, i) => i % 4 === 0), A = g.plot({ ...pane(g, 0), xr: [0, 3], yr: [-1.6, 1.6], xl: '時間 (s)', yl: '關節角 (rad)' }); A.line(col(r, 1), C.axis, '目標', 1.5, [5, 4]); A.line(col(r, 2), C.b, '實際'); const B = g.plot({ ...pane(g, 1), xr: [0, 3], yr: [-45, 45], xl: '時間 (s)', yl: '力矩 (N·m)' }); B.line(col(r, 3), C.o, '力矩', 1.5); u.say(`力矩有 ${round(r.filter(p => abs(p[3]) > lim.v - .001).length / r.length * 100)}% 的時間頂到上限`); });
+});
+D('14.38', '觀測值正規化：訓練和部署要用同一把尺', '上面是內文表格的四個數值：原始大小差很多，正規化後都在 1 左右。下面是用正規化數值訓練好的倒單擺策略；部署時如果正規化不一致，同一組權重就變成完全不同的控制器。', u => {
+  const md = u.select('部署時', ['和訓練一樣的正規化', '忘了正規化（直接用原始數值）', '角度單位用錯（度，不是弧度）'], 0), g = u.cv(380);
+  u.draw(() => {
+    const nm = ['關節角度', '關節速度', '馬達電流', '機體位置'], raw = [1, 20, 30, 100], mu = [0, 0, 10, 80], sd = [.8, 15, 15, 20], L = 90, mid = g.W / 2 + 20, w1 = mid - L - 30, w2 = g.W - mid - 70;
+    g.txt('原始數值', L, 12, { z: 12, c: C.mute }); g.txt('正規化後', mid, 12, { z: 12, c: C.mute });
+    nm.forEach((n, i) => { const y = 26 + i * 24, z = (raw[i] - mu[i]) / sd[i]; g.txt(n, 12, y + 8, { z: 12 }); g.rect(L, y, raw[i] / 100 * w1, 16, C.o); g.txt(String(raw[i]), L + raw[i] / 100 * w1 + 4, y + 8, { z: 11 }); g.rect(mid, y, z / 2 * w2, 16, C.b); g.txt(f2(z), mid + z / 2 * w2 + 4, y + 8, { z: 11 }); });
+    const dt = .001, r = []; let th = .1, w = 0, q = 0, fell = false;
+    for (let i = 0; i <= 5000; i++) { if (i % 20 === 0) { const a = md.v === 2 ? th * 180 / PI : th, o1 = md.v === 1 ? a : a / .2, o2 = md.v === 1 ? w : w / 2; q = clamp(-(12 * o1 + 20 * o2), -200, 200); } w += dt * (20 * sin(th) + q); th += w * dt; if (i % 10 === 0) r.push([i * dt, th * 180 / PI]); if (abs(th) > PI / 2) { fell = true; break; } }
+    const P = g.plot({ ...wide(g, 150), xr: [0, 5], yr: [-90, 90], xl: '時間 (s)', yl: '擺錘傾斜 (°)' }); P.hl(0); P.line(r, C.b, '傾斜角');
+    const e = r.at(-1)[1]; u.say(fell ? '擺錘倒了：角度用度，數值大了 57 倍，同一組權重變得太猛，來回越修越大。' : abs(e) < 1 ? `擺錘扶正了（最後 ${f1(e)}°）。` : `沒倒，但歪在 ${f1(e)}° 撐住：沒有除以標準差，角度的影響小了 5 倍，力氣不夠拉回來。`);
+  });
 });
 D('14.46', '動作變化懲罰：不要一直抖', '策略想跟上帶雜訊的理想動作，同時不想變化太大。權重越大越平順，但遇到突發狀況也越慢。', u => {
   const w = u.range('懲罰權重', 0, 60, 1, 0), g = u.cv(300);

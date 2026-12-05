@@ -31,3 +31,12 @@ D('9.48', '環境越硬，力控制越容易晃', '同一組力控制增益，�
   const ke = u.range('環境剛性', .5, 250, .5, 5, ' N/mm'), ki = u.range('力控制增益', .02, 1, .02, .3), d = u.range('延遲', 0, 60, 2, 20, ' ms'), g = u.cv(300);
   u.draw(() => { const dt = .001, q = Array(d.v + 1).fill(0); let x = 0, v = 0; const r = sim(3, dt, [0], () => { const F = max(0, ke.v * x); q.push(F); const f = q.shift(); v += dt * 60 * (ki.v * (10 - f) - v); x += v * dt; x = clamp(x, -5, 60); return F; }), P = g.plot({ ...wide(g), xr: [0, 3], yr: [0, 40], xl: '時間 (s)', yl: '接觸力 (N)' }); P.hl(10, '目標'); P.line(r, C.b, '實際力'); const z = r.slice(-800).map(a => a[1]), w = max(...z) - min(...z); u.say(`環境剛性 × 增益 = ${f2(ke.v * ki.v)} /s：` + (w > 4 ? '持續振盪或彈跳' : abs(z.at(-1) - 10) > 1 ? '很慢，還沒到' : '穩定')); });
 });
+D('9.77', '雙向遙操作：延遲讓力回授變得不穩', '操作者慢慢往前推主控端，遠端機器人跟著走，碰到牆後再壓 3 cm。牆的接觸力經過通訊延遲才傳回操作者手上。延遲大時，兩邊會互相推來推去。', u => {
+  const dl = u.range('通訊延遲', 0, 100, 5, 30, ' ms'), bm = u.range('主控端虛擬阻尼', 0, 80, 5, 0, ' N·s/m'), g = u.cv(320);
+  u.draw(() => {
+    const h = 1e-4, n = round(dl.v / 1000 / h), qm = [], qf = [], r = [], fl = []; let xm = 0, vm = 0, xs = 0, vs = 0, bad = false;
+    for (let i = 0; i < 40000; i++) { const t = i * h, tg = min(.13, .05 * t); qm.push([xm, vm]); const md = qm.length > n ? qm.shift() : [0, 0], Fe = xs > .1 ? 5000 * (xs - .1) : 0; qf.push(Fe); const Fd = qf.length > n ? qf.shift() : 0, am = 300 * (tg - xm) - 20 * vm - Fd - bm.v * vm, as = 400 * (md[0] - xs) + 40 * (md[1] - vs) - Fe; vm += am * h; xm += vm * h; vs += as * h; xs += vs * h; if (t > 3) fl.push(Fe); if (i % 50 === 0) r.push([t, xm * 100, xs * 100, Fe, Fd + bm.v * vm]); if (abs(xs) > 1) { bad = true; break; } }
+    const A = g.plot({ ...pane(g, 0), xr: [0, 4], yr: [0, 16], xl: '時間 (s)', yl: '位置 (cm)' }); A.hl(10, '牆'); A.line(col(r, 1), C.b, '主控端'); A.line(col(r, 2), C.o, '機器人'); const B = g.plot({ ...pane(g, 1), xr: [0, 4], yr: [0, 60], xl: '時間 (s)', yl: '力 (N)' }); B.line(col(r, 3), C.o, '牆的接觸力', 1.5); B.line(col(r, 4), C.b, '操作者感到的力', 1.5, [5, 4]);
+    const a = bad ? 0 : min(...fl), b = bad ? 0 : max(...fl); u.say((bad ? '失控了。' : b - a < 2 ? `接觸力穩定在 ${f1((a + b) / 2)} N。` : `最後 1 秒接觸力在 ${f1(a)}～${f1(b)} N 之間跳動：不穩定。`) + (bm.v ? `代價是手感變重：以 5 cm/s 移動時，手上要多出 ${f1(bm.v * .05)} N。` : ''));
+  });
+});

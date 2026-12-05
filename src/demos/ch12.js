@@ -6,6 +6,15 @@ D('12.22', '干擾觀測器：猜出外力，直接抵消', '有一個突然的�
   const on = u.check('DOB', true), q = u.range('Q 濾波頻寬', 1, 100, 1, 25, ' rad/s'), n = u.range('量測雜訊', 0, 3, .1, .5), g = u.cv(330);
   u.draw(() => { const R = rng(2); let dh = 0, uu = 0, z = 0; const r = sim(8, .002, [0, 0], (x, t, dt) => { const d = (t > 1 ? 4 : 0) + (t > 3 ? 2 * sin(3 * t) : 0), vm = x[1] + n.v * .01 * R.n(); dh = on.v ? q.v * vm - z : 0; z += dt * q.v * (uu + dh); uu = -25 * x[0] - 10 * vm - dh; x[1] += dt * (uu + d); x[0] += dt * x[1]; return [x[0] * 100, d, dh]; }).filter((_, i) => i % 5 === 0); const A = g.plot({ ...pane(g, 0), xr: [0, 8], yr: [-15, 30], xl: '時間 (s)', yl: '位置誤差 (cm)' }); A.line(col(r, 1), C.b, '誤差'); const B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [-4, 10], xl: '時間 (s)', yl: '外力 (N)' }); B.line(col(r, 3), C.o, '估計', 1.5); B.line(col(r, 2), C.ink, '真實', 1.5, [5, 4]); u.say(`最大誤差 ${f1(max(...r.map(a => abs(a[1]))))} cm`); });
 });
+D('12.44', 'LuGre：真的滑動之前，摩擦像一個小彈簧', '用位移控制把物體來回推（每秒一次），畫出摩擦力和位置的關係。幅度很小時接觸面只有彈性變形（預滑動），摩擦和位移成正比；幅度大了才真正滑動。只看速度的靜態模型，一動就跳到最大。', u => {
+  const A = u.range('來回幅度', 1, 60, 1, 5, ' μm'), md = u.select('模型', ['LuGre（多一個內部狀態）', '靜態模型（只看速度）'], 0), g = u.cv(320);
+  u.draw(() => {
+    const s0 = 1e5, s1 = 300, s2 = .4, Fc = 1, Fs = 1.5, vs = .001, w = 2 * PI, h = 1e-4, Am = A.v * 1e-6, r = []; let z = 0, mx = 0;
+    for (let i = 0; i <= 20000; i++) { const t = i * h, x = Am * sin(w * t), v = Am * w * cos(w * t); let F; if (md.v) F = (v > 1e-12 ? Fc : v < -1e-12 ? -Fc : 0) + s2 * v; else { const gv = (Fc + (Fs - Fc) * exp(-((v / vs) ** 2))) / s0, dz = v - abs(v) * z / gv; z += dz * h; F = s0 * z + s1 * dz + s2 * v; } if (t >= 1) { mx = max(mx, abs(F)); if (i % 10 === 0) r.push([x * 1e6, F]); } }
+    const P = g.plot({ ...wide(g), xr: [-A.v * 1.1, A.v * 1.1], yr: [-1.8, 1.8], xl: '位置 (μm)', yl: '摩擦力 (N)' }); P.hl(Fc, '動摩擦 Fc'); P.hl(-Fc); P.line(r, C.b, '摩擦力');
+    u.say(`最大摩擦 ${f2(mx)} N。` + (md.v ? '靜態模型一動就跳到 ±Fc，不管幅度多小，也沒有預滑動。' : mx < .9 * Fc ? '幅度小：只有預滑動，摩擦像彈簧，來回幾乎走同一條斜線。' : '幅度夠大：真的滑動了，摩擦在上限附近變平，圖形變成一個框。'));
+  });
+});
 D('12.52', 'ILC：同一個動作做很多次，越做越準', '機器人每次走同一條軌跡，中間 0.6～1.2 秒有一段固定的負載拖住它。每做完一次，就用這次的誤差修正下一次的前饋。一開始先自動做 6 次；改學習增益會從頭重新學。', u => {
   const Lg = u.range('學習增益 L', .2, 3, .1, 1), rd = u.check('每次再加不一樣的隨機外力'), g = u.cv(320), dt = .005, N = 400, R = rng(5), rf = t => (1 - cos(PI * t)) / 2; let uff, hist, last, prev, rv = false, lv = 1;
   const run = () => { const ph = [R() * 6, R() * 6, R() * 6], y = [], e = []; let x = 0; for (let k = 0; k <= N; k++) { const t = k * dt, r = rf(t); y.push([t, x]); e.push(r - x); const d = (t > .6 && t < 1.2 ? -.5 : 0) + (rd.v ? .8 * (sin(3 * t + ph[0]) + sin(7 * t + ph[1]) + sin(11 * t + ph[2])) / 3 : 0); x += dt * (-x + 3 * (r - x) + uff[k] + d) / .1; } prev = last; last = y; hist.push(sqrt(e.reduce((s, v) => s + v * v, 0) / (N + 1))); uff = uff.map((q, k) => q + Lg.v * e[min(N, k + 10)]); };

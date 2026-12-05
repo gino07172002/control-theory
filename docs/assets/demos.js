@@ -1260,6 +1260,17 @@ D('7.42', 'RRT：隨機長出一棵樹找路', '每次隨機挑一點，從最�
     O.forEach(o => g.circ(o[0] * g.W, o[1] * 340, o[2] * 340, null, 0, '#ccc')); T.forEach(t => t.p >= 0 && g.ln(t.x, t.y, T[t.p].x, T[t.p].y, C.pale, 1)); let L = 0; if (best >= 0) { const p = [[goal.x, goal.y]]; let j = best; while (j >= 0) { p.push([T[j].x, T[j].y]); j = T[j].p; } g.path(p, C.o, 4); L = T[best].c + hypot(T[best].x - goal.x, T[best].y - goal.y); } g.dot(g.W * .06, 170, 8, C.g); g.dot(goal.x, goal.y, 9, C.r); u.say(`樹上有 ${T.length} 點，` + (best >= 0 ? `路長 ${round(L)}` : '還在找路'));
   });
 });
+D('7.45', 'Informed RRT*：只在橢圓裡找更短的路', '已經找到一條長度 c 的路之後，更短的路經過的每一點，都必須滿足「到起點 + 到終點 < c」，這些點剛好圍成一個橢圓。點一下地圖，看經過那一點最少要走多遠。', u => {
+  const cb = u.range('目前最佳路徑長度', 4.2, 10, .1, 6, ' m'), g = u.cv(320), R = rng(8), pts = seq(500, () => [R() * 10, R() * 6]), S = [3, 3], T = [7, 3], d = (p, q) => hypot(p[0] - q[0], p[1] - q[1]); let pk = null, M = null;
+  u.drag((x, y) => { if (M) pk = [clamp((x - M.ox) / M.k, 0, 10), clamp((y - 20) / M.k, 0, 6)]; });
+  u.draw(() => {
+    const k = min((g.W - 40) / 10, 46), ox = (g.W - 10 * k) / 2, X = x => ox + x * k, Y = y => 20 + y * k, c = cb.v, n = pts.filter(p => d(p, S) + d(p, T) < c).length; M = { k, ox };
+    g.rect(X(0), Y(0), 10 * k, 6 * k, '#fafafa', C.axis); pts.forEach(p => g.dot(X(p[0]), Y(p[1]), 2.5, d(p, S) + d(p, T) < c ? C.b : '#ccc', false)); g.ell(X(5), Y(3), c / 2 * k, sqrt(c * c - 16) / 2 * k, 0, C.o, 2);
+    g.dot(X(S[0]), Y(S[1]), 7, C.g); g.txt('起點', X(S[0]), Y(S[1]) + 16, { a: 'center', z: 12 }); g.dot(X(T[0]), Y(T[1]), 7, C.r); g.txt('終點', X(T[0]), Y(T[1]) + 16, { a: 'center', z: 12 });
+    let tail = ''; if (pk) { const L = d(pk, S) + d(pk, T); g.path([[X(S[0]), Y(S[1])], [X(pk[0]), Y(pk[1])], [X(T[0]), Y(T[1])]], C.ink, 1.5, [5, 4]); g.dot(X(pk[0]), Y(pk[1]), 6, C.ink); tail = `經過你點的位置，至少要走 ${f2(L)} m，${L < c ? '有機會比目前更短。' : '不可能比目前更短，不必在那裡取樣。'}`; }
+    u.say(`直線距離 4 m。橢圓裡的取樣點 ${n} / 500（約 ${round(n / 5)}%），其他點都不可能讓路變短。` + tail);
+  });
+});
 D('7.61', '位能場：簡單，但會卡住', '目標像谷底、障礙物像山峰，機器人往低處走。拖動橘色目標，試著讓它卡在半路的小凹洞。', u => {
   const kr = u.range('排斥強度', 0, 4, .1, 1.5), O = [[0, .6], [0, -.6]], s = u.scene(360, { yaw: -80, pitch: 52, rx: 5.3, ry: 2.9, at: [0, 0, .6] }); let x = [-3, 0], T = [3, 0], tr = []; u.btn('回到起點', () => { x = [-3, 0]; tr = []; });
   const U = (a, b) => { const n = hypot(T[0] - a, T[1] - b); let h = n > 1 ? 1.2 * n - .6 : .6 * n * n; for (const o of O) { const q = max(.05, hypot(a - o[0], b - o[1]) - .4); if (q < 1.2) h += min(6, kr.v * .125 * (1 / q - 1 / 1.2) ** 2); } return min(h * .22, 2.6); };
@@ -1276,6 +1287,23 @@ D('7.61', '位能場：簡單，但會卡住', '目標像谷底、障礙物像�
 D('7.63', 'DWA：試很多種走法，挑最好的', '每一刻列出做得到的速度組合，預測短時間內的弧線，再依距離、方向與速度打分數。紅線會撞到。太怕障礙就會停在原地不敢走。', u => {
   const wh = u.range('朝目標', 0, 3, .1, 1), wc = u.range('離障礙', 0, 3, .1, .5), wv = u.range('開快點', 0, 3, .1, 1.2), g = u.cv(340), O = [[-.8, .3], [.6, -.5], [1.2, 1], [-1, -1.4], [2.4, .2]], k = 58, r = .35; let s; const rs = () => s = [-4, -.2, 0, 0, 0]; rs(); u.btn('重來', rs); const sx = v => g.W / 2 + v * k, sy = v => 170 - v * k;
   u.loop(dt => { const T = [4, .3], cand = []; if (hypot(s[0] - T[0], s[1] - T[1]) > .3) { for (let i = 0; i < 6; i++)for (let j = 0; j < 15; j++) { const v = clamp(s[3] + (i / 5 - .5) * 1, 0, 1.2), w = clamp(s[4] + (j / 14 - .5) * 2.4, -1.8, 1.8); let [x, y, a] = s, dm = 9; const p = [[x, y]]; for (let t = 0; t < 12; t++) { a += w * .12; x += v * cos(a) * .12; y += v * sin(a) * .12; p.push([x, y]); for (const o of O) dm = min(dm, hypot(x - o[0], y - o[1]) - r); } const ang = abs(atan2(sin(atan2(T[1] - y, T[0] - x) - a), cos(atan2(T[1] - y, T[0] - x) - a))); cand.push({ p, v, w, hit: dm < .12, sc: wh.v * (1 - ang / PI) + wc.v * min(dm, 1.2) / 1.2 + wv.v * v / 1.2 }); } } const ok = cand.filter(c => !c.hit), b = ok.reduce((a, c) => !a || c.sc > a.sc ? c : a, null); if (b) { s[3] += clamp(b.v - s[3], -2 * dt, 2 * dt); s[4] += clamp(b.w - s[4], -6 * dt, 6 * dt); } else { s[3] = 0; s[4] = cand.length ? .8 : 0; } s[2] += s[4] * dt; s[0] += s[3] * cos(s[2]) * dt; s[1] += s[3] * sin(s[2]) * dt; O.forEach(o => g.circ(sx(o[0]), sy(o[1]), r * k, null, 0, '#bbb')); cand.forEach(c => g.path(c.p.map(p => [sx(p[0]), sy(p[1])]), c.hit ? 'rgba(208,59,59,.35)' : C.pale, 1)); if (b) g.path(b.p.map(p => [sx(p[0]), sy(p[1])]), C.o, 3); g.circ(sx(T[0]), sy(T[1]), 10, C.g, 3); g.dot(sx(s[0]), sy(s[1]), 8, C.b); u.say(!cand.length ? '到達。' : b ? `速度 ${f2(s[3])} m/s，${ok.length} 條安全、${cand.length - ok.length} 條會撞` : '所有走法都會撞：停下來轉向。'); });
+});
+D('7.65', 'MPPI：先試很多種走法，再加權平均', '每 0.1 秒隨機產生很多組「未來 2 秒的控制序列」，預測各自的軌跡並算成本（撞到障礙、離目標遠都扣分）。成本越低權重越大，加權平均後只執行第一步。λ 越小越只相信最好的幾條。', u => {
+  const lm = u.range('λ（10 的幾次方）', -1, 2, .1, 0), Kn = u.range('樣本數', 5, 80, 5, 40), sg = u.range('雜訊大小', .2, 2, .1, 1), g = u.cv(270), O = [[2, .2, .45], [3.4, -.6, .4], [3.6, .9, .35]], G = [5, 0], H = 20, dt = .1; let S, R;
+  const reset = () => { R = rng(4); S = { st: [0, 0, 0], U: seq(H, () => [.5, 0]), tr: [[0, 0]], end: '', t: 0, acc: 0, sm: [], neff: 0, md: 9 }; }; reset(); u.btn('重來', reset);
+  const step = () => { const lam = 10 ** lm.v, K = Kn.v, eps = [], cost = [], paths = [];
+    for (let k = 0; k < K; k++) { let [x, y, a] = S.st, c = 0; const e = [], p = [[x, y]]; for (let h = 0; h < H; h++) { const v = clamp(S.U[h][0] + sg.v * .5 * R.n(), 0, 1.2), w = clamp(S.U[h][1] + sg.v * 2 * R.n(), -2, 2); e.push([v, w]); a += w * dt; x += v * cos(a) * dt; y += v * sin(a) * dt; p.push([x, y]); for (const o of O) { const q = hypot(x - o[0], y - o[1]) - o[2]; if (q < 0) c += 1000; else if (q < .3) c += 20 * (.3 - q); } c += .02 * w * w; } c += 10 * hypot(x - G[0], y - G[1]); eps.push(e); cost.push(c); paths.push(p); }
+    const mn = min(...cost), wt = cost.map(c => exp(-(c - mn) / lam)), sw = wt.reduce((a, b) => a + b); S.neff = sw * sw / wt.reduce((a, b) => a + b * b, 0); S.sm = paths.map((p, i) => [p, wt[i] / max(...wt)]);
+    S.U = S.U.map((_, h) => [0, 1].map(j => eps.reduce((a, e, i) => a + wt[i] * e[h][j], 0) / sw)); const [v, w] = S.U[0]; S.st[2] += w * dt; S.st[0] += v * cos(S.st[2]) * dt; S.st[1] += v * sin(S.st[2]) * dt; S.U = [...S.U.slice(1), S.U[H - 1]]; S.t += dt; S.tr.push([S.st[0], S.st[1]]);
+    for (const o of O) { const q = hypot(S.st[0] - o[0], S.st[1] - o[1]) - o[2]; S.md = min(S.md, q); if (q < 0) S.end = 'hit'; }
+    if (!S.end && hypot(S.st[0] - G[0], S.st[1] - G[1]) < .2) S.end = 'ok'; if (!S.end && (S.st[0] > 6.3 || S.st[0] < -.8 || abs(S.st[1]) > 2.2 || S.t > 40)) S.end = 'lost'; };
+  u.loop(df => {
+    S.acc = min(S.acc + df, .3); while (S.acc >= dt - 1e-9 && !S.end) { S.acc -= dt; step(); }
+    const k = min((g.W - 40) / 7, 70), ox = (g.W - 7 * k) / 2, X = x => ox + (x + .8) * k, Y = y => 132 - y * k;
+    O.forEach(o => g.circ(X(o[0]), Y(o[1]), o[2] * k, null, 0, '#bbb')); S.sm.forEach(([p, w]) => g.path(p.map(q => [X(q[0]), Y(q[1])]), `rgba(37,125,224,${(.06 + .7 * w).toFixed(2)})`, 1)); g.path(S.tr.map(q => [X(q[0]), Y(q[1])]), C.ink, 1.5); g.circ(X(G[0]), Y(G[1]), 10, C.g, 3); g.dot(X(S.st[0]), Y(S.st[1]), 7, C.o);
+    g.txt('藍線越深＝權重越大', 12, 262, { z: 11, c: C.mute });
+    u.say(S.end === 'ok' ? `${f1(S.t)} 秒到達目標，離障礙最近 ${f2(S.md)} m。` : S.end === 'hit' ? '撞到障礙了。' : S.end === 'lost' ? '偏離太遠：λ 太大時，好壞樣本幾乎一樣重，平均出來的走法沒有方向。' : `第 ${f1(S.t)} 秒：${Kn.v} 條樣本裡，真正有份量的大約 ${f1(S.neff)} 條。`);
+  });
 });
 
 D('8.16', '奇異點附近：阻尼能避免關節暴衝', '末端沿直線往外走到手臂幾乎伸直。阻尼 λ = 0 時關節速度會爆衝；加一點阻尼就溫和，但末端會落後。', u => {
@@ -1364,6 +1392,15 @@ D('9.48', '環境越硬，力控制越容易晃', '同一組力控制增益，�
   const ke = u.range('環境剛性', .5, 250, .5, 5, ' N/mm'), ki = u.range('力控制增益', .02, 1, .02, .3), d = u.range('延遲', 0, 60, 2, 20, ' ms'), g = u.cv(300);
   u.draw(() => { const dt = .001, q = Array(d.v + 1).fill(0); let x = 0, v = 0; const r = sim(3, dt, [0], () => { const F = max(0, ke.v * x); q.push(F); const f = q.shift(); v += dt * 60 * (ki.v * (10 - f) - v); x += v * dt; x = clamp(x, -5, 60); return F; }), P = g.plot({ ...wide(g), xr: [0, 3], yr: [0, 40], xl: '時間 (s)', yl: '接觸力 (N)' }); P.hl(10, '目標'); P.line(r, C.b, '實際力'); const z = r.slice(-800).map(a => a[1]), w = max(...z) - min(...z); u.say(`環境剛性 × 增益 = ${f2(ke.v * ki.v)} /s：` + (w > 4 ? '持續振盪或彈跳' : abs(z.at(-1) - 10) > 1 ? '很慢，還沒到' : '穩定')); });
 });
+D('9.77', '雙向遙操作：延遲讓力回授變得不穩', '操作者慢慢往前推主控端，遠端機器人跟著走，碰到牆後再壓 3 cm。牆的接觸力經過通訊延遲才傳回操作者手上。延遲大時，兩邊會互相推來推去。', u => {
+  const dl = u.range('通訊延遲', 0, 100, 5, 30, ' ms'), bm = u.range('主控端虛擬阻尼', 0, 80, 5, 0, ' N·s/m'), g = u.cv(320);
+  u.draw(() => {
+    const h = 1e-4, n = round(dl.v / 1000 / h), qm = [], qf = [], r = [], fl = []; let xm = 0, vm = 0, xs = 0, vs = 0, bad = false;
+    for (let i = 0; i < 40000; i++) { const t = i * h, tg = min(.13, .05 * t); qm.push([xm, vm]); const md = qm.length > n ? qm.shift() : [0, 0], Fe = xs > .1 ? 5000 * (xs - .1) : 0; qf.push(Fe); const Fd = qf.length > n ? qf.shift() : 0, am = 300 * (tg - xm) - 20 * vm - Fd - bm.v * vm, as = 400 * (md[0] - xs) + 40 * (md[1] - vs) - Fe; vm += am * h; xm += vm * h; vs += as * h; xs += vs * h; if (t > 3) fl.push(Fe); if (i % 50 === 0) r.push([t, xm * 100, xs * 100, Fe, Fd + bm.v * vm]); if (abs(xs) > 1) { bad = true; break; } }
+    const A = g.plot({ ...pane(g, 0), xr: [0, 4], yr: [0, 16], xl: '時間 (s)', yl: '位置 (cm)' }); A.hl(10, '牆'); A.line(col(r, 1), C.b, '主控端'); A.line(col(r, 2), C.o, '機器人'); const B = g.plot({ ...pane(g, 1), xr: [0, 4], yr: [0, 60], xl: '時間 (s)', yl: '力 (N)' }); B.line(col(r, 3), C.o, '牆的接觸力', 1.5); B.line(col(r, 4), C.b, '操作者感到的力', 1.5, [5, 4]);
+    const a = bad ? 0 : min(...fl), b = bad ? 0 : max(...fl); u.say((bad ? '失控了。' : b - a < 2 ? `接觸力穩定在 ${f1((a + b) / 2)} N。` : `最後 1 秒接觸力在 ${f1(a)}～${f1(b)} N 之間跳動：不穩定。`) + (bm.v ? `代價是手感變重：以 5 cm/s 移動時，手上要多出 ${f1(bm.v * .05)} N。` : ''));
+  });
+});
 
 D('10.9', '推車平衡桿子', '控制器只能推車子左右移動。調整增益，再按「推一下」看它救不救得回來。', u => {
   const ka = u.range('角度增益', 0, 120, 1, 60), kw = u.range('角速度增益', 0, 30, .5, 12), kx = u.range('位置增益', 0, 10, .5, 3), g = u.cv(310); let s; const rs = () => s = [0, 0, .12, 0]; rs(); u.btn('推一下', () => s[3] += .8); u.btn('扶正', rs);
@@ -1399,9 +1436,31 @@ D('10.36', '擺動腿軌跡：抬多高、落多快', '腳要離地夠高才不�
   const L = u.range('步長', .05, .5, .01, .25, ' m'), h = u.range('抬腳高度', .02, .25, .01, .1, ' m'), ob = u.range('障礙高度', 0, .2, .01, .07, ' m'), T = u.range('擺動時間', .1, .8, .05, .3, ' s'), g = u.cv(310);
   u.draw(() => { const px = s => L.v * (10 * s ** 3 - 15 * s ** 4 + 6 * s ** 5), pz = s => h.v * 64 * s ** 3 * (1 - s) ** 3, vz = s => h.v * 64 * 3 * s * s * (1 - s) ** 2 * (1 - 2 * s) / T.v, r = seq(101, i => [px(i / 100), pz(i / 100)]), A = g.plot({ ...pane(g, 0), xr: [-.05, .55], yr: [0, .3], xl: '前後 (m)', yl: '高度 (m)' }), o = L.v / 2; let hit = false; seq(301, i => { const s = i / 300; if (abs(px(s) - o) < .025 && pz(s) < ob.v) hit = true; }); g.rect(A.X(o - .025), A.Y(ob.v), A.X(o + .025) - A.X(o - .025), A.Y(0) - A.Y(ob.v), hit ? '#f3b5b5' : '#ddd'); A.clip(() => g.path(r.map(p => [A.X(p[0]), A.Y(p[1])]), C.b, 3)); const B = g.plot({ ...pane(g, 1), xr: [0, T.v], yr: [-4, 4], xl: '時間 (s)', yl: '垂直速度 (m/s)' }); B.fn(x => vz(x / T.v), C.o, '速度'); u.say(hit ? '會踢到障礙物！把腳抬高。' : `可以跨過。最快垂直速度 ${f2(max(...seq(101, i => abs(vz(i / 100)))))} m/s，落地瞬間為 0。`); });
 });
+D('10.42', 'SLIP：彈簧腿跑步', '一個 80 kg 的質點加一根 1 m 的彈簧腿，以 5 m/s 起跑。每次落地前，腿都擺成同樣的角度。落地後腿被壓縮、再伸展彈起。角度只差幾度，就可能越跑越歪而跌倒（慢動作 0.5 倍）。', u => {
+  const an = u.range('落地角度（腿和地面的夾角）', 60, 76, 1, 68, '°'), kk = u.range('腿的剛性', 12, 30, 1, 20, ' kN/m'), g = u.cv(300); let S;
+  const reset = () => { S = { x: 0, y: 1, vx: 5, vy: 0, st: 0, ft: 0, n: 0, fell: false, ap: 1, acc: 0, tr: [] }; }; reset(); u.onch = reset; u.btn('重來', () => { });
+  u.loop(dt => {
+    const a = an.v * PI / 180, k = kk.v * 1000, h = 1e-4; S.acc = min(S.acc + dt * .5, .05);
+    while (S.acc >= h && !S.fell) { S.acc -= h; if (!S.st) { const vy0 = S.vy; S.vy -= 9.81 * h; S.x += S.vx * h; S.y += S.vy * h; if (vy0 > 0 && S.vy <= 0) S.ap = S.y; if (S.vy < 0 && S.y <= sin(a)) { S.st = 1; S.ft = S.x + cos(a); } } else { const dx = S.x - S.ft, l = hypot(dx, S.y), F = k * (1 - l); S.vx += F * dx / l / 80 * h; S.vy += (F * S.y / l / 80 - 9.81) * h; S.x += S.vx * h; S.y += S.vy * h; if (l >= 1 && S.vy > 0) { S.st = 0; S.n++; } if (S.y < .3 || S.vx < 0) S.fell = true; } }
+    S.tr.push([S.x, S.y]); while (S.tr.length && S.tr[0][0] < S.x - 5) S.tr.shift(); const K = 110, gy = 270, X = x => g.W / 2 + (x - S.x) * K, Y = y => gy - y * K; g.path(S.tr.map(q => [X(q[0]), Y(q[1])]), C.pale, 2); g.ln(0, gy, g.W, gy, C.axis, 2); for (let m = Math.floor(S.x - 4); m <= S.x + 4; m++) { g.ln(X(m), gy, X(m), gy + 8, C.axis, 1); g.txt(m + ' m', X(m), gy + 18, { a: 'center', z: 10, c: C.mute }); }
+    const fx = S.st ? S.ft : S.x + cos(a), fy = S.st ? 0 : S.y - sin(a), L = hypot(S.x - fx, S.y - fy), ux = (S.x - fx) / L, uy = (S.y - fy) / L, px = -uy, py = ux; g.path(seq(15, i => { const s = i / 14, o = i && i < 14 ? (i % 2 ? 7 : -7) : 0; return [X(fx + ux * L * s) + px * o, Y(fy + uy * L * s) - py * o]; }), S.st ? C.o : C.ink, 2.5); g.dot(X(fx), Y(fy), 4, C.ink, false); g.dot(X(S.x), Y(S.y), 13, S.fell ? C.r : C.b);
+    u.say(S.fell ? `跑了 ${S.n} 步就跌倒了。` : `已經跑了 ${S.n} 步，最近一次最高點 ${f2(S.ap)} m，前進速度 ${f2(S.vx)} m/s。`);
+  });
+});
 D('10.44', '單腳跳：落腳點控制速度', '踩在「中立點」會維持速度；踩得比較前面會減速，比較後面會加速。', u => {
   const v = u.range('目標速度', -1.5, 1.5, .1, .6, ' m/s'), kv = u.range('速度修正增益', 0, .2, .005, .06), g = u.cv(320); let s, ft, st, fall, al, hist; const rs = () => { s = [0, 1.15, 0, 0]; ft = 0; st = false; fall = false; al = 0; hist = []; }; rs(); u.btn('重來', rs); const l0 = .8, K = 2200, m = 10;
   u.loop(dt => { if (!fall) { const n = 40, h = dt / n; for (let i = 0; i < n; i++) { if (!st) { const Ts = PI * sqrt(m / K), x = clamp(s[2] * Ts / 2 + kv.v * (s[2] - v.v), -.5, .5); al = Math.asin(x / l0); s[3] -= 9.8 * h; s[0] += s[2] * h; s[1] += s[3] * h; if (s[3] < 0 && s[1] <= l0 * cos(al)) { st = true; ft = s[0] + l0 * sin(al); } } else { const dx = s[0] - ft, l = hypot(dx, s[1]), f = K * (l0 - l) / m; s[2] += f * dx / l * h; s[3] += (f * s[1] / l - 9.8) * h; s[0] += s[2] * h; s[1] += s[3] * h; if (l >= l0 && s[3] > 0) { st = false; const want = sqrt(2 * 9.8 * max(0, 1.15 - s[1])); s[3] = lerp(s[3], want, .5); } } if (s[1] < .25) { fall = true; break; } } hist.push(s[2]); if (hist.length > 360) hist.shift(); } const k = 110, X = x => g.W / 2 + (x - s[0]) * k, Y = 190; g.ln(0, Y, g.W, Y, C.axis, 2); for (let i = floor(s[0]) - 4; i < s[0] + 4; i++) { g.ln(X(i), Y, X(i), Y + 8, C.axis, 2); } const fx = st ? ft : s[0] + l0 * sin(al), fy = st ? 0 : s[1] - l0 * cos(al); g.ln(X(s[0]), Y - s[1] * k, X(fx), Y - fy * k, C.ink, 5); g.dot(X(s[0]), Y - s[1] * k, 20, C.b); g.dot(X(fx), Y - fy * k, 6, C.o); const P = g.plot({ ...wide(g, 225, 60), xr: [0, 6], yr: [-2, 2], yl: '' }); P.hl(v.v, '目標速度'); P.line(hist.map((q, i) => [i / 60, q]), C.b); u.say(fall ? '跌倒了，按「重來」。' : `目前速度 ${f2(s[2])} m/s，目標 ${f1(v.v)} m/s`); });
+});
+D('10.46', '極限環：不同起點，最後跑同一圈', '這是 Van der Pol 振盪器：離中心太近會被推開，太遠會被拉回，所以最後都繞同一圈。點相平面任一處，加一個新起點。換成一般的阻尼系統，就只會停在中心。', u => {
+  const mu = u.range('μ', .2, 3, .1, 1), md = u.select('系統', ['Van der Pol（有極限環）', '一般阻尼系統（停在中心）'], 0), g = u.cv(340), cl = [C.b, C.o, C.g, C.v, C.r]; let T = [], Pl = null, ci = 0;
+  const add = (x, v) => { T.push({ s: [x, v], tr: [[x, v]], c: cl[ci++ % 5] }); if (T.length > 5) T.shift(); }; const reset = () => { T = []; ci = 0; add(.1, 0); add(3.5, 3); }; reset();
+  u.drag((x, y, e) => { if (e === 'down' && Pl && x > Pl.x && x < Pl.x + Pl.w && y > Pl.y && y < Pl.y + Pl.h) add(Pl.iX(x), Pl.iY(y)); }); u.btn('重來', reset);
+  u.loop(dt => {
+    const f = (x, v) => [v, md.v ? -.3 * mu.v * v - x : mu.v * (1 - x * x) * v - x], h = .01;
+    for (const p of T) { for (let i = 0; i < round(dt * 2 / h); i++) { const [x, v] = p.s, k1 = f(x, v), k2 = f(x + h / 2 * k1[0], v + h / 2 * k1[1]), k3 = f(x + h / 2 * k2[0], v + h / 2 * k2[1]), k4 = f(x + h * k3[0], v + h * k3[1]); p.s = [x + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), v + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])]; } p.tr.push(p.s.slice()); if (p.tr.length > 1500) p.tr.shift(); }
+    const P = Pl = g.plot({ ...wide(g), xr: [-4, 4], yr: [-6, 6], xl: '位置 x', yl: '速度 v' }); T.forEach(p => { P.line(p.tr, p.c, null, 1.5); P.pt(p.s[0], p.s[1], p.c, 5); });
+    const amp = T.map(p => max(...p.tr.slice(-400).map(q => abs(q[0])))); u.say(`每條軌跡最近的最大位置：${amp.map(f2).join('、')}。` + (md.v ? '阻尼系統全部停回中心。' : '不管從哪裡出發，最後都繞著大約 2 的同一圈。'));
+  });
 });
 
 D('11.17', 'Chirp：從低音掃到高音，問出系統的脾氣', '輸入頻率慢慢升高。系統在某個頻率會反應特別大，那就是共振。', u => {
@@ -1460,6 +1519,15 @@ D('12.16', '水床效應：這邊壓下去，那邊就凸起來', '想在低頻�
 D('12.22', '干擾觀測器：猜出外力，直接抵消', '有一個突然的固定力加上正弦力。打開 DOB，比較位置誤差；Q 濾波頻寬越高抵消越快，但雜訊也越多。', u => {
   const on = u.check('DOB', true), q = u.range('Q 濾波頻寬', 1, 100, 1, 25, ' rad/s'), n = u.range('量測雜訊', 0, 3, .1, .5), g = u.cv(330);
   u.draw(() => { const R = rng(2); let dh = 0, uu = 0, z = 0; const r = sim(8, .002, [0, 0], (x, t, dt) => { const d = (t > 1 ? 4 : 0) + (t > 3 ? 2 * sin(3 * t) : 0), vm = x[1] + n.v * .01 * R.n(); dh = on.v ? q.v * vm - z : 0; z += dt * q.v * (uu + dh); uu = -25 * x[0] - 10 * vm - dh; x[1] += dt * (uu + d); x[0] += dt * x[1]; return [x[0] * 100, d, dh]; }).filter((_, i) => i % 5 === 0); const A = g.plot({ ...pane(g, 0), xr: [0, 8], yr: [-15, 30], xl: '時間 (s)', yl: '位置誤差 (cm)' }); A.line(col(r, 1), C.b, '誤差'); const B = g.plot({ ...pane(g, 1), xr: [0, 8], yr: [-4, 10], xl: '時間 (s)', yl: '外力 (N)' }); B.line(col(r, 3), C.o, '估計', 1.5); B.line(col(r, 2), C.ink, '真實', 1.5, [5, 4]); u.say(`最大誤差 ${f1(max(...r.map(a => abs(a[1]))))} cm`); });
+});
+D('12.44', 'LuGre：真的滑動之前，摩擦像一個小彈簧', '用位移控制把物體來回推（每秒一次），畫出摩擦力和位置的關係。幅度很小時接觸面只有彈性變形（預滑動），摩擦和位移成正比；幅度大了才真正滑動。只看速度的靜態模型，一動就跳到最大。', u => {
+  const A = u.range('來回幅度', 1, 60, 1, 5, ' μm'), md = u.select('模型', ['LuGre（多一個內部狀態）', '靜態模型（只看速度）'], 0), g = u.cv(320);
+  u.draw(() => {
+    const s0 = 1e5, s1 = 300, s2 = .4, Fc = 1, Fs = 1.5, vs = .001, w = 2 * PI, h = 1e-4, Am = A.v * 1e-6, r = []; let z = 0, mx = 0;
+    for (let i = 0; i <= 20000; i++) { const t = i * h, x = Am * sin(w * t), v = Am * w * cos(w * t); let F; if (md.v) F = (v > 1e-12 ? Fc : v < -1e-12 ? -Fc : 0) + s2 * v; else { const gv = (Fc + (Fs - Fc) * exp(-((v / vs) ** 2))) / s0, dz = v - abs(v) * z / gv; z += dz * h; F = s0 * z + s1 * dz + s2 * v; } if (t >= 1) { mx = max(mx, abs(F)); if (i % 10 === 0) r.push([x * 1e6, F]); } }
+    const P = g.plot({ ...wide(g), xr: [-A.v * 1.1, A.v * 1.1], yr: [-1.8, 1.8], xl: '位置 (μm)', yl: '摩擦力 (N)' }); P.hl(Fc, '動摩擦 Fc'); P.hl(-Fc); P.line(r, C.b, '摩擦力');
+    u.say(`最大摩擦 ${f2(mx)} N。` + (md.v ? '靜態模型一動就跳到 ±Fc，不管幅度多小，也沒有預滑動。' : mx < .9 * Fc ? '幅度小：只有預滑動，摩擦像彈簧，來回幾乎走同一條斜線。' : '幅度夠大：真的滑動了，摩擦在上限附近變平，圖形變成一個框。'));
+  });
 });
 D('12.52', 'ILC：同一個動作做很多次，越做越準', '機器人每次走同一條軌跡，中間 0.6～1.2 秒有一段固定的負載拖住它。每做完一次，就用這次的誤差修正下一次的前饋。一開始先自動做 6 次；改學習增益會從頭重新學。', u => {
   const Lg = u.range('學習增益 L', .2, 3, .1, 1), rd = u.check('每次再加不一樣的隨機外力'), g = u.cv(320), dt = .005, N = 400, R = rng(5), rf = t => (1 - cos(PI * t)) / 2; let uff, hist, last, prev, rv = false, lv = 1;

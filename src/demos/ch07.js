@@ -32,6 +32,17 @@ D('7.42', 'RRT：隨機長出一棵樹找路', '每次隨機挑一點，從最�
     O.forEach(o => g.circ(o[0] * g.W, o[1] * 340, o[2] * 340, null, 0, '#ccc')); T.forEach(t => t.p >= 0 && g.ln(t.x, t.y, T[t.p].x, T[t.p].y, C.pale, 1)); let L = 0; if (best >= 0) { const p = [[goal.x, goal.y]]; let j = best; while (j >= 0) { p.push([T[j].x, T[j].y]); j = T[j].p; } g.path(p, C.o, 4); L = T[best].c + hypot(T[best].x - goal.x, T[best].y - goal.y); } g.dot(g.W * .06, 170, 8, C.g); g.dot(goal.x, goal.y, 9, C.r); u.say(`樹上有 ${T.length} 點，` + (best >= 0 ? `路長 ${round(L)}` : '還在找路'));
   });
 });
+D('7.45', 'Informed RRT*：只在橢圓裡找更短的路', '已經找到一條長度 c 的路之後，更短的路經過的每一點，都必須滿足「到起點 + 到終點 < c」，這些點剛好圍成一個橢圓。點一下地圖，看經過那一點最少要走多遠。', u => {
+  const cb = u.range('目前最佳路徑長度', 4.2, 10, .1, 6, ' m'), g = u.cv(320), R = rng(8), pts = seq(500, () => [R() * 10, R() * 6]), S = [3, 3], T = [7, 3], d = (p, q) => hypot(p[0] - q[0], p[1] - q[1]); let pk = null, M = null;
+  u.drag((x, y) => { if (M) pk = [clamp((x - M.ox) / M.k, 0, 10), clamp((y - 20) / M.k, 0, 6)]; });
+  u.draw(() => {
+    const k = min((g.W - 40) / 10, 46), ox = (g.W - 10 * k) / 2, X = x => ox + x * k, Y = y => 20 + y * k, c = cb.v, n = pts.filter(p => d(p, S) + d(p, T) < c).length; M = { k, ox };
+    g.rect(X(0), Y(0), 10 * k, 6 * k, '#fafafa', C.axis); pts.forEach(p => g.dot(X(p[0]), Y(p[1]), 2.5, d(p, S) + d(p, T) < c ? C.b : '#ccc', false)); g.ell(X(5), Y(3), c / 2 * k, sqrt(c * c - 16) / 2 * k, 0, C.o, 2);
+    g.dot(X(S[0]), Y(S[1]), 7, C.g); g.txt('起點', X(S[0]), Y(S[1]) + 16, { a: 'center', z: 12 }); g.dot(X(T[0]), Y(T[1]), 7, C.r); g.txt('終點', X(T[0]), Y(T[1]) + 16, { a: 'center', z: 12 });
+    let tail = ''; if (pk) { const L = d(pk, S) + d(pk, T); g.path([[X(S[0]), Y(S[1])], [X(pk[0]), Y(pk[1])], [X(T[0]), Y(T[1])]], C.ink, 1.5, [5, 4]); g.dot(X(pk[0]), Y(pk[1]), 6, C.ink); tail = `經過你點的位置，至少要走 ${f2(L)} m，${L < c ? '有機會比目前更短。' : '不可能比目前更短，不必在那裡取樣。'}`; }
+    u.say(`直線距離 4 m。橢圓裡的取樣點 ${n} / 500（約 ${round(n / 5)}%），其他點都不可能讓路變短。` + tail);
+  });
+});
 D('7.61', '位能場：簡單，但會卡住', '目標像谷底、障礙物像山峰，機器人往低處走。拖動橘色目標，試著讓它卡在半路的小凹洞。', u => {
   const kr = u.range('排斥強度', 0, 4, .1, 1.5), O = [[0, .6], [0, -.6]], s = u.scene(360, { yaw: -80, pitch: 52, rx: 5.3, ry: 2.9, at: [0, 0, .6] }); let x = [-3, 0], T = [3, 0], tr = []; u.btn('回到起點', () => { x = [-3, 0]; tr = []; });
   const U = (a, b) => { const n = hypot(T[0] - a, T[1] - b); let h = n > 1 ? 1.2 * n - .6 : .6 * n * n; for (const o of O) { const q = max(.05, hypot(a - o[0], b - o[1]) - .4); if (q < 1.2) h += min(6, kr.v * .125 * (1 / q - 1 / 1.2) ** 2); } return min(h * .22, 2.6); };
@@ -48,4 +59,21 @@ D('7.61', '位能場：簡單，但會卡住', '目標像谷底、障礙物像�
 D('7.63', 'DWA：試很多種走法，挑最好的', '每一刻列出做得到的速度組合，預測短時間內的弧線，再依距離、方向與速度打分數。紅線會撞到。太怕障礙就會停在原地不敢走。', u => {
   const wh = u.range('朝目標', 0, 3, .1, 1), wc = u.range('離障礙', 0, 3, .1, .5), wv = u.range('開快點', 0, 3, .1, 1.2), g = u.cv(340), O = [[-.8, .3], [.6, -.5], [1.2, 1], [-1, -1.4], [2.4, .2]], k = 58, r = .35; let s; const rs = () => s = [-4, -.2, 0, 0, 0]; rs(); u.btn('重來', rs); const sx = v => g.W / 2 + v * k, sy = v => 170 - v * k;
   u.loop(dt => { const T = [4, .3], cand = []; if (hypot(s[0] - T[0], s[1] - T[1]) > .3) { for (let i = 0; i < 6; i++)for (let j = 0; j < 15; j++) { const v = clamp(s[3] + (i / 5 - .5) * 1, 0, 1.2), w = clamp(s[4] + (j / 14 - .5) * 2.4, -1.8, 1.8); let [x, y, a] = s, dm = 9; const p = [[x, y]]; for (let t = 0; t < 12; t++) { a += w * .12; x += v * cos(a) * .12; y += v * sin(a) * .12; p.push([x, y]); for (const o of O) dm = min(dm, hypot(x - o[0], y - o[1]) - r); } const ang = abs(atan2(sin(atan2(T[1] - y, T[0] - x) - a), cos(atan2(T[1] - y, T[0] - x) - a))); cand.push({ p, v, w, hit: dm < .12, sc: wh.v * (1 - ang / PI) + wc.v * min(dm, 1.2) / 1.2 + wv.v * v / 1.2 }); } } const ok = cand.filter(c => !c.hit), b = ok.reduce((a, c) => !a || c.sc > a.sc ? c : a, null); if (b) { s[3] += clamp(b.v - s[3], -2 * dt, 2 * dt); s[4] += clamp(b.w - s[4], -6 * dt, 6 * dt); } else { s[3] = 0; s[4] = cand.length ? .8 : 0; } s[2] += s[4] * dt; s[0] += s[3] * cos(s[2]) * dt; s[1] += s[3] * sin(s[2]) * dt; O.forEach(o => g.circ(sx(o[0]), sy(o[1]), r * k, null, 0, '#bbb')); cand.forEach(c => g.path(c.p.map(p => [sx(p[0]), sy(p[1])]), c.hit ? 'rgba(208,59,59,.35)' : C.pale, 1)); if (b) g.path(b.p.map(p => [sx(p[0]), sy(p[1])]), C.o, 3); g.circ(sx(T[0]), sy(T[1]), 10, C.g, 3); g.dot(sx(s[0]), sy(s[1]), 8, C.b); u.say(!cand.length ? '到達。' : b ? `速度 ${f2(s[3])} m/s，${ok.length} 條安全、${cand.length - ok.length} 條會撞` : '所有走法都會撞：停下來轉向。'); });
+});
+D('7.65', 'MPPI：先試很多種走法，再加權平均', '每 0.1 秒隨機產生很多組「未來 2 秒的控制序列」，預測各自的軌跡並算成本（撞到障礙、離目標遠都扣分）。成本越低權重越大，加權平均後只執行第一步。λ 越小越只相信最好的幾條。', u => {
+  const lm = u.range('λ（10 的幾次方）', -1, 2, .1, 0), Kn = u.range('樣本數', 5, 80, 5, 40), sg = u.range('雜訊大小', .2, 2, .1, 1), g = u.cv(270), O = [[2, .2, .45], [3.4, -.6, .4], [3.6, .9, .35]], G = [5, 0], H = 20, dt = .1; let S, R;
+  const reset = () => { R = rng(4); S = { st: [0, 0, 0], U: seq(H, () => [.5, 0]), tr: [[0, 0]], end: '', t: 0, acc: 0, sm: [], neff: 0, md: 9 }; }; reset(); u.btn('重來', reset);
+  const step = () => { const lam = 10 ** lm.v, K = Kn.v, eps = [], cost = [], paths = [];
+    for (let k = 0; k < K; k++) { let [x, y, a] = S.st, c = 0; const e = [], p = [[x, y]]; for (let h = 0; h < H; h++) { const v = clamp(S.U[h][0] + sg.v * .5 * R.n(), 0, 1.2), w = clamp(S.U[h][1] + sg.v * 2 * R.n(), -2, 2); e.push([v, w]); a += w * dt; x += v * cos(a) * dt; y += v * sin(a) * dt; p.push([x, y]); for (const o of O) { const q = hypot(x - o[0], y - o[1]) - o[2]; if (q < 0) c += 1000; else if (q < .3) c += 20 * (.3 - q); } c += .02 * w * w; } c += 10 * hypot(x - G[0], y - G[1]); eps.push(e); cost.push(c); paths.push(p); }
+    const mn = min(...cost), wt = cost.map(c => exp(-(c - mn) / lam)), sw = wt.reduce((a, b) => a + b); S.neff = sw * sw / wt.reduce((a, b) => a + b * b, 0); S.sm = paths.map((p, i) => [p, wt[i] / max(...wt)]);
+    S.U = S.U.map((_, h) => [0, 1].map(j => eps.reduce((a, e, i) => a + wt[i] * e[h][j], 0) / sw)); const [v, w] = S.U[0]; S.st[2] += w * dt; S.st[0] += v * cos(S.st[2]) * dt; S.st[1] += v * sin(S.st[2]) * dt; S.U = [...S.U.slice(1), S.U[H - 1]]; S.t += dt; S.tr.push([S.st[0], S.st[1]]);
+    for (const o of O) { const q = hypot(S.st[0] - o[0], S.st[1] - o[1]) - o[2]; S.md = min(S.md, q); if (q < 0) S.end = 'hit'; }
+    if (!S.end && hypot(S.st[0] - G[0], S.st[1] - G[1]) < .2) S.end = 'ok'; if (!S.end && (S.st[0] > 6.3 || S.st[0] < -.8 || abs(S.st[1]) > 2.2 || S.t > 40)) S.end = 'lost'; };
+  u.loop(df => {
+    S.acc = min(S.acc + df, .3); while (S.acc >= dt - 1e-9 && !S.end) { S.acc -= dt; step(); }
+    const k = min((g.W - 40) / 7, 70), ox = (g.W - 7 * k) / 2, X = x => ox + (x + .8) * k, Y = y => 132 - y * k;
+    O.forEach(o => g.circ(X(o[0]), Y(o[1]), o[2] * k, null, 0, '#bbb')); S.sm.forEach(([p, w]) => g.path(p.map(q => [X(q[0]), Y(q[1])]), `rgba(37,125,224,${(.06 + .7 * w).toFixed(2)})`, 1)); g.path(S.tr.map(q => [X(q[0]), Y(q[1])]), C.ink, 1.5); g.circ(X(G[0]), Y(G[1]), 10, C.g, 3); g.dot(X(S.st[0]), Y(S.st[1]), 7, C.o);
+    g.txt('藍線越深＝權重越大', 12, 262, { z: 11, c: C.mute });
+    u.say(S.end === 'ok' ? `${f1(S.t)} 秒到達目標，離障礙最近 ${f2(S.md)} m。` : S.end === 'hit' ? '撞到障礙了。' : S.end === 'lost' ? '偏離太遠：λ 太大時，好壞樣本幾乎一樣重，平均出來的走法沒有方向。' : `第 ${f1(S.t)} 秒：${Kn.v} 條樣本裡，真正有份量的大約 ${f1(S.neff)} 條。`);
+  });
 });

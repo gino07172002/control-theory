@@ -908,8 +908,8 @@ DC Bus
 </code></pre>
 <p>每一相包含：</p>
 <ul>
-<li>High-side Switch。</li>
-<li>Low-side Switch。</li>
+<li>High-side Switch（上橋開關，接在電源正極那一側）。</li>
+<li>Low-side Switch（下橋開關，接在接地那一側）。</li>
 </ul>
 <p>控制器透過不同的開關狀態及 PWM 調變，建立所需要的三相有效電壓。</p>
 <h2 id="h45">4.8.3 MOSFET、IGBT 與其他功率元件</h2>
@@ -1176,8 +1176,8 @@ DC Bus
 <p>Absolute Encoder 可以提供相對其自身基準的絕對角度。</p>
 <p>依裝置能力，可能包含：</p>
 <ul>
-<li>Single-turn Absolute Position。</li>
-<li>Multi-turn Absolute Position。</li>
+<li>Single-turn Absolute Position（單圈絕對位置：開機就知道一圈之內的角度）。</li>
+<li>Multi-turn Absolute Position（多圈絕對位置：開機就知道轉了第幾圈、在哪個角度）。</li>
 </ul>
 <p>對機器人關節而言，絕對式位置資訊可以減少每次上電重新尋找機械原點的需求。</p>
 <p>但編碼器的絕對零點，仍然需要與機械零點及電氣零點正確建立關係。</p>

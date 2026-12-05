@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">第八章　任務空間控制與多自由度協調</p><ul><li><a href="#s8-0">8.0 本章導論</a></li><li><a href="#s8-1">8.1 關節空間控制</a></li><li><a href="#s8-2">8.2 任務空間控制</a></li><li><a href="#s8-3">8.3 Cartesian Space 與 Task Space</a></li><li><a href="#s8-4">8.4 自由度、任務維度與致動器數量</a></li><li><a href="#s8-5">8.5 Jacobian 矩陣</a></li><li><a href="#s8-6">8.6 幾何 Jacobian 與解析 Jacobian</a></li><li><a href="#s8-7">8.7 Space Jacobian 與 Body Jacobian</a></li><li><a href="#s8-8">8.8 Differential Inverse Kinematics</a></li><li><a href="#s8-9">8.9 Moore-Penrose Pseudoinverse</a></li><li><a href="#s8-10">8.10 Resolved Motion Rate Control</a></li><li><a href="#s8-11">8.11 Jacobian Transpose Control</a></li><li><a href="#s8-12">8.12 Resolved Acceleration Control</a></li><li><a href="#s8-13">8.13 運動學奇異點</a></li><li><a href="#s8-14">8.14 Singular Value Decomposition</a></li><li><a href="#s8-15">8.15 Condition Number</a></li><li><a href="#s8-16">8.16 Damped Least Squares</a><span title="有互動示範"> ●</span></li><li><a href="#s8-17">8.17 Weighted Pseudoinverse</a></li><li><a href="#s8-18">8.18 Manipulability</a><span title="有互動示範"> ●</span></li><li><a href="#s8-19">8.19 Force Manipulability</a></li><li><a href="#s8-20">8.20 冗餘自由度控制</a></li><li><a href="#s8-21">8.21 Null Space</a></li><li><a href="#s8-22">8.22 Null-space Projection</a><span title="有互動示範"> ●</span></li><li><a href="#s8-23">8.23 Gradient Projection Method</a></li><li><a href="#s8-24">8.24 關節限制避免</a></li><li><a href="#s8-25">8.25 任務空間姿態控制</a></li><li><a href="#s8-26">8.26 Task Selection Matrix</a></li><li><a href="#s8-27">8.27 Wrench 與廣義力</a></li><li><a href="#s8-28">8.28 Task-space Force Mapping</a></li><li><a href="#s8-29">8.29 任務空間動力學</a></li><li><a href="#s8-30">8.30 Operational Space Control</a></li><li><a href="#s8-31">8.31 Operational Space Inertia</a></li><li><a href="#s8-32">8.32 操作空間動力學方程式</a></li><li><a href="#s8-33">8.33 Dynamic Consistency</a></li><li><a href="#s8-34">8.34 Cartesian Stiffness 與 Damping</a></li><li><a href="#s8-35">8.35 多任務控制</a></li><li><a href="#s8-36">8.36 Task Priority</a></li><li><a href="#s8-37">8.37 Hierarchical Null-space Control</a></li><li><a href="#s8-38">8.38 Weighted Multi-task Control</a></li><li><a href="#s8-39">8.39 Quadratic Programming</a></li><li><a href="#s8-40">8.40 QP-based Differential IK</a></li><li><a href="#s8-41">8.41 Hierarchical QP</a></li><li><a href="#s8-42">8.42 Slack Variable</a></li><li><a href="#s8-43">8.43 Control Allocation</a></li><li><a href="#s8-44">8.44 Control Effectiveness Matrix</a></li><li><a href="#s8-45">8.45 多旋翼無人機的控制分配</a><span title="有互動示範"> ●</span></li><li><a href="#s8-46">8.46 PX4 Control Allocation 架構</a></li><li><a href="#s8-47">8.47 致動器冗餘</a></li><li><a href="#s8-48">8.48 致動器飽和與控制優先權</a><span title="有互動示範"> ●</span></li><li><a href="#s8-49">8.49 Optimization-based Control Allocation</a></li><li><a href="#s8-50">8.50 Achievable Wrench Set</a></li><li><a href="#s8-51">8.51 Fault-tolerant Control Allocation</a></li><li><a href="#s8-52">8.52 輪式機器人的多致動器協調</a></li><li><a href="#s8-53">8.53 Mobile Manipulation</a></li><li><a href="#s8-54">8.54 Closed-chain Kinematics</a></li><li><a href="#s8-55">8.55 並聯機器人</a></li><li><a href="#s8-56">8.56 Cooperative Manipulation</a></li><li><a href="#s8-57">8.57 Grasp Matrix 與 Internal Force</a></li><li><a href="#s8-58">8.58 Floating-base Robot</a></li><li><a href="#s8-59">8.59 Floating-base Dynamics</a></li><li><a href="#s8-60">8.60 Contact Jacobian</a></li><li><a href="#s8-61">8.61 接觸力限制</a></li><li><a href="#s8-62">8.62 Contact Force Distribution</a><span title="有互動示範"> ●</span></li><li><a href="#s8-63">8.63 Centroidal Dynamics</a></li><li><a href="#s8-64">8.64 Whole-Body Control</a></li><li><a href="#s8-65">8.65 QP-based Whole-Body Control</a></li><li><a href="#s8-66">8.66 MPC 與 WBC 的關係</a></li><li><a href="#s8-67">8.67 任務切換與接觸切換</a></li><li><a href="#s8-68">8.68 多軸同步與協調控制</a></li><li><a href="#s8-69">8.69 Contour Error Control</a></li><li><a href="#s8-70">8.70 任務空間控制的感測器需求</a></li><li><a href="#s8-71">8.71 即時任務空間控制</a></li><li><a href="#s8-72">8.72 常見工程軟體與函式庫</a></li><li><a href="#s8-73">8.73 不同機器人的控制架構比較</a></li><li><a href="#s8-74">8.74 常見多自由度控制異常與診斷</a></li><li><a href="#s8-75">8.75 案例一：機械手臂接近奇異點時突然抖動</a></li><li><a href="#s8-76">8.76 案例二：無人機角速度追蹤失敗但 PID 正常</a></li><li><a href="#s8-77">8.77 案例三：人形機器人伸手時失去平衡</a></li><li><a href="#s8-78">8.78 案例四：雙臂共同搬運時互相對抗</a></li><li><a href="#s8-79">8.79 任務空間控制性能評估</a></li><li><a href="#s8-80">8.80 任務空間控制測試與驗證</a></li><li><a href="#s8-81">8.81 多自由度控制方法選擇</a></li><li><a href="#s8-82">8.82 本章核心公式</a></li><li><a href="#s8-83">8.83 本章技術知識地圖</a></li><li><a href="#s8-84">8.84 本章觀念複習</a></li><li><a href="#s8-85">8.85 本章總結</a></li><li class="part"><a href="#h288">延伸閱讀</a></li><li class="part"><a href="#h293">下一章　力量控制與柔順控制</a></li></ul></nav>
+<nav id="side"><p class="t">第八章　任務空間控制與多自由度協調</p><ul><li><a href="#s8-0">8.0 本章導論</a></li><li><a href="#s8-1">8.1 關節空間控制</a></li><li><a href="#s8-2">8.2 任務空間控制</a></li><li><a href="#s8-3">8.3 Cartesian Space 與 Task Space</a></li><li><a href="#s8-4">8.4 自由度、任務維度與致動器數量</a></li><li><a href="#s8-5">8.5 Jacobian 矩陣</a></li><li><a href="#s8-6">8.6 幾何 Jacobian 與解析 Jacobian</a></li><li><a href="#s8-7">8.7 Space Jacobian 與 Body Jacobian</a></li><li><a href="#s8-8">8.8 Differential Inverse Kinematics</a></li><li><a href="#s8-9">8.9 Moore-Penrose Pseudoinverse</a></li><li><a href="#s8-10">8.10 Resolved Motion Rate Control</a></li><li><a href="#s8-11">8.11 Jacobian Transpose Control</a></li><li><a href="#s8-12">8.12 Resolved Acceleration Control</a></li><li><a href="#s8-13">8.13 運動學奇異點</a></li><li><a href="#s8-14">8.14 Singular Value Decomposition</a></li><li><a href="#s8-15">8.15 Condition Number</a></li><li><a href="#s8-16">8.16 Damped Least Squares</a><span title="有互動示範"> ●</span></li><li><a href="#s8-17">8.17 Weighted Pseudoinverse</a></li><li><a href="#s8-18">8.18 Manipulability</a><span title="有互動示範"> ●</span></li><li><a href="#s8-19">8.19 Force Manipulability</a></li><li><a href="#s8-20">8.20 冗餘自由度控制</a></li><li><a href="#s8-21">8.21 Null Space</a></li><li><a href="#s8-22">8.22 Null-space Projection</a><span title="有互動示範"> ●</span></li><li><a href="#s8-23">8.23 Gradient Projection Method</a></li><li><a href="#s8-24">8.24 關節限制避免</a></li><li><a href="#s8-25">8.25 任務空間姿態控制</a></li><li><a href="#s8-26">8.26 Task Selection Matrix</a></li><li><a href="#s8-27">8.27 Wrench 與廣義力</a></li><li><a href="#s8-28">8.28 Task-space Force Mapping</a></li><li><a href="#s8-29">8.29 任務空間動力學</a></li><li><a href="#s8-30">8.30 Operational Space Control</a></li><li><a href="#s8-31">8.31 Operational Space Inertia</a></li><li><a href="#s8-32">8.32 操作空間動力學方程式</a></li><li><a href="#s8-33">8.33 Dynamic Consistency</a></li><li><a href="#s8-34">8.34 Cartesian Stiffness 與 Damping</a></li><li><a href="#s8-35">8.35 多任務控制</a></li><li><a href="#s8-36">8.36 Task Priority</a></li><li><a href="#s8-37">8.37 Hierarchical Null-space Control</a></li><li><a href="#s8-38">8.38 Weighted Multi-task Control</a></li><li><a href="#s8-39">8.39 Quadratic Programming</a></li><li><a href="#s8-40">8.40 QP-based Differential IK</a></li><li><a href="#s8-41">8.41 Hierarchical QP</a></li><li><a href="#s8-42">8.42 Slack Variable</a></li><li><a href="#s8-43">8.43 Control Allocation</a></li><li><a href="#s8-44">8.44 Control Effectiveness Matrix</a></li><li><a href="#s8-45">8.45 多旋翼無人機的控制分配</a><span title="有互動示範"> ●</span></li><li><a href="#s8-46">8.46 PX4 Control Allocation 架構</a></li><li><a href="#s8-47">8.47 致動器冗餘</a></li><li><a href="#s8-48">8.48 致動器飽和與控制優先權</a><span title="有互動示範"> ●</span></li><li><a href="#s8-49">8.49 Optimization-based Control Allocation</a></li><li><a href="#s8-50">8.50 Achievable Wrench Set</a></li><li><a href="#s8-51">8.51 Fault-tolerant Control Allocation</a></li><li><a href="#s8-52">8.52 輪式機器人的多致動器協調</a></li><li><a href="#s8-53">8.53 Mobile Manipulation</a></li><li><a href="#s8-54">8.54 Closed-chain Kinematics</a></li><li><a href="#s8-55">8.55 並聯機器人</a></li><li><a href="#s8-56">8.56 Cooperative Manipulation</a></li><li><a href="#s8-57">8.57 Grasp Matrix 與 Internal Force</a></li><li><a href="#s8-58">8.58 Floating-base Robot</a></li><li><a href="#s8-59">8.59 Floating-base Dynamics</a></li><li><a href="#s8-60">8.60 Contact Jacobian</a></li><li><a href="#s8-61">8.61 接觸力限制</a></li><li><a href="#s8-62">8.62 Contact Force Distribution</a><span title="有互動示範"> ●</span></li><li><a href="#s8-63">8.63 Centroidal Dynamics</a></li><li><a href="#s8-64">8.64 Whole-Body Control</a></li><li><a href="#s8-65">8.65 QP-based Whole-Body Control</a></li><li><a href="#s8-66">8.66 MPC 與 WBC 的關係</a></li><li><a href="#s8-67">8.67 任務切換與接觸切換</a></li><li><a href="#s8-68">8.68 多軸同步與協調控制</a></li><li><a href="#s8-69">8.69 Contour Error Control</a></li><li><a href="#s8-70">8.70 任務空間控制的感測器需求</a></li><li><a href="#s8-71">8.71 即時任務空間控制</a></li><li><a href="#s8-72">8.72 常見工程軟體與函式庫</a></li><li><a href="#s8-73">8.73 不同機器人的控制架構比較</a></li><li><a href="#s8-74">8.74 常見多自由度控制異常與診斷</a></li><li><a href="#s8-75">8.75 案例一：機械手臂接近奇異點時突然抖動</a></li><li><a href="#s8-76">8.76 案例二：無人機角速度追蹤失敗但 PID 正常</a></li><li><a href="#s8-77">8.77 案例三：人形機器人伸手時失去平衡</a></li><li><a href="#s8-78">8.78 案例四：雙臂共同搬運時互相對抗</a></li><li><a href="#s8-79">8.79 任務空間控制性能評估</a></li><li><a href="#s8-80">8.80 任務空間控制測試與驗證</a></li><li><a href="#s8-81">8.81 多自由度控制方法選擇</a></li><li><a href="#s8-82">8.82 本章核心公式</a></li><li><a href="#s8-83">8.83 本章技術知識地圖</a></li><li><a href="#s8-84">8.84 本章觀念複習</a></li><li><a href="#s8-85">8.85 本章總結</a></li><li class="part"><a href="#h292">延伸閱讀</a></li><li class="part"><a href="#h297">下一章　力量控制與柔順控制</a></li></ul></nav>
 <main>
 <article>
 <details class="pre"><summary>原稿前言</summary>
@@ -1146,11 +1146,11 @@ Inverse Dynamics
 <p>因此直接比較未經適當尺度化的 Jacobian 條件數，可能得到不具有明確工程意義的結果。</p>
 <p>可以依需求使用：</p>
 <ul>
-<li>Translation-only Jacobian。</li>
-<li>Rotation-only Jacobian。</li>
-<li>Characteristic Length。</li>
-<li>Task Weighting。</li>
-<li>Normalized Joint Limits。</li>
+<li>Translation-only Jacobian（只看位置、不看轉動的 Jacobian）。</li>
+<li>Rotation-only Jacobian（只看轉動、不看位置的 Jacobian）。</li>
+<li>Characteristic Length（特徵長度：把轉動換算成距離的比例，讓兩者能放在一起比）。</li>
+<li>Task Weighting（依任務重要性加權）。</li>
+<li>Normalized Joint Limits（用關節範圍把各關節換算成同樣的尺度）。</li>
 </ul>
 <p>條件數是數學指標，不應脫離任務單位與物理尺度使用。</p>
 <hr>
@@ -3029,7 +3029,7 @@ Control Allocation
 <p>這個差異可以用來描述控制分配無法完整實現的部分。</p>
 <p>若上層控制器取得這些資訊，可以進行：</p>
 <ul>
-<li>Anti-windup。</li>
+<li>Anti-windup（防止積分項在飽和時越積越大）。</li>
 <li>降低運動要求。</li>
 <li>調整飛行或運動模式。</li>
 <li>啟動適當備援策略。</li>
@@ -3297,8 +3297,8 @@ J_b&amp;J_a
 <ul>
 <li>並聯機器人。</li>
 <li>四連桿機構。</li>
-<li>Delta Robot。</li>
-<li>Stewart Platform。</li>
+<li>Delta Robot（三支平行手臂撐著一個小平台的高速取放機器人）。</li>
+<li>Stewart Platform（六支伸縮桿撐著一個平台，常用在飛行模擬器）。</li>
 <li>雙臂共同抓住剛性物體。</li>
 <li>足式機器人多足固定接觸。</li>
 </ul>
@@ -3654,7 +3654,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h2 id="h228">8.61.4 完整接觸 Wrench</h2>
 <p>對具有面積的足底，還可能需要考慮：</p>
 <ul>
-<li>Center of Pressure。</li>
+<li>Center of Pressure（壓力中心：腳底所有接觸力的合力作用點）。</li>
 <li>足底接觸區域。</li>
 <li>扭轉摩擦。</li>
 <li>接觸力矩限制。</li>
@@ -4550,6 +4550,16 @@ Pseudoinverse 放大速度需求
 </table></div><h2 id="h272">改善方向</h2>
 <p>可以考慮 DLS、降低任務速度、重新規劃構型、Null-space Singularity Avoidance 或具速度限制的 QP-based IK。</p>
 <p>如果問題來自物理奇異性，單純提高底層關節 PID 增益通常無法恢復已經失去的運動方向。</p>
+<h2 id="h273">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：手臂沿直線往外伸，末端速度一直是 0.05 m/s，但快要伸直時，手肘關節突然轉得飛快，接著開始抖。</li>
+<li><strong>怎麼算</strong>：用兩節各 0.4 m 的平面手臂來想。手肘彎 30° 時，末端要往外 0.05 m/s，手肘只要轉約 0.48 rad/s；彎到只剩 5° 時，同樣的末端速度要手肘轉約 2.87 rad/s，快了 6 倍。越接近伸直，需要的關節速度越大，伸直那一刻是無限大。</li>
+<li><strong>怎麼查</strong>：把手肘角度、關節速度命令和 Jacobian 的最小奇異值畫在一起。速度命令暴衝的時間點，剛好是最小奇異值掉到接近 0 的時候。</li>
+<li><strong>原因</strong>：不是 PID 調壞了，是手臂接近奇異點，那個方向本來就快要動不了（8.16 節的示範）。</li>
+<li><strong>怎麼修</strong>：逆解改用阻尼最小平方法（DLS），在接近奇異點時寧可末端稍微跟不上，也不要關節暴衝；或重新規劃路徑，不要讓手臂伸到全直。</li>
+<li><strong>怎麼確認</strong>：再跑同一條軌跡，關節速度命令不再出現尖峰，末端誤差雖然在伸直附近稍微變大，但沒有抖動。</li>
+</ul>
 <hr>
 <h1 id="s8-76">8.76 案例二：無人機角速度追蹤失敗但 PID 正常</h1>
 <p>假設無人機在一般飛行中角速度追蹤良好，但在高速爬升並同時轉向時，Roll、Yaw 或高度控制開始失準。</p>
@@ -4566,7 +4576,7 @@ Pseudoinverse 放大速度需求
          ↓
 上層控制器繼續要求更大力矩
 </code></pre>
-<h2 id="h273">適合檢查的資訊</h2>
+<h2 id="h274">適合檢查的資訊</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>資料</th>
@@ -4604,6 +4614,16 @@ Pseudoinverse 放大速度需求
 </tr>
 </tbody>
 </table></div><p>這種情況可能是控制分配與推進能力限制，而不是 PID 參數本身不正確。</p>
+<h2 id="h275">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：無人機一邊全力爬升、一邊轉向時，偏航角速度跟不上，甚至高度也開始掉。</li>
+<li><strong>怎麼算</strong>：假設爬升時每顆馬達要出 90% 的力，轉向還需要兩顆加 15%、另兩顆減 15%。加的那兩顆要 105%，超過上限。</li>
+<li><strong>怎麼查</strong>：看馬達輸出，有兩顆一直頂在 100%；控制分配的狀態也顯示「有一部分要求沒做到」。</li>
+<li><strong>原因</strong>：推力和轉向搶同一批馬達的能力，總量不夠。PID 再怎麼調，都變不出馬達沒有的力量。</li>
+<li><strong>怎麼修</strong>：讓控制分配排好先後順序：先保住姿態，必要時少給一點推力或轉向；同時限制最大爬升率，讓馬達留下餘裕。</li>
+<li><strong>怎麼確認</strong>：再做一次同樣的動作，馬達不再長時間頂在上限，角速度追蹤恢復正常。</li>
+</ul>
 <hr>
 <h1 id="s8-77">8.77 案例三：人形機器人伸手時失去平衡</h1>
 <p>假設人形機器人的手部控制器希望抓取前方物體。</p>
@@ -4628,6 +4648,15 @@ Pseudoinverse 放大速度需求
 <li>不代表接觸動力學可行。</li>
 </ul>
 <p>改善方向包括全身運動規劃、質心控制、平衡約束、接觸力限制，以及允許必要時調整腳步或降低手部任務要求。</p>
+<h2 id="h276">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：人形機器人（連同物體共 62 kg）伸手去拿前方的東西，手到得了，但身體跟著往前倒。</li>
+<li><strong>怎麼算</strong>：假設雙臂加上物體共 10 kg，往前伸了 0.5 m，全身重心就往前移 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo><mn>0.5</mn><mi mathvariant="normal">/</mi><mn>62</mn><mo>≈</mo><mn>0.081</mn></mrow><annotation encoding="application/x-tex">10\times0.5/62\approx0.081</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.5/62</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.081</span></span></span></span> m。原本重心已經在腳踝前 0.05 m，加起來 0.131 m，超過腳尖的 0.12 m，重心的影子跑出腳掌外面。</li>
+<li><strong>原因</strong>：手部 IK 只檢查手到不到得了，沒有檢查重心還在不在支撐範圍內。</li>
+<li><strong>怎麼修</strong>：讓全身一起配合，伸手時臀部和上身往後移，把重心拉回來。例如要抵消 0.041 m 的重心移動，30 kg 的軀幹要往後移約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.041</mn><mo>×</mo><mn>62</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>≈</mo><mn>0.085</mn></mrow><annotation encoding="application/x-tex">0.041\times62/30\approx0.085</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.041</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">62/30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.085</span></span></span></span> m；做不到時，就先往前跨一步，或改用比較近的抓法。</li>
+<li><strong>怎麼確認</strong>：伸手的全程記錄重心投影位置，確認它一直留在腳掌內，而且離邊緣至少 2～3 cm。</li>
+</ul>
 <hr>
 <h1 id="s8-78">8.78 案例四：雙臂共同搬運時互相對抗</h1>
 <p>兩支機械手臂分別使用高剛性位置控制器，共同抓住同一物體。</p>
@@ -4646,18 +4675,28 @@ Pseudoinverse 放大速度需求
 </code></pre>
 <p>適合的改善方向包括：</p>
 <ul>
-<li>Object-space Control。</li>
-<li>Relative Pose Control。</li>
-<li>Internal Force Control。</li>
-<li>Cartesian Impedance。</li>
+<li>Object-space Control（直接控制被搬運物體的位置，而不是各自控制兩隻手）。</li>
+<li>Relative Pose Control（控制兩隻手之間的相對位置）。</li>
+<li>Internal Force Control（控制兩隻手互相擠壓的力量）。</li>
+<li>Cartesian Impedance（在直角座標空間把手變成彈簧加阻尼）。</li>
 <li>主從協調或集中式雙臂控制。</li>
 </ul>
 <p>這也是為什麼多機器人協作不能只依靠獨立的位置精度。</p>
+<h2 id="h277">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：兩支手臂一起抬一個箱子，各自的位置誤差都小於 0.5 mm，但箱子被擠得變形，馬達也越來越熱。</li>
+<li><strong>怎麼算</strong>：兩支手臂的相對位置校正差了 1 mm。如果兩邊在擠壓方向的剛性都是 20,000 N/m，就像兩根彈簧互相頂著，等效剛性是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20000</mn><mo>×</mo><mn>20000</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>20000</mn><mo>+</mo><mn>20000</mn><mo stretchy="false">)</mo><mo>=</mo><mn>10000</mn></mrow><annotation encoding="application/x-tex">20000\times20000/(20000+20000)=10000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20000/</span><span class="mopen">(</span><span class="mord">20000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20000</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10000</span></span></span></span> N/m，1 mm 的誤差就產生約 10 N 的內力。剛性提高到 100,000 N/m 時，每 1 mm 就是 50 N。</li>
+<li><strong>怎麼查</strong>：在兩支手腕上的力量感測器，看到兩邊的力大小差不多、方向相反，而且箱子沒有在動，這就是內力。</li>
+<li><strong>原因</strong>：兩支手臂都想「準確地待在自己認為的位置」，但那兩個位置互相矛盾。</li>
+<li><strong>怎麼修</strong>：一支手臂負責位置，另一支在擠壓方向改用低剛性的阻抗控制（例如 1000 N/m，1 mm 誤差只剩約 1 N），再另外控制一個合適的夾持力，例如 10 N。</li>
+<li><strong>怎麼確認</strong>：搬運全程記錄兩邊的力，內力維持在設定的夾持力附近。</li>
+</ul>
 <hr>
 <h1 id="s8-79">8.79 任務空間控制性能評估</h1>
-<h2 id="h274">Performance Evaluation</h2>
+<h2 id="h278">Performance Evaluation</h2>
 <p>多自由度控制需要同時分析任務層級、關節層級及物理可行性。</p>
-<h2 id="h275">8.79.1 任務追蹤性能</h2>
+<h2 id="h279">8.79.1 任務追蹤性能</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>指標</th>
@@ -4690,7 +4729,7 @@ Pseudoinverse 放大速度需求
 <td>任務力量追蹤誤差</td>
 </tr>
 </tbody>
-</table></div><h2 id="h276">8.79.2 多自由度協調性能</h2>
+</table></div><h2 id="h280">8.79.2 多自由度協調性能</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>指標</th>
@@ -4731,7 +4770,7 @@ Pseudoinverse 放大速度需求
 <td>各致動器負載分配</td>
 </tr>
 </tbody>
-</table></div><h2 id="h277">8.79.3 最佳化與物理可行性</h2>
+</table></div><h2 id="h281">8.79.3 最佳化與物理可行性</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>指標</th>
@@ -4774,13 +4813,13 @@ Pseudoinverse 放大速度需求
 </tbody>
 </table></div><hr>
 <h1 id="s8-80">8.80 任務空間控制測試與驗證</h1>
-<h2 id="h278">Task-space Control Verification</h2>
-<h2 id="h279">8.80.1 運動學驗證</h2>
+<h2 id="h282">Task-space Control Verification</h2>
+<h2 id="h283">8.80.1 運動學驗證</h2>
 <p>首先確認：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">V</mi><mo>=</mo><mi>J</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">\mathcal V=J\nu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0822em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mord mathnormal" style="margin-right:0.0637em;">ν</span></span></span></span></span></p>
 <p>與實際或模擬末端速度是否一致。</p>
 <p>可利用有限差分及適當旋轉差分，驗證 Jacobian 的數值正確性。</p>
-<h2 id="h280">8.80.2 基本任務測試</h2>
+<h2 id="h284">8.80.2 基本任務測試</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>測試</th>
@@ -4829,7 +4868,7 @@ Pseudoinverse 放大速度需求
 <td>驗證 WBC 及接觸約束</td>
 </tr>
 </tbody>
-</table></div><h2 id="h281">8.80.3 安全驗證順序</h2>
+</table></div><h2 id="h285">8.80.3 安全驗證順序</h2>
 <pre><code class="language-text">運動學與座標定義檢查
             ↓
 Jacobian 數值驗證
@@ -4849,7 +4888,7 @@ Jacobian 數值驗證
 <p>涉及奇異點、接觸、極限力矩及人機互動的測試，應先在適當模擬或受控環境中完成。</p>
 <hr>
 <h1 id="s8-81">8.81 多自由度控制方法選擇</h1>
-<h2 id="h282">Controller Architecture Selection</h2>
+<h2 id="h286">Controller Architecture Selection</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>主要需求</th>
@@ -4921,7 +4960,7 @@ Jacobian 數值驗證
 </table></div><p>選擇方法時，需要優先確認問題究竟屬於幾何映射、動力學控制、多任務協調、致動器分配，還是上述問題的整合。</p>
 <hr>
 <h1 id="s8-82">8.82 本章核心公式</h1>
-<h2 id="h283">任務空間運動學</h2>
+<h2 id="h287">任務空間運動學</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -4968,7 +5007,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>常見可操作度指標</td>
 </tr>
 </tbody>
-</table></div><h2 id="h284">冗餘自由度</h2>
+</table></div><h2 id="h288">冗餘自由度</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5001,7 +5040,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>加權廣義反矩陣</td>
 </tr>
 </tbody>
-</table></div><h2 id="h285">任務空間動力學</h2>
+</table></div><h2 id="h289">任務空間動力學</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5034,7 +5073,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>虛擬剛性與阻尼作用</td>
 </tr>
 </tbody>
-</table></div><h2 id="h286">多任務與最佳化</h2>
+</table></div><h2 id="h290">多任務與最佳化</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5063,7 +5102,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>關節位置限制</td>
 </tr>
 </tbody>
-</table></div><h2 id="h287">控制分配與多接觸</h2>
+</table></div><h2 id="h291">控制分配與多接觸</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5420,28 +5459,28 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </ul>
 <p>這些技術使機器人從單純的多軸伺服設備，發展為可以執行複雜空間任務的完整運動控制系統。</p>
 <hr>
-<h1 id="h288">延伸閱讀</h1>
-<h2 id="h289">機器人運動學與控制</h2>
+<h1 id="h292">延伸閱讀</h1>
+<h2 id="h293">機器人運動學與控制</h2>
 <ul>
 <li>Kevin M. Lynch、Frank C. Park：Modern Robotics — Mechanics, Planning, and Control。</li>
 <li>Bruno Siciliano 等：Robotics — Modelling, Planning and Control。</li>
 <li>Mark W. Spong、Seth Hutchinson、M. Vidyasagar：Robot Modeling and Control。</li>
 <li>Yoshihiko Nakamura：Advanced Robotics — Redundancy and Optimization。</li>
 </ul>
-<h2 id="h290">操作空間控制</h2>
+<h2 id="h294">操作空間控制</h2>
 <ul>
 <li>Oussama Khatib：A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation。</li>
 <li>Oussama Khatib：The Operational Space Framework。</li>
 <li>Tsuneo Yoshikawa：Manipulability of Robotic Mechanisms。</li>
 </ul>
-<h2 id="h291">多任務與全身控制</h2>
+<h2 id="h295">多任務與全身控制</h2>
 <ul>
 <li>Luis Sentis、Oussama Khatib：Synthesis of Whole-Body Behaviors Through Hierarchical Control of Behavioral Primitives。</li>
 <li>Adrien Escande、Nicolas Mansard、Pierre-Brice Wieber：Hierarchical Quadratic Programming — Fast Online Humanoid-Robot Motion Generation。</li>
 <li>Roy Featherstone：Rigid Body Dynamics Algorithms。</li>
 <li>Russ Tedrake：Underactuated Robotics。</li>
 </ul>
-<h2 id="h292">工程軟體</h2>
+<h2 id="h296">工程軟體</h2>
 <ul>
 <li>Pinocchio。</li>
 <li>Pink。</li>
@@ -5452,8 +5491,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>PX4 Control Allocation。</li>
 </ul>
 <hr>
-<h1 id="h293">下一章　力量控制與柔順控制</h1>
-<h2 id="h294">Force Control, Compliance &amp; Physical Interaction</h2>
+<h1 id="h297">下一章　力量控制與柔順控制</h1>
+<h2 id="h298">Force Control, Compliance &amp; Physical Interaction</h2>
 <p>前八章主要研究機器人如何在物理空間中產生期望運動，並將運動與力量需求轉換為各致動器的控制行為。</p>
 <p>然而，真實機器人並不總是在沒有接觸的自由空間中運動。</p>
 <p>例如：</p>

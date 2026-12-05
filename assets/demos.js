@@ -918,11 +918,15 @@ D('A6.9', '能量一直下降，就一定扶得起來', '倒立擺：橫軸是�
 });
 
 D('1.4', '開迴路與閉迴路差在哪', '馬達在第 4 秒突然變重。看看哪一種控制會發現轉速掉了，並把它拉回來。', u => {
-  const load = u.range('負載大小', 0, 1, .05, .5), kp = u.range('回授增益', 0, 10, .5, 4), ki = u.range('積分增益', 0, 10, .5, 4), g = u.cv(300);
-  u.draw(() => {
+  const load = u.range('負載大小', 0, 1, .05, .5), kp = u.range('回授增益', 0, 10, .5, 4), ki = u.range('積分增益', 0, 10, .5, 4), g = u.cv(410); let p = 0, an = [0, 0], key = '', o, c; u.onch = () => { p = 0; an = [0, 0]; };
+  u.loop(dt => {
     const go = cl => sim(10, .01, [0, 0], (x, t, dt) => { const e = 1 - x[0]; x[1] += e * dt; const q = 1 + (cl ? kp.v * e + ki.v * x[1] : 0); x[0] += dt * (-x[0] + q - (t > 4 ? load.v : 0)) / .6; return x[0]; });
-    const o = go(0), c = go(1), P = g.plot({ ...wide(g), xr: [0, 10], yr: [0, 1.6], xl: '時間 (s)', yl: '轉速' });
-    P.hl(1, '目標'); P.vl(4, '加上負載'); P.line(o, C.o, '開迴路'); P.line(c, C.b, '閉迴路');
+    const q = load.v + ',' + kp.v + ',' + ki.v; if (q !== key) { key = q; o = go(0); c = go(1); }
+    p += dt * 2; if (p > 12) { p = 0; an = [0, 0]; } const tt = min(p, 10), i = min(o.length - 1, round(tt / .01)), w = [o[i][1], c[i][1]];
+    [0, 1].forEach(j => { const x0 = g.W * (j ? .7 : .3), y0 = 62, cl = j ? C.b : C.o; an[j] += w[j] * PI * dt * 2; g.circ(x0, y0, 36, C.ink, 2, '#fff'); for (let k = 0; k < 3; k++) { const b = an[j] + k * 2 * PI / 3; g.ln(x0, y0, x0 + 32 * cos(b), y0 + 32 * sin(b), cl, 3); } g.dot(x0, y0, 5, C.ink, false); g.txt(`${j ? '閉迴路' : '開迴路'}　轉速 ${f2(w[j])}`, x0, 14, { a: 'center', z: 12 }); if (tt > 4) { g.rect(x0 + 38, y0 - 14, 22, 28, '#888'); g.txt('負載', x0 + 49, y0 + 26, { a: 'center', z: 11, c: C.mute }); } });
+    g.txt(`時間 ${f1(tt)} s`, g.W / 2, 62, { a: 'center', z: 12, c: C.mute });
+    const P = g.plot({ ...wide(g, 140), xr: [0, 10], yr: [0, 1.6], xl: '時間 (s)', yl: '轉速' });
+    P.hl(1, '目標'); P.vl(4, '加上負載'); P.line(o, C.o, '開迴路'); P.line(c, C.b, '閉迴路'); P.vl(tt); P.pt(tt, w[0], C.o); P.pt(tt, w[1], C.b);
     u.say(`10 秒時的誤差：開迴路 ${f2(1 - o.at(-1)[1])}，閉迴路 ${f2(1 - c.at(-1)[1])}`);
   });
 });
@@ -1166,8 +1170,11 @@ D('5.47', '該不該相信這筆怪資料', '有幾筆量測明顯跑掉。用�
 });
 
 D('6.9', '積分飽和：到了目標還煞不住', '輸出有上限時，積分會一直累積。打開 Anti-windup，看它能不能早點收手。', u => {
-  const lim = u.range('輸出上限', 1.1, 5, .1, 1.5), ki = u.range('Ki', .2, 4, .1, 2), aw = u.check('Anti-windup'), g = u.cv(320);
-  u.draw(() => { const r = sim(20, .01, [0, 0], (x, t, dt) => { const e = (t < 14 ? 1 : .3) - x[0], q = 2 * e + x[1], s = clamp(q, -lim.v, lim.v); x[1] += dt * (ki.v * e + (aw.v ? 3 * (s - q) : 0)); x[0] += dt * (s - x[0]) / 2; return [x[0], q, s]; }); const A = g.plot({ ...pane(g, 0), xr: [0, 20], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); A.line([[0, 1], [14, 1], [14, .3], [20, .3]], C.axis, '目標', 1.5, [4, 4]); A.line(col(r, 1), C.b, '實際'); const B = g.plot({ ...pane(g, 1), xr: [0, 20], yr: [-3, 6], xl: '時間 (s)', yl: '控制' }); B.line(col(r, 2), C.o, '算出的命令', 2, [5, 4]); B.line(col(r, 3), C.b, '實際輸出'); u.say(`最大超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%`); });
+  const lim = u.range('輸出上限', 1.1, 5, .1, 1.5), ki = u.range('Ki', .2, 4, .1, 2), aw = u.check('Anti-windup'), g = u.cv(410); let p = 0, key = '', r; u.onch = () => { p = 0; };
+  u.loop(dt => { const k0 = lim.v + ',' + ki.v + ',' + aw.v; if (k0 !== key) { key = k0; r = sim(20, .01, [0, 0], (x, t, dt) => { const e = (t < 14 ? 1 : .3) - x[0], q = 2 * e + x[1], s = clamp(q, -lim.v, lim.v); x[1] += dt * (ki.v * e + (aw.v ? 3 * (s - q) : 0)); x[0] += dt * (s - x[0]) / 2; return [x[0], q, s, x[1]]; }); }
+    p += dt * 3; if (p > 22) p = 0; const tt = min(p, 20), o = r[min(r.length - 1, round(tt / .01))], L = 110, R = g.W - 20, V = v => L + (clamp(v, -3, 6) + 3) / 9 * (R - L);
+    [['算出的命令', o[2], C.o], ['實際輸出', o[3], C.b], ['積分累積', o[4], C.v]].forEach(([n, v, cl], i) => { const y = 14 + i * 26; g.txt(n, 12, y + 7, { z: 12 }); g.rect(L, y, R - L, 14, '#f2f2f2'); g.rect(min(V(0), V(v)), y, abs(V(v) - V(0)), 14, cl); }); g.ln(V(0), 8, V(0), 84, C.axis, 1); g.ln(V(lim.v), 8, V(lim.v), 84, C.r, 1.5, [4, 3]); g.ln(V(-lim.v), 8, V(-lim.v), 84, C.r, 1.5, [4, 3]); g.txt(`輸出上限 ±${f1(lim.v)}`, V(lim.v) + 4, 96, { z: 11, c: C.r });
+    const A = g.plot({ ...pane(g, 0, 2, { y: 130 }), xr: [0, 20], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); A.line([[0, 1], [14, 1], [14, .3], [20, .3]], C.axis, '目標', 1.5, [4, 4]); A.line(col(r, 1), C.b, '實際'); A.vl(tt); A.pt(tt, o[1], C.b); const B = g.plot({ ...pane(g, 1, 2, { y: 130 }), xr: [0, 20], yr: [-3, 6], xl: '時間 (s)', yl: '控制' }); B.line(col(r, 2), C.o, '算出的命令', 2, [5, 4]); B.line(col(r, 3), C.b, '實際輸出'); B.vl(tt); B.pt(tt, clamp(o[2], -3, 6), C.o); u.say(`最大超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%`); });
 });
 D('6.15', '二階系統：ζ 決定晃不晃，ωn 決定快不快', '分別只調一個，看哪個改變形狀、哪個只改變時間快慢。', u => {
   const z = u.range('阻尼比 ζ', .05, 2, .01, .5), w = u.range('自然頻率 ωn', .5, 6, .1, 2), g = u.cv(300);
@@ -1316,8 +1323,8 @@ D('8.62', '兩隻腳怎麼分擔體重', '拖動質心。用兩個支撐點撐�
 });
 
 D('9.2', '硬碰硬：位置控制遇到牆', '目標放在牆裡面一點點。位置控制越「硬」，推牆的力越大，因為它一直想到達那個到不了的位置。', u => {
-  const dp = u.range('目標超過牆面', 0, 10, .1, 3, ' mm'), kp = u.range('控制器剛性', .5, 50, .5, 20, ' N/mm'), ke = u.range('牆的剛性', 5, 500, 5, 200, ' N/mm'), g = u.cv(240);
-  u.draw(() => { const x = kp.v * dp.v / (kp.v + ke.v), F = ke.v * x, X = g.W * .55; g.rect(X, 30, 150, 150, '#ddd'); g.txt('牆', X + 75, 105, { a: 'center' }); const t = X + dp.v * 12; g.ln(t, 25, t, 185, C.o, 2, [5, 4]); g.txt('目標位置', t, 16, { a: 'center', z: 12 }); g.rect(X - 130 + x * 12, 80, 130, 50, C.b); g.arrow(X + 10 + x * 12, 160, X + 10 + x * 12 - min(280, F * .8), 160, C.r, 4); g.txt(`牆的反作用力 ${f1(F)} N`, X + x * 12 - 20, 202, { a: 'right' }); u.say(`實際壓進 ${f2(x)} mm。目標誤差看起來只有 ${f1(dp.v)} mm，力卻有 ${f1(F)} N。`); });
+  const dp = u.range('目標超過牆面', 0, 10, .1, 3, ' mm'), kp = u.range('控制器剛性', .5, 50, .5, 20, ' N/mm'), ke = u.range('牆的剛性', 5, 500, 5, 200, ' N/mm'), g = u.cv(240); let p = 0; u.onch = () => { p = 0; };
+  u.loop(dt => { const x = kp.v * dp.v / (kp.v + ke.v), F = ke.v * x, X = g.W * .55; p += dt; if (p > 4) p = 0; const xc = p < 1 ? -10 + 10 * p : x * (1 - exp(-(p - 1) / .15)), Fc = ke.v * max(0, xc); g.rect(X, 30, 150, 150, '#ddd'); g.txt('牆', X + 75, 105, { a: 'center' }); const t = X + dp.v * 12; g.ln(t, 25, t, 185, C.o, 2, [5, 4]); g.txt('目標位置', t, 16, { a: 'center', z: 12 }); g.rect(X - 130 + xc * 12, 80, 130, 50, C.b); g.arrow(X + 10 + xc * 12, 160, X + 10 + xc * 12 - min(280, Fc * .8), 160, C.r, 4); g.txt(`牆的反作用力 ${f1(Fc)} N`, X + xc * 12 - 20, 202, { a: 'right' }); g.txt(p < 1 ? '往目標移動，還沒碰到牆' : '碰到牆了：控制器還是一直想往目標推', 12, 228, { z: 12, c: C.mute }); u.say(`實際壓進 ${f2(x)} mm。目標誤差看起來只有 ${f1(dp.v)} mm，力卻有 ${f1(F)} N。`); });
 });
 D('9.7', '摩擦錐：推得太斜就會滑', '力的方向在錐形裡面就不會滑。錐有多寬由摩擦係數決定。', u => {
   const mu = u.range('摩擦係數 μ', .1, 1.5, .05, .5), a = u.range('力的角度', -70, 70, 1, 20, '°'), az = u.range('從哪個方向推', 0, 360, 1, 30, '°'), s = u.scene(360, { yaw: -60, pitch: 20, rx: 2.1, ry: 1.35, at: [0, 0, .85] });
@@ -1430,8 +1437,10 @@ D('12.63', '陷波濾波：只挖掉那個討厭的頻率', '馬達在 80 Hz 震
   u.draw(() => { const fs = 2000, w = 2 * PI * f0.v / fs, al = sin(w) / 2 / Q.v, a0 = 1 + al, b = [1 / a0, -2 * cos(w) / a0, 1 / a0], a = [-2 * cos(w) / a0, (1 - al) / a0]; let x1 = 0, x2 = 0, y1 = 0, y2 = 0, lp = 0; const k = 1 - exp(-2 * PI * 30 / fs), r = seq(1001, i => { const t = i / fs, s = sin(2 * PI * 4 * t), x = s + .6 * sin(2 * PI * 80 * t); let y; if (m.v) { lp += k * (x - lp); y = lp; } else { y = b[0] * x + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; } return [t, x, y, s]; }); const A = g.plot({ ...pane(g, 0), xr: [0, .5], yr: [-2, 2], xl: '時間 (s)', yl: '訊號' }); A.line(col(r, 1), '#ddd', '量測', 1); A.line(col(r, 3), C.ink, '真實', 1.5, [5, 4]); A.line(col(r, 2), C.b, '濾波後'); const H = f => { if (m.v) return -10 * log10(1 + (f / 30) ** 2); const z = [cos(2 * PI * f / fs), -sin(2 * PI * f / fs)], z2 = cmul(z, z), n = cadd(cadd(cx(b[0]), cmul(cx(b[1]), z)), cmul(cx(b[2]), z2)), d = cadd(cadd(cx(1), cmul(cx(a[0]), z)), cmul(cx(a[1]), z2)); return 20 * log10(max(1e-3, cabs(cdiv(n, d)))); }, B = g.plot({ ...pane(g, 1), xr: [1, 300], log: 1, yr: [-50, 10], xl: '頻率 (Hz)', yl: '增益 (dB)' }); B.fn(H, C.o, '濾波器'); B.vl(80, '震動'); const e = r.slice(400); u.say(`濾波後誤差 ${f3(sqrt(e.reduce((s, q) => s + (q[2] - q[3]) ** 2, 0) / e.length))}，80 Hz 衰減 ${f1(H(80))} dB`); });
 });
 D('12.75', '調諧質量阻尼器：用小重物幫大樓止晃', '在主體上加一個調好頻率的小重物，它會代替主體晃。頻率沒調準就沒效果。', u => {
-  const mu = u.range('小重物比例', 0, .2, .01, .05), f = u.range('小重物頻率 / 主體頻率', .6, 1.4, .01, .95), z = u.range('小重物阻尼比', .01, .4, .01, .13), g = u.cv(310);
-  u.draw(() => { const H = w => { const a = [1 - w * w, 2 * .01 * w]; if (mu.v < 1e-9) return 1 / cabs(a); const kz = [f.v ** 2, 2 * z.v * f.v * w], den = [kz[0] - w * w, kz[1]], add = cmul(cx(mu.v), cdiv(cmul(cx(-w * w), kz), den)); return 1 / cabs(cadd(a, add)); }, P = g.plot({ ...wide(g), xr: [.5, 1.5], yr: [0, 25], xl: '外力頻率 / 主體頻率', yl: '晃動倍數' }); P.fn(w => 1 / cabs([1 - w * w, .02 * w]), C.axis, '沒有小重物', 2, [5, 4]); P.fn(H, C.b, '有小重物'); u.say(`最大晃動 ${f1(max(...seq(501, i => H(.5 + i / 500))))} 倍（沒裝時 50 倍）`); });
+  const mu = u.range('小重物比例', 0, .2, .01, .05), f = u.range('小重物頻率 / 主體頻率', .6, 1.4, .01, .95), z = u.range('小重物阻尼比', .01, .4, .01, .13), w0 = u.range('外力頻率 / 主體頻率', .5, 1.5, .01, 1), g = u.cv(440); let ph = 0;
+  u.loop(dt => { const Xc = w => { const a = [1 - w * w, 2 * .01 * w]; if (mu.v < 1e-9) return [cdiv(cx(1), a), null]; const kz = [f.v ** 2, 2 * z.v * f.v * w], den = [kz[0] - w * w, kz[1]], X = cdiv(cx(1), cadd(a, cmul(cx(mu.v), cdiv(cmul(cx(-w * w), kz), den)))); return [X, cmul(X, cdiv(kz, den))]; }, H = w => { const a = [1 - w * w, 2 * .01 * w]; if (mu.v < 1e-9) return 1 / cabs(a); const kz = [f.v ** 2, 2 * z.v * f.v * w], den = [kz[0] - w * w, kz[1]], add = cmul(cx(mu.v), cdiv(cmul(cx(-w * w), kz), den)); return 1 / cabs(cadd(a, add)); }, P = g.plot({ ...wide(g, 180), xr: [.5, 1.5], yr: [0, 25], xl: '外力頻率 / 主體頻率', yl: '晃動倍數' }); P.fn(w => 1 / cabs([1 - w * w, .02 * w]), C.axis, '沒有小重物', 2, [5, 4]); P.fn(H, C.b, '有小重物'); P.vl(w0.v, '外力頻率'); P.pt(w0.v, min(25, H(w0.v)), C.b);
+    ph += dt * 2 * PI * .8 * w0.v; const re = q => cabs(q) * cos(ph + carg(q)), [X1, Y1] = Xc(w0.v), X0 = cdiv(cx(1), [1 - w0.v ** 2, .02 * w0.v]); g.ln(20, 125, g.W - 20, 125, C.axis, 2);
+    [[X0, null, '沒有小重物'], [X1, Y1, '有小重物']].forEach(([X, Y, n], i) => { const bx = g.W * (i ? .7 : .3), d = clamp(re(X) * .8, -60, 60); g.path([[bx - 18, 125], [bx + 18, 125], [bx + 18 + d, 40], [bx - 18 + d, 40]], C.ink, 1.5, null, '#e8eef6', true); if (Y) g.rect(bx + clamp(re(Y) * .8, -70, 70) - 9, 22, 18, 18, C.o); g.txt(`${n}：晃 ${f1(cabs(X))} 倍`, bx, 142, { a: 'center', z: 12 }); }); u.say(`最大晃動 ${f1(max(...seq(501, i => H(.5 + i / 500))))} 倍（沒裝時 50 倍）`); });
 });
 D('12.79', 'ZV 整形：分兩步走，晃動互相抵消', '吊車急停會讓貨物晃。把一次動作拆成相隔半個週期的兩次，後一次的晃動剛好抵消前一次。', u => {
   const on = u.check('啟用 ZV 整形'), er = u.range('頻率估計誤差', -40, 40, 1, 0, '%'), g = u.cv(380); let t = 0; u.btn('再走一次', () => t = 0); const W = 2 * PI * .5;

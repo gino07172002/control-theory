@@ -109,10 +109,10 @@ class UI {
   drag(fn, free) { this.dg = fn; this.g.c.classList.add('drag'); if (free) this.g.c.style.touchAction = 'none'; }
   say(s) { if (this.out.textContent !== s) this.out.textContent = s; }
   draw(fn) { this.fn = fn; }
-  // 系統設定「減少動態效果」時不自動播放，改由讀者按鈕開始。
+  // 每個動畫都有播放／暫停鈕。系統設定「減少動態效果」時一開始是暫停，改由讀者按鈕開始。
   // 不用 btn()：btn 會觸發 change()，許多示範在 onch 裡重播，按暫停就會跳回開頭。
   loop(fn) {
-    this.fn = fn; this.anim = true; if (!RM) return; this.paused = true;
+    this.fn = fn; this.anim = true; this.paused = RM; this.played = !RM;
     const b = document.createElement('button'); b.type = 'button'; const set = () => { b.textContent = this.paused ? '▶ 播放動畫' : '⏸ 暫停動畫'; b.setAttribute('aria-pressed', String(!this.paused)); };
     b.onclick = () => { this.paused = !this.paused; this.played = true; set(); this.dirty = true; kick(); }; set(); this.ctl.prepend(b);
   }

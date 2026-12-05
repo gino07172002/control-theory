@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">第七章　路徑與軌跡規劃</p><ul><li><a href="#s7-0">7.0 本章導論</a></li><li><a href="#s7-1">7.1 路徑、軌跡與運動命令</a></li><li><a href="#s7-2">7.2 運動規劃的系統層級</a></li><li><a href="#s7-3">7.3 構型空間</a></li><li><a href="#s7-4">7.4 自由空間與障礙物空間</a></li><li><a href="#s7-5">7.5 運動軌跡的物理量</a></li><li><a href="#s7-6">7.6 軌跡連續性</a></li><li><a href="#s7-7">7.7 線性插值</a></li><li><a href="#s7-8">7.8 PTP、LIN 與 CIRC 運動</a></li><li><a href="#s7-9">7.9 時間縮放</a></li><li><a href="#s7-10">7.10 梯形速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-11">7.11 三角形速度曲線</a></li><li><a href="#s7-12">7.12 S-curve 速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-13">7.13 多項式軌跡</a></li><li><a href="#s7-14">7.14 三次多項式軌跡</a></li><li><a href="#s7-15">7.15 五次多項式軌跡</a><span title="有互動示範"> ●</span></li><li><a href="#s7-16">7.16 Minimum Jerk Trajectory</a></li><li><a href="#s7-17">7.17 Minimum Snap Trajectory</a></li><li><a href="#s7-18">7.18 多段軌跡與航點通過</a></li><li><a href="#s7-19">7.19 多軸同步</a></li><li><a href="#s7-20">7.20 Online Trajectory Generation</a></li><li><a href="#s7-21">7.21 Bézier Curve</a><span title="有互動示範"> ●</span></li><li><a href="#s7-22">7.22 B-spline</a></li><li><a href="#s7-23">7.23 其他曲線表示方法</a></li><li><a href="#s7-24">7.24 路徑曲率</a></li><li><a href="#s7-25">7.25 姿態軌跡與旋轉插值</a></li><li><a href="#s7-26">7.26 路徑平滑</a></li><li><a href="#s7-27">7.27 環境地圖表示</a></li><li><a href="#s7-28">7.28 Costmap</a></li><li><a href="#s7-29">7.29 SDF 與 ESDF</a></li><li><a href="#s7-30">7.30 碰撞檢查</a></li><li><a href="#s7-31">7.31 路徑規劃演算法的基本分類</a></li><li><a href="#s7-32">7.32 Graph Search</a></li><li><a href="#s7-33">7.33 Dijkstra</a></li><li><a href="#s7-34">7.34 A* 搜尋演算法</a><span title="有互動示範"> ●</span></li><li><a href="#s7-35">7.35 D* 與 D* Lite</a></li><li><a href="#s7-36">7.36 Theta*</a></li><li><a href="#s7-37">7.37 非完整運動約束</a></li><li><a href="#s7-38">7.38 Dubins 與 Reeds-Shepp Path</a></li><li><a href="#s7-39">7.39 Hybrid A*</a></li><li><a href="#s7-40">7.40 State Lattice</a></li><li><a href="#s7-41">7.41 取樣式運動規劃</a></li><li><a href="#s7-42">7.42 RRT</a><span title="有互動示範"> ●</span></li><li><a href="#s7-43">7.43 RRT-Connect</a></li><li><a href="#s7-44">7.44 RRT*</a></li><li><a href="#s7-45">7.45 Informed RRT*</a></li><li><a href="#s7-46">7.46 PRM</a></li><li><a href="#s7-47">7.47 OMPL 運動規劃函式庫</a></li><li><a href="#s7-48">7.48 規劃演算法的完備性與最佳性</a></li><li><a href="#s7-49">7.49 時間參數化</a></li><li><a href="#s7-50">7.50 TOPP 與 TOPPRA</a></li><li><a href="#s7-51">7.51 運動學可行性與動力學可行性</a></li><li><a href="#s7-52">7.52 Kinodynamic Planning</a></li><li><a href="#s7-53">7.53 軌跡最佳化</a></li><li><a href="#s7-54">7.54 CHOMP</a></li><li><a href="#s7-55">7.55 STOMP</a></li><li><a href="#s7-56">7.56 TrajOpt</a></li><li><a href="#s7-57">7.57 Direct Shooting</a></li><li><a href="#s7-58">7.58 Direct Collocation</a></li><li><a href="#s7-59">7.59 Differential Flatness</a></li><li><a href="#s7-60">7.60 Safe Corridor</a></li><li><a href="#s7-61">7.61 人工位能場</a><span title="有互動示範"> ●</span></li><li><a href="#s7-62">7.62 Global Planner 與 Local Planner</a></li><li><a href="#s7-63">7.63 Dynamic Window Approach</a><span title="有互動示範"> ●</span></li><li><a href="#s7-64">7.64 Timed Elastic Band</a></li><li><a href="#s7-65">7.65 MPC 與 MPPI 局部規劃</a></li><li><a href="#s7-66">7.66 移動障礙物規劃</a></li><li><a href="#s7-67">7.67 即時重規劃</a></li><li><a href="#s7-68">7.68 煞車距離與緊急軌跡</a></li><li><a href="#s7-69">7.69 軌跡追蹤控制</a></li><li><a href="#s7-70">7.70 Path Following 與 Trajectory Tracking</a></li><li><a href="#s7-71">7.71 規劃與控制頻寬的關係</a></li><li><a href="#s7-72">7.72 PX4 軌跡規劃架構</a></li><li><a href="#s7-73">7.73 PX4 Offboard 與外部運動規劃</a></li><li><a href="#s7-74">7.74 機械手臂與 MoveIt 2</a></li><li><a href="#s7-75">7.75 AMR 與 ROS 2 Nav2</a></li><li><a href="#s7-76">7.76 四足機器人的運動規劃</a></li><li><a href="#s7-77">7.77 人形機器人的全身運動規劃</a></li><li><a href="#s7-78">7.78 多機器人運動規劃</a></li><li><a href="#s7-79">7.79 AI 與學習式運動規劃</a></li><li><a href="#s7-80">7.80 常見規劃演算法總比較</a></li><li><a href="#s7-81">7.81 常見運動規劃軟體</a></li><li><a href="#s7-82">7.82 常見規劃問題與診斷</a></li><li><a href="#s7-83">7.83 運動規劃性能評估</a></li><li><a href="#s7-84">7.84 運動規劃測試與驗證</a></li><li><a href="#s7-85">7.85 完整運動規劃與控制架構</a></li><li><a href="#s7-86">7.86 本章核心公式</a></li><li><a href="#s7-87">7.87 本章技術知識地圖</a></li><li><a href="#s7-88">7.88 本章觀念複習</a></li><li><a href="#s7-89">7.89 本章總結</a></li><li class="part"><a href="#h268">延伸閱讀</a></li><li class="part"><a href="#h273">下一章　任務空間控制與多自由度協調</a></li></ul></nav>
+<nav id="side"><p class="t">第七章　路徑與軌跡規劃</p><ul><li><a href="#s7-0">7.0 本章導論</a></li><li><a href="#s7-1">7.1 路徑、軌跡與運動命令</a></li><li><a href="#s7-2">7.2 運動規劃的系統層級</a></li><li><a href="#s7-3">7.3 構型空間</a></li><li><a href="#s7-4">7.4 自由空間與障礙物空間</a></li><li><a href="#s7-5">7.5 運動軌跡的物理量</a></li><li><a href="#s7-6">7.6 軌跡連續性</a></li><li><a href="#s7-7">7.7 線性插值</a></li><li><a href="#s7-8">7.8 PTP、LIN 與 CIRC 運動</a></li><li><a href="#s7-9">7.9 時間縮放</a></li><li><a href="#s7-10">7.10 梯形速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-11">7.11 三角形速度曲線</a></li><li><a href="#s7-12">7.12 S-curve 速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-13">7.13 多項式軌跡</a></li><li><a href="#s7-14">7.14 三次多項式軌跡</a></li><li><a href="#s7-15">7.15 五次多項式軌跡</a><span title="有互動示範"> ●</span></li><li><a href="#s7-16">7.16 Minimum Jerk Trajectory</a></li><li><a href="#s7-17">7.17 Minimum Snap Trajectory</a></li><li><a href="#s7-18">7.18 多段軌跡與航點通過</a></li><li><a href="#s7-19">7.19 多軸同步</a></li><li><a href="#s7-20">7.20 Online Trajectory Generation</a></li><li><a href="#s7-21">7.21 Bézier Curve</a><span title="有互動示範"> ●</span></li><li><a href="#s7-22">7.22 B-spline</a></li><li><a href="#s7-23">7.23 其他曲線表示方法</a></li><li><a href="#s7-24">7.24 路徑曲率</a></li><li><a href="#s7-25">7.25 姿態軌跡與旋轉插值</a></li><li><a href="#s7-26">7.26 路徑平滑</a></li><li><a href="#s7-27">7.27 環境地圖表示</a></li><li><a href="#s7-28">7.28 Costmap</a></li><li><a href="#s7-29">7.29 SDF 與 ESDF</a></li><li><a href="#s7-30">7.30 碰撞檢查</a></li><li><a href="#s7-31">7.31 路徑規劃演算法的基本分類</a></li><li><a href="#s7-32">7.32 Graph Search</a></li><li><a href="#s7-33">7.33 Dijkstra</a></li><li><a href="#s7-34">7.34 A* 搜尋演算法</a><span title="有互動示範"> ●</span></li><li><a href="#s7-35">7.35 D* 與 D* Lite</a></li><li><a href="#s7-36">7.36 Theta*</a></li><li><a href="#s7-37">7.37 非完整運動約束</a></li><li><a href="#s7-38">7.38 Dubins 與 Reeds-Shepp Path</a></li><li><a href="#s7-39">7.39 Hybrid A*</a></li><li><a href="#s7-40">7.40 State Lattice</a></li><li><a href="#s7-41">7.41 取樣式運動規劃</a></li><li><a href="#s7-42">7.42 RRT</a><span title="有互動示範"> ●</span></li><li><a href="#s7-43">7.43 RRT-Connect</a></li><li><a href="#s7-44">7.44 RRT*</a></li><li><a href="#s7-45">7.45 Informed RRT*</a></li><li><a href="#s7-46">7.46 PRM</a></li><li><a href="#s7-47">7.47 OMPL 運動規劃函式庫</a></li><li><a href="#s7-48">7.48 規劃演算法的完備性與最佳性</a></li><li><a href="#s7-49">7.49 時間參數化</a></li><li><a href="#s7-50">7.50 TOPP 與 TOPPRA</a></li><li><a href="#s7-51">7.51 運動學可行性與動力學可行性</a></li><li><a href="#s7-52">7.52 Kinodynamic Planning</a></li><li><a href="#s7-53">7.53 軌跡最佳化</a></li><li><a href="#s7-54">7.54 CHOMP</a></li><li><a href="#s7-55">7.55 STOMP</a></li><li><a href="#s7-56">7.56 TrajOpt</a></li><li><a href="#s7-57">7.57 Direct Shooting</a></li><li><a href="#s7-58">7.58 Direct Collocation</a></li><li><a href="#s7-59">7.59 Differential Flatness</a></li><li><a href="#s7-60">7.60 Safe Corridor</a></li><li><a href="#s7-61">7.61 人工位能場</a><span title="有互動示範"> ●</span></li><li><a href="#s7-62">7.62 Global Planner 與 Local Planner</a></li><li><a href="#s7-63">7.63 Dynamic Window Approach</a><span title="有互動示範"> ●</span></li><li><a href="#s7-64">7.64 Timed Elastic Band</a></li><li><a href="#s7-65">7.65 MPC 與 MPPI 局部規劃</a></li><li><a href="#s7-66">7.66 移動障礙物規劃</a></li><li><a href="#s7-67">7.67 即時重規劃</a></li><li><a href="#s7-68">7.68 煞車距離與緊急軌跡</a></li><li><a href="#s7-69">7.69 軌跡追蹤控制</a></li><li><a href="#s7-70">7.70 Path Following 與 Trajectory Tracking</a></li><li><a href="#s7-71">7.71 規劃與控制頻寬的關係</a></li><li><a href="#s7-72">7.72 PX4 軌跡規劃架構</a></li><li><a href="#s7-73">7.73 PX4 Offboard 與外部運動規劃</a></li><li><a href="#s7-74">7.74 機械手臂與 MoveIt 2</a></li><li><a href="#s7-75">7.75 AMR 與 ROS 2 Nav2</a></li><li><a href="#s7-76">7.76 四足機器人的運動規劃</a></li><li><a href="#s7-77">7.77 人形機器人的全身運動規劃</a></li><li><a href="#s7-78">7.78 多機器人運動規劃</a></li><li><a href="#s7-79">7.79 AI 與學習式運動規劃</a></li><li><a href="#s7-80">7.80 常見規劃演算法總比較</a></li><li><a href="#s7-81">7.81 常見運動規劃軟體</a></li><li><a href="#s7-82">7.82 常見規劃問題與診斷</a></li><li><a href="#s7-83">7.83 運動規劃性能評估</a></li><li><a href="#s7-84">7.84 運動規劃測試與驗證</a></li><li><a href="#s7-85">7.85 完整運動規劃與控制架構</a></li><li><a href="#s7-86">7.86 本章核心公式</a></li><li><a href="#s7-87">7.87 本章技術知識地圖</a></li><li><a href="#s7-88">7.88 本章觀念複習</a></li><li><a href="#s7-89">7.89 本章總結</a></li><li class="part"><a href="#h269">延伸閱讀</a></li><li class="part"><a href="#h274">下一章　任務空間控制與多自由度協調</a></li></ul></nav>
 <main>
 <article>
 <details class="pre"><summary>原稿前言</summary>
@@ -1492,7 +1492,7 @@ Snap
 <ul>
 <li>時間同步。</li>
 <li>路徑進度同步。</li>
-<li>Cartesian Path Tracking。</li>
+<li>Cartesian Path Tracking（在直角座標空間追蹤路徑，例如讓手走直線）。</li>
 <li>實際關節追蹤同步。</li>
 </ul>
 <hr>
@@ -2210,9 +2210,42 @@ s\operatorname{Log}(T_0^{-1}T_f)
 </tr>
 </tbody>
 </table></div><p>Dijkstra 的最佳路徑保證，是針對所建立的離散圖形及邊權重，而不一定是連續物理空間中的全域最佳運動。</p>
+<h2 id="h116">用白話說一次</h2>
+<p>Dijkstra 的做法像是「從起點開始，一圈一圈往外確認最便宜的走法」。每次都挑「目前已知花費最少、還沒確定的點」，把它確定下來，再用它去更新鄰居的花費。</p>
+<p>用一張小圖走一遍。起點 A、終點 D，路的花費是：A–B 1、A–C 4、B–C 2、B–D 5、C–D 1。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>步驟</th>
+<th>確定的點</th>
+<th>更新後的花費</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A（0）</td>
+<td>B＝1、C＝4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B（1）</td>
+<td>C 改成 1＋2＝3（比 4 便宜）、D＝1＋5＝6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C（3）</td>
+<td>D 改成 3＋1＝4（比 6 便宜）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D（4）</td>
+<td>到達終點</td>
+</tr>
+</tbody>
+</table></div><p>最短路徑是 A→B→C→D，總花費 4。直接走 A→C 看起來比較近，花費卻是 4＋1＝5。7.34 節的示範可以看到 Dijkstra 和 A* 在格子地圖上各自搜尋了多大的範圍。</p>
 <hr>
 <h1 id="s7-34">7.34 A* 搜尋演算法</h1>
-<h2 id="h116">A-star Search</h2>
+<h2 id="h117">A-star Search</h2>
 <p>A* 在累積成本之外，加入前往目標的估計成本。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(n)=g(n)+h(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></p>
 <p>其中：</p>
@@ -2236,7 +2269,7 @@ s\operatorname{Log}(T_0^{-1}T_f)
 <td>經過此節點抵達目標的總估計成本</td>
 </tr>
 </tbody>
-</table></div><h2 id="h117">7.34.1 Heuristic</h2>
+</table></div><h2 id="h118">7.34.1 Heuristic</h2>
 <p>常見啟發式函數：</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -2267,7 +2300,7 @@ s\operatorname{Log}(T_0^{-1}T_f)
 </tr>
 </tbody>
 </table></div><p>啟發式函數需要與圖形的運動方式及成本定義相容。</p>
-<h2 id="h118">7.34.2 Dijkstra 與 A* 的差異</h2>
+<h2 id="h119">7.34.2 Dijkstra 與 A* 的差異</h2>
 <pre><code class="language-text">Dijkstra：
 
        ○ ○ ○
@@ -2287,7 +2320,7 @@ A*：
 <p>當：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h(n)=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>便具有與 Dijkstra 相近的搜尋行為。</p>
-<h2 id="h119">7.34.3 工程應用</h2>
+<h2 id="h120">7.34.3 工程應用</h2>
 <ul>
 <li>AMR 全域路徑規劃。</li>
 <li>三維網格無人機規劃。</li>
@@ -2298,7 +2331,7 @@ A*：
 <section class="demo" data-demo="7.34"></section>
 <hr>
 <h1 id="s7-35">7.35 D* 與 D* Lite</h1>
-<h2 id="h120">Incremental Path Search</h2>
+<h2 id="h121">Incremental Path Search</h2>
 <p>當機器人正在移動時，環境可能發生變化。</p>
 <p>例如 AMR 原本規劃通過某條走廊，但行駛途中發現走廊被貨物阻擋。</p>
 <p>若每次環境改變都重新執行完整搜尋，可能浪費先前已取得的資訊。</p>
@@ -2340,7 +2373,7 @@ A*：
 </table></div><p>D* Lite 可以改善地圖局部變化時的重新搜尋效率，但不會自動處理完整動力學、平滑性及移動障礙物的未來運動。</p>
 <hr>
 <h1 id="s7-36">7.36 Theta*</h1>
-<h2 id="h121">Any-angle Path Planning</h2>
+<h2 id="h122">Any-angle Path Planning</h2>
 <p>一般網格 A* 的路徑方向受到網格連線限制。</p>
 <pre><code class="language-text">一般網格路徑：
 
@@ -2358,16 +2391,16 @@ A*：
 <p>但 Any-angle 路徑仍然不一定符合車輛最小轉彎半徑、機器人姿態限制或動力學需求。</p>
 <hr>
 <h1 id="s7-37">7.37 非完整運動約束</h1>
-<h2 id="h122">Nonholonomic Constraints</h2>
+<h2 id="h123">Nonholonomic Constraints</h2>
 <p>部分移動機器人不能沿任意方向直接運動。</p>
-<h2 id="h123">7.37.1 差速輪機器人</h2>
+<h2 id="h124">7.37.1 差速輪機器人</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo>=</mo><mi>v</mi><mi>cos</mi><mo>⁡</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\dot x=v\cos\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>˙</mo></mover><mo>=</mo><mi>v</mi><mi>sin</mi><mo>⁡</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\dot y=v\sin\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>ψ</mi><mo>˙</mo></mover><mo>=</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\dot\psi=\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1257em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0278em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span></span></p>
 <p>理想差速輪機器人在機體座標中的側向速度受到限制：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>v</mi><mi>y</mi><mi>B</mi></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_y^B=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2744em;vertical-align:-0.3831em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>它通常不能像全向輪平台一樣直接橫向平移。</p>
-<h2 id="h124">7.37.2 Ackermann 車輛</h2>
+<h2 id="h125">7.37.2 Ackermann 車輛</h2>
 <p>簡化自行車模型：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo>=</mo><mi>v</mi><mi>cos</mi><mo>⁡</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\dot x=v\cos\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>˙</mo></mover><mo>=</mo><mi>v</mi><mi>sin</mi><mo>⁡</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\dot y=v\sin\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span></span></span></span></span></p>
@@ -2381,13 +2414,13 @@ A*：
 <p>車輛受到最小轉彎半徑限制：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mi>L</mi><mrow><mi>tan</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><msub><mi>δ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">R_{min}=
 \frac{L}{\tan|\delta_{max}|}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">tan</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
-<h2 id="h125">7.37.3 規劃上的影響</h2>
+<h2 id="h126">7.37.3 規劃上的影響</h2>
 <p>如果 A* 只考慮二維位置，可能產生車輛無法直接執行的直角轉彎。</p>
 <p>因此需要將航向、轉向能力及其他運動限制納入規劃。</p>
 <hr>
 <h1 id="s7-38">7.38 Dubins 與 Reeds-Shepp Path</h1>
 <p>這兩類路徑模型經常用於具有最小轉彎半徑限制的車輛。</p>
-<h2 id="h126">7.38.1 Dubins Path</h2>
+<h2 id="h127">7.38.1 Dubins Path</h2>
 <p>Dubins Path 處理只能向前運動，且曲率受到限制的典型車輛模型。</p>
 <p>基本路徑片段包括：</p>
 <div class="tbl"><table><thead>
@@ -2413,10 +2446,10 @@ A*：
 </table></div><p>例如：</p>
 <pre><code class="language-text">左轉圓弧 → 直線 → 右轉圓弧
 </code></pre>
-<h2 id="h127">7.38.2 Reeds-Shepp Path</h2>
+<h2 id="h128">7.38.2 Reeds-Shepp Path</h2>
 <p>Reeds-Shepp 進一步允許前進與倒車。</p>
 <p>因此適合停車及狹窄空間中的車輛運動。</p>
-<h2 id="h128">7.38.3 工程限制</h2>
+<h2 id="h129">7.38.3 工程限制</h2>
 <p>這些模型主要考慮幾何及曲率限制。</p>
 <p>在高速或精密車輛控制中，還可能需要考慮：</p>
 <ul>
@@ -2442,21 +2475,21 @@ A*：
            ↓
 加入搜尋節點
 </code></pre>
-<h2 id="h129">7.39.1 優勢</h2>
+<h2 id="h130">7.39.1 優勢</h2>
 <ul>
 <li>可以考慮車輛航向。</li>
 <li>可以產生較符合轉向限制的路徑。</li>
 <li>適合狹窄環境與停車規劃。</li>
 <li>可以整合障礙物成本及轉向代價。</li>
 </ul>
-<h2 id="h130">7.39.2 限制</h2>
+<h2 id="h131">7.39.2 限制</h2>
 <p>Hybrid A* 仍可能受到離散解析度、搜尋成本及動作集合影響。</p>
 <p>生成路徑通常還需要進一步平滑及速度規劃。</p>
 <hr>
 <h1 id="s7-40">7.40 State Lattice</h1>
-<h2 id="h131">狀態格點規劃</h2>
+<h2 id="h132">狀態格點規劃</h2>
 <p>State Lattice 使用一組預先定義、符合機器人運動能力的 Motion Primitives。</p>
-<h2 id="h132">7.40.1 Motion Primitive</h2>
+<h2 id="h133">7.40.1 Motion Primitive</h2>
 <p>Motion Primitive 是可重複使用的基本運動片段。</p>
 <p>例如：</p>
 <pre><code class="language-text">             左轉
@@ -2476,7 +2509,7 @@ A*：
 <li>改變姿態。</li>
 <li>足式機器人的特定步伐。</li>
 </ul>
-<h2 id="h133">7.40.2 搜尋方式</h2>
+<h2 id="h134">7.40.2 搜尋方式</h2>
 <pre><code class="language-text">建立可行運動片段集合
            ↓
 將片段連接形成搜尋圖形
@@ -2487,7 +2520,7 @@ A*：
 <p>但完整動力學與碰撞安全仍需要依設計內容進一步驗證。</p>
 <hr>
 <h1 id="s7-41">7.41 取樣式運動規劃</h1>
-<h2 id="h134">Sampling-based Motion Planning</h2>
+<h2 id="h135">Sampling-based Motion Planning</h2>
 <p>對六軸機械手臂、人形機器人及其他高自由度系統而言，完整離散搜尋可能非常昂貴。</p>
 <p>取樣式規劃不需要事先建立整個構型空間的所有節點，而是持續取樣可能的構型。</p>
 <pre><code class="language-text">構型空間
@@ -2499,7 +2532,7 @@ A*：
   ○       ○            ● 目標
 </code></pre>
 <p>規劃器透過可行取樣點之間的連接，逐步建立從起點到終點的路徑。</p>
-<h2 id="h135">7.41.1 主要概念</h2>
+<h2 id="h136">7.41.1 主要概念</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>技術</th>
@@ -2534,9 +2567,9 @@ A*：
 </tbody>
 </table></div><hr>
 <h1 id="s7-42">7.42 RRT</h1>
-<h2 id="h136">Rapidly-exploring Random Tree</h2>
+<h2 id="h137">Rapidly-exploring Random Tree</h2>
 <p>RRT 透過隨機取樣，逐步向尚未充分探索的區域擴展搜尋樹。</p>
-<h2 id="h137">7.42.1 基本流程</h2>
+<h2 id="h138">7.42.1 基本流程</h2>
 <pre><code class="language-text">起始節點
     ↓
 隨機產生目標取樣點
@@ -2551,7 +2584,7 @@ A*：
     ↓
 持續擴展直到找到目標
 </code></pre>
-<h2 id="h138">7.42.2 搜尋外觀</h2>
+<h2 id="h139">7.42.2 搜尋外觀</h2>
 <pre><code class="language-text">        ○──○
        ╱
 起點 ●──○──○──○
@@ -2560,7 +2593,7 @@ A*：
          ╲
           ○
 </code></pre>
-<h2 id="h139">7.42.3 優勢與限制</h2>
+<h2 id="h140">7.42.3 優勢與限制</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>優勢</th>
@@ -2597,7 +2630,7 @@ A*：
      ○──○───────────○
            連接
 </code></pre>
-<h2 id="h140">7.43.1 工程價值</h2>
+<h2 id="h141">7.43.1 工程價值</h2>
 <p>對具有明確起點及終點的高自由度機械手臂，RRT-Connect 經常可以快速找到一條可行路徑。</p>
 <p>其主要目標通常是快速找到解，而不是直接取得最短或最平滑的軌跡。</p>
 <p>後續仍可以加入：</p>
@@ -2626,7 +2659,7 @@ A ─────── C ── D
      ╲
       B
 </code></pre>
-<h2 id="h141">7.44.1 RRT 與 RRT* 比較</h2>
+<h2 id="h142">7.44.1 RRT 與 RRT* 比較</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>特性</th>
@@ -2670,7 +2703,7 @@ A ─────── C ── D
 <p>但其效果與成本定義、障礙物分布及搜尋空間結構有關。</p>
 <hr>
 <h1 id="s7-46">7.46 PRM</h1>
-<h2 id="h142">Probabilistic Roadmap Method</h2>
+<h2 id="h143">Probabilistic Roadmap Method</h2>
 <p>PRM 透過大量可行取樣點及其相互連接，建立一個可重複使用的路徑網路。</p>
 <pre><code class="language-text">○────○────○
 │   ╱      ╲
@@ -2679,7 +2712,7 @@ A ─────── C ── D
    ○───────○
 </code></pre>
 <p>建立 Roadmap 後，可以將不同起點及終點連接至此網路，再進行圖形搜尋。</p>
-<h2 id="h143">7.46.1 與 RRT 的差異</h2>
+<h2 id="h144">7.46.1 與 RRT 的差異</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>比較項目</th>
@@ -2711,12 +2744,12 @@ A ─────── C ── D
 </tbody>
 </table></div><p>例如工廠內的機械手臂，經常需要在相同工作環境中進行不同起終點的搬運任務，此時建立可重複利用的 Roadmap 可能具有價值。</p>
 <p>環境發生變化後，相關節點與連線的有效性仍需要重新確認。</p>
-<h2 id="h144">7.46.2 PRM*</h2>
+<h2 id="h145">7.46.2 PRM*</h2>
 <p>PRM* 是具有相應漸近最佳性設計的 PRM 變形方法。</p>
 <p>取樣及連接規則需要符合相關理論條件，才能建立最佳性結論。</p>
 <hr>
 <h1 id="s7-47">7.47 OMPL 運動規劃函式庫</h1>
-<h2 id="h145">Open Motion Planning Library</h2>
+<h2 id="h146">Open Motion Planning Library</h2>
 <p>OMPL 是機器人運動規劃中常見的演算法函式庫。</p>
 <p>其主要價值，是提供多種可使用於不同狀態空間及控制模型的規劃演算法。</p>
 <div class="tbl"><table><thead>
@@ -2772,7 +2805,7 @@ OMPL Planner
 <p>因此使用 OMPL 並不表示已經具備完整感知、動力學控制與軌跡執行能力。</p>
 <hr>
 <h1 id="s7-48">7.48 規劃演算法的完備性與最佳性</h1>
-<h2 id="h146">Completeness &amp; Optimality</h2>
+<h2 id="h147">Completeness &amp; Optimality</h2>
 <p>不同規劃演算法的理論保證，需要清楚區分。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -2814,7 +2847,7 @@ OMPL Planner
 <p>因此「RRT* 具有漸近最佳性」不能直接理解為「RRT* 在實際控制週期內一定找到最快且最安全的路徑」。</p>
 <hr>
 <h1 id="s7-49">7.49 時間參數化</h1>
-<h2 id="h147">Time Parameterization</h2>
+<h2 id="h148">Time Parameterization</h2>
 <p>路徑規劃器通常先產生幾何路徑。</p>
 <p>時間參數化負責在不改變原本幾何路徑，或只允許指定小幅偏移的條件下，建立合理的運動速度與時間安排。</p>
 <pre><code class="language-text">幾何路徑 q(s)
@@ -2827,13 +2860,13 @@ OMPL Planner
        ↓
 完整軌跡 q(t)
 </code></pre>
-<h2 id="h148">7.49.1 為什麼不能使用固定速度？</h2>
+<h2 id="h149">7.49.1 為什麼不能使用固定速度？</h2>
 <p>機械手臂經過某些構型時，可能需要非常高的關節速度才能維持相同末端速度。</p>
 <p>特別是在運動學奇異點附近：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><msub><mi mathvariant="script">V</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">\dot q=J^\dagger(q)\mathcal V_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1491em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">†</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mord"><span class="mord mathcal" style="margin-right:0.0822em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0822em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>某些關節速度需求可能快速增加。</p>
 <p>因此規劃器需要降低沿路徑速度，避免超過關節限制。</p>
-<h2 id="h149">7.49.2 主要限制</h2>
+<h2 id="h150">7.49.2 主要限制</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mi>i</mi></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mrow><mi>i</mi><mo separator="true">,</mo><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">|\dot q_i|\leq\dot q_{i,max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.954em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>q</mi><mo>¨</mo></mover><mi>i</mi></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><msub><mover accent="true"><mi>q</mi><mo>¨</mo></mover><mrow><mi>i</mi><mo separator="true">,</mo><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">|\ddot q_i|\leq\ddot q_{i,max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.954em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>也可以進一步考慮：</p>
@@ -2841,21 +2874,21 @@ OMPL Planner
 <p>時間參數化將幾何運動轉換為具有實際執行時間的運動命令。</p>
 <hr>
 <h1 id="s7-50">7.50 TOPP 與 TOPPRA</h1>
-<h2 id="h150">Time-Optimal Path Parameterization</h2>
+<h2 id="h151">Time-Optimal Path Parameterization</h2>
 <p>TOPP 希望在給定幾何路徑與相關物理限制下，找出最快的可行運動方式。</p>
-<h2 id="h151">7.50.1 最佳化目標</h2>
+<h2 id="h152">7.50.1 最佳化目標</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>min</mi><mo>⁡</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\min T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mop">min</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span></p>
 <p>條件為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q(t)=q(s(t))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">))</span></span></span></span></span></p>
 <p>以及相關速度、加速度、力矩或其他限制。</p>
-<h2 id="h152">7.50.2 動力學限制</h2>
+<h2 id="h153">7.50.2 動力學限制</h2>
 <p>對機械手臂：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>M</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mover accent="true"><mi>q</mi><mo>¨</mo></mover><mo>+</mo><mi>h</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau=M(q)\ddot q+h(q,\dot q)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <p>利用時間參數化關係：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>q</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mover accent="true"><mi>s</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot q=q&#x27;(s)\dot s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">s</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>q</mi><mo>¨</mo></mover><mo>=</mo><msup><mi>q</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><msup><mover accent="true"><mi>s</mi><mo>˙</mo></mover><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mover accent="true"><mi>s</mi><mo>¨</mo></mover></mrow><annotation encoding="application/x-tex">\ddot q=q&#x27;&#x27;(s)\dot s^2+q&#x27;(s)\ddot s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">s</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">s</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">¨</span></span></span></span></span></span></span></span></span></span></span></p>
 <p>便可以將部分關節動態限制，轉換為沿路徑速度及加速度的限制。</p>
-<h2 id="h153">7.50.3 路徑速度外觀</h2>
+<h2 id="h154">7.50.3 路徑速度外觀</h2>
 <pre><code class="language-text">速度
  ↑
  │      ╭────╮
@@ -2865,12 +2898,12 @@ OMPL Planner
  └──────────────────────────→ 路徑進度
 </code></pre>
 <p>當機器人經過高曲率、接近奇異點或力矩需求較大的區域時，可能需要降低速度。</p>
-<h2 id="h154">7.50.4 TOPPRA</h2>
+<h2 id="h155">7.50.4 TOPPRA</h2>
 <p>TOPPRA（Time-Optimal Path Parameterization by Reachability Analysis）利用可達性分析，處理指定路徑及限制下的時間最佳化問題。</p>
 <p>它的重要定位是：</p>
 <p><strong>在已經決定幾何路徑之後，最佳化如何沿該路徑運動。</strong></p>
 <p>如果原本路徑存在碰撞，或根本不具有符合限制的可行速度安排，時間參數化演算法不一定能解決該問題。</p>
-<h2 id="h155">7.50.5 TOPPRA 與 Ruckig 的差異</h2>
+<h2 id="h156">7.50.5 TOPPRA 與 Ruckig 的差異</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>技術</th>
@@ -2898,16 +2931,16 @@ OMPL Planner
 </table></div><p>這些技術可以互相補充，但不應視為完全相同的軌跡生成器。</p>
 <hr>
 <h1 id="s7-51">7.51 運動學可行性與動力學可行性</h1>
-<h2 id="h156">Kinematic &amp; Dynamic Feasibility</h2>
+<h2 id="h157">Kinematic &amp; Dynamic Feasibility</h2>
 <p>一條路徑可能沒有碰撞，但機器人仍然無法執行。</p>
-<h2 id="h157">7.51.1 幾何可行性</h2>
+<h2 id="h158">7.51.1 幾何可行性</h2>
 <p>主要確認：</p>
 <ul>
 <li>不會碰撞。</li>
 <li>關節構型合法。</li>
 <li>目標位於可達工作空間。</li>
 </ul>
-<h2 id="h158">7.51.2 運動學可行性</h2>
+<h2 id="h159">7.51.2 運動學可行性</h2>
 <p>進一步確認運動是否符合：</p>
 <ul>
 <li>關節位置限制。</li>
@@ -2916,14 +2949,14 @@ OMPL Planner
 <li>轉彎半徑。</li>
 <li>運動學閉鏈限制。</li>
 </ul>
-<h2 id="h159">7.51.3 動力學可行性</h2>
+<h2 id="h160">7.51.3 動力學可行性</h2>
 <p>需要確認機器人是否具有足夠力量完成運動。</p>
 <p>例如：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mover accent="true"><mi>q</mi><mo>¨</mo></mover><mo>+</mo><mi>h</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">M(q)\ddot q+h(q,\dot q)=\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></span></p>
 <p>並且：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>≤</mo><mi>τ</mi><mo>≤</mo><msub><mi>τ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tau_{min}\leq\tau\leq\tau_{max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.786em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>對足式機器人，還需要考慮接觸力與摩擦限制。</p>
-<h2 id="h160">7.51.4 工程案例</h2>
+<h2 id="h161">7.51.4 工程案例</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>系統</th>
@@ -2959,13 +2992,13 @@ OMPL Planner
 </table></div><p>因此完整規劃不應只追求空間路徑無碰撞，也需要確認運動具有物理可執行性。</p>
 <hr>
 <h1 id="s7-52">7.52 Kinodynamic Planning</h1>
-<h2 id="h161">運動學與動力學規劃</h2>
+<h2 id="h162">運動學與動力學規劃</h2>
 <p>Kinodynamic Planning 不只在位置或構型空間進行搜尋，也考慮系統狀態與控制輸入所造成的動態。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot x=f(x,u)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mclose">)</span></span></span></span></span></p>
 <p>並受到：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>∈</mo><mi mathvariant="script">X</mi><mo separator="true">,</mo><mspace width="2em"/><mi>u</mi><mo>∈</mo><mi mathvariant="script">U</mi></mrow><annotation encoding="application/x-tex">x\in\mathcal X,\qquad u\in\mathcal U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathcal" style="margin-right:0.1464em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0993em;">U</span></span></span></span></span></p>
 <p>限制。</p>
-<h2 id="h162">7.52.1 基本思想</h2>
+<h2 id="h163">7.52.1 基本思想</h2>
 <pre><code class="language-text">目前位置、速度與姿態
             ↓
 選擇可用控制輸入
@@ -2978,7 +3011,7 @@ OMPL Planner
             ↓
 持續規劃
 </code></pre>
-<h2 id="h163">7.52.2 與一般幾何 RRT 的差異</h2>
+<h2 id="h164">7.52.2 與一般幾何 RRT 的差異</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>方法</th>
@@ -2996,7 +3029,7 @@ OMPL Planner
 </tr>
 </tbody>
 </table></div><p>幾何上的兩點直線連接，不一定是實際系統能夠產生的運動。</p>
-<h2 id="h164">7.52.3 工程應用</h2>
+<h2 id="h165">7.52.3 工程應用</h2>
 <ul>
 <li>高速無人機。</li>
 <li>固定翼飛行器。</li>
@@ -3007,10 +3040,10 @@ OMPL Planner
 </ul>
 <hr>
 <h1 id="s7-53">7.53 軌跡最佳化</h1>
-<h2 id="h165">Trajectory Optimization</h2>
+<h2 id="h166">Trajectory Optimization</h2>
 <p>搜尋式規劃主要透過探索空間尋找可行路徑。</p>
 <p>軌跡最佳化則將整條軌跡視為最佳化變數。</p>
-<h2 id="h166">7.53.1 一般形式</h2>
+<h2 id="h167">7.53.1 一般形式</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>X</mi><mo separator="true">,</mo><mi>U</mi><mo separator="true">,</mo><mi>T</mi></mrow></munder><mi>J</mi><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>U</mi><mo separator="true">,</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\min_{X,U,T}
 J(X,U,T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.6304em;vertical-align:-0.8804em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">U</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span></span></p>
 <p>條件為：</p>
@@ -3023,7 +3056,7 @@ J(X,U,T)</annotation></semantics></math></span><span class="katex-html" aria-hid
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span>：控制輸入序列。</li>
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>：運動時間。</li>
 </ul>
-<h2 id="h167">7.53.2 常見成本項目</h2>
+<h2 id="h168">7.53.2 常見成本項目</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>J</mi><mrow><mi>g</mi><mi>o</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>J</mi><mrow><mi>s</mi><mi>m</mi><mi>o</mi><mi>o</mi><mi>t</mi><mi>h</mi></mrow></msub><mo>+</mo><msub><mi>w</mi><mn>3</mn></msub><msub><mi>J</mi><mrow><mi>o</mi><mi>b</mi><mi>s</mi></mrow></msub><mo>+</mo><msub><mi>w</mi><mn>4</mn></msub><msub><mi>J</mi><mrow><mi>e</mi><mi>n</mi><mi>e</mi><mi>r</mi><mi>g</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>w</mi><mn>5</mn></msub><msub><mi>J</mi><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">J=
 w_1J_{goal}
 +w_2J_{smooth}
@@ -3066,14 +3099,14 @@ w_1J_{goal}
 <td>改善接觸行為</td>
 </tr>
 </tbody>
-</table></div><h2 id="h168">7.53.3 最佳化權重的影響</h2>
+</table></div><h2 id="h169">7.53.3 最佳化權重的影響</h2>
 <p>如果障礙物距離成本權重增加，規劃器可能選擇更遠離障礙物的路徑。</p>
 <p>如果時間成本增加，可能傾向更快速的運動。</p>
 <p>如果平滑成本增加，可能減少急遽轉彎及加速度變化。</p>
 <p>但權重不能取代需要嚴格遵守的碰撞及致動器限制。</p>
 <hr>
 <h1 id="s7-54">7.54 CHOMP</h1>
-<h2 id="h169">Covariant Hamiltonian Optimization for Motion Planning</h2>
+<h2 id="h170">Covariant Hamiltonian Optimization for Motion Planning</h2>
 <p>CHOMP 是一種利用梯度最佳化改善機器人運動軌跡的方法。</p>
 <p>其典型思想，是將原始軌跡同時受到兩類作用：</p>
 <pre><code class="language-text">平滑成本
@@ -3094,7 +3127,7 @@ w_1J_{goal}
 <p>CHOMP 適合機械手臂等高自由度運動規劃，但其性能可能受到初始軌跡、障礙物成本及局部最佳解影響。</p>
 <hr>
 <h1 id="s7-55">7.55 STOMP</h1>
-<h2 id="h170">Stochastic Trajectory Optimization for Motion Planning</h2>
+<h2 id="h171">Stochastic Trajectory Optimization for Motion Planning</h2>
 <p>STOMP 利用對目前軌跡加入隨機擾動，建立多組候選軌跡，再根據成本更新原本的運動方案。</p>
 <pre><code class="language-text">初始軌跡
     ↓
@@ -3138,7 +3171,7 @@ w_1J_{goal}
 </table></div><p>STOMP 與第六章介紹的 MPPI 都具有取樣及成本評估的思想，但兩者的問題定義與控制架構不完全相同。</p>
 <hr>
 <h1 id="s7-56">7.56 TrajOpt</h1>
-<h2 id="h171">Trajectory Optimization</h2>
+<h2 id="h172">Trajectory Optimization</h2>
 <p>TrajOpt 類型的方法，可以利用連續碰撞距離及其他限制，將機器人運動規劃整理為反覆求解的最佳化問題。</p>
 <p>典型方法包含 Sequential Convex Optimization（序列凸最佳化）。</p>
 <pre><code class="language-text">初始軌跡
@@ -3155,7 +3188,7 @@ w_1J_{goal}
 <p>但初始解、局部近似品質及可行性仍然是重要工程問題。</p>
 <hr>
 <h1 id="s7-57">7.57 Direct Shooting</h1>
-<h2 id="h172">直接射擊法</h2>
+<h2 id="h173">直接射擊法</h2>
 <p>Direct Shooting 將控制輸入序列視為主要最佳化變數，再透過動力學模型模擬整段運動。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>u</mi><mn>0</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>u</mi><mn>1</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mo lspace="0em" rspace="0em">⋯</mo></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>u</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msub></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">U=
 \begin{bmatrix}
@@ -3171,15 +3204,15 @@ u_0&amp;u_1&amp;\cdots&amp;u_{N-1}
           ↓
 更新控制輸入
 </code></pre>
-<h2 id="h173">7.57.1 Single Shooting</h2>
+<h2 id="h174">7.57.1 Single Shooting</h2>
 <p>只從初始狀態進行完整動態傳播。</p>
 <p>優點是變數相對較少，但長時間、高度不穩定或敏感的系統，可能使最佳化變得困難。</p>
-<h2 id="h174">7.57.2 Multiple Shooting</h2>
+<h2 id="h175">7.57.2 Multiple Shooting</h2>
 <p>將完整運動分成多個區段，各區段可以具有獨立的初始狀態變數，再利用連續性限制連接各段。</p>
 <p>這有助於改善部分長時間非線性最佳化問題的數值條件。</p>
 <hr>
 <h1 id="s7-58">7.58 Direct Collocation</h1>
-<h2 id="h175">直接配點法</h2>
+<h2 id="h176">直接配點法</h2>
 <p>Direct Collocation 將狀態與控制輸入都作為最佳化變數，並在離散時間區間建立動力學一致性限制。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false">{</mo><msub><mi>x</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>x</mi><mi>N</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">X=\{x_0,x_1,\ldots,x_N\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false">{</mo><msub><mi>u</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>u</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>u</mi><mi>N</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">U=\{u_0,u_1,\ldots,u_N\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></span></p>
@@ -3192,7 +3225,7 @@ u_0&amp;u_1&amp;\cdots&amp;u_{N-1}
 <p>簡化離散限制可以表示為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_{k+1}-x_k-\Delta t f(x_k,u_k)=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>實際 Direct Collocation 通常使用更適合的配點與積分近似，而不一定採用上述簡單 Euler 離散形式。</p>
-<h2 id="h176">7.58.1 工程價值</h2>
+<h2 id="h177">7.58.1 工程價值</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>應用</th>
@@ -3224,13 +3257,13 @@ u_0&amp;u_1&amp;\cdots&amp;u_{N-1}
 </table></div><p>Direct Collocation 可以同時處理大量狀態、控制與物理限制，但可能需要較大的最佳化運算成本。</p>
 <hr>
 <h1 id="s7-59">7.59 Differential Flatness</h1>
-<h2 id="h177">微分平坦性</h2>
+<h2 id="h178">微分平坦性</h2>
 <p>Differential Flatness 描述某些動態系統，可以利用一組稱為 Flat Outputs 的輸出及其有限階時間導數，表示系統狀態與控制輸入。</p>
 <p>概念上：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mover accent="true"><mi>y</mi><mo>˙</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>y</mi><mo>¨</mo></mover><mo separator="true">,</mo><mo>…</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x=\Phi(y,\dot y,\ddot y,\ldots)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mclose">)</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><mi mathvariant="normal">Ψ</mi><mo stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mover accent="true"><mi>y</mi><mo>˙</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>y</mi><mo>¨</mo></mover><mo separator="true">,</mo><mo>…</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u=\Psi(y,\dot y,\ddot y,\ldots)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Ψ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mclose">)</span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> 為平坦輸出。</p>
-<h2 id="h178">7.59.1 多旋翼無人機案例</h2>
+<h2 id="h179">7.59.1 多旋翼無人機案例</h2>
 <p>對適當的理想四旋翼模型，可以選擇：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>p</mi><mi>x</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>p</mi><mi>y</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>p</mi><mi>z</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>ψ</mi></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">y=
 \begin{bmatrix}
@@ -3250,7 +3283,7 @@ Differential Flatness Mapping
 期望力矩
 </code></pre>
 <p>這也是 Minimum Snap 軌跡對多旋翼飛行控制具有重要價值的原因之一。</p>
-<h2 id="h179">7.59.2 工程限制</h2>
+<h2 id="h180">7.59.2 工程限制</h2>
 <p>微分平坦性並不代表所有平滑輸出曲線都可以安全執行。</p>
 <p>仍需要考慮：</p>
 <ul>
@@ -3263,7 +3296,7 @@ Differential Flatness Mapping
 </ul>
 <hr>
 <h1 id="s7-60">7.60 Safe Corridor</h1>
-<h2 id="h180">安全走廊</h2>
+<h2 id="h181">安全走廊</h2>
 <p>Safe Corridor 是將環境中的可通行區域，整理成一組相互連接的安全空間。</p>
 <pre><code class="language-text">████████        █████████
 
@@ -3273,12 +3306,12 @@ Differential Flatness Mapping
 
 ████████████        ███████
 </code></pre>
-<h2 id="h181">7.60.1 凸形安全走廊</h2>
+<h2 id="h182">7.60.1 凸形安全走廊</h2>
 <p>可以將走廊表示為一組凸多面體或其他方便最佳化的安全集合。</p>
 <p>對單一凸形區域：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>p</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ap\leq b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span></p>
 <p>這類幾何限制可以直接納入部分軌跡最佳化問題。</p>
-<h2 id="h182">7.60.2 規劃流程</h2>
+<h2 id="h183">7.60.2 規劃流程</h2>
 <pre><code class="language-text">建立環境地圖
        ↓
 搜尋粗略可行路徑
@@ -3293,12 +3326,12 @@ Differential Flatness Mapping
 <p>常見於無人機三維規劃及機械手臂軌跡最佳化。</p>
 <hr>
 <h1 id="s7-61">7.61 人工位能場</h1>
-<h2 id="h183">Artificial Potential Field, APF</h2>
+<h2 id="h184">Artificial Potential Field, APF</h2>
 <p>人工位能場將目標與障礙物表示為吸引及排斥作用。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>U</mi><mrow><mi>a</mi><mi>t</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>U</mi><mrow><mi>r</mi><mi>e</mi><mi>p</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(p)=U_{att}(p)+U_{rep}(p)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">tt</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span></span></span></span></span></p>
 <p>控制或規劃方向可以利用：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">∇</mi><mi>U</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F=-\nabla U(p)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">∇</span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span></span></span></span></span></p>
-<h2 id="h184">7.61.1 基本思想</h2>
+<h2 id="h185">7.61.1 基本思想</h2>
 <pre><code class="language-text">         障礙物
             ■
           ↙ ↓ ↘
@@ -3306,7 +3339,7 @@ Differential Flatness Mapping
                       吸引
 </code></pre>
 <p>目標產生吸引效果，障礙物產生排斥效果。</p>
-<h2 id="h185">7.61.2 Local Minimum</h2>
+<h2 id="h186">7.61.2 Local Minimum</h2>
 <p>人工位能場可能在非目標位置形成局部最低點。</p>
 <p>例如 U 形障礙物可能使吸引與排斥作用互相抵銷，導致機器人無法繼續前進。</p>
 <pre><code class="language-text">       █             █
@@ -3320,9 +3353,9 @@ Differential Flatness Mapping
 <section class="demo" data-demo="7.61"></section>
 <hr>
 <h1 id="s7-62">7.62 Global Planner 與 Local Planner</h1>
-<h2 id="h186">全域與局部規劃</h2>
+<h2 id="h187">全域與局部規劃</h2>
 <p>真實機器人通常需要同時具有長距離規劃與即時環境反應。</p>
-<h2 id="h187">7.62.1 Global Planner</h2>
+<h2 id="h188">7.62.1 Global Planner</h2>
 <p>主要根據已知地圖建立整體路徑。</p>
 <p>例如：</p>
 <pre><code class="language-text">倉庫 A
@@ -3335,7 +3368,7 @@ Differential Flatness Mapping
    ↓
 倉庫 B
 </code></pre>
-<h2 id="h188">7.62.2 Local Planner</h2>
+<h2 id="h189">7.62.2 Local Planner</h2>
 <p>主要根據目前機器人狀態、附近障礙物及全域路徑，建立近期運動命令。</p>
 <p>例如：</p>
 <ul>
@@ -3344,7 +3377,7 @@ Differential Flatness Mapping
 <li>避開移動中的其他機器人。</li>
 <li>根據局部地形改變行駛方向。</li>
 </ul>
-<h2 id="h189">7.62.3 架構</h2>
+<h2 id="h190">7.62.3 架構</h2>
 <pre><code class="language-text">全域地圖
     ↓
 Global Planner
@@ -3360,7 +3393,7 @@ Local Planner ← 即時感測器
 <p>Global Planner 不一定只執行一次，也可以在環境改變後重新規劃。</p>
 <hr>
 <h1 id="s7-63">7.63 Dynamic Window Approach</h1>
-<h2 id="h190">DWA 動態視窗法</h2>
+<h2 id="h191">DWA 動態視窗法</h2>
 <p>DWA 是移動機器人的局部運動規劃方法之一。</p>
 <p>其核心思想，是在目前物理速度及加速度能力所允許的範圍內，搜尋適合的速度命令。</p>
 <p>對差速輪機器人，候選控制輸入可以表示為：</p>
@@ -3368,7 +3401,7 @@ Local Planner ← 即時感測器
 \begin{bmatrix}
 v\\\omega
 \end{bmatrix}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span></span></p>
-<h2 id="h191">7.63.1 Dynamic Window</h2>
+<h2 id="h192">7.63.1 Dynamic Window</h2>
 <pre><code class="language-text">角速度 ω
  ↑
  │    完整速度範圍
@@ -3388,7 +3421,7 @@ v\\\omega
 <li>煞車能力。</li>
 <li>障礙物距離。</li>
 </ul>
-<h2 id="h192">7.63.2 候選軌跡評估</h2>
+<h2 id="h193">7.63.2 候選軌跡評估</h2>
 <pre><code class="language-text">          ╭─── 候選 A
 目前 ● ──── 候選 B
           ╰─── 候選 C
@@ -3398,7 +3431,7 @@ v\\\omega
 <section class="demo" data-demo="7.63"></section>
 <hr>
 <h1 id="s7-64">7.64 Timed Elastic Band</h1>
-<h2 id="h193">TEB</h2>
+<h2 id="h194">TEB</h2>
 <p>TEB 將路徑視為一條可以調整形狀與時間分配的彈性帶。</p>
 <pre><code class="language-text">●──○──○──○──○──●
    ↕     ↕
@@ -3421,7 +3454,7 @@ v\\\omega
 <h1 id="s7-65">7.65 MPC 與 MPPI 局部規劃</h1>
 <p>第六章介紹 MPC 與 MPPI 的控制演算法。</p>
 <p>在路徑規劃領域，它們也可以作為局部運動規劃器。</p>
-<h2 id="h194">7.65.1 MPC Local Planner</h2>
+<h2 id="h195">7.65.1 MPC Local Planner</h2>
 <pre><code class="language-text">目前狀態
      +
 全域參考路徑
@@ -3433,7 +3466,7 @@ v\\\omega
 局部最佳軌跡與控制輸入
 </code></pre>
 <p>可以在預測過程中，同時考慮運動模型、追蹤成本及物理限制。</p>
-<h2 id="h195">7.65.2 MPPI Local Planner</h2>
+<h2 id="h196">7.65.2 MPPI Local Planner</h2>
 <pre><code class="language-text">大量候選控制序列
        ↓
 平行模擬未來軌跡
@@ -3444,7 +3477,7 @@ v\\\omega
        ↓
 執行目前控制輸出
 </code></pre>
-<h2 id="h196">7.65.3 不同局部規劃方法</h2>
+<h2 id="h197">7.65.3 不同局部規劃方法</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>方法</th>
@@ -3482,10 +3515,10 @@ v\\\omega
 </table></div><p>MPC 與 MPPI 可能同時承擔規劃與控制責任，因此兩者的系統分界需要依實際架構判斷。</p>
 <hr>
 <h1 id="s7-66">7.66 移動障礙物規劃</h1>
-<h2 id="h197">Dynamic Obstacle Planning</h2>
+<h2 id="h198">Dynamic Obstacle Planning</h2>
 <p>靜態路徑規劃只需要知道障礙物目前位於哪裡。</p>
 <p>但真實環境中的行人、車輛及其他機器人都可能持續移動。</p>
-<h2 id="h198">7.66.1 空間安全與時間安全</h2>
+<h2 id="h199">7.66.1 空間安全與時間安全</h2>
 <p>假設 AMR 與行人都會經過同一位置。</p>
 <p>如果兩者在不同時間通過，就不一定會碰撞。</p>
 <p>因此移動障礙物規劃需要考慮：</p>
@@ -3496,7 +3529,7 @@ v\\\omega
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mrow><mi>r</mi><mi>o</mi><mi>b</mi><mi>o</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>p</mi><mrow><mi>o</mi><mi>b</mi><mi>s</mi><mi>t</mi><mi>a</mi><mi>c</mi><mi>l</mi><mi>e</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mo>≥</mo><msub><mi>d</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\|p_{robot}(t)-p_{obstacle}(t)\|
 \geq d_{safe}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">b</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">b</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>實際安全判斷還需要考慮物體尺寸、形狀及運動不確定性。</p>
-<h2 id="h199">7.66.2 常見方法</h2>
+<h2 id="h200">7.66.2 常見方法</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>方法</th>
@@ -3529,14 +3562,14 @@ v\\\omega
 <td>分析可能到達的狀態區域</td>
 </tr>
 </tbody>
-</table></div><h2 id="h200">7.66.3 不確定性</h2>
+</table></div><h2 id="h201">7.66.3 不確定性</h2>
 <p>行人的未來運動不一定能準確預測。</p>
 <p>因此不能只依賴某一條確定的預測軌跡，也需要適當保留安全裕度、降低速度，並具備必要的停止能力。</p>
 <hr>
 <h1 id="s7-67">7.67 即時重規劃</h1>
-<h2 id="h201">Online Replanning</h2>
+<h2 id="h202">Online Replanning</h2>
 <p>當機器人的目標、環境或自身狀態改變時，原本軌跡可能不再適用。</p>
-<h2 id="h202">7.67.1 常見重規劃原因</h2>
+<h2 id="h203">7.67.1 常見重規劃原因</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>原因</th>
@@ -3569,7 +3602,7 @@ v\\\omega
 <td>控制器無法正常追蹤</td>
 </tr>
 </tbody>
-</table></div><h2 id="h203">7.67.2 重規劃的連續性</h2>
+</table></div><h2 id="h204">7.67.2 重規劃的連續性</h2>
 <pre><code class="language-text">原始軌跡
 ──────────●────────────────
           ↑
@@ -3586,15 +3619,15 @@ v\\\omega
 <p>如何選擇接合狀態，取決於追蹤誤差、運算延遲及控制器架構。</p>
 <hr>
 <h1 id="s7-68">7.68 煞車距離與緊急軌跡</h1>
-<h2 id="h204">Braking Distance &amp; Emergency Trajectory</h2>
+<h2 id="h205">Braking Distance &amp; Emergency Trajectory</h2>
 <p>規劃器不能假設機器人可以在發現危險後立即停止。</p>
-<h2 id="h205">7.68.1 簡化煞車距離</h2>
+<h2 id="h206">7.68.1 簡化煞車距離</h2>
 <p>對固定減速度大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">a_b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 的理想一維模型：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mi>b</mi></msub><mo>=</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mrow><mn>2</mn><msub><mi>a</mi><mi>b</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">d_b=\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3271em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>若考慮反應延遲：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>≈</mo><mi>v</mi><msub><mi>T</mi><mi>d</mi></msub><mo>+</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mrow><mn>2</mn><msub><mi>a</mi><mi>b</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">d_{stop}\approx
 vT_d+\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3271em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
-<h2 id="h206">7.68.2 工程案例</h2>
+<h2 id="h207">7.68.2 工程案例</h2>
 <p>假設 AMR 正以 2 m/s 移動，可用減速度為 1 m/s²，感測與控制總延遲為 0.2 秒。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -3617,7 +3650,7 @@ vT_d+\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-h
 </tr>
 </tbody>
 </table></div><p>實際還可能需要考慮 Jerk 限制、地面摩擦、載重及額外安全裕度。</p>
-<h2 id="h207">7.68.3 Emergency Trajectory</h2>
+<h2 id="h208">7.68.3 Emergency Trajectory</h2>
 <p>高可靠度規劃系統可以同時維護正常運動及備援運動能力。</p>
 <pre><code class="language-text">目前機器人狀態
         │
@@ -3632,11 +3665,11 @@ vT_d+\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-h
 <p>因此備援運動必須根據實際物理系統設計。</p>
 <hr>
 <h1 id="s7-69">7.69 軌跡追蹤控制</h1>
-<h2 id="h208">Trajectory Tracking Control</h2>
+<h2 id="h209">Trajectory Tracking Control</h2>
 <p>規劃器提供參考軌跡：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mi>d</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><msub><mover accent="true"><mi>q</mi><mo>¨</mo></mover><mi>d</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_d(t),\quad\dot q_d(t),\quad\ddot q_d(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span></p>
 <p>控制器根據實際狀態與參考軌跡的差異，計算控制輸出。</p>
-<h2 id="h209">7.69.1 基本架構</h2>
+<h2 id="h210">7.69.1 基本架構</h2>
 <pre><code class="language-text">Trajectory Generator
         ↓
 期望位置、速度、加速度
@@ -3649,7 +3682,7 @@ Trajectory Tracking Controller
         ↓
 Actuator
 </code></pre>
-<h2 id="h210">7.69.2 位置、速度與加速度前饋</h2>
+<h2 id="h211">7.69.2 位置、速度與加速度前饋</h2>
 <p>例如機械關節控制：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><msub><mi>K</mi><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>q</mi><mi>d</mi></msub><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>K</mi><mi>d</mi></msub><mo stretchy="false">(</mo><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mi>d</mi></msub><mo>−</mo><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo stretchy="false">)</mo><mo>+</mo><msub><mi>τ</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tau=
 K_p(q_d-q)
@@ -3715,10 +3748,10 @@ M(q)\ddot q_d+h(q,\dot q)</annotation></semantics></math></span><span class="kat
         ↓
 致動器飽和或振動
 </code></pre>
-<h2 id="h211">7.71.1 規劃頻率不等於運動頻率</h2>
+<h2 id="h212">7.71.1 規劃頻率不等於運動頻率</h2>
 <p>規劃器每秒重新計算 100 次，不代表機器人需要每秒完成 100 次快速動作。</p>
 <p>較高規劃更新頻率可以改善環境反應能力，而軌跡本身仍應保持符合物理限制的連續性。</p>
-<h2 id="h212">7.71.2 規劃器需要知道什麼？</h2>
+<h2 id="h213">7.71.2 規劃器需要知道什麼？</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>資訊</th>
@@ -3761,9 +3794,9 @@ M(q)\ddot q_d+h(q,\dot q)</annotation></semantics></math></span><span class="kat
 </tbody>
 </table></div><hr>
 <h1 id="s7-72">7.72 PX4 軌跡規劃架構</h1>
-<h2 id="h213">PX4 Trajectory Generation</h2>
+<h2 id="h214">PX4 Trajectory Generation</h2>
 <p>PX4 多旋翼飛控是一個將任務目標、軌跡生成及底層控制分層實現的工程案例。</p>
-<h2 id="h214">7.72.1 典型控制鏈</h2>
+<h2 id="h215">7.72.1 典型控制鏈</h2>
 <pre><code class="language-text">Mission Waypoints
         ↓
 Navigator / Mission Logic
@@ -3789,7 +3822,7 @@ Control Allocation
 ESC / Motor / Propeller
 </code></pre>
 <p>此處為概念性架構。實際資料路徑依飛行模式及 PX4 版本而異。</p>
-<h2 id="h215">7.72.2 為什麼不能直接將航點交給馬達？</h2>
+<h2 id="h216">7.72.2 為什麼不能直接將航點交給馬達？</h2>
 <p>假設飛行器目前位於 A 點，下一個航點在前方 100 m。</p>
 <p>如果直接將遠方航點當成瞬間位置目標，位置控制器可能要求很大的速度與加速度。</p>
 <p>因此需要透過軌跡生成器管理：</p>
@@ -3801,7 +3834,7 @@ ESC / Motor / Propeller
 <li>航點附近的速度。</li>
 <li>起飛與降落運動限制。</li>
 </ul>
-<h2 id="h216">7.72.3 TrajectorySetpoint</h2>
+<h2 id="h217">7.72.3 TrajectorySetpoint</h2>
 <p>PX4 使用 <code>trajectory_setpoint</code> 等 uORB 訊息傳遞軌跡相關參考資訊。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -3844,7 +3877,7 @@ ESC / Motor / Propeller
 </tbody>
 </table></div><p>在所參考的 PX4 訊息定義中，<code>jerk</code> 欄位主要用於紀錄，不代表位置控制器直接具有 Jerk 回授控制環。</p>
 <p>位置、速度與加速度參考應保持運動學一致性，並符合實際飛行能力。</p>
-<h2 id="h217">7.72.4 PX4 的 Jerk-limited Trajectory</h2>
+<h2 id="h218">7.72.4 PX4 的 Jerk-limited Trajectory</h2>
 <p>PX4 在多旋翼的相關自動飛行模式中，使用具 Jerk 限制的軌跡生成方式。</p>
 <p>其目標是建立平順的飛行速度與加速度命令。</p>
 <pre><code class="language-text">航點與巡航速度
@@ -3857,7 +3890,7 @@ S-curve Trajectory Generation
          ↓
 多旋翼位置控制器
 </code></pre>
-<h2 id="h218">7.72.5 相關參數</h2>
+<h2 id="h219">7.72.5 相關參數</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>參數</th>
@@ -3903,7 +3936,7 @@ S-curve Trajectory Generation
 </tr>
 </tbody>
 </table></div><p>各參數的實際作用範圍與飛行模式，需要依使用的 PX4 版本確認。</p>
-<h2 id="h219">7.72.6 Setpoint Tuning 與 PID Tuning</h2>
+<h2 id="h220">7.72.6 Setpoint Tuning 與 PID Tuning</h2>
 <p>兩者需要清楚區分。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -3926,7 +3959,7 @@ S-curve Trajectory Generation
 <p>因此修改 <code>MPC_JERK_AUTO</code> 與修改 <code>MC_ROLLRATE_P</code>，是在調整不同控制層級的行為。</p>
 <hr>
 <h1 id="s7-73">7.73 PX4 Offboard 與外部運動規劃</h1>
-<h2 id="h220">External Motion Planning</h2>
+<h2 id="h221">External Motion Planning</h2>
 <p>當無人機需要進行複雜自主避障、動態目標追蹤或高性能軌跡最佳化，可以使用外部電腦產生運動命令。</p>
 <pre><code class="language-text">Camera / LiDAR
        ↓
@@ -3944,22 +3977,22 @@ PX4 Motion Control
        ↓
 ESC / Motor
 </code></pre>
-<h2 id="h221">7.73.1 外部規劃器的責任</h2>
+<h2 id="h222">7.73.1 外部規劃器的責任</h2>
 <p>例如外部電腦可以執行：</p>
 <ul>
 <li>A*。</li>
-<li>RRT*。</li>
-<li>B-spline Optimization。</li>
-<li>Minimum Snap。</li>
-<li>Kinodynamic Planning。</li>
-<li>NMPC。</li>
+<li>RRT*（會一邊長樹、一邊把路徑改得更短的 RRT）。</li>
+<li>B-spline Optimization（用 B 樣條曲線表示路徑，再最佳化它的控制點）。</li>
+<li>Minimum Snap（讓加加加速度（snap）最小，常用於無人機的平滑軌跡）。</li>
+<li>Kinodynamic Planning（規劃時同時考慮速度、加速度等動態限制）。</li>
+<li>NMPC（非線性模型預測控制）。</li>
 <li>三維障礙物規劃。</li>
 </ul>
-<h2 id="h222">7.73.2 PX4 的責任</h2>
+<h2 id="h223">7.73.2 PX4 的責任</h2>
 <p>依使用的 Offboard 介面及控制層級，PX4 可以負責相應的位置、速度、姿態、角速度控制及致動器輸出。</p>
 <p>但不應假設外部送入的任意軌跡，會自動經過與內建任務模式完全相同的軌跡平滑及可行性處理。</p>
 <p>外部規劃器需要依實際介面，提供適當且一致的參考命令。</p>
-<h2 id="h223">7.73.3 PX4 是否具有完整自主路徑規劃？</h2>
+<h2 id="h224">7.73.3 PX4 是否具有完整自主路徑規劃？</h2>
 <p>需要區分不同功能。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -4001,9 +4034,9 @@ ESC / Motor
 <p>這與第四章所介紹的「飛控能夠輸出馬達命令，不代表具有馬達內部 FOC」是相同的系統責任辨識方式。</p>
 <hr>
 <h1 id="s7-74">7.74 機械手臂與 MoveIt 2</h1>
-<h2 id="h224">Manipulator Motion Planning</h2>
+<h2 id="h225">Manipulator Motion Planning</h2>
 <p>MoveIt 2 是 ROS 2 生態系統中常見的機械手臂運動規劃框架。</p>
-<h2 id="h225">7.74.1 典型架構</h2>
+<h2 id="h226">7.74.1 典型架構</h2>
 <pre><code class="language-text">目標末端位姿
        ↓
 Inverse Kinematics / Goal Constraints
@@ -4027,7 +4060,7 @@ Joint Trajectory Controller
        ↓
 Servo Drive
 </code></pre>
-<h2 id="h226">7.74.2 各模組責任</h2>
+<h2 id="h227">7.74.2 各模組責任</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>模組</th>
@@ -4073,7 +4106,7 @@ Servo Drive
 </tr>
 </tbody>
 </table></div><p>MoveIt 2 的時間參數化及平滑處理，可能依演算法設定使路徑產生一定偏差，因此仍需確認後處理結果的碰撞安全。</p>
-<h2 id="h227">7.74.3 工程案例</h2>
+<h2 id="h228">7.74.3 工程案例</h2>
 <p>假設機械手臂需要從工作台左側移動至右側，中間存在一個設備。</p>
 <pre><code class="language-text">指定末端目標
        ↓
@@ -4092,9 +4125,9 @@ Jerk 平滑
 <p>如果機械手臂可以避開障礙物，但運動過於急遽，問題可能來自時間參數化及運動曲線，而不是原本的路徑搜尋演算法。</p>
 <hr>
 <h1 id="s7-75">7.75 AMR 與 ROS 2 Nav2</h1>
-<h2 id="h228">Mobile Robot Navigation</h2>
+<h2 id="h229">Mobile Robot Navigation</h2>
 <p>Nav2 是 ROS 2 中具代表性的自主移動機器人導航框架。</p>
-<h2 id="h229">7.75.1 典型架構</h2>
+<h2 id="h230">7.75.1 典型架構</h2>
 <pre><code class="language-text">導航目標
     ↓
 Behavior Tree Navigator
@@ -4116,7 +4149,7 @@ Velocity Command
     ↓
 車輪控制器
 </code></pre>
-<h2 id="h230">7.75.2 常見規劃與控制方法</h2>
+<h2 id="h231">7.75.2 常見規劃與控制方法</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>模組</th>
@@ -4149,7 +4182,7 @@ Velocity Command
 <td>速度命令平滑與限制</td>
 </tr>
 </tbody>
-</table></div><h2 id="h231">7.75.3 系統責任</h2>
+</table></div><h2 id="h232">7.75.3 系統責任</h2>
 <p>Nav2 可以產生底盤速度命令，但底盤是否能精確執行，仍取決於：</p>
 <ul>
 <li>車輪速度控制。</li>
@@ -4162,9 +4195,9 @@ Velocity Command
 <p>因此 Nav2 並不是馬達控制框架，而是更上層的導航與運動決策系統。</p>
 <hr>
 <h1 id="s7-76">7.76 四足機器人的運動規劃</h1>
-<h2 id="h232">Quadruped Motion Planning</h2>
+<h2 id="h233">Quadruped Motion Planning</h2>
 <p>四足機器人除了規劃機體路徑，也需要決定每條腿何時接觸地面及放置於哪裡。</p>
-<h2 id="h233">7.76.1 典型規劃架構</h2>
+<h2 id="h234">7.76.1 典型規劃架構</h2>
 <pre><code class="language-text">目標移動方向與速度
           ↓
 Global / Local Navigation
@@ -4179,7 +4212,7 @@ MPC / Whole-Body Control
           ↓
 Joint Impedance / Torque Control
 </code></pre>
-<h2 id="h234">7.76.2 Footstep 與 Foothold Planning</h2>
+<h2 id="h235">7.76.2 Footstep 與 Foothold Planning</h2>
 <p>規劃器需要決定：</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -4217,7 +4250,7 @@ Joint Impedance / Torque Control
 <td>地形是否適合落腳</td>
 </tr>
 </tbody>
-</table></div><h2 id="h235">7.76.3 Swing-leg Trajectory</h2>
+</table></div><h2 id="h236">7.76.3 Swing-leg Trajectory</h2>
 <p>擺動腿在離開地面後，需要平順移動至新的落腳位置。</p>
 <pre><code class="language-text">             ╭────╮
             ╱      ╲
@@ -4226,13 +4259,13 @@ Joint Impedance / Torque Control
 </code></pre>
 <p>可以使用多項式、Bézier 或其他曲線建立足端軌跡。</p>
 <p>規劃器需要考慮地形高度、障礙物、足端速度及落地條件。</p>
-<h2 id="h236">7.76.4 接觸力可行性</h2>
+<h2 id="h237">7.76.4 接觸力可行性</h2>
 <p>即使足端位置可以到達，也不代表該位置能提供足夠支撐力。</p>
 <p>例如落腳點位於濕滑表面，可能導致支撐力不足或滑動。</p>
 <p>因此足式機器人的規劃需要考慮幾何地形與接觸動力學。</p>
 <hr>
 <h1 id="s7-77">7.77 人形機器人的全身運動規劃</h1>
-<h2 id="h237">Humanoid Whole-body Motion Planning</h2>
+<h2 id="h238">Humanoid Whole-body Motion Planning</h2>
 <p>人形機器人通常需要同時規劃大量互相耦合的自由度。</p>
 <p>例如從站立狀態彎腰抓取地面物體。</p>
 <p>除了手部軌跡，還需要規劃：</p>
@@ -4245,7 +4278,7 @@ Joint Impedance / Torque Control
 <li>全身碰撞避免。</li>
 <li>運動過程中的平衡能力。</li>
 </ul>
-<h2 id="h238">7.77.1 全身規劃架構</h2>
+<h2 id="h239">7.77.1 全身規劃架構</h2>
 <pre><code class="language-text">操作任務與移動目標
             ↓
 接觸與步伐規劃
@@ -4258,7 +4291,7 @@ Whole-Body Controller
             ↓
 各關節致動器
 </code></pre>
-<h2 id="h239">7.77.2 Centroidal Planning</h2>
+<h2 id="h240">7.77.2 Centroidal Planning</h2>
 <p>部分人形與足式機器人規劃器，使用質心及整體動量模型降低問題維度。</p>
 <p>典型模型：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mo>=</mo><mi>m</mi><mi>g</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">m\ddot c=
@@ -4275,9 +4308,9 @@ mg+\sum_i f_i</annotation></semantics></math></span><span class="katex-html" ari
 <p>但簡化質心模型不一定能保證完整關節構型及力矩可行，因此需要進一步全身驗證。</p>
 <hr>
 <h1 id="s7-78">7.78 多機器人運動規劃</h1>
-<h2 id="h240">Multi-robot Motion Planning</h2>
+<h2 id="h241">Multi-robot Motion Planning</h2>
 <p>當多台機器人共享同一環境，個別路徑都沒有靜態障礙物碰撞，仍然可能在執行時互相碰撞。</p>
-<h2 id="h241">7.78.1 空間與時間協調</h2>
+<h2 id="h242">7.78.1 空間與時間協調</h2>
 <pre><code class="language-text">Robot A ───────→ 交叉點
 
                    ↑
@@ -4285,7 +4318,7 @@ mg+\sum_i f_i</annotation></semantics></math></span><span class="katex-html" ari
                  Robot B
 </code></pre>
 <p>系統可以安排兩台機器人在不同時間通過交叉區域。</p>
-<h2 id="h242">7.78.2 常見方法</h2>
+<h2 id="h243">7.78.2 常見方法</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>方法</th>
@@ -4318,13 +4351,13 @@ mg+\sum_i f_i</annotation></semantics></math></span><span class="katex-html" ari
 <td>維持指定隊形及相對位置</td>
 </tr>
 </tbody>
-</table></div><h2 id="h243">7.78.3 工程限制</h2>
+</table></div><h2 id="h244">7.78.3 工程限制</h2>
 <p>多機器人系統還需要處理通訊延遲、定位不確定性、失聯、路徑阻塞及互相等待造成的死鎖。</p>
 <hr>
 <h1 id="s7-79">7.79 AI 與學習式運動規劃</h1>
-<h2 id="h244">Learning-based Motion Planning</h2>
+<h2 id="h245">Learning-based Motion Planning</h2>
 <p>機器學習可以協助處理複雜的運動生成、地形分析及規劃搜尋。</p>
-<h2 id="h245">7.79.1 常見應用</h2>
+<h2 id="h246">7.79.1 常見應用</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>技術</th>
@@ -4365,7 +4398,7 @@ mg+\sum_i f_i</annotation></semantics></math></span><span class="katex-html" ari
 <td>從示範學習運動</td>
 </tr>
 </tbody>
-</table></div><h2 id="h246">7.79.2 混合式架構</h2>
+</table></div><h2 id="h247">7.79.2 混合式架構</h2>
 <pre><code class="language-text">環境與任務資訊
        ↓
 AI / Learned Planner
@@ -4379,7 +4412,7 @@ Trajectory Generator
 Motion Controller
 </code></pre>
 <p>例如神經網路可以快速提出機械手臂候選構型，但仍然由傳統碰撞檢查及動力學工具確認是否適合執行。</p>
-<h2 id="h247">7.79.3 工程限制</h2>
+<h2 id="h248">7.79.3 工程限制</h2>
 <p>學習式規劃可能面對：</p>
 <ul>
 <li>未見環境。</li>
@@ -4514,7 +4547,7 @@ Motion Controller
 </tbody>
 </table></div><hr>
 <h1 id="s7-81">7.81 常見運動規劃軟體</h1>
-<h2 id="h248">Motion Planning Software Ecosystem</h2>
+<h2 id="h249">Motion Planning Software Ecosystem</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>軟體</th>
@@ -4586,7 +4619,7 @@ Ruckig 或其他方法管理部分運動命令
 <p>具體系統不一定需要同時使用上述全部工具，應根據任務及架構選擇。</p>
 <hr>
 <h1 id="s7-82">7.82 常見規劃問題與診斷</h1>
-<h2 id="h249">Motion Planning Troubleshooting</h2>
+<h2 id="h250">Motion Planning Troubleshooting</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>異常現象</th>
@@ -4655,7 +4688,7 @@ Ruckig 或其他方法管理部分運動命令
 <td>動力學限制、估測或追蹤能力不足</td>
 </tr>
 </tbody>
-</table></div><h2 id="h250">7.82.1 案例一：無人機轉彎過於急遽</h2>
+</table></div><h2 id="h251">7.82.1 案例一：無人機轉彎過於急遽</h2>
 <p>可能的因果關係：</p>
 <pre><code class="language-text">航點間距與轉角設定不合理
              ↓
@@ -4669,7 +4702,7 @@ Ruckig 或其他方法管理部分運動命令
 </code></pre>
 <p>可能改善方向包括轉角平滑、降低巡航速度、調整加速度與 Jerk 限制，以及檢查實際推力能力。</p>
 <p>不應直接假設姿態 PID 是唯一問題。</p>
-<h2 id="h251">7.82.2 案例二：機械手臂路徑安全，但執行時撞到設備</h2>
+<h2 id="h252">7.82.2 案例二：機械手臂路徑安全，但執行時撞到設備</h2>
 <p>可能原因包括：</p>
 <ul>
 <li>碰撞模型與實際機器人尺寸不同。</li>
@@ -4679,7 +4712,7 @@ Ruckig 或其他方法管理部分運動命令
 <li>環境地圖已經改變。</li>
 </ul>
 <p>因此規劃安全需要考慮模型誤差與實際追蹤能力。</p>
-<h2 id="h252">7.82.3 案例三：AMR 在障礙物附近反覆左右擺動</h2>
+<h2 id="h253">7.82.3 案例三：AMR 在障礙物附近反覆左右擺動</h2>
 <p>可能涉及：</p>
 <ul>
 <li>局部規劃器反覆選擇不同避障方向。</li>
@@ -4689,7 +4722,7 @@ Ruckig 或其他方法管理部分運動命令
 <li>控制延遲與路徑追蹤增益。</li>
 </ul>
 <p>改善方向可能包含重新規劃全域路徑、增加方向一致性成本、改善地圖品質或調整局部控制策略。</p>
-<h2 id="h253">7.82.4 案例四：機械手臂運動太慢</h2>
+<h2 id="h254">7.82.4 案例四：機械手臂運動太慢</h2>
 <p>不一定代表馬達速度控制器性能不足。</p>
 <p>可能是：</p>
 <pre><code class="language-text">路徑過長
@@ -4705,9 +4738,9 @@ Ruckig 或其他方法管理部分運動命令
 <p>因此需要分別分析路徑、軌跡及實際控制響應。</p>
 <hr>
 <h1 id="s7-83">7.83 運動規劃性能評估</h1>
-<h2 id="h254">Planning Performance Evaluation</h2>
+<h2 id="h255">Planning Performance Evaluation</h2>
 <p>規劃演算法不能只用「是否成功找到路徑」評估。</p>
-<h2 id="h255">7.83.1 幾何性能</h2>
+<h2 id="h256">7.83.1 幾何性能</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>指標</th>
@@ -4736,7 +4769,7 @@ Ruckig 或其他方法管理部分運動命令
 <td>自身結構安全距離</td>
 </tr>
 </tbody>
-</table></div><h2 id="h256">7.83.2 動態性能</h2>
+</table></div><h2 id="h257">7.83.2 動態性能</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>指標</th>
@@ -4777,7 +4810,7 @@ Ruckig 或其他方法管理部分運動命令
 <td>限制違反程度</td>
 </tr>
 </tbody>
-</table></div><h2 id="h257">7.83.3 規劃演算法性能</h2>
+</table></div><h2 id="h258">7.83.3 規劃演算法性能</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>指標</th>
@@ -4818,12 +4851,12 @@ Ruckig 或其他方法管理部分運動命令
 <td>產生可行軌跡的比例</td>
 </tr>
 </tbody>
-</table></div><h2 id="h258">7.83.4 規劃與執行的整體評估</h2>
+</table></div><h2 id="h259">7.83.4 規劃與執行的整體評估</h2>
 <p>除了分析規劃結果，也應比較實際運動與參考軌跡。</p>
 <p>一條在模擬中具有優秀成本的軌跡，如果實際機器人無法追蹤，仍然不具有預期工程價值。</p>
 <hr>
 <h1 id="s7-84">7.84 運動規劃測試與驗證</h1>
-<h2 id="h259">Motion Planning Verification</h2>
+<h2 id="h260">Motion Planning Verification</h2>
 <p>建議採用分層驗證架構。</p>
 <pre><code class="language-text">幾何路徑檢查
        ↓
@@ -4841,7 +4874,7 @@ Ruckig 或其他方法管理部分運動命令
        ↓
 完整任務及異常測試
 </code></pre>
-<h2 id="h260">7.84.1 測試案例</h2>
+<h2 id="h261">7.84.1 測試案例</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>測試</th>
@@ -4890,7 +4923,7 @@ Ruckig 或其他方法管理部分運動命令
 <td>安全備援運動</td>
 </tr>
 </tbody>
-</table></div><h2 id="h261">7.84.2 規劃逾時</h2>
+</table></div><h2 id="h262">7.84.2 規劃逾時</h2>
 <p>規劃器可能無法在所需時間內找到可行解。</p>
 <p>因此系統需要知道：</p>
 <ul>
@@ -4903,7 +4936,7 @@ Ruckig 或其他方法管理部分運動命令
 <p>規劃器無法求解時，不應讓機器人盲目持續執行已經失效的舊運動命令。</p>
 <hr>
 <h1 id="s7-85">7.85 完整運動規劃與控制架構</h1>
-<h2 id="h262">Integration with Motion Control</h2>
+<h2 id="h263">Integration with Motion Control</h2>
 <p>前七章的知識可以整合成以下系統。</p>
 <pre><code class="language-text">任務需求
     ↓
@@ -4936,7 +4969,7 @@ Ruckig 或其他方法管理部分運動命令
     ├── 回授至局部規劃器
     └── 觸發必要的重新規劃
 </code></pre>
-<h2 id="h263">7.85.1 各技術責任</h2>
+<h2 id="h264">7.85.1 各技術責任</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>技術</th>
@@ -4983,7 +5016,7 @@ Ruckig 或其他方法管理部分運動命令
 </tbody>
 </table></div><hr>
 <h1 id="s7-86">7.86 本章核心公式</h1>
-<h2 id="h264">路徑與時間參數化</h2>
+<h2 id="h265">路徑與時間參數化</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5012,7 +5045,7 @@ Ruckig 或其他方法管理部分運動命令
 <td>線性插值</td>
 </tr>
 </tbody>
-</table></div><h2 id="h265">軌跡生成</h2>
+</table></div><h2 id="h266">軌跡生成</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5061,7 +5094,7 @@ Ruckig 或其他方法管理部分運動命令
 <td>Jerk 限制</td>
 </tr>
 </tbody>
-</table></div><h2 id="h266">幾何與搜尋</h2>
+</table></div><h2 id="h267">幾何與搜尋</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5094,7 +5127,7 @@ Ruckig 或其他方法管理部分運動命令
 <td>人工位能場</td>
 </tr>
 </tbody>
-</table></div><h2 id="h267">動力學與最佳化</h2>
+</table></div><h2 id="h268">動力學與最佳化</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5431,28 +5464,28 @@ Ruckig 或其他方法管理部分運動命令
 <p>一個具有良好穩定性的控制器，如果持續收到不合理或無法實現的軌跡，也無法達成高性能運動。</p>
 <p>因此規劃與控制不是彼此獨立的技術，而是共同決定機器人物理運動能力的兩個重要部分。</p>
 <hr>
-<h1 id="h268">延伸閱讀</h1>
-<h2 id="h269">運動規劃基礎</h2>
+<h1 id="h269">延伸閱讀</h1>
+<h2 id="h270">運動規劃基礎</h2>
 <ul>
 <li>Steven M. LaValle：Planning Algorithms。</li>
 <li>Jean-Claude Latombe：Robot Motion Planning。</li>
 <li>Kevin M. Lynch、Frank C. Park：Modern Robotics。</li>
 <li>Bruno Siciliano 等：Robotics — Modelling, Planning and Control。</li>
 </ul>
-<h2 id="h270">取樣式與最佳化規劃</h2>
+<h2 id="h271">取樣式與最佳化規劃</h2>
 <ul>
 <li>Sertac Karaman、Emilio Frazzoli：Sampling-based Algorithms for Optimal Motion Planning。</li>
 <li>Nathan Ratliff 等：CHOMP。</li>
 <li>Mrinal Kalakrishnan 等：STOMP。</li>
 <li>John Schulman 等：Motion Planning with Sequential Convex Optimization and Convex Collision Checking。</li>
 </ul>
-<h2 id="h271">軌跡生成</h2>
+<h2 id="h272">軌跡生成</h2>
 <ul>
 <li>Daniel Mellinger、Vijay Kumar：Minimum Snap Trajectory Generation and Control for Quadrotors。</li>
 <li>Lars Berscheid、Torsten Kröger：Jerk-limited Real-time Trajectory Generation with Arbitrary Target States。</li>
 <li>Hung Pham、Quang-Cuong Pham：A New Approach to Time-Optimal Path Parameterization Based on Reachability Analysis。</li>
 </ul>
-<h2 id="h272">工程軟體</h2>
+<h2 id="h273">工程軟體</h2>
 <ul>
 <li>PX4 Autopilot：Multicopter Setpoint Tuning。</li>
 <li>ROS 2 Nav2。</li>
@@ -5463,8 +5496,8 @@ Ruckig 或其他方法管理部分運動命令
 <li>MIT Underactuated Robotics：Trajectory Optimization。</li>
 </ul>
 <hr>
-<h1 id="h273">下一章　任務空間控制與多自由度協調</h1>
-<h2 id="h274">Task-space Control &amp; Multi-DOF Coordination</h2>
+<h1 id="h274">下一章　任務空間控制與多自由度協調</h1>
+<h2 id="h275">Task-space Control &amp; Multi-DOF Coordination</h2>
 <p>第七章已經介紹如何建立機器人的運動路徑與時間軌跡。</p>
 <p>但對多自由度機器人而言，還有一個重要問題：</p>
 <p><strong>如何將空間中的運動與力量需求，轉換為各個關節的協調控制行為？</strong></p>

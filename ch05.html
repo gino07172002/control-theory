@@ -1569,10 +1569,10 @@ X 方向不確定性較大
 <p>Allan Variance 與 Allan Deviation 是分析陀螺儀及加速度計長時間雜訊特性的常見工具。</p>
 <p>它們可以協助分析：</p>
 <ul>
-<li>Angle Random Walk。</li>
-<li>Velocity Random Walk。</li>
-<li>Bias Instability。</li>
-<li>Rate Random Walk。</li>
+<li>Angle Random Walk（角度隨機漫步：白雜訊積分後，角度誤差隨時間慢慢擴大）。</li>
+<li>Velocity Random Walk（速度隨機漫步：加速度計雜訊積分後，速度誤差慢慢擴大）。</li>
+<li>Bias Instability（偏差不穩定：零點偏差在長時間內緩慢飄動的程度）。</li>
+<li>Rate Random Walk（偏差本身也像隨機漫步一樣慢慢走掉）。</li>
 <li>不同時間尺度下的感測器雜訊。</li>
 </ul>
 <p>Allan Deviation 通常會將不同平均時間下的統計變化，整理為對數尺度曲線。</p>
@@ -1962,8 +1962,8 @@ M347 1759 V0 H263 V1759 v3000 v1759 h84z"/></svg></span></span></span><span clas
 <p>因此實際系統可能使用：</p>
 <ul>
 <li>平滑微分。</li>
-<li>Savitzky-Golay Filter。</li>
-<li>Tracking Differentiator。</li>
+<li>Savitzky-Golay Filter（用一小段資料擬合多項式，再取它的斜率）。</li>
+<li>Tracking Differentiator（追蹤微分器：讓一個平滑訊號去追量測值，順便得到它的變化率）。</li>
 <li>狀態觀測器。</li>
 <li>Kalman Filter。</li>
 <li>直接加速度感測。</li>
@@ -3215,8 +3215,8 @@ Feature Tracking／Matching
 <p>例如遠處較大的物體與近處較小的物體，可能在影像中具有相似大小。</p>
 <p>可以透過以下資訊補充尺度：</p>
 <ul>
-<li>Stereo Camera。</li>
-<li>Depth Camera。</li>
+<li>Stereo Camera（雙眼相機，像人眼一樣用兩張圖算距離）。</li>
+<li>Depth Camera（深度相機，每個像素直接給出距離）。</li>
 <li>IMU 與充分運動激發。</li>
 <li>已知環境尺寸。</li>
 <li>輪式里程計。</li>
@@ -3373,10 +3373,10 @@ Propagation
 <p>主要提供連續的相對運動資訊。</p>
 <p>例如：</p>
 <ul>
-<li>Wheel Odometry。</li>
-<li>Visual Odometry。</li>
-<li>LiDAR Odometry。</li>
-<li>Leg Odometry。</li>
+<li>Wheel Odometry（輪式里程計：數輪子轉了幾圈來推算移動）。</li>
+<li>Visual Odometry（視覺里程計：比較前後兩張影像來推算移動）。</li>
+<li>LiDAR Odometry（光達里程計：比較前後兩次掃描來推算移動）。</li>
+<li>Leg Odometry（腿式里程計：從著地腳的關節角度推算身體移動）。</li>
 </ul>
 <p>通常可能隨時間累積漂移。</p>
 <h2 id="h200">5.40.2 Localization</h2>
@@ -5009,7 +5009,7 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <p>在機器人沒有運動的情況下，分析：</p>
 <ul>
 <li>感測器零點。</li>
-<li>Bias。</li>
+<li>Bias（偏差，量測值整體偏掉一個固定量）。</li>
 <li>雜訊大小。</li>
 <li>溫度漂移。</li>
 <li>靜止速度估測。</li>

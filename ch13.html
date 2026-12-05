@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">第十三章　即時控制、嵌入式系統與機器人安全架構</p><ul><li><a href="#s13-0">13.0 本章導論</a></li><li class="part"><a href="#h5">第一部分　即時控制的基本觀念</a></li><li><a href="#s13-1">13.1 什麼是即時系統？</a></li><li><a href="#s13-2">13.2 Fast Computing 與 Real-time Computing</a></li><li><a href="#s13-3">13.3 Hard、Firm 與 Soft Real-time</a></li><li><a href="#s13-4">13.4 Control Period</a></li><li><a href="#s13-5">13.5 Deadline</a></li><li><a href="#s13-6">13.6 Deadline Miss</a></li><li><a href="#s13-7">13.7 Determinism</a></li><li class="part"><a href="#h15">第二部分　控制延遲與時間抖動</a></li><li><a href="#s13-8">13.8 Latency</a></li><li><a href="#s13-9">13.9 End-to-end Latency</a></li><li><a href="#s13-10">13.10 Latency 與控制穩定性</a></li><li><a href="#s13-11">13.11 Jitter</a></li><li><a href="#s13-12">13.12 Jitter 對數位 PID 的影響</a><span title="有互動示範"> ●</span></li><li><a href="#s13-13">13.13 WCET</a></li><li><a href="#s13-14">13.14 Response Time</a></li><li><a href="#s13-15">13.15 Age of Information</a></li><li class="part"><a href="#h24">第三部分　機器人嵌入式硬體架構</a></li><li><a href="#s13-16">13.16 Embedded System</a></li><li><a href="#s13-17">13.17 MCU</a></li><li><a href="#s13-18">13.18 MPU 與 SoC</a></li><li><a href="#s13-19">13.19 DSP</a></li><li><a href="#s13-20">13.20 GPU</a></li><li><a href="#s13-21">13.21 FPGA</a></li><li><a href="#s13-22">13.22 不同運算硬體比較</a></li><li><a href="#s13-23">13.23 Centralized Control</a></li><li><a href="#s13-24">13.24 Distributed Control</a></li><li class="part"><a href="#h34">第四部分　作業系統與嵌入式即時控制</a></li><li><a href="#s13-25">13.25 Bare-metal</a></li><li><a href="#s13-26">13.26 RTOS</a></li><li><a href="#s13-27">13.27 NuttX 與 PX4</a></li><li><a href="#s13-28">13.28 Real-time Linux</a></li><li><a href="#s13-29">13.29 RTOS 與 Linux 比較</a></li><li><a href="#s13-30">13.30 Interrupt</a></li><li><a href="#s13-31">13.31 Hardware Timer</a></li><li><a href="#s13-32">13.32 DMA</a></li><li class="part"><a href="#h41">第五部分　即時任務排程</a></li><li><a href="#s13-33">13.33 Periodic Task</a></li><li><a href="#s13-34">13.34 Event-driven Task</a></li><li><a href="#s13-35">13.35 Priority Scheduling</a></li><li><a href="#s13-36">13.36 Preemptive Scheduling</a></li><li><a href="#s13-37">13.37 Rate Monotonic Scheduling</a><span title="有互動示範"> ●</span></li><li><a href="#s13-38">13.38 Earliest Deadline First</a></li><li><a href="#s13-39">13.39 Priority Inversion</a><span title="有互動示範"> ●</span></li><li><a href="#s13-40">13.40 CPU Utilization 與即時性能</a></li><li><a href="#s13-41">13.41 Multi-rate Control</a></li><li><a href="#s13-42">13.42 Zero-order Hold</a></li><li><a href="#s13-43">13.43 Multi-core Architecture</a></li><li><a href="#s13-44">13.44 CPU Affinity 與 Core Isolation</a></li><li><a href="#s13-45">13.45 Memory Allocation</a></li><li class="part"><a href="#h55">第六部分　機器人硬體通訊介面</a></li><li><a href="#s13-46">13.46 Robot Communication Architecture</a></li><li><a href="#s13-47">13.47 SPI</a></li><li><a href="#s13-48">13.48 I2C</a></li><li><a href="#s13-49">13.49 UART</a></li><li><a href="#s13-50">13.50 RS-485</a></li><li><a href="#s13-51">13.51 CAN Bus</a></li><li><a href="#s13-52">13.52 CAN Arbitration</a><span title="有互動示範"> ●</span></li><li><a href="#s13-53">13.53 CAN FD</a></li><li><a href="#s13-54">13.54 CAN Bus Load</a></li><li><a href="#s13-55">13.55 CANopen</a></li><li><a href="#s13-56">13.56 EtherCAT</a></li><li><a href="#s13-57">13.57 EtherCAT Distributed Clocks</a></li><li><a href="#s13-58">13.58 CAN FD 與 EtherCAT 比較</a></li><li class="part"><a href="#h65">第七部分　無人機致動器及飛控通訊</a></li><li><a href="#s13-59">13.59 PWM Actuator Command</a></li><li><a href="#s13-60">13.60 DShot</a></li><li><a href="#s13-61">13.61 Bidirectional DShot</a></li><li><a href="#s13-62">13.62 DroneCAN</a></li><li><a href="#s13-63">13.63 MAVLink</a></li><li class="part"><a href="#h67">第八部分　資料交換與機器人中介軟體</a></li><li><a href="#s13-64">13.64 Middleware</a></li><li><a href="#s13-65">13.65 Publish–Subscribe</a></li><li><a href="#s13-66">13.66 Message Queue</a></li><li><a href="#s13-67">13.67 Ring Buffer</a></li><li><a href="#s13-68">13.68 Shared Memory</a></li><li><a href="#s13-69">13.69 Lock-free Communication</a></li><li><a href="#s13-70">13.70 ROS 2</a></li><li><a href="#s13-71">13.71 DDS</a></li><li><a href="#s13-72">13.72 QoS</a></li><li><a href="#s13-73">13.73 ROS 2 Executor</a></li><li><a href="#s13-74">13.74 ros2_control</a></li><li class="part"><a href="#h79">第九部分　時間同步與資料一致性</a></li><li><a href="#s13-75">13.75 Timestamp</a></li><li><a href="#s13-76">13.76 Monotonic Clock</a></li><li><a href="#s13-77">13.77 Clock Synchronization</a></li><li><a href="#s13-78">13.78 Sensor Synchronization</a></li><li><a href="#s13-79">13.79 Delayed Measurement</a></li><li><a href="#s13-80">13.80 Data Freshness</a></li><li><a href="#s13-81">13.81 Sequence Number</a></li><li><a href="#s13-82">13.82 Interface Contract</a></li><li class="part"><a href="#h88">第十部分　PX4 飛控即時軟體架構</a></li><li><a href="#s13-83">13.83 PX4 Architecture</a></li><li><a href="#s13-84">13.84 uORB</a></li><li><a href="#s13-85">13.85 PX4 Work Queue</a></li><li><a href="#s13-86">13.86 PX4 控制模組資料鏈</a></li><li><a href="#s13-87">13.87 Flight Controller 與 Companion Computer</a></li><li><a href="#s13-88">13.88 Offboard Control</a></li><li><a href="#s13-89">13.89 Offboard Heartbeat</a></li><li><a href="#s13-90">13.90 PX4 與 ROS 2</a></li><li><a href="#s13-91">13.91 PX4 控制器部署位置選擇</a></li><li class="part"><a href="#h91">第十一部分　最佳化與 AI 控制器的即時部署</a></li><li><a href="#s13-92">13.92 Real-time MPC</a></li><li><a href="#s13-93">13.93 Solver Timeout</a></li><li><a href="#s13-94">13.94 Warm Start</a></li><li><a href="#s13-95">13.95 Real-time Iteration</a></li><li><a href="#s13-96">13.96 Neural Network Inference</a></li><li><a href="#s13-97">13.97 AI Policy Frequency</a></li><li><a href="#s13-98">13.98 Neural Network Deployment Optimization</a></li><li><a href="#s13-99">13.99 Asynchronous Control</a></li><li class="part"><a href="#h96">第十二部分　故障偵測與系統健康監控</a></li><li><a href="#s13-100">13.100 Fault、Error 與 Failure</a></li><li><a href="#s13-101">13.101 常見機器人故障分類</a></li><li><a href="#s13-102">13.102 Watchdog</a></li><li><a href="#s13-103">13.103 Heartbeat</a></li><li><a href="#s13-104">13.104 Timeout</a></li><li><a href="#s13-105">13.105 Plausibility Check</a></li><li><a href="#s13-106">13.106 Residual-based Fault Detection</a></li><li><a href="#s13-107">13.107 Innovation-based Detection</a></li><li><a href="#s13-108">13.108 FDI</a></li><li><a href="#s13-109">13.109 FDIR</a></li><li><a href="#s13-110">13.110 Hardware Redundancy</a></li><li><a href="#s13-111">13.111 Analytical Redundancy</a></li><li class="part"><a href="#h105">第十三部分　故障容錯控制</a></li><li><a href="#s13-112">13.112 Fault-tolerant Control</a></li><li><a href="#s13-113">13.113 Passive Fault-tolerant Control</a></li><li><a href="#s13-114">13.114 Active Fault-tolerant Control</a></li><li><a href="#s13-115">13.115 Fault-aware Control Allocation</a></li><li><a href="#s13-116">13.116 Control Authority after Failure</a></li><li><a href="#s13-117">13.117 Degraded Mode</a></li><li class="part"><a href="#h109">第十四部分　機器人安全架構</a></li><li><a href="#s13-118">13.118 Safety 與 Stability</a></li><li><a href="#s13-119">13.119 Hazard、Risk 與 Safety Requirement</a></li><li><a href="#s13-120">13.120 Safety Supervisor</a></li><li><a href="#s13-121">13.121 Safety Envelope</a></li><li><a href="#s13-122">13.122 Soft Limit 與 Hard Limit</a></li><li><a href="#s13-123">13.123 Failsafe</a></li><li><a href="#s13-124">13.124 Safety State Machine</a><span title="有互動示範"> ●</span></li><li><a href="#s13-125">13.125 Arming 與 Disarming</a></li><li><a href="#s13-126">13.126 Emergency Stop</a></li><li><a href="#s13-127">13.127 Safe Torque Off</a></li><li><a href="#s13-128">13.128 Safe Motion Functions</a></li><li><a href="#s13-129">13.129 Functional Safety</a></li><li><a href="#s13-130">13.130 SIL 與 PL</a></li><li><a href="#s13-131">13.131 機器人安全相關標準</a></li><li class="part"><a href="#h121">第十五部分　數學式安全控制與執行期保障</a></li><li><a href="#s13-132">13.132 Safety-critical Control</a></li><li><a href="#s13-133">13.133 Forward Invariance</a></li><li><a href="#s13-134">13.134 Control Barrier Function</a></li><li><a href="#s13-135">13.135 CBF Safety Filter</a></li><li><a href="#s13-136">13.136 CBF 的物理案例</a></li><li><a href="#s13-137">13.137 Stopping Distance</a><span title="有互動示範"> ●</span></li><li><a href="#s13-138">13.138 CBF 的主要限制</a></li><li><a href="#s13-139">13.139 Control Lyapunov Function</a></li><li><a href="#s13-140">13.140 Runtime Assurance</a></li><li><a href="#s13-141">13.141 Simplex Architecture</a></li><li><a href="#s13-142">13.142 Command Arbitration</a></li><li><a href="#s13-143">13.143 Bumpless Transfer</a></li><li class="part"><a href="#h131">第十六部分　電力、熱管理與控制資源限制</a></li><li><a href="#s13-144">13.144 Power Management</a></li><li><a href="#s13-145">13.145 Battery Voltage Sag</a></li><li><a href="#s13-146">13.146 Thermal Management</a></li><li><a href="#s13-147">13.147 Thermal Derating</a></li><li><a href="#s13-148">13.148 Hardware Protection</a></li><li class="part"><a href="#h135">第十七部分　不同機器人的完整控制架構</a></li><li><a href="#s13-149">13.149 工業機械手臂</a></li><li><a href="#s13-150">13.150 AMR</a></li><li><a href="#s13-151">13.151 四足機器人</a></li><li><a href="#s13-152">13.152 人形機器人</a></li><li><a href="#s13-153">13.153 多旋翼無人機</a></li><li><a href="#s13-154">13.154 不同機器人的系統架構比較</a></li><li class="part"><a href="#h136">第十八部分　系統模擬與工程驗證</a></li><li><a href="#s13-155">13.155 Verification 與 Validation</a></li><li><a href="#s13-156">13.156 Model-in-the-loop</a></li><li><a href="#s13-157">13.157 Software-in-the-loop</a></li><li><a href="#s13-158">13.158 Software-in-the-loop Simulation</a></li><li><a href="#s13-159">13.159 Processor-in-the-loop</a></li><li><a href="#s13-160">13.160 Hardware-in-the-loop</a></li><li><a href="#s13-161">13.161 不同驗證層級比較</a></li><li><a href="#s13-162">13.162 Fault Injection</a></li><li><a href="#s13-163">13.163 Stress Testing</a></li><li><a href="#s13-164">13.164 Regression Testing</a></li><li><a href="#s13-165">13.165 System Logging</a></li><li><a href="#s13-166">13.166 Logging 與即時控制的衝突</a></li><li><a href="#s13-167">13.167 Time Tracing</a></li><li class="part"><a href="#h147">第十九部分　工程診斷案例</a></li><li><a href="#s13-168">13.168 案例一：PX4 飛控加入 MPC 後開始振盪</a></li><li><a href="#s13-169">13.169 案例二：四足機器人的 WBC 正常，但足端控制延遲</a></li><li><a href="#s13-170">13.170 案例三：RL 人形機器人偶爾突然失去平衡</a></li><li><a href="#s13-171">13.171 案例四：AMR 網路失聯後仍持續前進</a></li><li><a href="#s13-172">13.172 案例五：機械手臂末端軌跡不平順</a></li><li><a href="#s13-173">13.173 案例六：機器人正常工作一段時間後性能下降</a></li><li><a href="#s13-174">13.174 系統級故障診斷矩陣</a></li><li class="part"><a href="#h154">第二十部分　完整即時控制系統設計</a></li><li><a href="#s13-175">13.175 控制頻率配置</a></li><li><a href="#s13-176">13.176 Timing Budget</a></li><li><a href="#s13-177">13.177 Communication Budget</a></li><li><a href="#s13-178">13.178 Safety Responsibility Matrix</a></li><li><a href="#s13-179">13.179 即時控制系統開發流程</a></li><li><a href="#s13-180">13.180 即時性能評估指標</a></li><li><a href="#s13-181">13.181 安全及故障處理評估指標</a></li><li><a href="#s13-182">13.182 常見工程工具</a></li><li><a href="#s13-183">13.183 本章核心公式</a></li><li><a href="#s13-184">13.184 本章技術知識地圖</a></li><li><a href="#s13-185">13.185 本章觀念複習</a></li><li><a href="#s13-186">13.186 本章總結</a></li><li class="part"><a href="#h161">延伸閱讀</a></li><li class="part"><a href="#h166">下一章　AI 與智慧機器人運動控制</a></li></ul></nav>
+<nav id="side"><p class="t">第十三章　即時控制、嵌入式系統與機器人安全架構</p><ul><li><a href="#s13-0">13.0 本章導論</a></li><li class="part"><a href="#h5">第一部分　即時控制的基本觀念</a></li><li><a href="#s13-1">13.1 什麼是即時系統？</a></li><li><a href="#s13-2">13.2 Fast Computing 與 Real-time Computing</a></li><li><a href="#s13-3">13.3 Hard、Firm 與 Soft Real-time</a></li><li><a href="#s13-4">13.4 Control Period</a></li><li><a href="#s13-5">13.5 Deadline</a></li><li><a href="#s13-6">13.6 Deadline Miss</a></li><li><a href="#s13-7">13.7 Determinism</a></li><li class="part"><a href="#h15">第二部分　控制延遲與時間抖動</a></li><li><a href="#s13-8">13.8 Latency</a></li><li><a href="#s13-9">13.9 End-to-end Latency</a></li><li><a href="#s13-10">13.10 Latency 與控制穩定性</a></li><li><a href="#s13-11">13.11 Jitter</a></li><li><a href="#s13-12">13.12 Jitter 對數位 PID 的影響</a><span title="有互動示範"> ●</span></li><li><a href="#s13-13">13.13 WCET</a></li><li><a href="#s13-14">13.14 Response Time</a></li><li><a href="#s13-15">13.15 Age of Information</a></li><li class="part"><a href="#h24">第三部分　機器人嵌入式硬體架構</a></li><li><a href="#s13-16">13.16 Embedded System</a></li><li><a href="#s13-17">13.17 MCU</a></li><li><a href="#s13-18">13.18 MPU 與 SoC</a></li><li><a href="#s13-19">13.19 DSP</a></li><li><a href="#s13-20">13.20 GPU</a></li><li><a href="#s13-21">13.21 FPGA</a></li><li><a href="#s13-22">13.22 不同運算硬體比較</a></li><li><a href="#s13-23">13.23 Centralized Control</a></li><li><a href="#s13-24">13.24 Distributed Control</a></li><li class="part"><a href="#h34">第四部分　作業系統與嵌入式即時控制</a></li><li><a href="#s13-25">13.25 Bare-metal</a></li><li><a href="#s13-26">13.26 RTOS</a></li><li><a href="#s13-27">13.27 NuttX 與 PX4</a></li><li><a href="#s13-28">13.28 Real-time Linux</a></li><li><a href="#s13-29">13.29 RTOS 與 Linux 比較</a></li><li><a href="#s13-30">13.30 Interrupt</a></li><li><a href="#s13-31">13.31 Hardware Timer</a></li><li><a href="#s13-32">13.32 DMA</a></li><li class="part"><a href="#h42">第五部分　即時任務排程</a></li><li><a href="#s13-33">13.33 Periodic Task</a></li><li><a href="#s13-34">13.34 Event-driven Task</a></li><li><a href="#s13-35">13.35 Priority Scheduling</a></li><li><a href="#s13-36">13.36 Preemptive Scheduling</a></li><li><a href="#s13-37">13.37 Rate Monotonic Scheduling</a><span title="有互動示範"> ●</span></li><li><a href="#s13-38">13.38 Earliest Deadline First</a></li><li><a href="#s13-39">13.39 Priority Inversion</a><span title="有互動示範"> ●</span></li><li><a href="#s13-40">13.40 CPU Utilization 與即時性能</a></li><li><a href="#s13-41">13.41 Multi-rate Control</a></li><li><a href="#s13-42">13.42 Zero-order Hold</a></li><li><a href="#s13-43">13.43 Multi-core Architecture</a></li><li><a href="#s13-44">13.44 CPU Affinity 與 Core Isolation</a></li><li><a href="#s13-45">13.45 Memory Allocation</a></li><li class="part"><a href="#h56">第六部分　機器人硬體通訊介面</a></li><li><a href="#s13-46">13.46 Robot Communication Architecture</a></li><li><a href="#s13-47">13.47 SPI</a></li><li><a href="#s13-48">13.48 I2C</a></li><li><a href="#s13-49">13.49 UART</a></li><li><a href="#s13-50">13.50 RS-485</a></li><li><a href="#s13-51">13.51 CAN Bus</a></li><li><a href="#s13-52">13.52 CAN Arbitration</a><span title="有互動示範"> ●</span></li><li><a href="#s13-53">13.53 CAN FD</a></li><li><a href="#s13-54">13.54 CAN Bus Load</a></li><li><a href="#s13-55">13.55 CANopen</a></li><li><a href="#s13-56">13.56 EtherCAT</a></li><li><a href="#s13-57">13.57 EtherCAT Distributed Clocks</a></li><li><a href="#s13-58">13.58 CAN FD 與 EtherCAT 比較</a></li><li class="part"><a href="#h68">第七部分　無人機致動器及飛控通訊</a></li><li><a href="#s13-59">13.59 PWM Actuator Command</a></li><li><a href="#s13-60">13.60 DShot</a></li><li><a href="#s13-61">13.61 Bidirectional DShot</a></li><li><a href="#s13-62">13.62 DroneCAN</a></li><li><a href="#s13-63">13.63 MAVLink</a></li><li class="part"><a href="#h70">第八部分　資料交換與機器人中介軟體</a></li><li><a href="#s13-64">13.64 Middleware</a></li><li><a href="#s13-65">13.65 Publish–Subscribe</a></li><li><a href="#s13-66">13.66 Message Queue</a></li><li><a href="#s13-67">13.67 Ring Buffer</a></li><li><a href="#s13-68">13.68 Shared Memory</a></li><li><a href="#s13-69">13.69 Lock-free Communication</a></li><li><a href="#s13-70">13.70 ROS 2</a></li><li><a href="#s13-71">13.71 DDS</a></li><li><a href="#s13-72">13.72 QoS</a></li><li><a href="#s13-73">13.73 ROS 2 Executor</a></li><li><a href="#s13-74">13.74 ros2_control</a></li><li class="part"><a href="#h82">第九部分　時間同步與資料一致性</a></li><li><a href="#s13-75">13.75 Timestamp</a></li><li><a href="#s13-76">13.76 Monotonic Clock</a></li><li><a href="#s13-77">13.77 Clock Synchronization</a></li><li><a href="#s13-78">13.78 Sensor Synchronization</a></li><li><a href="#s13-79">13.79 Delayed Measurement</a></li><li><a href="#s13-80">13.80 Data Freshness</a></li><li><a href="#s13-81">13.81 Sequence Number</a></li><li><a href="#s13-82">13.82 Interface Contract</a></li><li class="part"><a href="#h92">第十部分　PX4 飛控即時軟體架構</a></li><li><a href="#s13-83">13.83 PX4 Architecture</a></li><li><a href="#s13-84">13.84 uORB</a></li><li><a href="#s13-85">13.85 PX4 Work Queue</a></li><li><a href="#s13-86">13.86 PX4 控制模組資料鏈</a></li><li><a href="#s13-87">13.87 Flight Controller 與 Companion Computer</a></li><li><a href="#s13-88">13.88 Offboard Control</a></li><li><a href="#s13-89">13.89 Offboard Heartbeat</a></li><li><a href="#s13-90">13.90 PX4 與 ROS 2</a></li><li><a href="#s13-91">13.91 PX4 控制器部署位置選擇</a></li><li class="part"><a href="#h95">第十一部分　最佳化與 AI 控制器的即時部署</a></li><li><a href="#s13-92">13.92 Real-time MPC</a></li><li><a href="#s13-93">13.93 Solver Timeout</a></li><li><a href="#s13-94">13.94 Warm Start</a></li><li><a href="#s13-95">13.95 Real-time Iteration</a></li><li><a href="#s13-96">13.96 Neural Network Inference</a></li><li><a href="#s13-97">13.97 AI Policy Frequency</a></li><li><a href="#s13-98">13.98 Neural Network Deployment Optimization</a></li><li><a href="#s13-99">13.99 Asynchronous Control</a></li><li class="part"><a href="#h100">第十二部分　故障偵測與系統健康監控</a></li><li><a href="#s13-100">13.100 Fault、Error 與 Failure</a></li><li><a href="#s13-101">13.101 常見機器人故障分類</a></li><li><a href="#s13-102">13.102 Watchdog</a></li><li><a href="#s13-103">13.103 Heartbeat</a></li><li><a href="#s13-104">13.104 Timeout</a></li><li><a href="#s13-105">13.105 Plausibility Check</a></li><li><a href="#s13-106">13.106 Residual-based Fault Detection</a></li><li><a href="#s13-107">13.107 Innovation-based Detection</a></li><li><a href="#s13-108">13.108 FDI</a></li><li><a href="#s13-109">13.109 FDIR</a></li><li><a href="#s13-110">13.110 Hardware Redundancy</a></li><li><a href="#s13-111">13.111 Analytical Redundancy</a></li><li class="part"><a href="#h109">第十三部分　故障容錯控制</a></li><li><a href="#s13-112">13.112 Fault-tolerant Control</a></li><li><a href="#s13-113">13.113 Passive Fault-tolerant Control</a></li><li><a href="#s13-114">13.114 Active Fault-tolerant Control</a></li><li><a href="#s13-115">13.115 Fault-aware Control Allocation</a></li><li><a href="#s13-116">13.116 Control Authority after Failure</a></li><li><a href="#s13-117">13.117 Degraded Mode</a></li><li class="part"><a href="#h113">第十四部分　機器人安全架構</a></li><li><a href="#s13-118">13.118 Safety 與 Stability</a></li><li><a href="#s13-119">13.119 Hazard、Risk 與 Safety Requirement</a></li><li><a href="#s13-120">13.120 Safety Supervisor</a></li><li><a href="#s13-121">13.121 Safety Envelope</a></li><li><a href="#s13-122">13.122 Soft Limit 與 Hard Limit</a></li><li><a href="#s13-123">13.123 Failsafe</a></li><li><a href="#s13-124">13.124 Safety State Machine</a><span title="有互動示範"> ●</span></li><li><a href="#s13-125">13.125 Arming 與 Disarming</a></li><li><a href="#s13-126">13.126 Emergency Stop</a></li><li><a href="#s13-127">13.127 Safe Torque Off</a></li><li><a href="#s13-128">13.128 Safe Motion Functions</a></li><li><a href="#s13-129">13.129 Functional Safety</a></li><li><a href="#s13-130">13.130 SIL 與 PL</a></li><li><a href="#s13-131">13.131 機器人安全相關標準</a></li><li class="part"><a href="#h125">第十五部分　數學式安全控制與執行期保障</a></li><li><a href="#s13-132">13.132 Safety-critical Control</a></li><li><a href="#s13-133">13.133 Forward Invariance</a></li><li><a href="#s13-134">13.134 Control Barrier Function</a></li><li><a href="#s13-135">13.135 CBF Safety Filter</a></li><li><a href="#s13-136">13.136 CBF 的物理案例</a></li><li><a href="#s13-137">13.137 Stopping Distance</a><span title="有互動示範"> ●</span></li><li><a href="#s13-138">13.138 CBF 的主要限制</a></li><li><a href="#s13-139">13.139 Control Lyapunov Function</a></li><li><a href="#s13-140">13.140 Runtime Assurance</a></li><li><a href="#s13-141">13.141 Simplex Architecture</a></li><li><a href="#s13-142">13.142 Command Arbitration</a></li><li><a href="#s13-143">13.143 Bumpless Transfer</a></li><li class="part"><a href="#h135">第十六部分　電力、熱管理與控制資源限制</a></li><li><a href="#s13-144">13.144 Power Management</a></li><li><a href="#s13-145">13.145 Battery Voltage Sag</a></li><li><a href="#s13-146">13.146 Thermal Management</a></li><li><a href="#s13-147">13.147 Thermal Derating</a></li><li><a href="#s13-148">13.148 Hardware Protection</a></li><li class="part"><a href="#h139">第十七部分　不同機器人的完整控制架構</a></li><li><a href="#s13-149">13.149 工業機械手臂</a></li><li><a href="#s13-150">13.150 AMR</a></li><li><a href="#s13-151">13.151 四足機器人</a></li><li><a href="#s13-152">13.152 人形機器人</a></li><li><a href="#s13-153">13.153 多旋翼無人機</a></li><li><a href="#s13-154">13.154 不同機器人的系統架構比較</a></li><li class="part"><a href="#h140">第十八部分　系統模擬與工程驗證</a></li><li><a href="#s13-155">13.155 Verification 與 Validation</a></li><li><a href="#s13-156">13.156 Model-in-the-loop</a></li><li><a href="#s13-157">13.157 Software-in-the-loop</a></li><li><a href="#s13-158">13.158 Software-in-the-loop Simulation</a></li><li><a href="#s13-159">13.159 Processor-in-the-loop</a></li><li><a href="#s13-160">13.160 Hardware-in-the-loop</a></li><li><a href="#s13-161">13.161 不同驗證層級比較</a></li><li><a href="#s13-162">13.162 Fault Injection</a></li><li><a href="#s13-163">13.163 Stress Testing</a></li><li><a href="#s13-164">13.164 Regression Testing</a></li><li><a href="#s13-165">13.165 System Logging</a></li><li><a href="#s13-166">13.166 Logging 與即時控制的衝突</a></li><li><a href="#s13-167">13.167 Time Tracing</a></li><li class="part"><a href="#h151">第十九部分　工程診斷案例</a></li><li><a href="#s13-168">13.168 案例一：PX4 飛控加入 MPC 後開始振盪</a></li><li><a href="#s13-169">13.169 案例二：四足機器人的 WBC 正常，但足端控制延遲</a></li><li><a href="#s13-170">13.170 案例三：RL 人形機器人偶爾突然失去平衡</a></li><li><a href="#s13-171">13.171 案例四：AMR 網路失聯後仍持續前進</a></li><li><a href="#s13-172">13.172 案例五：機械手臂末端軌跡不平順</a></li><li><a href="#s13-173">13.173 案例六：機器人正常工作一段時間後性能下降</a></li><li><a href="#s13-174">13.174 系統級故障診斷矩陣</a></li><li class="part"><a href="#h158">第二十部分　完整即時控制系統設計</a></li><li><a href="#s13-175">13.175 控制頻率配置</a></li><li><a href="#s13-176">13.176 Timing Budget</a></li><li><a href="#s13-177">13.177 Communication Budget</a></li><li><a href="#s13-178">13.178 Safety Responsibility Matrix</a></li><li><a href="#s13-179">13.179 即時控制系統開發流程</a></li><li><a href="#s13-180">13.180 即時性能評估指標</a></li><li><a href="#s13-181">13.181 安全及故障處理評估指標</a></li><li><a href="#s13-182">13.182 常見工程工具</a></li><li><a href="#s13-183">13.183 本章核心公式</a></li><li><a href="#s13-184">13.184 本章技術知識地圖</a></li><li><a href="#s13-185">13.185 本章觀念複習</a></li><li><a href="#s13-186">13.186 本章總結</a></li><li class="part"><a href="#h165">延伸閱讀</a></li><li class="part"><a href="#h170">下一章　AI 與智慧機器人運動控制</a></li></ul></nav>
 <main>
 <article>
 <details class="pre"><summary>原稿前言</summary>
@@ -1150,6 +1150,10 @@ Main Loop
 <li>QNX。</li>
 </ul>
 <p>RTOS 能提供即時系統設計所需的機制，但使用 RTOS 並不代表應用程式自動滿足所有即時要求。</p>
+<h2 id="h37">用白話說一次</h2>
+<p>一般電腦的作業系統追求「整體很順」，RTOS 追求「重要的事一定準時」。</p>
+<p>例如一台飛控同時有三件工作：每 1 ms 一次的角速度控制（最高優先權）、每 10 ms 一次的位置控制（中等）、把資料寫進記憶卡（最低）。正在寫記憶卡時陀螺儀的新資料到了，RTOS 會立刻暫停寫卡，先跑角速度控制，做完再回去寫。在微控制器上，這種切換通常只需要幾微秒到幾十微秒，而且時間大致固定。</p>
+<p>但 RTOS 只保證「排程規則」，不保證你的程式本身夠快。如果角速度控制本身就要算 2 ms，排程再好也趕不上每 1 ms 一次。13.37 節的排班示範可以看到不同排法的差別。</p>
 <hr>
 <h1 id="s13-27">13.27 NuttX 與 PX4</h1>
 <p>PX4 在許多嵌入式飛控硬體上使用 NuttX。</p>
@@ -1178,7 +1182,7 @@ Main Loop
 <p>PX4 也可以在其他支援的作業環境中執行，例如桌面模擬及部分 Linux 平台。</p>
 <hr>
 <h1 id="s13-28">13.28 Real-time Linux</h1>
-<h2 id="h37">即時 Linux</h2>
+<h2 id="h38">即時 Linux</h2>
 <p>一般 Linux 具有完整網路、檔案系統、驅動器及高階軟體生態。</p>
 <p>但普通 Linux 不一定能提供運動控制所需的最壞時間保證。</p>
 <p>PREEMPT_RT 等即時核心機制，可以改善核心可搶占性、排程延遲及部分即時執行特性。</p>
@@ -1259,7 +1263,7 @@ Motor MCU
 </code></pre>
 <hr>
 <h1 id="s13-30">13.30 Interrupt</h1>
-<h2 id="h38">中斷</h2>
+<h2 id="h39">中斷</h2>
 <p>Interrupt 是硬體或系統事件發生時，通知 CPU 優先進行相應處理的機制。</p>
 <p>例如：</p>
 <ul>
@@ -1283,7 +1287,7 @@ Interrupt Service Routine
 <p>中斷服務程式 ISR 通常應保持簡短，避免長時間阻塞其他即時工作。</p>
 <hr>
 <h1 id="s13-31">13.31 Hardware Timer</h1>
-<h2 id="h39">硬體定時器</h2>
+<h2 id="h40">硬體定時器</h2>
 <p>Hardware Timer 可以根據硬體時鐘，產生相對精確的週期事件。</p>
 <p>例如：</p>
 <pre><code class="language-text">Timer Event
@@ -1298,7 +1302,7 @@ PWM Update
 <p>這可以使電流取樣與功率電路開關行為具有適當同步關係。</p>
 <hr>
 <h1 id="s13-32">13.32 DMA</h1>
-<h2 id="h40">Direct Memory Access</h2>
+<h2 id="h41">Direct Memory Access</h2>
 <p>DMA 可以在不需要 CPU 逐筆搬移資料的情況下，於硬體周邊與記憶體之間傳輸資料。</p>
 <pre><code class="language-text">沒有 DMA：
 
@@ -1322,9 +1326,9 @@ Sensor ──DMA──→ Memory
 </ul>
 <p>DMA 可以降低 CPU 負載，但仍需要管理記憶體存取、緩衝區及資料一致性。</p>
 <hr>
-<h1 id="h41">第五部分　即時任務排程</h1>
+<h1 id="h42">第五部分　即時任務排程</h1>
 <h1 id="s13-33">13.33 Periodic Task</h1>
-<h2 id="h42">週期性任務</h2>
+<h2 id="h43">週期性任務</h2>
 <p>週期性任務按照指定時間間隔執行。</p>
 <p>例如：</p>
 <div class="tbl"><table><thead>
@@ -1366,7 +1370,7 @@ Sensor ──DMA──→ Memory
 </table></div><p>不同任務具有不同時間尺度，不需要全部以相同最高頻率運作。</p>
 <hr>
 <h1 id="s13-34">13.34 Event-driven Task</h1>
-<h2 id="h43">事件驅動任務</h2>
+<h2 id="h44">事件驅動任務</h2>
 <p>任務不一定按照固定時間執行，也可以在特定事件發生時啟動。</p>
 <p>例如：</p>
 <ul>
@@ -1385,7 +1389,7 @@ Process Data
       ↓
 Publish Result
 </code></pre>
-<h2 id="h44">與 Periodic Task 比較</h2>
+<h2 id="h45">與 Periodic Task 比較</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>方式</th>
@@ -1409,7 +1413,7 @@ Publish Result
 </table></div><p>PX4 與其他現代控制系統經常同時使用週期排程及資料更新事件。</p>
 <hr>
 <h1 id="s13-35">13.35 Priority Scheduling</h1>
-<h2 id="h45">優先權排程</h2>
+<h2 id="h46">優先權排程</h2>
 <p>當多個任務同時需要 CPU 時，作業系統需要決定哪個任務先執行。</p>
 <p>一種概念性優先權安排：</p>
 <pre><code class="language-text">高優先權
@@ -1430,7 +1434,7 @@ Publish Result
 <p>不是所有安全相關功能都應放在同一 CPU 的最高優先權任務中；關鍵保護功能也可能由獨立硬體負責。</p>
 <hr>
 <h1 id="s13-36">13.36 Preemptive Scheduling</h1>
-<h2 id="h46">可搶占式排程</h2>
+<h2 id="h47">可搶占式排程</h2>
 <p>當高優先權任務準備執行時，可以暫停較低優先權任務。</p>
 <pre><code class="language-text">低優先權任務：
 
@@ -1444,7 +1448,7 @@ Publish Result
 <p>這是即時控制系統維持時間要求的重要機制。</p>
 <hr>
 <h1 id="s13-37">13.37 Rate Monotonic Scheduling</h1>
-<h2 id="h47">速率單調排程，RMS</h2>
+<h2 id="h48">速率單調排程，RMS</h2>
 <p>RMS 是經典固定優先權排程方法。</p>
 <p>其主要思想：</p>
 <p><strong>週期越短的任務，通常被指定越高的固定優先權。</strong></p>
@@ -1474,7 +1478,7 @@ Publish Result
 </tr>
 </tbody>
 </table></div><p>在符合 RMS 模型假設的情況下，電流控制具有較高優先權。</p>
-<h2 id="h48">CPU Utilization</h2>
+<h2 id="h49">CPU Utilization</h2>
 <p>對週期性任務：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msub><mi>C</mi><mi>i</mi></msub><msub><mi>T</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">U=\sum_i\frac{C_i}{T_i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.638em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>其中：</p>
@@ -1490,7 +1494,7 @@ Publish Result
 <section class="demo" data-demo="13.37"></section>
 <hr>
 <h1 id="s13-38">13.38 Earliest Deadline First</h1>
-<h2 id="h49">最早截止時間優先，EDF</h2>
+<h2 id="h50">最早截止時間優先，EDF</h2>
 <p>EDF 根據任務目前的絕對 Deadline 決定執行優先順序。</p>
 <p>哪個任務最接近截止時間，就優先處理。</p>
 <pre><code class="language-text">Task A Deadline：20 ms
@@ -1507,7 +1511,7 @@ B → C → A
 <p>實際系統仍需要考慮排程成本、阻塞、中斷及硬體資源干擾。</p>
 <hr>
 <h1 id="s13-39">13.39 Priority Inversion</h1>
-<h2 id="h50">優先權反轉</h2>
+<h2 id="h51">優先權反轉</h2>
 <p>假設：</p>
 <ul>
 <li>高優先權控制任務 H。</li>
@@ -1591,7 +1595,7 @@ B → C → A
 <p>因此 CPU 使用率只能作為系統負載指標，不能單獨證明即時性。</p>
 <hr>
 <h1 id="s13-41">13.41 Multi-rate Control</h1>
-<h2 id="h51">多速率控制</h2>
+<h2 id="h52">多速率控制</h2>
 <p>機器人通常包含多個具有不同更新頻率的控制環。</p>
 <pre><code class="language-text">Trajectory Planner       20 Hz
           ↓
@@ -1616,7 +1620,7 @@ Current Controller    20000 Hz
 <p>避免因高階更新較慢而造成命令不連續。</p>
 <hr>
 <h1 id="s13-42">13.42 Zero-order Hold</h1>
-<h2 id="h52">零階保持</h2>
+<h2 id="h53">零階保持</h2>
 <p>當較高層控制器尚未提供下一筆命令時，底層可以暫時保持上一筆有效命令。</p>
 <pre><code class="language-text">高階命令：
 
@@ -1632,7 +1636,7 @@ Current Controller    20000 Hz
 <p>若應用需要連續速度、加速度或 Jerk，可以使用插值或軌跡生成器。</p>
 <hr>
 <h1 id="s13-43">13.43 Multi-core Architecture</h1>
-<h2 id="h53">多核心架構</h2>
+<h2 id="h54">多核心架構</h2>
 <p>多核心處理器可以讓不同任務同時執行。</p>
 <p>例如：</p>
 <pre><code class="language-text">CPU Core 0
@@ -1671,7 +1675,7 @@ CPU Core 3
 <p>這種方式可以改善執行時間一致性，但不能取代完整即時排程分析。</p>
 <hr>
 <h1 id="s13-45">13.45 Memory Allocation</h1>
-<h2 id="h54">即時記憶體管理</h2>
+<h2 id="h55">即時記憶體管理</h2>
 <p>動態記憶體配置可能產生難以預測的執行時間。</p>
 <p>例如：</p>
 <ul>
@@ -1713,7 +1717,7 @@ CPU Core 3
 </tbody>
 </table></div><p>例如 MPC 求解器可以在初始化時建立矩陣結構及工作空間，而不是在每個控制週期重新配置大量記憶體。</p>
 <hr>
-<h1 id="h55">第六部分　機器人硬體通訊介面</h1>
+<h1 id="h56">第六部分　機器人硬體通訊介面</h1>
 <h1 id="s13-46">13.46 Robot Communication Architecture</h1>
 <p>機器人通訊可以分成不同層級：</p>
 <pre><code class="language-text">Sensor-level Communication
@@ -1743,7 +1747,7 @@ Internal Software Communication
 <p>這些技術位於不同通訊層級，不能直接視為完全互相替代的協定。</p>
 <hr>
 <h1 id="s13-47">13.47 SPI</h1>
-<h2 id="h56">Serial Peripheral Interface</h2>
+<h2 id="h57">Serial Peripheral Interface</h2>
 <p>SPI 常用於 MCU 與高速感測器、編碼器或其他周邊晶片之間的短距離通訊。</p>
 <p>例如：</p>
 <pre><code class="language-text">Flight Controller MCU
@@ -1767,7 +1771,7 @@ Internal Software Communication
 </ul>
 <hr>
 <h1 id="s13-48">13.48 I2C</h1>
-<h2 id="h57">Inter-integrated Circuit</h2>
+<h2 id="h58">Inter-integrated Circuit</h2>
 <p>I2C 使用共享時鐘與資料訊號，在同一匯流排連接多個裝置。</p>
 <p>常見於：</p>
 <ul>
@@ -1781,7 +1785,7 @@ Internal Software Communication
 <p>但在高速、高雜訊或長距離環境中，需要特別注意電氣限制與匯流排阻塞問題。</p>
 <hr>
 <h1 id="s13-49">13.49 UART</h1>
-<h2 id="h58">Universal Asynchronous Receiver/Transmitter</h2>
+<h2 id="h59">Universal Asynchronous Receiver/Transmitter</h2>
 <p>UART 是常見非同步串列通訊介面。</p>
 <p>應用：</p>
 <ul>
@@ -1807,7 +1811,7 @@ Internal Software Communication
 <p>其實際即時性能取決於鮑率、封包長度、匯流排管理及上層協定。</p>
 <hr>
 <h1 id="s13-51">13.51 CAN Bus</h1>
-<h2 id="h59">Controller Area Network</h2>
+<h2 id="h60">Controller Area Network</h2>
 <p>CAN 是機器人及車輛中常見的共享式通訊網路。</p>
 <pre><code class="language-text">          CAN Bus
 ────────────┬─────────────┬────────────
@@ -1825,9 +1829,13 @@ Internal Software Communication
 <li>適合分散式嵌入式設備。</li>
 </ul>
 <p>CAN 可以讓多個關節控制器、感測器及電池模組共享通訊線路。</p>
+<h2 id="h61">用白話說一次</h2>
+<p>CAN 像是一間教室裡的所有人共用一個麥克風：任何人都能發言，每個人也都聽得到。每則訊息都有一個編號，編號同時也是優先權。</p>
+<p>兩個節點同時開口時，它們會一個位元一個位元地比編號。線上的 0 會壓過 1，送出 1 卻聽到 0 的節點就知道自己輸了，馬上閉嘴，等下一次再講。贏的那個完全不受影響，所以不會浪費時間，也不會弄壞資料。結果就是<strong>編號越小越優先</strong>（13.52 節的示範可以一步一步看）。</p>
+<p>代價是每則訊息只能裝 8 個位元組（CAN FD 可到 64 個），常見最高速度 1 Mbit/s。13.169 節的案例算過：12 個關節每 1 ms 收發一次，就超過一條 CAN 的容量。</p>
 <hr>
 <h1 id="s13-52">13.52 CAN Arbitration</h1>
-<h2 id="h60">CAN 仲裁</h2>
+<h2 id="h62">CAN 仲裁</h2>
 <p>當多個節點同時嘗試傳送訊息時，CAN 使用非破壞式位元仲裁決定優先傳輸的訊框。</p>
 <p>對相同識別碼格式的普通 CAN 訊框而言，較小的識別碼通常具有較高仲裁優先權。</p>
 <p>工程上可以將較重要的即時訊息配置適當優先權。</p>
@@ -1836,7 +1844,7 @@ Internal Software Communication
 <section class="demo" data-demo="13.52"></section>
 <hr>
 <h1 id="s13-53">13.53 CAN FD</h1>
-<h2 id="h61">CAN Flexible Data-rate</h2>
+<h2 id="h63">CAN Flexible Data-rate</h2>
 <p>CAN FD 擴展傳統 CAN 的資料傳輸能力。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -1871,7 +1879,7 @@ Internal Software Communication
 <p>但是否能滿足特定控制頻率，仍取決於節點數、訊框設計、位元速率及匯流排負載。</p>
 <hr>
 <h1 id="s13-54">13.54 CAN Bus Load</h1>
-<h2 id="h62">匯流排負載</h2>
+<h2 id="h64">匯流排負載</h2>
 <p>假設第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 種訊息：</p>
 <ul>
 <li>傳輸頻率為 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">f_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</li>
@@ -1929,7 +1937,7 @@ Internal Software Communication
 </table></div><p>CiA 402 驅動器設備設定檔，也常用於馬達與伺服驅動器的控制模式及狀態管理。</p>
 <hr>
 <h1 id="s13-56">13.56 EtherCAT</h1>
-<h2 id="h63">Ethernet for Control Automation Technology</h2>
+<h2 id="h65">Ethernet for Control Automation Technology</h2>
 <p>EtherCAT 是高性能工業乙太網路技術，適合多軸同步控制。</p>
 <pre><code class="language-text">Real-time Master
         ↓
@@ -1953,9 +1961,13 @@ Return Path
 <li>高速精密設備。</li>
 <li>分散式 I/O。</li>
 </ul>
+<h2 id="h66">用白話說一次</h2>
+<p>EtherCAT 像一列不停站的火車：主站送出一個訊框，依序經過每一台驅動器。每台驅動器在火車經過時，順手拿走自己的命令、放上自己的回報，火車不必停下來。最後一站把訊框送回主站，一趟就收齊所有軸的資料。</p>
+<p>一般乙太網路比較像寄信：每台設備要完整收下一封信，再轉寄給下一台，設備一多，延遲就累加。EtherCAT 每經過一站只多花很短的時間（通常不到 1 微秒），所以幾十個軸也能在 1 ms 甚至更短的週期內更新一次。</p>
+<p>再加上分散式時鐘，所有驅動器可以在同一個時刻一起執行新命令，這正是 13.172 節案例需要的。</p>
 <hr>
 <h1 id="s13-57">13.57 EtherCAT Distributed Clocks</h1>
-<h2 id="h64">分散式時鐘，DC</h2>
+<h2 id="h67">分散式時鐘，DC</h2>
 <p>多軸控制除了需要高速傳輸，也需要各軸在相應時間同步量測與更新。</p>
 <p>Distributed Clocks 可以協調支援該功能的設備時鐘。</p>
 <pre><code class="language-text">共同時間基準
@@ -2012,7 +2024,7 @@ Return Path
 </table></div><p>並不是所有機器人都需要 EtherCAT。</p>
 <p>對小型機器人、分散式感測器及資料量較低的關節系統，CAN 或 CAN FD 可能已能滿足需求。</p>
 <hr>
-<h1 id="h65">第七部分　無人機致動器及飛控通訊</h1>
+<h1 id="h68">第七部分　無人機致動器及飛控通訊</h1>
 <h1 id="s13-59">13.59 PWM Actuator Command</h1>
 <p>PWM 可以用不同脈波寬度表示致動器命令。</p>
 <p>例如：</p>
@@ -2053,7 +2065,7 @@ Motor
 <p>名稱對應相關訊號傳輸位元速率，而不是無人機角速度控制迴路的頻率。</p>
 <hr>
 <h1 id="s13-61">13.61 Bidirectional DShot</h1>
-<h2 id="h66">雙向 DShot</h2>
+<h2 id="h69">雙向 DShot</h2>
 <p>雙向 DShot 可以在支援的 ESC 與飛控配置下，讓飛控取得馬達轉速相關資訊。</p>
 <pre><code class="language-text">Flight Controller
        │
@@ -2136,9 +2148,9 @@ Companion Computer
 <p>MAVLink 可以承載部分即時控制目標，但不能單靠協定名稱，認為通訊鏈具有 Hard Real-time 保證。</p>
 <p>若透過無線網路傳送底層力矩命令，仍需評估實際延遲、資料遺失與控制安全性。</p>
 <hr>
-<h1 id="h67">第八部分　資料交換與機器人中介軟體</h1>
+<h1 id="h70">第八部分　資料交換與機器人中介軟體</h1>
 <h1 id="s13-64">13.64 Middleware</h1>
-<h2 id="h68">中介軟體</h2>
+<h2 id="h71">中介軟體</h2>
 <p>Middleware 位於應用程式與底層通訊或作業系統之間，負責模組資料交換及相關系統服務。</p>
 <pre><code class="language-text">Motion Planner
 State Estimator
@@ -2153,7 +2165,7 @@ Operating System / Network
 <p>中介軟體使各控制模組不必完全依賴彼此的內部程式結構。</p>
 <hr>
 <h1 id="s13-65">13.65 Publish–Subscribe</h1>
-<h2 id="h69">發布訂閱架構</h2>
+<h2 id="h72">發布訂閱架構</h2>
 <p>發布者產生資料，訂閱者接收所需要的資料。</p>
 <pre><code class="language-text">                IMU Driver
                     ↓ Publish
@@ -2174,7 +2186,7 @@ Operating System / Network
 </ul>
 <hr>
 <h1 id="s13-66">13.66 Message Queue</h1>
-<h2 id="h70">訊息佇列</h2>
+<h2 id="h73">訊息佇列</h2>
 <p>當資料產生速度與處理速度不同時，可以使用 Message Queue。</p>
 <pre><code class="language-text">Producer
    ↓
@@ -2190,7 +2202,7 @@ Consumer
 <p>因此控制資料經常需要 Latest-value、有限 Queue 或適當捨棄策略。</p>
 <hr>
 <h1 id="s13-67">13.67 Ring Buffer</h1>
-<h2 id="h71">環形緩衝區</h2>
+<h2 id="h74">環形緩衝區</h2>
 <p>Ring Buffer 使用固定大小的循環記憶體保存資料。</p>
 <pre><code class="language-text">[ 0 ][ 1 ][ 2 ][ 3 ][ 4 ][ 5 ]
   ↑                         ↑
@@ -2209,7 +2221,7 @@ Consumer
 <p>需要定義緩衝區滿時應覆蓋舊資料、捨棄新資料，還是產生錯誤通知。</p>
 <hr>
 <h1 id="s13-68">13.68 Shared Memory</h1>
-<h2 id="h72">共享記憶體</h2>
+<h2 id="h75">共享記憶體</h2>
 <p>不同執行緒或程序可以透過共同記憶體交換資料。</p>
 <pre><code class="language-text">State Estimator
        ↓
@@ -2231,7 +2243,7 @@ Motion Controller
 <p>可以利用適當同步機制、Double Buffer 或其他資料一致性設計改善。</p>
 <hr>
 <h1 id="s13-69">13.69 Lock-free Communication</h1>
-<h2 id="h73">無鎖資料交換</h2>
+<h2 id="h76">無鎖資料交換</h2>
 <p>部分即時系統會使用 Lock-free Queue 或其他非阻塞資料結構，以降低共享 Mutex 帶來的阻塞問題。</p>
 <p>但 Lock-free 不代表：</p>
 <ul>
@@ -2243,7 +2255,7 @@ Motion Controller
 <p>還需要區分 Lock-free 與 Wait-free 的進度保證。</p>
 <hr>
 <h1 id="s13-70">13.70 ROS 2</h1>
-<h2 id="h74">Robot Operating System 2</h2>
+<h2 id="h77">Robot Operating System 2</h2>
 <p>ROS 2 提供機器人分散式軟體系統常見的功能，包括：</p>
 <ul>
 <li>Node（節點，一個獨立的程式單元）。</li>
@@ -2270,7 +2282,7 @@ Motion Controller
 <p>它主要是一個機器人軟體框架及中介軟體生態，可以與即時 Linux、RTOS 及底層控制器整合。</p>
 <hr>
 <h1 id="s13-71">13.71 DDS</h1>
-<h2 id="h75">Data Distribution Service</h2>
+<h2 id="h78">Data Distribution Service</h2>
 <p>DDS 是 ROS 2 常見的底層資料交換技術之一。</p>
 <pre><code class="language-text">ROS 2 Publisher
         ↓
@@ -2286,7 +2298,7 @@ ROS 2 Subscriber
 <p>不同 ROS 2 Middleware 實作及系統配置，可能具有不同延遲、資源需求及即時特性。</p>
 <hr>
 <h1 id="s13-72">13.72 QoS</h1>
-<h2 id="h76">Quality of Service</h2>
+<h2 id="h79">Quality of Service</h2>
 <p>QoS 描述資料應該以什麼方式傳輸及管理。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -2324,7 +2336,7 @@ ROS 2 Subscriber
 <td>是否保留供後續訂閱者使用的資料</td>
 </tr>
 </tbody>
-</table></div><h2 id="h77">工程案例</h2>
+</table></div><h2 id="h80">工程案例</h2>
 <p>不同資料具有不同需求。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -2362,7 +2374,7 @@ ROS 2 Subscriber
 <p>重傳與排隊可能提高資料完整性，也可能增加延遲。</p>
 <hr>
 <h1 id="s13-73">13.73 ROS 2 Executor</h1>
-<h2 id="h78">執行器</h2>
+<h2 id="h81">執行器</h2>
 <p>ROS 2 Executor 負責安排訂閱回呼、Timer、Service 等相關工作執行。</p>
 <p>例如：</p>
 <pre><code class="language-text">Incoming Sensor Data
@@ -2427,9 +2439,9 @@ Actuator Command
 </tbody>
 </table></div><p>ros2_control 可以整合即時控制，但實際時間確定性仍取決於作業系統、硬體介面、排程及各控制器設計。</p>
 <hr>
-<h1 id="h79">第九部分　時間同步與資料一致性</h1>
+<h1 id="h82">第九部分　時間同步與資料一致性</h1>
 <h1 id="s13-75">13.75 Timestamp</h1>
-<h2 id="h80">時間戳記</h2>
+<h2 id="h83">時間戳記</h2>
 <p>時間戳記用於描述資料對應的時間。</p>
 <p>但資料可能具有多個不同時間：</p>
 <pre><code class="language-text">Physical Event
@@ -2448,7 +2460,7 @@ Controller Execution
 <p>對高速運動控制而言，這種差異可能造成重要估測誤差。</p>
 <hr>
 <h1 id="s13-76">13.76 Monotonic Clock</h1>
-<h2 id="h81">單調時鐘</h2>
+<h2 id="h84">單調時鐘</h2>
 <p>即時控制通常需要使用不受一般日期及時間校正影響的單調時鐘，計算：</p>
 <ul>
 <li>控制週期。</li>
@@ -2459,9 +2471,12 @@ Controller Execution
 </ul>
 <p>一般系統時鐘可能因網路校時或人工設定而跳變。</p>
 <p>如果控制器直接利用可跳變的日期時間計算 PID 的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span>，就可能出現不合理結果。</p>
+<h2 id="h85">用白話說一次</h2>
+<p>電腦裡有兩種時鐘。一般的「日期時間」會被網路校時或人調整，可能突然往前或往後跳；「單調時鐘」只會往前走，不管外面幾點，它只負責算「過了多久」（例如 Linux 的 CLOCK_MONOTONIC）。</p>
+<p>看看用錯會怎樣：控制器每 1 ms 算一次 PID，誤差 0.1、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>i</mi></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">K_i=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>，正常每次積分只加 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>0.1</mn><mo>×</mo><mn>0.001</mn><mo>=</mo><mn>0.0005</mn></mrow><annotation encoding="application/x-tex">5\times0.1\times0.001=0.0005</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.001</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.0005</span></span></span></span>。如果網路校時剛好把時鐘往前撥 2 秒，那一次算出來的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span> 就是 2 秒，積分一口氣加了 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>0.1</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">5\times0.1\times2=1.0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.0</span></span></span></span>，是平常的 2000 倍；往後撥時 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span> 變成負的，微分項的正負號也會整個反過來。</p>
 <hr>
 <h1 id="s13-77">13.77 Clock Synchronization</h1>
-<h2 id="h82">時鐘同步</h2>
+<h2 id="h86">時鐘同步</h2>
 <p>當機器人具有多個控制器時，各設備的內部時鐘可能存在：</p>
 <ul>
 <li>Offset（偏移：兩個時鐘差了固定的一段時間）。</li>
@@ -2512,7 +2527,7 @@ Controller Execution
 </table></div><p>不同方法的精度及最壞誤差具有明顯差異。</p>
 <hr>
 <h1 id="s13-78">13.78 Sensor Synchronization</h1>
-<h2 id="h83">感測器同步</h2>
+<h2 id="h87">感測器同步</h2>
 <p>假設機械手臂以快速速度運動，使用：</p>
 <ul>
 <li>Joint Encoder（關節編碼器）。</li>
@@ -2532,7 +2547,7 @@ Spatial Transformation Error
 <p>因此第二章的座標轉換，不只需要正確幾何關係，也需要正確時間。</p>
 <hr>
 <h1 id="s13-79">13.79 Delayed Measurement</h1>
-<h2 id="h84">延遲量測</h2>
+<h2 id="h88">延遲量測</h2>
 <p>視覺、GNSS 及外部定位系統通常具有不同程度延遲。</p>
 <p>狀態估測器可以利用：</p>
 <ul>
@@ -2554,7 +2569,7 @@ Spatial Transformation Error
 <p>這與直接將舊量測當作目前狀態使用不同。</p>
 <hr>
 <h1 id="s13-80">13.80 Data Freshness</h1>
-<h2 id="h85">資料新鮮度</h2>
+<h2 id="h89">資料新鮮度</h2>
 <p>每個控制器應該知道收到的資料是否仍然有效。</p>
 <p>例如：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi>n</mi><mi>o</mi><mi>w</mi></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>s</mi><mi>a</mi><mi>m</mi><mi>p</mi><mi>l</mi><mi>e</mi></mrow></msub><mo>≤</mo><msub><mi>T</mi><mrow><mi>v</mi><mi>a</mi><mi>l</mi><mi>i</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_{now}-t_{sample}\leq T_{valid}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9221em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">am</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">pl</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -2594,7 +2609,7 @@ Spatial Transformation Error
 </table></div><p>實際有效時間需要由控制動態與風險要求決定。</p>
 <hr>
 <h1 id="s13-81">13.81 Sequence Number</h1>
-<h2 id="h86">序列編號</h2>
+<h2 id="h90">序列編號</h2>
 <p>資料封包可以包含遞增序列編號。</p>
 <p>例如：</p>
 <pre><code class="language-text">101
@@ -2614,7 +2629,7 @@ Spatial Transformation Error
 <p>但封包順序正確，不代表資料一定新鮮或內容一定合理。</p>
 <hr>
 <h1 id="s13-82">13.82 Interface Contract</h1>
-<h2 id="h87">模組介面契約</h2>
+<h2 id="h91">模組介面契約</h2>
 <p>控制模組之間不應只定義資料型別，也需要定義物理與時間意義。</p>
 <p>例如一個關節控制命令：</p>
 <div class="tbl"><table><thead>
@@ -2674,7 +2689,7 @@ Spatial Transformation Error
 </ul>
 <p>因此介面契約是機器人控制架構的重要基礎。</p>
 <hr>
-<h1 id="h88">第十部分　PX4 飛控即時軟體架構</h1>
+<h1 id="h92">第十部分　PX4 飛控即時軟體架構</h1>
 <h1 id="s13-83">13.83 PX4 Architecture</h1>
 <p>PX4 可以概念性分成以下層級：</p>
 <pre><code class="language-text">Mission / Navigation / Flight Modes
@@ -2706,7 +2721,7 @@ Parameters
 <p>它由多個具有不同資料來源、任務責任及排程方式的模組組成。</p>
 <hr>
 <h1 id="s13-84">13.84 uORB</h1>
-<h2 id="h89">PX4 內部發布訂閱機制</h2>
+<h2 id="h93">PX4 內部發布訂閱機制</h2>
 <p>uORB 是 PX4 內部模組交換資料的重要機制。</p>
 <p>例如：</p>
 <pre><code class="language-text">Gyroscope Driver
@@ -2810,7 +2825,7 @@ actuator_motors
 </table></div><p>實際資料流及模組責任會隨 PX4 版本、飛行模式與硬體平台改變。</p>
 <hr>
 <h1 id="s13-87">13.87 Flight Controller 與 Companion Computer</h1>
-<h2 id="h90">飛控板與伴隨電腦</h2>
+<h2 id="h94">飛控板與伴隨電腦</h2>
 <p>典型無人機架構：</p>
 <pre><code class="language-text">Companion Computer
 ├── Vision
@@ -2978,7 +2993,7 @@ ROS 2 Nodes
 </tbody>
 </table></div><p>部署位置應由控制頻寬、資料流、硬體能力及安全責任決定，而不是單純將所有演算法放在算力最強的設備上。</p>
 <hr>
-<h1 id="h91">第十一部分　最佳化與 AI 控制器的即時部署</h1>
+<h1 id="h95">第十一部分　最佳化與 AI 控制器的即時部署</h1>
 <h1 id="s13-92">13.92 Real-time MPC</h1>
 <p>MPC 在每個週期求解最佳化問題。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>U</mi><mi>k</mi><mo>∗</mo></msubsup><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>U</mi></munder><mi>J</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo separator="true">,</mo><mi>U</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U_k^*=
@@ -2988,7 +3003,7 @@ ROS 2 Nodes
 <p>如果求解時間超過控制預算，數學上最佳的結果可能已不適合使用。</p>
 <hr>
 <h1 id="s13-93">13.93 Solver Timeout</h1>
-<h2 id="h92">求解器超時</h2>
+<h2 id="h96">求解器超時</h2>
 <p>最佳化控制器應考慮：</p>
 <ul>
 <li>Maximum Iterations（最多迭代幾次）。</li>
@@ -3020,7 +3035,7 @@ ROS 2 Nodes
 <p>不能假設最後一次求解中取得的任意數值，都可以安全輸出。</p>
 <hr>
 <h1 id="s13-94">13.94 Warm Start</h1>
-<h2 id="h93">暖啟動</h2>
+<h2 id="h97">暖啟動</h2>
 <p>MPC 通常在相鄰控制週期求解相似問題。</p>
 <p>因此可以利用上一個解作為下一次求解的初始值。</p>
 <pre><code class="language-text">Previous MPC Solution
@@ -3035,7 +3050,7 @@ New Solution
 <p>特別是接觸模式改變、限制突然變化或系統受到大幅干擾時，求解難度仍然可能增加。</p>
 <hr>
 <h1 id="s13-95">13.95 Real-time Iteration</h1>
-<h2 id="h94">即時迭代，RTI</h2>
+<h2 id="h98">即時迭代，RTI</h2>
 <p>部分 NMPC 架構不要求每個控制週期都將最佳化問題求解至高度收斂。</p>
 <p>而是利用相鄰控制週期持續進行有限次數的更新。</p>
 <p>其主要目的是在模型精度、求解品質與即時運算預算之間取得平衡。</p>
@@ -3127,7 +3142,7 @@ Joint / Motion Controller
 <p>因此不能只比較推論速度，也需要重新驗證閉迴路控制性能及安全限制。</p>
 <hr>
 <h1 id="s13-99">13.99 Asynchronous Control</h1>
-<h2 id="h95">非同步控制</h2>
+<h2 id="h99">非同步控制</h2>
 <p>高階規劃器或 AI 可以與底層控制器非同步執行。</p>
 <pre><code class="language-text">AI / MPC Thread
        ↓
@@ -3148,7 +3163,7 @@ Actuator
 </ul>
 <p>非同步架構降低了部分排程耦合，也增加了資料時序管理責任。</p>
 <hr>
-<h1 id="h96">第十二部分　故障偵測與系統健康監控</h1>
+<h1 id="h100">第十二部分　故障偵測與系統健康監控</h1>
 <h1 id="s13-100">13.100 Fault、Error 與 Failure</h1>
 <p>在可靠度與安全工程中，可以區分：</p>
 <div class="tbl"><table><thead>
@@ -3229,7 +3244,7 @@ Actuator
 </table></div><p>故障偵測不能只依賴單一錯誤碼，還需要觀察不同物理訊號之間的合理性。</p>
 <hr>
 <h1 id="s13-102">13.102 Watchdog</h1>
-<h2 id="h97">看門狗</h2>
+<h2 id="h101">看門狗</h2>
 <p>Watchdog 用於偵測系統或任務是否停止正常執行。</p>
 <pre><code class="language-text">正常系統
    ↓
@@ -3247,7 +3262,7 @@ Reset / Fault Response
 <p>例如一個程式雖然仍定期更新 Watchdog，但持續輸出錯誤控制命令，普通 Watchdog 不一定能發現。</p>
 <hr>
 <h1 id="s13-103">13.103 Heartbeat</h1>
-<h2 id="h98">心跳訊號</h2>
+<h2 id="h102">心跳訊號</h2>
 <p>Heartbeat 用於確認其他模組仍然存在或持續提供服務。</p>
 <pre><code class="language-text">Joint Controller 1 ──Heartbeat──→ Supervisor
 Joint Controller 2 ──Heartbeat──→ Supervisor
@@ -3279,7 +3294,7 @@ Joint Controller 3 ──Heartbeat──→ Supervisor
 <p>需要根據正常更新週期、Jitter 及最大可容忍故障反應時間設計。</p>
 <hr>
 <h1 id="s13-105">13.105 Plausibility Check</h1>
-<h2 id="h99">合理性檢查</h2>
+<h2 id="h103">合理性檢查</h2>
 <p>控制系統可以檢查資料是否符合物理及系統限制。</p>
 <p>例如：</p>
 <div class="tbl"><table><thead>
@@ -3321,7 +3336,7 @@ Joint Controller 3 ──Heartbeat──→ Supervisor
 </table></div><p>合理性檢查不一定可以辨識所有故障，但可以阻止明顯異常資料直接進入控制器。</p>
 <hr>
 <h1 id="s13-106">13.106 Residual-based Fault Detection</h1>
-<h2 id="h100">殘差式故障偵測</h2>
+<h2 id="h104">殘差式故障偵測</h2>
 <p>利用模型預測與實際量測之間的差異：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><msub><mi>y</mi><mi>k</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">r_k=y_k-\hat y_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>若：</p>
@@ -3354,7 +3369,7 @@ Joint Controller 3 ──Heartbeat──→ Supervisor
 <p>這也是狀態估測與系統故障偵測的重要連結。</p>
 <hr>
 <h1 id="s13-108">13.108 FDI</h1>
-<h2 id="h101">Fault Detection and Isolation</h2>
+<h2 id="h105">Fault Detection and Isolation</h2>
 <p>FDI 包含兩個主要責任：</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -3385,7 +3400,7 @@ Joint Controller 3 ──Heartbeat──→ Supervisor
 <p>Isolation 則需要進一步判斷真正的故障位置。</p>
 <hr>
 <h1 id="s13-109">13.109 FDIR</h1>
-<h2 id="h102">Fault Detection, Isolation and Recovery</h2>
+<h2 id="h106">Fault Detection, Isolation and Recovery</h2>
 <p>FDIR 在 FDI 之上加入恢復或故障處理。</p>
 <pre><code class="language-text">Fault Detection
        ↓
@@ -3408,7 +3423,7 @@ Normal / Degraded / Safe Mode
 <p>恢復不一定表示回到原本性能，也可能只是安全地降低功能。</p>
 <hr>
 <h1 id="s13-110">13.110 Hardware Redundancy</h1>
-<h2 id="h103">硬體備援</h2>
+<h2 id="h107">硬體備援</h2>
 <p>使用多組硬體提供相同或相近功能。</p>
 <p>例如：</p>
 <ul>
@@ -3424,7 +3439,7 @@ Normal / Degraded / Safe Mode
 <p>這類問題稱為 Common Cause Failure。</p>
 <hr>
 <h1 id="s13-111">13.111 Analytical Redundancy</h1>
-<h2 id="h104">分析式備援</h2>
+<h2 id="h108">分析式備援</h2>
 <p>即使沒有第二個完全相同的感測器，也可以利用其他感測資訊與數學模型交叉驗證。</p>
 <p>例如：</p>
 <pre><code class="language-text">Motor Current
@@ -3445,9 +3460,9 @@ Estimated Joint Torque
 </ul>
 <p>Analytical Redundancy 可以提高異常辨識能力，但仍受到模型誤差及資訊可觀測性限制。</p>
 <hr>
-<h1 id="h105">第十三部分　故障容錯控制</h1>
+<h1 id="h109">第十三部分　故障容錯控制</h1>
 <h1 id="s13-112">13.112 Fault-tolerant Control</h1>
-<h2 id="h106">容錯控制，FTC</h2>
+<h2 id="h110">容錯控制，FTC</h2>
 <p>容錯控制希望在部分感測器或致動器故障後，仍然維持可接受控制能力。</p>
 <pre><code class="language-text">Normal Controller
        ↓
@@ -3501,7 +3516,7 @@ Reallocate Control Action
 <p>如果無法同時滿足所有控制目標，可以依照安全與穩定需求重新安排控制優先權。</p>
 <hr>
 <h1 id="s13-116">13.116 Control Authority after Failure</h1>
-<h2 id="h107">故障後剩餘控制能力</h2>
+<h2 id="h111">故障後剩餘控制能力</h2>
 <p>即使控制器能正確辨識故障，也不能憑空產生失去的物理作用。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -3541,7 +3556,7 @@ Reallocate Control Action
 <p>因此 FTC 的核心是利用剩餘能力，而不是假設控制器可以補償任何硬體故障。</p>
 <hr>
 <h1 id="s13-117">13.117 Degraded Mode</h1>
-<h2 id="h108">降級運作模式</h2>
+<h2 id="h112">降級運作模式</h2>
 <p>當部分功能失效，但系統仍可進行有限運動時，可以進入降級模式。</p>
 <p>例如：</p>
 <div class="tbl"><table><thead>
@@ -3578,9 +3593,9 @@ Reallocate Control Action
 </tbody>
 </table></div><p>降級模式需要事先驗證，不能等故障發生後再臨時決定控制行為。</p>
 <hr>
-<h1 id="h109">第十四部分　機器人安全架構</h1>
+<h1 id="h113">第十四部分　機器人安全架構</h1>
 <h1 id="s13-118">13.118 Safety 與 Stability</h1>
-<h2 id="h110">安全性與穩定性的差異</h2>
+<h2 id="h114">安全性與穩定性的差異</h2>
 <p>控制系統穩定，不代表機器人一定安全。</p>
 <p>例如機械手臂非常穩定且精確地追蹤一條會撞到人的軌跡。</p>
 <p>從追蹤性能來看，控制器運作良好。</p>
@@ -3616,7 +3631,7 @@ Reallocate Control Action
 </table></div><p>這些目標彼此相關，但不能互相取代。</p>
 <hr>
 <h1 id="s13-119">13.119 Hazard、Risk 與 Safety Requirement</h1>
-<h2 id="h111">危害、風險與安全需求</h2>
+<h2 id="h115">危害、風險與安全需求</h2>
 <p>Hazard 是可能造成傷害的來源。</p>
 <p>例如：</p>
 <ul>
@@ -3644,7 +3659,7 @@ Verification and Validation
 <p>安全設計不只是加入一個停止按鈕，而是從機械、電氣、軟體、操作環境及使用方式共同降低風險。</p>
 <hr>
 <h1 id="s13-120">13.120 Safety Supervisor</h1>
-<h2 id="h112">安全監督器</h2>
+<h2 id="h116">安全監督器</h2>
 <p>Safety Supervisor 負責監控正常控制器、機器人狀態及安全條件。</p>
 <pre><code class="language-text">             Motion Controller
                     ↓
@@ -3673,7 +3688,7 @@ Verification and Validation
 <p>但一般軟體 Supervisor 不會因為名稱包含 Safety，就自動具備功能安全認證。</p>
 <hr>
 <h1 id="s13-121">13.121 Safety Envelope</h1>
-<h2 id="h113">安全操作範圍</h2>
+<h2 id="h117">安全操作範圍</h2>
 <p>可以定義機器人的允許運動範圍：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi mathvariant="script">X</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">x\in\mathcal X_{safe}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.1464em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1464em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>∈</mo><msub><mi mathvariant="script">U</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u\in\mathcal U_{safe}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0993em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0993em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -3748,7 +3763,7 @@ Verification and Validation
 <p>不能僅依賴普通應用程式內的數值 Clamp，就假設設備已具備充分安全保障。</p>
 <hr>
 <h1 id="s13-123">13.123 Failsafe</h1>
-<h2 id="h114">故障安全策略</h2>
+<h2 id="h118">故障安全策略</h2>
 <p>Failsafe 是系統在指定異常條件下，採取預先定義的降低風險行為。</p>
 <p>不同機器人的適當安全狀態不一定相同。</p>
 <div class="tbl"><table><thead>
@@ -3787,7 +3802,7 @@ Verification and Validation
 <p>因此「停止輸出」並不是所有機器人的通用安全狀態。</p>
 <hr>
 <h1 id="s13-124">13.124 Safety State Machine</h1>
-<h2 id="h115">安全狀態機</h2>
+<h2 id="h119">安全狀態機</h2>
 <p>完整機器人可以建立明確的操作與故障狀態。</p>
 <pre><code class="language-text">Power Off
     ↓
@@ -3864,7 +3879,7 @@ Flight Control
 </table></div><p>Arming Check 與功能安全設計不完全相同，但可以作為整體系統啟動管理的一部分。</p>
 <hr>
 <h1 id="s13-126">13.126 Emergency Stop</h1>
-<h2 id="h116">緊急停止</h2>
+<h2 id="h120">緊急停止</h2>
 <p>Emergency Stop 的主要目的，是在需要時以適當方式停止危險運動或程序。</p>
 <p>機械設備的停止方式可能包含：</p>
 <div class="tbl"><table><thead>
@@ -3888,12 +3903,12 @@ Flight Control
 </tr>
 </tbody>
 </table></div><p>上述為 IEC 60204-1 常見停止分類的概念說明。緊急停止功能應依風險評估採用適當且符合適用要求的停止方式，並非三種停止類型都可任意作為緊急停止。</p>
-<h2 id="h117">工程案例</h2>
+<h2 id="h121">工程案例</h2>
 <p>人形機器人如果立即讓所有關節失去力矩，可能因重力而倒下。</p>
 <p>因此必須分析停止過程、姿態、負載、煞車及支撐條件所形成的風險。</p>
 <hr>
 <h1 id="s13-127">13.127 Safe Torque Off</h1>
-<h2 id="h118">安全力矩切斷，STO</h2>
+<h2 id="h122">安全力矩切斷，STO</h2>
 <p>STO 是安全相關驅動器功能之一，其目的在於防止驅動器產生造成馬達旋轉的力矩作用。</p>
 <pre><code class="language-text">Safety Input
       ↓
@@ -3961,7 +3976,7 @@ Prevent Drive-generated Torque
 <p>普通軟體速度限制與經安全設計及驗證的 SLS，不能直接視為相同功能。</p>
 <hr>
 <h1 id="s13-129">13.129 Functional Safety</h1>
-<h2 id="h119">功能安全</h2>
+<h2 id="h123">功能安全</h2>
 <p>Functional Safety 著重於安全性是否依賴控制系統在指定故障及異常條件下正確執行相應安全功能。</p>
 <p>例如：</p>
 <ul>
@@ -3983,7 +3998,7 @@ Prevent Drive-generated Torque
 <p>它不只是控制演算法是否穩定的問題。</p>
 <hr>
 <h1 id="s13-130">13.130 SIL 與 PL</h1>
-<h2 id="h120">Safety Integrity Level &amp; Performance Level</h2>
+<h2 id="h124">Safety Integrity Level &amp; Performance Level</h2>
 <p>工業功能安全中，常見安全完整性及性能分級概念。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -4073,9 +4088,9 @@ Prevent Drive-generated Torque
 <p>工業機械手臂、AMR、醫療機器人、服務型人形機器人及飛行器，不一定適用相同安全要求。</p>
 <p>應根據設備用途、應用場所、風險及所在地法規，確認適用標準與版本。</p>
 <hr>
-<h1 id="h121">第十五部分　數學式安全控制與執行期保障</h1>
+<h1 id="h125">第十五部分　數學式安全控制與執行期保障</h1>
 <h1 id="s13-132">13.132 Safety-critical Control</h1>
-<h2 id="h122">安全關鍵控制</h2>
+<h2 id="h126">安全關鍵控制</h2>
 <p>傳統控制器經常希望：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>→</mo><msub><mi>x</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">x\rightarrow x_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>但安全控制還需要確保：</p>
@@ -4091,7 +4106,7 @@ Prevent Drive-generated Torque
 <p>控制器不只需要找到能追蹤目標的控制作用，也需要維持狀態安全條件。</p>
 <hr>
 <h1 id="s13-133">13.133 Forward Invariance</h1>
-<h2 id="h123">正向不變性</h2>
+<h2 id="h127">正向不變性</h2>
 <p>若系統初始狀態位於安全集合：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>∈</mo><mi mathvariant="script">C</mi></mrow><annotation encoding="application/x-tex">x(0)\in\mathcal C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0583em;">C</span></span></span></span></span></p>
 <p>且在指定模型及控制條件下，未來始終滿足：</p>
@@ -4109,7 +4124,7 @@ Prevent Drive-generated Torque
 <p>這是數學式安全控制的重要基礎。</p>
 <hr>
 <h1 id="s13-134">13.134 Control Barrier Function</h1>
-<h2 id="h124">控制障礙函數，CBF</h2>
+<h2 id="h128">控制障礙函數，CBF</h2>
 <p>假設使用函數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> 描述安全條件：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">C</mi><mo>=</mo><mo stretchy="false">{</mo><mi>x</mi><mo>:</mo><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\mathcal C=\{x:h(x)\geq0\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0583em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mclose">}</span></span></span></span></span></p>
 <p>其中：</p>
@@ -4182,7 +4197,7 @@ Prevent Drive-generated Torque
 <p>但真實 AMR 具有慣性、加速度限制、延遲及煞車距離，因此需要使用包含速度與制動能力的動態模型，而不能只使用上述一階位置模型。</p>
 <hr>
 <h1 id="s13-137">13.137 Stopping Distance</h1>
-<h2 id="h125">停止距離</h2>
+<h2 id="h129">停止距離</h2>
 <p>對一台具有初始速度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 的簡化車輛，假設反應時間為 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">T_r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，之後使用固定減速度大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">a_b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
 <p>停止距離可以近似：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mi>v</mi><msub><mi>T</mi><mi>r</mi></msub><mo>+</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mrow><mn>2</mn><msub><mi>a</mi><mi>b</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">d_{stop}
@@ -4213,13 +4228,13 @@ vT_r+\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-h
 <p>CBF 是重要的安全控制數學工具，但不能單獨取代工業功能安全、硬體保護及完整風險評估。</p>
 <hr>
 <h1 id="s13-139">13.139 Control Lyapunov Function</h1>
-<h2 id="h126">控制 Lyapunov 函數，CLF</h2>
+<h2 id="h130">控制 Lyapunov 函數，CLF</h2>
 <p>CLF 主要用於描述系統如何朝期望穩定狀態收斂。</p>
 <p>例如：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V(x)&gt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>V</mi><mo>˙</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mo>−</mo><mi>α</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot V(x)\leq-\alpha(V(x))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1702em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">))</span></span></span></span></span></p>
 <p>可以概念性理解為系統逐漸降低某個誤差或能量函數。</p>
-<h2 id="h127">CLF 與 CBF</h2>
+<h2 id="h131">CLF 與 CBF</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>方法</th>
@@ -4243,7 +4258,7 @@ vT_r+\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-h
 </table></div><p>當控制目標與安全限制衝突時，控制器需要適當優先保留安全相關約束。</p>
 <hr>
 <h1 id="s13-140">13.140 Runtime Assurance</h1>
-<h2 id="h128">執行期保障，RTA</h2>
+<h2 id="h132">執行期保障，RTA</h2>
 <p>Runtime Assurance 主要思想，是允許高性能控制器運作，同時利用獨立或具適當隔離的監督機制判斷其行為是否仍可接受。</p>
 <pre><code class="language-text">Advanced Controller
          │
@@ -4281,7 +4296,7 @@ High-assurance Baseline Controller
 <p>若使用於人形機器人，Backup Controller 不一定只是輸出零力矩，而可能需要維持支撐、減速或執行受控姿態調整。</p>
 <hr>
 <h1 id="s13-142">13.142 Command Arbitration</h1>
-<h2 id="h129">命令仲裁</h2>
+<h2 id="h133">命令仲裁</h2>
 <p>機器人可能同時具有多個控制命令來源：</p>
 <ul>
 <li>Pilot（駕駛員）。</li>
@@ -4302,7 +4317,7 @@ Safety Control ──────┘    Active Command
 <p>若沒有仲裁機制，不同控制器可能同時修改相同控制命令，造成難以預測的運動。</p>
 <hr>
 <h1 id="s13-143">13.143 Bumpless Transfer</h1>
-<h2 id="h130">無突變控制器切換</h2>
+<h2 id="h134">無突變控制器切換</h2>
 <p>切換控制器時，即使兩個控制器各自穩定，也可能因為內部狀態及輸出不同而造成命令跳變。</p>
 <p>例如：</p>
 <pre><code class="language-text">Controller A Output = 2 N·m
@@ -4323,7 +4338,7 @@ Controller B Output = 8 N·m
 <p>降低切換瞬間的不連續作用。</p>
 <p>但若安全功能需要立即介入，則安全反應需求可能比平順切換更加重要。</p>
 <hr>
-<h1 id="h131">第十六部分　電力、熱管理與控制資源限制</h1>
+<h1 id="h135">第十六部分　電力、熱管理與控制資源限制</h1>
 <h1 id="s13-144">13.144 Power Management</h1>
 <p>機器人的運動能力會受到電力系統限制。</p>
 <p>例如：</p>
@@ -4343,7 +4358,7 @@ Controller B Output = 8 N·m
 <p>因此多自由度控制器也可能需要管理整體功率限制。</p>
 <hr>
 <h1 id="s13-145">13.145 Battery Voltage Sag</h1>
-<h2 id="h132">電池壓降</h2>
+<h2 id="h136">電池壓降</h2>
 <p>簡化電池模型：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>t</mi><mi>e</mi><mi>r</mi><mi>m</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>o</mi><mi>c</mi></mrow></msub><mo>−</mo><mi>I</mi><msub><mi>R</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{terminal}=V_{oc}-IR_{int}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span><span class="mord mathnormal mtight">mina</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">oc</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">in</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>當輸出電流增加時，端電壓可能下降。</p>
@@ -4358,7 +4373,7 @@ Controller B Output = 8 N·m
 <p>因此電力系統不是單純的能源來源，也是控制能力的限制條件。</p>
 <hr>
 <h1 id="s13-146">13.146 Thermal Management</h1>
-<h2 id="h133">熱管理</h2>
+<h2 id="h137">熱管理</h2>
 <p>馬達與驅動器在高電流運作時會產生熱量。</p>
 <p>簡化銅損：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi>c</mi><mi>u</mi></mrow></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">P_{cu}=I^2R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">u</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span></p>
@@ -4366,7 +4381,7 @@ Controller B Output = 8 N·m
 <p>因此短時間能夠產生的峰值力矩，不一定能夠長時間維持。</p>
 <hr>
 <h1 id="s13-147">13.147 Thermal Derating</h1>
-<h2 id="h134">熱降額</h2>
+<h2 id="h138">熱降額</h2>
 <p>當馬達或驅動器溫度增加時，系統可以降低允許的最大輸出。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>τ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau_{max}=\tau_{max}(T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> 為溫度。</p>
@@ -4423,7 +4438,7 @@ Controller B Output = 8 N·m
 </table></div><p>如果過電流保護需要等待高階 Linux 電腦完成神經網路推論後才執行，可能無法滿足相關反應時間需求。</p>
 <p>因此不同保護功能需要安排在適當層級。</p>
 <hr>
-<h1 id="h135">第十七部分　不同機器人的完整控制架構</h1>
+<h1 id="h139">第十七部分　不同機器人的完整控制架構</h1>
 <h1 id="s13-149">13.149 工業機械手臂</h1>
 <pre><code class="language-text">Task Planning
       ↓
@@ -4615,7 +4630,7 @@ Physical System
 </code></pre>
 <p>但不同機器人的物理穩定條件及安全停止方式具有本質差異。</p>
 <hr>
-<h1 id="h136">第十八部分　系統模擬與工程驗證</h1>
+<h1 id="h140">第十八部分　系統模擬與工程驗證</h1>
 <h1 id="s13-155">13.155 Verification 與 Validation</h1>
 <div class="tbl"><table><thead>
 <tr>
@@ -4641,7 +4656,7 @@ Physical System
 <p>兩者都不可缺少。</p>
 <hr>
 <h1 id="s13-156">13.156 Model-in-the-loop</h1>
-<h2 id="h137">MIL</h2>
+<h2 id="h141">MIL</h2>
 <p>MIL 在數學模型及模擬環境中驗證控制架構。</p>
 <pre><code class="language-text">Controller Model
         ↓
@@ -4659,7 +4674,7 @@ Simulated Motion
 </ul>
 <hr>
 <h1 id="s13-157">13.157 Software-in-the-loop</h1>
-<h2 id="h138">SIL</h2>
+<h2 id="h142">SIL</h2>
 <p>SIL 將實際或接近實際控制軟體放入模擬環境執行。</p>
 <pre><code class="language-text">Production-like Control Software
               ↓
@@ -4676,7 +4691,7 @@ Simulated Motion
 <p>SIL 在此代表 Software-in-the-loop，與功能安全中的 Safety Integrity Level 是不同縮寫。</p>
 <hr>
 <h1 id="s13-158">13.158 Software-in-the-loop Simulation</h1>
-<h2 id="h139">SITL</h2>
+<h2 id="h143">SITL</h2>
 <p>SITL 是無人機及機器人領域常見的軟體模擬形式。</p>
 <p>PX4 SITL 可以在電腦環境中執行相關飛控軟體，並與模擬器交換感測器及致動器資料。</p>
 <pre><code class="language-text">PX4 Flight Software
@@ -4697,7 +4712,7 @@ Virtual Sensors / Actuators
 <p>但 SITL 不一定能完整重現真實 MCU、電氣硬體、驅動器及實際通訊延遲。</p>
 <hr>
 <h1 id="s13-159">13.159 Processor-in-the-loop</h1>
-<h2 id="h140">PIL</h2>
+<h2 id="h144">PIL</h2>
 <p>PIL 將控制演算法部署至目標處理器，並與模擬環境交換資訊。</p>
 <p>主要用於驗證：</p>
 <ul>
@@ -4710,7 +4725,7 @@ Virtual Sensors / Actuators
 <p>與普通 SIL 相比，PIL 更接近目標運算硬體。</p>
 <hr>
 <h1 id="s13-160">13.160 Hardware-in-the-loop</h1>
-<h2 id="h141">HIL／HITL</h2>
+<h2 id="h145">HIL／HITL</h2>
 <p>HIL 使用實際控制硬體，但將部分或全部物理設備以模擬方式替代。</p>
 <pre><code class="language-text">Real Flight Controller
            ↓
@@ -4778,7 +4793,7 @@ Real Flight Controller
 </table></div><p>不同測試階段具有不同驗證責任，不能只因模擬測試成功，就跳過硬體及整體系統驗證。</p>
 <hr>
 <h1 id="s13-162">13.162 Fault Injection</h1>
-<h2 id="h142">故障注入</h2>
+<h2 id="h146">故障注入</h2>
 <p>故障注入是在受控測試環境中，人為建立指定故障情況，確認系統能否正確處理。</p>
 <pre><code class="language-text">Normal System
       ↓
@@ -4836,7 +4851,7 @@ Evaluate Result
 </table></div><p>高風險故障應優先在模擬、HIL 或具備適當保護的測試台架上進行。</p>
 <hr>
 <h1 id="s13-163">13.163 Stress Testing</h1>
-<h2 id="h143">壓力測試</h2>
+<h2 id="h147">壓力測試</h2>
 <p>機器人可能在正常低負載時運作良好，但在多項功能同時執行時出現問題。</p>
 <p>例如：</p>
 <pre><code class="language-text">SLAM
@@ -4858,7 +4873,7 @@ Real-time Control Delay
 <p>Stress Testing 主要用於驗證系統在高運算、高通訊或長時間運作條件下的性能。</p>
 <hr>
 <h1 id="s13-164">13.164 Regression Testing</h1>
-<h2 id="h144">回歸測試</h2>
+<h2 id="h148">回歸測試</h2>
 <p>當控制器、韌體、通訊或硬體版本改變後，原本正常的功能可能受到影響。</p>
 <p>例如：</p>
 <ul>
@@ -4872,7 +4887,7 @@ Real-time Control Delay
 <p>Regression Testing 用於確認新變更沒有破壞原本已驗證的功能。</p>
 <hr>
 <h1 id="s13-165">13.165 System Logging</h1>
-<h2 id="h145">系統資料紀錄</h2>
+<h2 id="h149">系統資料紀錄</h2>
 <p>機器人資料紀錄不應只包含位置及速度。</p>
 <p>完整控制系統可以記錄：</p>
 <div class="tbl"><table><thead>
@@ -4963,7 +4978,7 @@ Storage
 <p>避免紀錄任務反過來阻塞重要控制環。</p>
 <hr>
 <h1 id="s13-167">13.167 Time Tracing</h1>
-<h2 id="h146">時間追蹤</h2>
+<h2 id="h150">時間追蹤</h2>
 <p>除了運動資料，也可以記錄控制鏈各階段時間。</p>
 <pre><code class="language-text">IMU Sample            t₀
 Sensor Processed      t₁
@@ -4978,7 +4993,7 @@ Actuator Updated      t₅
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi><mi>p</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>t</mi><mn>5</mn></msub><mo>−</mo><msub><mi>t</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">T_{output}=t_5-t_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">tp</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>這能協助定位延遲究竟來自感測器、排程、控制器、通訊還是致動器。</p>
 <hr>
-<h1 id="h147">第十九部分　工程診斷案例</h1>
+<h1 id="h151">第十九部分　工程診斷案例</h1>
 <h1 id="s13-168">13.168 案例一：PX4 飛控加入 MPC 後開始振盪</h1>
 <p>假設原本多旋翼使用普通 PID，飛行控制正常。</p>
 <p>加入新的 MPC 模組後，卻開始出現姿態振盪。</p>
@@ -5033,7 +5048,7 @@ Jitter 與延遲增加
 </tr>
 </tbody>
 </table></div><p>此時重新調整 PID，可能無法解決真正的排程問題。</p>
-<h2 id="h148">用一個例子走一遍</h2>
+<h2 id="h152">用一個例子走一遍</h2>
 <p>以下數字是假設的，用來示範一步一步怎麼查。</p>
 <ul>
 <li><strong>看到什麼</strong>：無人機原本用 PID 飛得很穩，加了 MPC 模組後，姿態開始小幅度來回擺。</li>
@@ -5067,7 +5082,7 @@ CAN Bus 負載過高
 <li>致動器實際力矩響應。</li>
 </ul>
 <p>如果問題來自通訊時序，改善 WBC 數學模型不一定有效。</p>
-<h2 id="h149">用一個例子走一遍</h2>
+<h2 id="h153">用一個例子走一遍</h2>
 <p>以下數字是假設的，用來示範一步一步怎麼查。</p>
 <ul>
 <li><strong>看到什麼</strong>：WBC 算出來的力矩都正確，但有些關節的命令總是比別的關節晚到。</li>
@@ -5101,7 +5116,7 @@ RL Policy 推論延遲
 <li>驗證 AI Timeout 情況。</li>
 </ul>
 <p>問題不一定來自神經網路訓練品質，也可能是部署架構不適合即時運動控制。</p>
-<h2 id="h150">用一個例子走一遍</h2>
+<h2 id="h154">用一個例子走一遍</h2>
 <p>以下數字是假設的，用來示範一步一步怎麼查。</p>
 <ul>
 <li><strong>看到什麼</strong>：人形機器人大多數時候走得很好，偶爾會毫無預警地跌倒。</li>
@@ -5124,7 +5139,7 @@ RL Policy 推論延遲
 <p>這是命令有效性及故障安全架構問題。</p>
 <p>底層控制器需要根據事先設計的條件，在命令失效時執行適當受控減速或安全行為。</p>
 <p>不能將所有安全責任都交由已經失聯的上層電腦。</p>
-<h2 id="h151">用一個例子走一遍</h2>
+<h2 id="h155">用一個例子走一遍</h2>
 <p>以下數字是假設的，用來示範一步一步怎麼查。</p>
 <ul>
 <li><strong>看到什麼</strong>：AMR 以 1.5 m/s 行駛時 Wi-Fi 斷線，車子照原本的速度一直開，直到撞到東西才停。</li>
@@ -5155,7 +5170,7 @@ Forward Kinematics 所形成的末端位姿偏離
 <li>多軸命令插值。</li>
 </ul>
 <p>這說明單軸控制性能不一定能直接代表整體機器人控制性能。</p>
-<h2 id="h152">用一個例子走一遍</h2>
+<h2 id="h156">用一個例子走一遍</h2>
 <p>以下數字是假設的，用來示範一步一步怎麼查。</p>
 <ul>
 <li><strong>看到什麼</strong>：手臂 6 個關節分開測試都很準，一起動的時候，末端走的直線卻有細細的鋸齒。</li>
@@ -5190,7 +5205,7 @@ Forward Kinematics 所形成的末端位姿偏離
 <li>Controller Saturation（控制器是否頂到上限）。</li>
 </ul>
 <p>這是電力、熱管理與運動控制互相耦合的代表性案例。</p>
-<h2 id="h153">用一個例子走一遍</h2>
+<h2 id="h157">用一個例子走一遍</h2>
 <p>以下數字是假設的，用來示範一步一步怎麼查。</p>
 <ul>
 <li><strong>看到什麼</strong>：四足機器人剛開機時一切正常，連續工作 20 分鐘後，蹲下站起來越來越吃力，最後差點跌倒。</li>
@@ -5262,7 +5277,7 @@ Forward Kinematics 所形成的末端位姿偏離
 </tr>
 </tbody>
 </table></div><hr>
-<h1 id="h154">第二十部分　完整即時控制系統設計</h1>
+<h1 id="h158">第二十部分　完整即時控制系統設計</h1>
 <h1 id="s13-175">13.175 控制頻率配置</h1>
 <p>一個具有多層控制器的機器人，可以先建立控制頻率及資料流預算。</p>
 <p>以下為跨系統設計示意，而非通用規格。</p>
@@ -5318,7 +5333,7 @@ Forward Kinematics 所形成的末端位姿偏離
 <p>例如高速馬達電流控制需要與 PWM 及 ADC 同步，而人形機器人的 WBC 則受到多剛體模型、最佳化及通訊能力限制。</p>
 <hr>
 <h1 id="s13-176">13.176 Timing Budget</h1>
-<h2 id="h155">時間預算</h2>
+<h2 id="h159">時間預算</h2>
 <p>假設一個關節控制迴路要求每 1 ms 完成。</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -5368,7 +5383,7 @@ Forward Kinematics 所形成的末端位姿偏離
 </ul>
 <hr>
 <h1 id="s13-177">13.177 Communication Budget</h1>
-<h2 id="h156">通訊預算</h2>
+<h2 id="h160">通訊預算</h2>
 <p>每個網路訊息可以建立：</p>
 <div class="tbl"><table><thead>
 <tr>
@@ -5719,7 +5734,7 @@ Forward Kinematics 所形成的末端位姿偏離
 </table></div><p>這些工具分別處理硬體訊號、通訊、即時排程、控制軟體及物理系統問題。</p>
 <hr>
 <h1 id="s13-183">13.183 本章核心公式</h1>
-<h2 id="h157">即時控制與排程</h2>
+<h2 id="h161">即時控制與排程</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5752,7 +5767,7 @@ Forward Kinematics 所形成的末端位姿偏離
 <td>求解時間要求</td>
 </tr>
 </tbody>
-</table></div><h2 id="h158">時間與通訊</h2>
+</table></div><h2 id="h162">時間與通訊</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5781,7 +5796,7 @@ Forward Kinematics 所形成的末端位姿偏離
 <td>超時判斷</td>
 </tr>
 </tbody>
-</table></div><h2 id="h159">故障與安全控制</h2>
+</table></div><h2 id="h163">故障與安全控制</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5818,7 +5833,7 @@ Forward Kinematics 所形成的末端位姿偏離
 <td>簡化停止距離</td>
 </tr>
 </tbody>
-</table></div><h2 id="h160">電力與熱管理</h2>
+</table></div><h2 id="h164">電力與熱管理</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -6189,15 +6204,15 @@ Forward Kinematics 所形成的末端位姿偏離
 可靠的機器人運動控制系統
 </code></pre>
 <hr>
-<h1 id="h161">延伸閱讀</h1>
-<h2 id="h162">即時系統</h2>
+<h1 id="h165">延伸閱讀</h1>
+<h2 id="h166">即時系統</h2>
 <ul>
 <li>Jane W. S. Liu：Real-Time Systems。</li>
 <li>Giorgio C. Buttazzo：Hard Real-Time Computing Systems。</li>
 <li>Hermann Kopetz：Real-Time Systems — Design Principles for Distributed Embedded Applications。</li>
 <li>C. L. Liu、James W. Layland：Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment。</li>
 </ul>
-<h2 id="h163">嵌入式與機器人軟體</h2>
+<h2 id="h167">嵌入式與機器人軟體</h2>
 <ul>
 <li>Edward A. Lee、Sanjit A. Seshia：Introduction to Embedded Systems。</li>
 <li>PX4 Architectural Overview。</li>
@@ -6205,14 +6220,14 @@ Forward Kinematics 所形成的末端位姿偏離
 <li>ros2_control Controller Manager Documentation。</li>
 <li>Linux PREEMPT_RT Documentation。</li>
 </ul>
-<h2 id="h164">工業通訊</h2>
+<h2 id="h168">工業通訊</h2>
 <ul>
 <li>CAN in Automation 技術資料。</li>
 <li>EtherCAT Technology Group 技術文件。</li>
 <li>DDS Specification。</li>
 <li>PX4 uORB、MAVLink 與 DroneCAN 文件。</li>
 </ul>
-<h2 id="h165">安全與容錯控制</h2>
+<h2 id="h169">安全與容錯控制</h2>
 <ul>
 <li>Janos Gertler：Fault Detection and Diagnosis in Engineering Systems。</li>
 <li>Rolf Isermann：Fault-Diagnosis Systems。</li>
@@ -6221,8 +6236,8 @@ Forward Kinematics 所形成的末端位姿偏離
 <li>ISO 12100、ISO 10218、ISO 13849、IEC 61508、IEC 61800-5-2 等相關安全標準。</li>
 </ul>
 <hr>
-<h1 id="h166">下一章　AI 與智慧機器人運動控制</h1>
-<h2 id="h167">AI &amp; Intelligent Robotic Motion Control</h2>
+<h1 id="h170">下一章　AI 與智慧機器人運動控制</h1>
+<h2 id="h171">AI &amp; Intelligent Robotic Motion Control</h2>
 <p>前十三章已經建立從傳統控制理論到實際機器人控制系統的完整基礎。</p>
 <p>接下來需要研究另一個重要方向：</p>
 <p>如何利用 AI 與機器學習，改善或重新建立機器人的運動控制能力。</p>

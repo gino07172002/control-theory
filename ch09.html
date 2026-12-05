@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">第九章　力量控制與柔順控制</p><ul><li><a href="#s9-0">9.0 本章導論</a></li><li><a href="#s9-1">9.1 自由空間運動與接觸運動</a></li><li><a href="#s9-2">9.2 為什麼位置控制不足以處理接觸？</a><span title="有互動示範"> ●</span></li><li><a href="#s9-3">9.3 力量、力矩與 Wrench</a></li><li><a href="#s9-4">9.4 接觸力學</a></li><li><a href="#s9-5">9.5 彈簧阻尼接觸模型</a></li><li><a href="#s9-6">9.6 單向接觸與接觸互補條件</a></li><li><a href="#s9-7">9.7 摩擦與接觸穩定性</a><span title="有互動示範"> ●</span></li><li><a href="#s9-8">9.8 碰撞與衝擊動力學</a></li><li><a href="#s9-9">9.9 剛性</a></li><li><a href="#s9-10">9.10 柔順性</a></li><li><a href="#s9-11">9.11 被動柔順與主動柔順</a></li><li><a href="#s9-12">9.12 機械阻抗</a></li><li><a href="#s9-13">9.13 機械導納</a></li><li><a href="#s9-14">9.14 力量感測器</a></li><li><a href="#s9-15">9.15 力量感測器的重力補償</a></li><li><a href="#s9-16">9.16 Wrench 座標轉換</a></li><li><a href="#s9-17">9.17 透過馬達電流估測力矩</a></li><li><a href="#s9-18">9.18 外部力量觀測器</a></li><li><a href="#s9-19">9.19 Momentum Observer</a></li><li><a href="#s9-20">9.20 關節力矩控制</a></li><li><a href="#s9-21">9.21 Direct Force Control</a></li><li><a href="#s9-22">9.22 Force PI Control</a></li><li><a href="#s9-23">9.23 間接力量控制</a></li><li><a href="#s9-24">9.24 力量限制與力量追蹤</a></li><li><a href="#s9-25">9.25 Impedance Control</a><span title="有互動示範"> ●</span></li><li><a href="#s9-26">9.26 阻抗控制的剛性參數</a></li><li><a href="#s9-27">9.27 阻抗控制的阻尼參數</a></li><li><a href="#s9-28">9.28 阻抗控制的虛擬質量</a></li><li><a href="#s9-29">9.29 阻抗參數與二階系統</a></li><li><a href="#s9-30">9.30 Joint Impedance Control</a></li><li><a href="#s9-31">9.31 Cartesian Impedance Control</a></li><li><a href="#s9-32">9.32 Operational Space Impedance Control</a></li><li><a href="#s9-33">9.33 Directional Impedance</a></li><li><a href="#s9-34">9.34 Variable Impedance Control</a></li><li><a href="#s9-35">9.35 Admittance Control</a></li><li><a href="#s9-36">9.36 導納控制的虛擬質量與阻尼</a></li><li><a href="#s9-37">9.37 Impedance Control 與 Admittance Control 比較</a><span title="有互動示範"> ●</span></li><li><a href="#s9-38">9.38 Zero-force Control</a></li><li><a href="#s9-39">9.39 Equilibrium Point Control</a></li><li><a href="#s9-40">9.40 Hybrid Position/Force Control</a><span title="有互動示範"> ●</span></li><li><a href="#s9-41">9.41 為什麼不能在同一方向任意控制位置與力量？</a></li><li><a href="#s9-42">9.42 Parallel Force/Position Control</a></li><li><a href="#s9-43">9.43 Contact Frame</a></li><li><a href="#s9-44">9.44 Contact Transition</a></li><li><a href="#s9-45">9.45 接觸偵測</a></li><li><a href="#s9-46">9.46 碰撞偵測與接觸偵測的差異</a></li><li><a href="#s9-47">9.47 接觸穩定性</a></li><li><a href="#s9-48">9.48 環境剛性對穩定性的影響</a><span title="有互動示範"> ●</span></li><li><a href="#s9-49">9.49 接觸控制中的濾波與延遲</a></li><li><a href="#s9-50">9.50 接觸控制與 Anti-windup</a></li><li><a href="#s9-51">9.51 Passivity</a></li><li><a href="#s9-52">9.52 阻抗控制的能量觀點</a></li><li><a href="#s9-53">9.53 Passivity Observer 與 Passivity Controller</a></li><li><a href="#s9-54">9.54 Energy Tank</a></li><li><a href="#s9-55">9.55 Series Elastic Actuator</a></li><li><a href="#s9-56">9.56 Variable Stiffness Actuator</a></li><li><a href="#s9-57">9.57 Quasi-direct Drive</a></li><li><a href="#s9-58">9.58 Backdrivability</a></li><li><a href="#s9-59">9.59 抓取力量控制</a></li><li><a href="#s9-60">9.60 Grasp Stability</a></li><li><a href="#s9-61">9.61 Tactile Control</a></li><li><a href="#s9-62">9.62 Force-based Assembly</a></li><li><a href="#s9-63">9.63 Remote Center Compliance</a></li><li><a href="#s9-64">9.64 Surface Following</a></li><li><a href="#s9-65">9.65 足式機器人的柔順控制</a></li><li><a href="#s9-66">9.66 Virtual Model Control</a></li><li><a href="#s9-67">9.67 人形機器人的物理互動</a></li><li><a href="#s9-68">9.68 無人機接觸作業</a></li><li><a href="#s9-69">9.69 多旋翼接觸動力學</a></li><li><a href="#s9-70">9.70 欠驅動與全致動無人機</a></li><li><a href="#s9-71">9.71 PX4 與接觸力量控制</a></li><li><a href="#s9-72">9.72 基於 PX4 的外部導納控制架構</a></li><li><a href="#s9-73">9.73 基於 PX4 的直接 Wrench 控制架構</a></li><li><a href="#s9-74">9.74 Human-Robot Physical Interaction</a></li><li><a href="#s9-75">9.75 Assist-as-needed Control</a></li><li><a href="#s9-76">9.76 Haptic Control</a></li><li><a href="#s9-77">9.77 Bilateral Teleoperation</a></li><li><a href="#s9-78">9.78 力量控制與安全控制</a></li><li><a href="#s9-79">9.79 力量控制的常見軟體架構</a></li><li><a href="#s9-80">9.80 力量與柔順控制方法選擇</a></li><li><a href="#s9-81">9.81 常見異常與故障診斷</a></li><li><a href="#s9-82">9.82 案例一：機械手臂接觸金屬表面後振盪</a></li><li><a href="#s9-83">9.83 案例二：協作機器人手動引導時不自然</a></li><li><a href="#s9-84">9.84 案例三：四足機器人落地時反覆彈跳</a></li><li><a href="#s9-85">9.85 案例四：PX4 無人機壓向牆面後持續失穩</a></li><li><a href="#s9-86">9.86 力量控制性能評估</a></li><li><a href="#s9-87">9.87 力量控制測試與驗證</a></li><li><a href="#s9-88">9.88 本章核心公式</a></li><li><a href="#s9-89">9.89 本章技術知識地圖</a></li><li><a href="#s9-90">9.90 本章觀念複習</a></li><li><a href="#s9-91">9.91 本章總結</a></li><li class="part"><a href="#h299">延伸閱讀</a></li><li class="part"><a href="#h305">下一章　平衡控制與移動運動控制</a></li></ul></nav>
+<nav id="side"><p class="t">第九章　力量控制與柔順控制</p><ul><li><a href="#s9-0">9.0 本章導論</a></li><li><a href="#s9-1">9.1 自由空間運動與接觸運動</a></li><li><a href="#s9-2">9.2 為什麼位置控制不足以處理接觸？</a><span title="有互動示範"> ●</span></li><li><a href="#s9-3">9.3 力量、力矩與 Wrench</a></li><li><a href="#s9-4">9.4 接觸力學</a></li><li><a href="#s9-5">9.5 彈簧阻尼接觸模型</a></li><li><a href="#s9-6">9.6 單向接觸與接觸互補條件</a></li><li><a href="#s9-7">9.7 摩擦與接觸穩定性</a><span title="有互動示範"> ●</span></li><li><a href="#s9-8">9.8 碰撞與衝擊動力學</a></li><li><a href="#s9-9">9.9 剛性</a></li><li><a href="#s9-10">9.10 柔順性</a></li><li><a href="#s9-11">9.11 被動柔順與主動柔順</a></li><li><a href="#s9-12">9.12 機械阻抗</a></li><li><a href="#s9-13">9.13 機械導納</a></li><li><a href="#s9-14">9.14 力量感測器</a></li><li><a href="#s9-15">9.15 力量感測器的重力補償</a></li><li><a href="#s9-16">9.16 Wrench 座標轉換</a></li><li><a href="#s9-17">9.17 透過馬達電流估測力矩</a></li><li><a href="#s9-18">9.18 外部力量觀測器</a></li><li><a href="#s9-19">9.19 Momentum Observer</a></li><li><a href="#s9-20">9.20 關節力矩控制</a></li><li><a href="#s9-21">9.21 Direct Force Control</a></li><li><a href="#s9-22">9.22 Force PI Control</a></li><li><a href="#s9-23">9.23 間接力量控制</a></li><li><a href="#s9-24">9.24 力量限制與力量追蹤</a></li><li><a href="#s9-25">9.25 Impedance Control</a><span title="有互動示範"> ●</span></li><li><a href="#s9-26">9.26 阻抗控制的剛性參數</a></li><li><a href="#s9-27">9.27 阻抗控制的阻尼參數</a></li><li><a href="#s9-28">9.28 阻抗控制的虛擬質量</a></li><li><a href="#s9-29">9.29 阻抗參數與二階系統</a></li><li><a href="#s9-30">9.30 Joint Impedance Control</a></li><li><a href="#s9-31">9.31 Cartesian Impedance Control</a></li><li><a href="#s9-32">9.32 Operational Space Impedance Control</a></li><li><a href="#s9-33">9.33 Directional Impedance</a></li><li><a href="#s9-34">9.34 Variable Impedance Control</a></li><li><a href="#s9-35">9.35 Admittance Control</a></li><li><a href="#s9-36">9.36 導納控制的虛擬質量與阻尼</a></li><li><a href="#s9-37">9.37 Impedance Control 與 Admittance Control 比較</a><span title="有互動示範"> ●</span></li><li><a href="#s9-38">9.38 Zero-force Control</a></li><li><a href="#s9-39">9.39 Equilibrium Point Control</a></li><li><a href="#s9-40">9.40 Hybrid Position/Force Control</a><span title="有互動示範"> ●</span></li><li><a href="#s9-41">9.41 為什麼不能在同一方向任意控制位置與力量？</a></li><li><a href="#s9-42">9.42 Parallel Force/Position Control</a></li><li><a href="#s9-43">9.43 Contact Frame</a></li><li><a href="#s9-44">9.44 Contact Transition</a></li><li><a href="#s9-45">9.45 接觸偵測</a></li><li><a href="#s9-46">9.46 碰撞偵測與接觸偵測的差異</a></li><li><a href="#s9-47">9.47 接觸穩定性</a></li><li><a href="#s9-48">9.48 環境剛性對穩定性的影響</a><span title="有互動示範"> ●</span></li><li><a href="#s9-49">9.49 接觸控制中的濾波與延遲</a></li><li><a href="#s9-50">9.50 接觸控制與 Anti-windup</a></li><li><a href="#s9-51">9.51 Passivity</a></li><li><a href="#s9-52">9.52 阻抗控制的能量觀點</a></li><li><a href="#s9-53">9.53 Passivity Observer 與 Passivity Controller</a></li><li><a href="#s9-54">9.54 Energy Tank</a></li><li><a href="#s9-55">9.55 Series Elastic Actuator</a></li><li><a href="#s9-56">9.56 Variable Stiffness Actuator</a></li><li><a href="#s9-57">9.57 Quasi-direct Drive</a></li><li><a href="#s9-58">9.58 Backdrivability</a></li><li><a href="#s9-59">9.59 抓取力量控制</a></li><li><a href="#s9-60">9.60 Grasp Stability</a></li><li><a href="#s9-61">9.61 Tactile Control</a></li><li><a href="#s9-62">9.62 Force-based Assembly</a></li><li><a href="#s9-63">9.63 Remote Center Compliance</a></li><li><a href="#s9-64">9.64 Surface Following</a></li><li><a href="#s9-65">9.65 足式機器人的柔順控制</a></li><li><a href="#s9-66">9.66 Virtual Model Control</a></li><li><a href="#s9-67">9.67 人形機器人的物理互動</a></li><li><a href="#s9-68">9.68 無人機接觸作業</a></li><li><a href="#s9-69">9.69 多旋翼接觸動力學</a></li><li><a href="#s9-70">9.70 欠驅動與全致動無人機</a></li><li><a href="#s9-71">9.71 PX4 與接觸力量控制</a></li><li><a href="#s9-72">9.72 基於 PX4 的外部導納控制架構</a></li><li><a href="#s9-73">9.73 基於 PX4 的直接 Wrench 控制架構</a></li><li><a href="#s9-74">9.74 Human-Robot Physical Interaction</a></li><li><a href="#s9-75">9.75 Assist-as-needed Control</a></li><li><a href="#s9-76">9.76 Haptic Control</a></li><li><a href="#s9-77">9.77 Bilateral Teleoperation</a></li><li><a href="#s9-78">9.78 力量控制與安全控制</a></li><li><a href="#s9-79">9.79 力量控制的常見軟體架構</a></li><li><a href="#s9-80">9.80 力量與柔順控制方法選擇</a></li><li><a href="#s9-81">9.81 常見異常與故障診斷</a></li><li><a href="#s9-82">9.82 案例一：機械手臂接觸金屬表面後振盪</a></li><li><a href="#s9-83">9.83 案例二：協作機器人手動引導時不自然</a></li><li><a href="#s9-84">9.84 案例三：四足機器人落地時反覆彈跳</a></li><li><a href="#s9-85">9.85 案例四：PX4 無人機壓向牆面後持續失穩</a></li><li><a href="#s9-86">9.86 力量控制性能評估</a></li><li><a href="#s9-87">9.87 力量控制測試與驗證</a></li><li><a href="#s9-88">9.88 本章核心公式</a></li><li><a href="#s9-89">9.89 本章技術知識地圖</a></li><li><a href="#s9-90">9.90 本章觀念複習</a></li><li><a href="#s9-91">9.91 本章總結</a></li><li class="part"><a href="#h303">延伸閱讀</a></li><li class="part"><a href="#h309">下一章　平衡控制與移動運動控制</a></li></ul></nav>
 <main>
 <article>
 <details class="pre"><summary>原稿前言</summary>
@@ -4025,7 +4025,7 @@ Control Allocation
 <h2 id="h261">9.74.3 人類意圖估測</h2>
 <p>機器人可能利用：</p>
 <ul>
-<li>F/T Sensor。</li>
+<li>F/T Sensor（六軸力量／力矩感測器）。</li>
 <li>人體姿態估測。</li>
 <li>肌電訊號 EMG。</li>
 <li>關節力量。</li>
@@ -4073,11 +4073,11 @@ Control Allocation
 </tbody>
 </table></div><p>這類系統可能結合：</p>
 <ul>
-<li>Impedance Control。</li>
-<li>Admittance Control。</li>
+<li>Impedance Control（阻抗控制）。</li>
+<li>Admittance Control（導納控制）。</li>
 <li>人體意圖估測。</li>
-<li>Adaptive Control。</li>
-<li>Variable Impedance。</li>
+<li>Adaptive Control（自適應控制，邊工作邊調整參數）。</li>
+<li>Variable Impedance（可變阻抗，依情況改變剛性和阻尼）。</li>
 <li>生理及運動狀態感測。</li>
 </ul>
 <p>其設計不只需要考慮控制精度，也需要考慮人體安全、舒適性及實際復健或輔助需求。</p>
@@ -4159,9 +4159,9 @@ Control Allocation
 <p>如果遠端接觸力量在延遲後才傳回操作端，可能使使用者與機器人形成不穩定互動。</p>
 <p>因此雙向遙操作常需要：</p>
 <ul>
-<li>Passivity-based Control。</li>
-<li>Wave Variable / Scattering Transformation。</li>
-<li>Virtual Coupling。</li>
+<li>Passivity-based Control（被動性控制：保證系統不會自己憑空產生能量）。</li>
+<li>Wave Variable / Scattering Transformation（把力和速度轉換成波變數再傳送，即使有延遲也維持被動性）。</li>
+<li>Virtual Coupling（虛擬耦合：在操作端和機器人之間放一個虛擬的彈簧加阻尼）。</li>
 <li>延遲相關控制策略。</li>
 <li>力量與速度限制。</li>
 </ul>
@@ -4492,10 +4492,20 @@ Servo Drive
 </tbody>
 </table></div><p>改善方向可能包含重新設計力量頻寬、增加適當阻尼、降低不必要延遲及加入機械柔順。</p>
 <p>不應只根據振盪外觀，認為提高 D Gain 就一定能解決問題。</p>
+<h2 id="h282">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：目標接觸力 20 N。壓海綿時很穩；改壓金屬板，力量在 0～60 N 之間快速跳動，大約每秒 25 次。</li>
+<li><strong>怎麼算</strong>：力量控制的「迴路增益」大約等於控制器增益乘上環境剛性。海綿約 1000 N/m，金屬板可能到 1,000,000 N/m，硬了 1000 倍。同一組參數，迴路增益也大了 1000 倍，原本的穩定裕度完全不夠（9.48 節的示範）。</li>
+<li><strong>怎麼查</strong>：把力量量測做頻譜分析，找到 25 Hz 的峰值；再把力量增益調小 10 倍試試，振盪明顯減弱，證實和迴路增益有關。</li>
+<li><strong>原因</strong>：參數是照著軟的環境調的。</li>
+<li><strong>怎麼修</strong>：依照環境剛性調整力量增益，硬的環境用較小的增益；改用阻抗控制並加大阻尼；或在工具末端加一層橡膠，讓接觸本身變軟。</li>
+<li><strong>怎麼確認</strong>：在金屬板上做一次「從 0 加到 20 N」的測試，力量超過目標不到 20%，也沒有持續振盪。</li>
+</ul>
 <hr>
 <h1 id="s9-83">9.83 案例二：協作機器人手動引導時不自然</h1>
 <p>假設人類推動機械手臂時，感覺手臂很重，而且停止施力後仍然移動一段距離。</p>
-<h2 id="h282">可能原因</h2>
+<h2 id="h283">可能原因</h2>
 <pre><code class="language-text">虛擬質量過大
       ↓
 起動反應較慢
@@ -4510,7 +4520,7 @@ Servo Drive
       ↓
 持續產生不必要的運動
 </code></pre>
-<h2 id="h283">改善方向</h2>
+<h2 id="h284">改善方向</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>技術</th>
@@ -4544,6 +4554,15 @@ Servo Drive
 </tr>
 </tbody>
 </table></div><p>Deadband 過大也可能使小力量操作變得不靈敏，因此需要與感測雜訊及操作需求共同設計。</p>
+<h2 id="h285">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：用手推協作機器人時，感覺像在推一台很重的推車；放手之後，它還繼續滑了一大段。</li>
+<li><strong>怎麼算</strong>：導納控制的設定是虛擬質量 20 kg、虛擬阻尼 5 N·s/m。放手後速度減半的時間跟 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi mathvariant="normal">/</mi><mi>D</mi><mo>=</mo><mn>20</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">M/D=20/5=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20/5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> 秒有關，以 0.3 m/s 移動時，放手後大約還會滑 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">0.3\times4=1.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.2</span></span></span></span> m。</li>
+<li><strong>原因</strong>：質量太大，起動很吃力；阻尼太小，停不下來。</li>
+<li><strong>怎麼修</strong>：改成虛擬質量 5 kg、虛擬阻尼 40 N·s/m。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi mathvariant="normal">/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">M/D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> 變成 0.125 秒，同樣速度放手只會再滑約 3.75 cm；用 10 N 推時，穩定速度是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi mathvariant="normal">/</mi><mn>40</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">10/40=0.25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10/40</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span></span></span></span> m/s，起動也輕得多。另外力量感測器如果有 1.5 N 的零點偏差，會讓手臂自己慢慢飄，可以加一個 2 N 的死區。</li>
+<li><strong>怎麼確認</strong>：請幾個人實際推推看，記錄放手後滑行的距離，以及不碰它時會不會自己飄。</li>
+</ul>
 <hr>
 <h1 id="s9-84">9.84 案例三：四足機器人落地時反覆彈跳</h1>
 <p>假設四足機器人的擺動腿能夠準確到達落腳點，但在接觸地面後，機體產生明顯彈跳。</p>
@@ -4557,7 +4576,7 @@ Servo Drive
 <li>關節力矩飽和。</li>
 <li>MPC 與底層阻抗控制不一致。</li>
 </ul>
-<h2 id="h284">可能的改善架構</h2>
+<h2 id="h286">可能的改善架構</h2>
 <pre><code class="language-text">Swing-leg Trajectory
          ↓
 降低不必要的落地速度
@@ -4571,11 +4590,42 @@ Touchdown Detection
 Centroidal / Whole-Body Control
 </code></pre>
 <p>這說明足式機器人的落地性能，需要軌跡規劃、接觸估測、力量控制及全身動力學共同處理。</p>
+<h2 id="h287">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：12 kg 的四足機器人每次落地，機身都上下彈 3、4 次才穩。</li>
+<li><strong>怎麼算</strong>：把每條腿當成一個虛擬彈簧加阻尼，撐著四分之一的身體（3 kg）。剛性 3000 N/m 時，自然頻率是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>3000</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msqrt><mo>≈</mo><mn>31.6</mn></mrow><annotation encoding="application/x-tex">\sqrt{3000/3}\approx31.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">3000/3</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">31.6</span></span></span></span> rad/s；阻尼只有 20 N·s/m，阻尼比是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><msqrt><mrow><mn>3000</mn><mo>×</mo><mn>3</mn></mrow></msqrt><mo stretchy="false">)</mo><mo>≈</mo><mn>0.105</mn></mrow><annotation encoding="application/x-tex">20/(2\sqrt{3000\times3})\approx0.105</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1156em;vertical-align:-0.25em;"></span><span class="mord">20/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8656em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span></span></span><span style="top:-2.8256em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1744em;"><span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.105</span></span></span></span>，太小，所以一直彈（3.9 節的示範）。</li>
+<li><strong>怎麼查</strong>：看機身垂直加速度，落地後有好幾個逐漸變小的尖峰；同時看到腳落地時的速度高達 0.8 m/s。</li>
+<li><strong>原因</strong>：落地太猛，加上腿的阻尼太小。</li>
+<li><strong>怎麼修</strong>：把阻尼提高到 130 N·s/m，阻尼比約 0.69；擺動腿快落地時先減速，把落地速度降到約 0.2 m/s。</li>
+<li><strong>怎麼確認</strong>：再走一段，機身垂直加速度在落地後一兩下就平穩，不再連續彈跳。</li>
+</ul>
 <hr>
 <h1 id="s9-85">9.85 案例四：PX4 無人機壓向牆面後持續失穩</h1>
 <p>假設一台無人機使用外部導納控制器，希望維持探頭接觸力量。</p>
 <p>自由飛行時 PX4 姿態控制正常，但接觸牆面後開始前後振盪。</p>
-<h2 id="h285">可能的因果關係</h2>
+<h2 id="h288">可能的因果關係</h2>
 <pre><code class="language-text">接觸力量不足
        ↓
 外部導納控制器要求向前移動
@@ -4592,7 +4642,7 @@ PX4 透過姿態改變產生水平加速度
        ↓
 形成耦合振盪
 </code></pre>
-<h2 id="h286">需要分析的控制層級</h2>
+<h2 id="h289">需要分析的控制層級</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>層級</th>
@@ -4642,11 +4692,20 @@ PX4 透過姿態改變產生水平加速度
 </tr>
 </tbody>
 </table></div><p>這種問題不一定來自 PX4 的 PID 調校，而可能是外部接觸控制與飛控內部動態不匹配。</p>
+<h2 id="h290">用一個例子走一遍</h2>
+<p>以下數字是假設的，用來示範一步一步怎麼查。</p>
+<ul>
+<li><strong>看到什麼</strong>：無人機要用探頭以 5 N 壓著牆面量測，一接觸就前後擺，力量在 0～15 N 之間來回，大約每秒 1.5 次。</li>
+<li><strong>怎麼查</strong>：把各層的時間算出來。外部導納控制器每 50 ms（20 Hz）才送一次命令給 PX4，而無人機從「改變傾斜」到「真的產生水平力」又要大約 150 ms。等力量變化傳回來時，控制器已經推過頭。</li>
+<li><strong>原因</strong>：外面的力量控制反應太快，裡面的飛行控制跟不上，兩層互相追趕。</li>
+<li><strong>怎麼修</strong>：依照「外環要比內環慢 5～10 倍」的原則，把導納控制的反應放慢，例如加大虛擬阻尼、降低虛擬剛性；同時在探頭加一段彈簧，讓接觸變軟。</li>
+<li><strong>怎麼確認</strong>：連續貼牆 30 秒，接觸力維持在 5 N 上下 1 N 以內，也不再前後擺動。</li>
+</ul>
 <hr>
 <h1 id="s9-86">9.86 力量控制性能評估</h1>
-<h2 id="h287">Performance Evaluation</h2>
+<h2 id="h291">Performance Evaluation</h2>
 <p>力量控制不能只依靠機器人是否成功完成接觸任務進行評估。</p>
-<h2 id="h288">9.86.1 力量追蹤</h2>
+<h2 id="h292">9.86.1 力量追蹤</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>F</mi></msub><mo>=</mo><msub><mi>F</mi><mi>d</mi></msub><mo>−</mo><msub><mi>F</mi><mrow><mi>m</mi><mi>e</mi><mi>a</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">e_F=F_d-F_{meas}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>力量均方根誤差：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>M</mi><mi>S</mi><msub><mi>E</mi><mi>F</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>e</mi><mi>F</mi></msub><mo stretchy="false">(</mo><mi>k</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">RMSE_F=
@@ -4659,7 +4718,7 @@ H742v3264l-4 4-4 4c-.667.7 -2 1.5-4 2.5s-4.167 1.833-6.5 2.5-5.5 1-9.5 1
 h-12l-28-84c-16.667-52-96.667 -294.333-240-727l-212 -643 -85 170
 c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 219 661 l218 661zM702 80H400000v40H742z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span></span></span></span></span></p>
-<h2 id="h289">9.86.2 主要性能指標</h2>
+<h2 id="h293">9.86.2 主要性能指標</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>指標</th>
@@ -4724,7 +4783,7 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <td>關節力矩飽和程度</td>
 </tr>
 </tbody>
-</table></div><h2 id="h290">9.86.3 柔順性驗證</h2>
+</table></div><h2 id="h294">9.86.3 柔順性驗證</h2>
 <p>假設控制器設定：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>K</mi><mi>d</mi></msub><mo>=</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">K_d=500\ \mathrm{N/m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">500</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">N/m</span></span></span></span></span></span></p>
 <p>不能只因為參數已經設定為 500 N/m，就認為真實機器人的剛性一定等於該值。</p>
@@ -4733,8 +4792,8 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <p>並分析不同構型、不同方向及不同頻率下的實際互動特性。</p>
 <hr>
 <h1 id="s9-87">9.87 力量控制測試與驗證</h1>
-<h2 id="h291">Force Control Verification</h2>
-<h2 id="h292">9.87.1 建議驗證順序</h2>
+<h2 id="h295">Force Control Verification</h2>
+<h2 id="h296">9.87.1 建議驗證順序</h2>
 <pre><code class="language-text">力量感測器標定
          ↓
 座標與符號檢查
@@ -4755,7 +4814,7 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
          ↓
 完整任務及安全驗證
 </code></pre>
-<h2 id="h293">9.87.2 測試項目</h2>
+<h2 id="h297">9.87.2 測試項目</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>測試</th>
@@ -4815,7 +4874,7 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 </table></div><p>涉及高剛性接觸、碰撞、人員互動及飛行器接觸的測試，應先在模擬、台架或具有適當防護的受控環境完成。</p>
 <hr>
 <h1 id="s9-88">9.88 本章核心公式</h1>
-<h2 id="h294">接觸力學</h2>
+<h2 id="h298">接觸力學</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -4852,7 +4911,7 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <td>動量變化</td>
 </tr>
 </tbody>
-</table></div><h2 id="h295">力量感測與估測</h2>
+</table></div><h2 id="h299">力量感測與估測</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -4881,7 +4940,7 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <td>廣義動量</td>
 </tr>
 </tbody>
-</table></div><h2 id="h296">力量與柔順控制</h2>
+</table></div><h2 id="h300">力量與柔順控制</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -4941,7 +5000,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>簡化混合位置／力量控制</td>
 </tr>
 </tbody>
-</table></div><h2 id="h297">能量與致動器</h2>
+</table></div><h2 id="h301">能量與致動器</h2>
 <div class="tbl"><table><thead>
 <tr>
 <th>公式</th>
@@ -5327,7 +5386,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>如何管理非預期外力及接觸風險？</td>
 </tr>
 </tbody>
-</table></div><h2 id="h298">本章最重要的控制觀念</h2>
+</table></div><h2 id="h302">本章最重要的控制觀念</h2>
 <p>位置控制主要決定機器人應該在哪裡。</p>
 <p>力量控制主要決定機器人應該施加多少作用力。</p>
 <p>柔順控制主要決定機器人受到外部力量時，應該如何反應。</p>
@@ -5352,39 +5411,39 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 完成物理任務
 </code></pre>
 <hr>
-<h1 id="h299">延伸閱讀</h1>
-<h2 id="h300">力量控制與機器人控制</h2>
+<h1 id="h303">延伸閱讀</h1>
+<h2 id="h304">力量控制與機器人控制</h2>
 <ul>
 <li>Kevin M. Lynch、Frank C. Park：Modern Robotics — Mechanics, Planning, and Control。</li>
 <li>Bruno Siciliano 等：Robotics — Modelling, Planning and Control。</li>
 <li>Mark W. Spong 等：Robot Modeling and Control。</li>
 </ul>
-<h2 id="h301">阻抗與柔順控制</h2>
+<h2 id="h305">阻抗與柔順控制</h2>
 <ul>
 <li>Neville Hogan：Impedance Control: An Approach to Manipulation，Parts I–III。</li>
 <li>Neville Hogan：Contact and Physical Interaction。</li>
 <li>Oussama Khatib：A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation。</li>
 </ul>
-<h2 id="h302">接觸動力學與抓取</h2>
+<h2 id="h306">接觸動力學與抓取</h2>
 <ul>
 <li>Matthew T. Mason：Mechanics of Robotic Manipulation。</li>
 <li>Richard M. Murray、Zexiang Li、S. Shankar Sastry：A Mathematical Introduction to Robotic Manipulation。</li>
 <li>MIT Underactuated Robotics。</li>
 <li>MIT Robotic Manipulation。</li>
 </ul>
-<h2 id="h303">柔順致動器</h2>
+<h2 id="h307">柔順致動器</h2>
 <ul>
 <li>Gill A. Pratt、Matthew M. Williamson：Series Elastic Actuators。</li>
 <li>Bram Vanderborght 等：Variable Impedance Actuators: A Review。</li>
 </ul>
-<h2 id="h304">互動穩定性與遙操作</h2>
+<h2 id="h308">互動穩定性與遙操作</h2>
 <ul>
 <li>Blake Hannaford、Jee-Hwan Ryu：Time-domain Passivity Control of Haptic Interfaces。</li>
 <li>Robert J. Anderson、Mark W. Spong：Bilateral Control of Teleoperators with Time Delay。</li>
 </ul>
 <hr>
-<h1 id="h305">下一章　平衡控制與移動運動控制</h1>
-<h2 id="h306">Balance Control &amp; Locomotion Control</h2>
+<h1 id="h309">下一章　平衡控制與移動運動控制</h1>
+<h2 id="h310">Balance Control &amp; Locomotion Control</h2>
 <p>前九章已經建立以下能力：</p>
 <pre><code class="language-text">運動學
   +

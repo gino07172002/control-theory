@@ -109,11 +109,20 @@ class UI {
   drag(fn, free) { this.dg = fn; this.g.c.classList.add('drag'); if (free) this.g.c.style.touchAction = 'none'; }
   say(s) { if (this.out.textContent !== s) this.out.textContent = s; }
   draw(fn) { this.fn = fn; }
-  loop(fn) { this.fn = fn; this.anim = true; }
-  tick(dt) { if (!this.vis || !this.fn || !(this.anim || this.dirty)) return; this.dirty = false; this.g.clear(); this.fn(dt); this.g.cross(); }
+  // 系統設定「減少動態效果」時不自動播放，改由讀者按鈕開始。
+  // 不用 btn()：btn 會觸發 change()，許多示範在 onch 裡重播，按暫停就會跳回開頭。
+  loop(fn) {
+    this.fn = fn; this.anim = true; if (!RM) return; this.paused = true;
+    const b = document.createElement('button'); b.type = 'button'; const set = () => { b.textContent = this.paused ? '▶ 播放動畫' : '⏸ 暫停動畫'; b.setAttribute('aria-pressed', String(!this.paused)); };
+    b.onclick = () => { this.paused = !this.paused; this.played = true; set(); this.dirty = true; kick(); }; set(); this.ctl.prepend(b);
+  }
+  // 還沒按過播放時（u.paused && !u.played），時間軸類示範可直接畫出完整結果。
+  // 暫停時只在畫面需要更新時重畫，並傳 dt = 0，讓時間不往前走。
+  tick(dt) { if (!this.vis || !this.fn) return; const run = this.anim && !this.paused; if (!(run || this.dirty)) return; this.dirty = false; this.g.clear(); this.fn(run ? dt : 0); this.g.cross(); }
 }
+const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ALL = []; let raf = 0, last = 0;
-function frame(t) { raf = 0; const dt = min(.05, (t - last) / 1000 || .016); last = t; let live = false; for (const u of ALL) { u.tick(dt); if (u.vis && u.anim) live = true; } if (live) raf = requestAnimationFrame(frame); }
+function frame(t) { raf = 0; const dt = min(.05, (t - last) / 1000 || .016); last = t; let live = false; for (const u of ALL) { u.tick(dt); if (u.vis && u.anim && !u.paused) live = true; } if (live) raf = requestAnimationFrame(frame); }
 function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 function mount(el) { const id = el.dataset.demo, u = new UI(el, id); el._ui = u; REG[id].fn(u); ALL.push(u); return u; }
 function start() {

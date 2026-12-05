@@ -12,7 +12,7 @@ D('4.15', '三相電流變成兩個固定數字', '三相電流一直在變，�
     th += w.v * dt; const ab = t => [id.v * cos(t) - iq.v * sin(t), id.v * sin(t) + iq.v * cos(t)], abc = t => { const [a, b] = ab(t); return [a, -a / 2 + sqrt(3) / 2 * b, -a / 2 - sqrt(3) / 2 * b]; };
     const A = g.plot({ ...pane(g, 0), xr: [0, 2 * PI], yr: [-1.5, 1.5], xl: '往前的電氣角 (rad)', yl: '電流' });['a', 'b', 'c'].forEach((n, k) => A.fn(x => abc(th + x)[k], [C.b, C.o, C.g][k], '相 ' + n));
     const x = g.W * .77, y = 175, s = 85, e = th + er.v * PI / 180, I = ab(th); g.circ(x, y, s, C.grid, 1); g.arrow(x, y, x + 110 * cos(th), y - 110 * sin(th), C.b); g.txt('d 軸', x + 118 * cos(th), y - 118 * sin(th), { a: 'center', z: 12 }); g.arrow(x, y, x - 110 * sin(th), y - 110 * cos(th), C.g); g.txt('q 軸', x - 122 * sin(th), y - 122 * cos(th), { a: 'center', z: 12 }); g.arrow(x, y, x + s * I[0], y - s * I[1], C.o, 4); g.txt('橘色：電流', x, 330, { a: 'center', z: 12 });
-    const D0 = I[0] * cos(e) + I[1] * sin(e), Q = -I[0] * sin(e) + I[1] * cos(e); u.say(`控制器看到：Id = ${f2(D0)}，Iq = ${f2(Q)}` + (er.v ? '（角度有誤差，看到的數字就不對）' : ''));
+    const D0 = I[0] * cos(e) + I[1] * sin(e), Q = -I[0] * sin(e) + I[1] * cos(e), z = v => f2(abs(v) < .005 ? 0 : v); u.say(`控制器看到：Id = ${z(D0)}，Iq = ${z(Q)}` + (er.v ? '（角度有誤差，看到的數字就不對）' : ''));
   });
 });
 D('4.24', '三層控制：位置 → 速度 → 電流', '內層要比外層快很多才行。把速度環調慢到接近位置環，就會看到位置衝過頭。', u => {

@@ -1038,9 +1038,9 @@ D('2.21', '逆運動學：手要到那裡，關節怎麼轉', '拖動橘球在�
 D('2.25', '奇異點：手臂伸直時，有個方向動不了', '拖動末端。橢圓表示關節用同樣力氣轉時，末端往各方向能多快。手臂伸直或完全折回，橢圓就扁成一條線。', u => {
   const g = u.cv(420); let q = ik(90, 110); const o = () => [g.W / 2, 220]; u.drag((x, y) => { q = ik(x - o()[0], o()[1] - y); u.change(); }, true);
   u.draw(() => {
-    const [ox, oy] = o(), P = fk(q[0], q[1]), e = P[2], J = [[-e[1], -(e[1] - P[1][1])], [e[0], e[0] - P[1][0]]], a = J[0][0] ** 2 + J[0][1] ** 2, b = J[0][0] * J[1][0] + J[0][1] * J[1][1], c = J[1][0] ** 2 + J[1][1] ** 2, t = atan2(2 * b, a - c) / 2, m = (a + c) / 2, r = sqrt(((a - c) / 2) ** 2 + b * b), s1 = sqrt(m + r), s2 = sqrt(max(0, m - r)), w = abs(L1 * L2 * sin(q[1]));
-    g.circ(ox, oy, L1 + L2, C.grid, 1.5); g.arm(at2(P, ox, oy)); g.ell(ox + e[0], oy - e[1], s1 * .4, s2 * .4, -t, w < 1800 ? C.r : C.o, 2.5);
-    u.say(`可操作度 = ${round(w)}，最慢方向只有最快方向的 ${f1(s2 / s1 * 100)}%` + (w < 1800 ? '（接近奇異點）' : ''));
+    const [ox, oy] = o(), P = fk(q[0], q[1]), e = P[2], J = [[-e[1], -(e[1] - P[1][1])], [e[0], e[0] - P[1][0]]], a = J[0][0] ** 2 + J[0][1] ** 2, b = J[0][0] * J[1][0] + J[0][1] * J[1][1], c = J[1][0] ** 2 + J[1][1] ** 2, t = atan2(2 * b, a - c) / 2, m = (a + c) / 2, r = sqrt(((a - c) / 2) ** 2 + b * b), s1 = sqrt(m + r), s2 = sqrt(max(0, m - r)), w = abs(L1 * L2 * sin(q[1])), near = s2 / s1 < .1;
+    g.circ(ox, oy, L1 + L2, C.grid, 1.5); g.arm(at2(P, ox, oy)); g.ell(ox + e[0], oy - e[1], s1 * .4, s2 * .4, -t, near ? C.r : C.o, 2.5);
+    u.say(`可操作度 = ${round(w)}，最慢方向只有最快方向的 ${f1(s2 / s1 * 100)}%` + (near ? '（接近奇異點）' : ''));
   });
 });
 D('2.29', '差速輪：兩個輪子就能轉彎', '改變左右輪速度。一樣快就直走，不一樣就轉彎，相反就原地打轉。', u => {
@@ -1122,7 +1122,7 @@ D('4.15', '三相電流變成兩個固定數字', '三相電流一直在變，�
     th += w.v * dt; const ab = t => [id.v * cos(t) - iq.v * sin(t), id.v * sin(t) + iq.v * cos(t)], abc = t => { const [a, b] = ab(t); return [a, -a / 2 + sqrt(3) / 2 * b, -a / 2 - sqrt(3) / 2 * b]; };
     const A = g.plot({ ...pane(g, 0), xr: [0, 2 * PI], yr: [-1.5, 1.5], xl: '往前的電氣角 (rad)', yl: '電流' });['a', 'b', 'c'].forEach((n, k) => A.fn(x => abc(th + x)[k], [C.b, C.o, C.g][k], '相 ' + n));
     const x = g.W * .77, y = 175, s = 85, e = th + er.v * PI / 180, I = ab(th); g.circ(x, y, s, C.grid, 1); g.arrow(x, y, x + 110 * cos(th), y - 110 * sin(th), C.b); g.txt('d 軸', x + 118 * cos(th), y - 118 * sin(th), { a: 'center', z: 12 }); g.arrow(x, y, x - 110 * sin(th), y - 110 * cos(th), C.g); g.txt('q 軸', x - 122 * sin(th), y - 122 * cos(th), { a: 'center', z: 12 }); g.arrow(x, y, x + s * I[0], y - s * I[1], C.o, 4); g.txt('橘色：電流', x, 330, { a: 'center', z: 12 });
-    const D0 = I[0] * cos(e) + I[1] * sin(e), Q = -I[0] * sin(e) + I[1] * cos(e); u.say(`控制器看到：Id = ${f2(D0)}，Iq = ${f2(Q)}` + (er.v ? '（角度有誤差，看到的數字就不對）' : ''));
+    const D0 = I[0] * cos(e) + I[1] * sin(e), Q = -I[0] * sin(e) + I[1] * cos(e), z = v => f2(abs(v) < .005 ? 0 : v); u.say(`控制器看到：Id = ${z(D0)}，Iq = ${z(Q)}` + (er.v ? '（角度有誤差，看到的數字就不對）' : ''));
   });
 });
 D('4.24', '三層控制：位置 → 速度 → 電流', '內層要比外層快很多才行。把速度環調慢到接近位置環，就會看到位置衝過頭。', u => {

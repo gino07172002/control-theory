@@ -2,6 +2,15 @@ D('11.17', 'Chirp：從低音掃到高音，問出系統的脾氣', '輸入頻�
   const fn = u.range('共振頻率', 1, 8, .1, 4, ' Hz'), z = u.range('阻尼比', .01, .5, .01, .08), fe = u.range('掃到幾 Hz', 2, 15, .5, 10), g = u.cv(330);
   u.draw(() => { const w = 2 * PI * fn.v, r = sim(20, .002, [0, 0], (x, t, dt) => { const q = sin(2 * PI * (.5 * t + (fe.v - .5) * t * t / 40)); x[1] += dt * (w * w * (q - x[0]) - 2 * z.v * w * x[1]); x[0] += dt * x[1]; return [q, x[0]]; }).filter((_, i) => i % 3 === 0), p = wide(g), A = g.plot({ ...p, h: 75, xr: [0, 20], yr: [-1.2, 1.2], yl: '輸入' }); A.line(col(r, 1), C.b, '', 1); const m = max(1.2, ...r.map(a => abs(a[2]))) * 1.1, B = g.plot({ ...p, y: 150, h: 140, xr: [0, 20], yr: [-m, m], xl: '時間 (s)', yl: '輸出' }); B.line(col(r, 2), C.o, '', 1); const tc = (fn.v - .5) / (fe.v - .5) * 20; if (tc < 20) B.vl(tc, '掃到共振頻率'); else u.say(''); u.say(tc < 20 ? `在 ${f1(tc)} s 掃到 ${fn.v.toFixed(1)} Hz，最大輸出 ${f1(m / 1.1)} 倍` : '掃描範圍沒有涵蓋共振，這次實驗看不到它。'); });
 });
+D('11.23', '從階躍響應讀出 K、T、L', '灰點是一次階躍測試（輸入 1 V）的量測。調三個數字，讓藍線貼住灰點。打開輔助線，可以照內文的方法直接讀出答案。', u => {
+  const K = u.range('K（最後變多少）', .5, 3, .05, 1.5), T = u.range('T（變得多快）', .05, .6, .01, .4, ' s'), L = u.range('L（多久才開始變）', 0, .2, .005, 0, ' s'), hp = u.check('顯示讀法輔助線'), g = u.cv(300), R = rng(23), data = seq(121, i => { const t = i * .01; return [t, (t < .05 ? 0 : 2 * (1 - exp(-(t - .05) / .2))) + .03 * R.n()]; });
+  u.draw(() => {
+    const m = t => t < L.v ? 0 : K.v * (1 - exp(-(t - L.v) / T.v)), e = sqrt(data.reduce((s, p) => s + (m(p[0]) - p[1]) ** 2, 0) / data.length), P = g.plot({ ...wide(g), xr: [0, 1.2], yr: [-.2, 3], xl: '時間 (s)', yl: '輸出' });
+    if (hp.v) { P.hl(2, '最後停在 2，所以 K = 2'); P.hl(1.264, '63.2%：1.264'); P.vl(.05, 'L = 0.05'); P.vl(.25, '到 63.2%：0.25 s'); }
+    data.forEach(p => P.pt(p[0], p[1], '#aaa', 3)); P.fn(m, C.b, '模型');
+    u.say(`和量測的平均差距 ${f3(e)}${e < .05 ? '，貼得很好' : ''}。L / T = ${f2(L.v / T.v)}${L.v / T.v > .5 ? '，延遲相對大，比較難控制' : ''}。`);
+  });
+});
 D('11.38', '混疊：取樣太慢，會看到假訊號', '藍線是真的，橘點是取樣。取樣頻率不到訊號頻率的 2 倍時，橘點連起來像另一個慢訊號。', u => {
   const f = u.range('訊號頻率', 1, 30, .5, 9, ' Hz'), fs = u.range('取樣頻率', 4, 60, 1, 10, ' Hz'), g = u.cv(290);
   u.draw(() => { const P = g.plot({ ...wide(g), xr: [0, 1], yr: [-1.2, 1.2], xl: '時間 (s)', yl: '訊號' }); P.line(seq(1001, i => [i / 1000, sin(2 * PI * f.v * i / 1000 + .6)]), C.pale, '真實', 1.5); const s = seq(floor(fs.v) + 1, i => [i / fs.v, sin(2 * PI * f.v * i / fs.v + .6)]); P.line(s, C.o, '取樣看到的'); s.forEach(a => P.pt(...a, C.o, 4)); const al = abs(f.v - round(f.v / fs.v) * fs.v); u.say(fs.v > 2 * f.v ? '取樣夠快，頻率正確。' : `取樣不足：${f.v} Hz 看起來像 ${f1(al)} Hz。`); });

@@ -5,6 +5,15 @@ D('6.9', '積分飽和：到了目標還煞不住', '輸出有上限時，積分
     [['算出的命令', o[2], C.o], ['實際輸出', o[3], C.b], ['積分累積', o[4], C.v]].forEach(([n, v, cl], i) => { const y = 14 + i * 26; g.txt(n, 12, y + 7, { z: 12 }); g.rect(L, y, R - L, 14, '#f2f2f2'); g.rect(min(V(0), V(v)), y, abs(V(v) - V(0)), 14, cl); }); g.ln(V(0), 8, V(0), 84, C.axis, 1); g.ln(V(lim.v), 8, V(lim.v), 84, C.r, 1.5, [4, 3]); g.ln(V(-lim.v), 8, V(-lim.v), 84, C.r, 1.5, [4, 3]); g.txt(`輸出上限 ±${f1(lim.v)}`, V(lim.v) + 4, 96, { z: 11, c: C.r });
     const A = g.plot({ ...pane(g, 0, 2, { y: 130 }), xr: [0, 20], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); A.line([[0, 1], [14, 1], [14, .3], [20, .3]], C.axis, '目標', 1.5, [4, 4]); A.line(col(r, 1), C.b, '實際'); A.vl(tt); A.pt(tt, o[1], C.b); const B = g.plot({ ...pane(g, 1, 2, { y: 130 }), xr: [0, 20], yr: [-3, 6], xl: '時間 (s)', yl: '控制' }); B.line(col(r, 2), C.o, '算出的命令', 2, [5, 4]); B.line(col(r, 3), C.b, '實際輸出'); B.vl(tt); B.pt(tt, clamp(o[2], -3, 6), C.o); u.say(`最大超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%`); });
 });
+D('6.11', '數位 PD：控制週期與編碼器解析度', '電腦每隔一個控制週期才看一次、算一次。週期太長會晃，甚至失控；週期很短時，編碼器每跳一格，微分項就猛跳一下。（為了看清楚 D 項，這裡只用 P 和 D。）', u => {
+  const ts = u.range('控制週期', .1, 40, .1, 1, ' ms'), qs = u.select('編碼器解析度', ['無限細', '0.001 rad', '0.01 rad'], 1), fl = u.check('D 項先濾波'), g = u.cv(320);
+  u.draw(() => {
+    const q = [0, .001, .01][qs.v], h = .00005, n = max(1, round(ts.v / 1000 / h)), Ts = n * h, Kp = 400, Kd = 40, N = round(1.5 / h), r = []; let th = 0, w = 0, uc = 0, yp = 0, df = 0, mx = 0, s = 0, c = 0, um = 0;
+    for (let i = 0; i <= N; i++) { if (i % n === 0) { const y = q ? round(th / q) * q : th, dr = i ? -Kd * (y - yp) / Ts : 0; df = fl.v ? df + (dr - df) * Ts / (.003 + Ts) : dr; uc = Kp * (1 - y) + df; yp = y; if (i * h < .5) { s += (df + Kd * w) ** 2; c++; } } if (abs(uc) > abs(um)) um = uc; w += uc * h; th += w * h; mx = max(mx, th); if (i % 20 === 19) { r.push([i * h, th, um]); um = 0; } if (abs(th) > 50) break; }
+    const A = g.plot({ ...pane(g, 0), xr: [0, 1.5], yr: [0, 1.6], xl: '時間 (s)', yl: '位置 (rad)' }); A.hl(1, '目標'); A.line(col(r, 1), C.b, '位置'); const B = g.plot({ ...pane(g, 1), xr: [0, 1.5], yr: [-300, 500], xl: '時間 (s)', yl: '命令' }); B.line(col(r, 2), C.o, '命令 u', 1.5);
+    u.say(mx > 2 ? `控制週期 ${f1(ts.v)} ms 太長：系統失控。` : `超調 ${f1(max(0, mx - 1) * 100)}%。前 0.5 秒，D 項和用真正速度算的差（雜訊）約 ${f1(sqrt(s / c))}。`);
+  });
+});
 D('6.15', '二階系統：ζ 決定晃不晃，ωn 決定快不快', '分別只調一個，看哪個改變形狀、哪個只改變時間快慢。', u => {
   const z = u.range('阻尼比 ζ', .05, 2, .01, .5), w = u.range('自然頻率 ωn', .5, 6, .1, 2), g = u.cv(300);
   u.draw(() => { const r = sim(10, .005, [0, 0], (x, t, dt) => { x[1] += dt * (w.v ** 2 * (1 - x[0]) - 2 * z.v * w.v * x[1]); x[0] += dt * x[1]; return x[0]; }); const P = g.plot({ ...wide(g), xr: [0, 10], yr: [0, 2], xl: '時間 (s)', yl: '輸出' }); P.hl(1.02); P.hl(.98); P.line(r, C.b, '步階響應'); let k = r.length - 1; while (k > 0 && abs(r[k][1] - 1) < .02) k--; const tb = z.v < 1 ? exp(-PI * z.v / sqrt(1 - z.v ** 2)) * 100 : 0; u.say(`理論超調 ${f1(tb)}%，模擬超調 ${f1(max(0, max(...r.map(a => a[1])) - 1) * 100)}%，` + (k >= r.length - 1 ? '10 秒內還沒停到 ±2%' : `進入 ±2% 要 ${f2(r[k][0])} s`)); });

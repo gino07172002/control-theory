@@ -14,6 +14,19 @@ D('14.23', 'PPO 裁切：不准一次改太多', '橫軸是新策略和舊策略
   const e = u.range('ε', .05, .5, .01, .2), A0 = u.range('Advantage', -2, 2, .1, 1), r = u.range('目前 ρ', 0, 2, .01, 1.4), g = u.cv(300);
   u.draw(() => { const L = x => min(x * A0.v, clamp(x, 1 - e.v, 1 + e.v) * A0.v), P = g.plot({ ...wide(g), xr: [0, 2], yr: [-4, 4], xl: '比例 ρ', yl: '目標函數' }); P.vl(1 - e.v, '1−ε'); P.vl(1 + e.v, '1+ε'); P.fn(x => x * A0.v, C.axis, '不裁切', 2, [5, 4]); P.fn(L, C.b, 'PPO-Clip'); P.pt(r.v, L(r.v), C.o, 7); const s = (L(r.v + .001) - L(r.v - .001)) / .002; u.say(abs(s) < .01 ? '這裡是平的：沒有動力再往前改。' : `這裡有斜率 ${f2(s)}：會往 ρ ${s > 0 ? '變大' : '變小'}的方向改。`); });
 });
+D('14.30', '經驗回放：舊資料能幫忙，也可能扯後腿', '機器人一段時間只在某個範圍探索（藍點是最新的資料）。只用最新一筆學，會忘掉別的範圍；從緩衝區隨機抽舊資料一起學，就記得住。按「硬體改版」，看看舊資料太多時會怎樣。', u => {
+  const md = u.select('學習方式', ['只用最新一筆', '回放緩衝區'], 1), cap = u.range('緩衝區大小', 300, 6000, 100, 3000, ' 筆'), g = u.cv(320), fs = [x => sin(2.5 * x), x => .6 * sin(2.5 * x) + .3]; let R, w, buf, T, ver, tot, acc;
+  const reset = () => { R = rng(3); w = seq(6, () => 0); buf = []; T = 0; ver = 0; tot = 0; acc = 0; }; reset();
+  u.btn('硬體改版', () => { ver = 1; }); u.btn('重來', reset);
+  const pr = x => w.reduce((a, v, k) => a + v * x ** k, 0);
+  u.loop(dt => {
+    acc = min(acc + dt, 4 / 60); while (acc >= 1 / 60 - 1e-9) { acc -= 1 / 60; T += 1 / 60; for (let k = 0; k < 3; k++) { const x = clamp(.85 * sin(2 * PI * T / 20) + .08 * R.n(), -1, 1); buf.push([x, fs[ver](x) + .05 * R.n(), ver]); tot++; } while (buf.length > cap.v) buf.shift(); for (let k = 0; k < 8; k++) { const d = md.v ? buf[floor(R() * buf.length)] : buf.at(-1), e = pr(d[0]) - d[1]; w = w.map((v, j) => v - .15 * e * d[0] ** j); } }
+    const err = sqrt(seq(41, i => (pr(-1 + i / 20) - fs[ver](-1 + i / 20)) ** 2).reduce((a, b) => a + b) / 41), old = buf.filter(d => d[2] !== ver).length, P = g.plot({ ...wide(g), xr: [-1, 1], yr: [-1.5, 1.5], xl: '狀態', yl: '結果' }), k = Math.ceil(buf.length / 600);
+    if (md.v) buf.forEach((d, i) => { if (i % k === 0) P.pt(d[0], d[1], d[2] !== ver ? '#f4b183' : '#aaa', 2.5); }); buf.slice(-3).forEach(d => P.pt(d[0], d[1], C.b, 4)); P.fn(fs[ver], C.ink, '真正的關係', 1.5, [5, 4]); P.fn(pr, C.b, '模型');
+    if (old) g.txt('橘點＝改版前的舊資料', P.x + P.w - 4, P.y + P.h - 10, { a: 'right', z: 11, c: C.mute });
+    u.say(`已收到 ${tot} 筆。${md.v ? `緩衝區有 ${buf.length} 筆${old ? `，其中 ${old} 筆是改版前的舊資料` : ''}。` : '只用最新一筆。'}模型在整個範圍的誤差 ${f3(err)}`);
+  });
+});
 D('14.37', 'Action Scale：AI 說的 1，是真實的多少', 'AI 輸出 a（−1 到 1）會乘上 Action Scale 變成關節目標，再由底層 PD 控制去追。', u => {
   const s = u.range('Action Scale', .05, 1.5, .05, .25, ' rad'), kp = u.range('Kp', 5, 150, 5, 40), kd = u.range('Kd', 0, 10, .1, 2), lim = u.range('力矩上限', 2, 40, 1, 15, ' N·m'), g = u.cv(320);
   u.draw(() => { const a = t => floor(t / .5) % 2 ? -.8 : .8, r = sim(3, .001, [0, 0], (x, t, dt) => { const q = s.v * a(t), tau = clamp(kp.v * (q - x[0]) - kd.v * x[1], -lim.v, lim.v); x[1] += dt * tau / .1; x[0] += dt * x[1]; return [q, x[0], tau]; }).filter((_, i) => i % 4 === 0), A = g.plot({ ...pane(g, 0), xr: [0, 3], yr: [-1.6, 1.6], xl: '時間 (s)', yl: '關節角 (rad)' }); A.line(col(r, 1), C.axis, '目標', 1.5, [5, 4]); A.line(col(r, 2), C.b, '實際'); const B = g.plot({ ...pane(g, 1), xr: [0, 3], yr: [-45, 45], xl: '時間 (s)', yl: '力矩 (N·m)' }); B.line(col(r, 3), C.o, '力矩', 1.5); u.say(`力矩有 ${round(r.filter(p => abs(p[3]) > lim.v - .001).length / r.length * 100)}% 的時間頂到上限`); });

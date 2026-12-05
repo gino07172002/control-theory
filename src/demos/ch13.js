@@ -14,6 +14,22 @@ D('13.52', 'CAN 仲裁：數字越小越先講', '三個節點同時送訊息，
   const ids = [u.range('節點 A', 0, 2047, 1, 1320), u.range('節點 B', 0, 2047, 1, 1285), u.range('節點 C', 0, 2047, 1, 1289)], g = u.cv(240); let pl = 0; u.onch = () => { pl = 0; }; u.btn('重播', () => { });
   u.loop(dt => { pl += dt; if (pl > 8.6) pl = 0; const sh = min(11, floor(pl / .6)), bits = ids.map(i => seq(11, k => i.v >> (10 - k) & 1)), on = [1, 1, 1], lost = [], w = (g.W - 90) / 11; seq(11, k => { const b = min(...bits.map((x, i) => on[i] ? x[k] : 1)); bits.forEach((x, i) => { const X = 76 + k * w, Y = 20 + i * 48; if (k >= sh) { if (on[i] && x[k] > b) { on[i] = 0; lost[i] = k; } return; } if (!on[i] && k === lost[i] + 1) g.txt('退出', X + 4, Y + 17, { z: 12, c: C.r }); if (on[i]) { g.rect(X, Y, w - 3, 34, x[k] ? '#fff' : C.pale, C.axis); g.txt(x[k], X + w / 2 - 1, Y + 17, { a: 'center' }); if (x[k] > b) { on[i] = 0; lost[i] = k; g.rect(X, Y, w - 3, 34, null, C.r); } } }); if (k >= sh) return; g.rect(76 + k * w, 172, w - 3, 34, b ? '#fff' : C.b, C.axis); g.txt(b, 76 + k * w + w / 2 - 1, 189, { a: 'center', c: b ? C.ink : '#fff' }); if (k === sh - 1 && sh < 11) g.rect(74 + k * w, 14, w + 1, 196, null, C.o); }); g.txt(sh < 11 ? `已比 ${sh} 位（共 11 位）` : '11 位都比完了', 76, 226, { z: 12, c: C.mute });['節點 A', '節點 B', '節點 C'].forEach((n, i) => g.txt(n, 8, 37 + i * 48)); g.txt('匯流排', 8, 189, { b: 1 }); const win = 'ABC'.split('').filter((_, i) => on[i]); u.say(win.length > 1 ? `${win.join('、')} 的 ID 相同：真實系統不允許這樣設定。` : `節點 ${win[0]} 獲勝（ID 最小）。` + lost.map((k, i) => k !== undefined ? ` ${'ABC'[i]} 在第 ${k + 1} 位退出。` : '').join('')); });
 });
+D('13.103', '心跳：還活著，不代表還在正常工作', '三個關節控制器每 0.5 秒送一次心跳給監控端。試試讓 2 號斷線，或讓 3 號程式卡住、心跳照送。', u => {
+  const to = u.range('逾時門檻', .6, 3, .1, 1.5, ' s'), fr = u.check('也檢查資料有沒有更新'), g = u.cv(250); let T, md, nx, hb, dc, sq, seen, pk;
+  const reset = () => { T = 0; md = [0, 0, 0]; nx = [.1, .27, .43]; hb = [0, 0, 0]; dc = [0, 0, 0]; sq = [0, 0, 0]; seen = [0, 0, 0]; pk = []; }; reset();
+  u.btn('2 號斷線', () => { md[1] = 1; }); u.btn('3 號卡住（心跳照送）', () => { md[2] = 2; }); u.btn('全部恢復', () => { md = [0, 0, 0]; });
+  u.loop(dt => {
+    T += dt; for (let i = 0; i < 3; i++) if (T >= nx[i]) { nx[i] += .5; if (md[i] !== 1) { if (md[i] === 0) sq[i]++; pk.push({ i, t0: T, s: sq[i] }); } }
+    pk = pk.filter(p => { if (T - p.t0 < .3) return true; hb[p.i] = T; if (p.s !== seen[p.i]) { seen[p.i] = p.s; dc[p.i] = T; } return false; });
+    const sx = g.W - 190, ys = [45, 125, 205], st = [0, 1, 2].map(i => T - hb[i] > to.v ? 2 : fr.v && T - dc[i] > to.v ? 1 : 0), name = ['正常', '有心跳但資料沒更新', '逾時'];
+    g.rect(sx, 12, 175, 226, '#f6f6f6', C.axis); g.txt('監控端', sx + 10, 26, { b: 1, z: 12 });
+    ys.forEach((y, i) => { g.rect(16, y - 22, 112, 44, '#fff', C.axis); g.txt(`關節控制器 ${i + 1}`, 24, y - 7, { z: 12 }); g.txt(['運作中', '斷線', '程式卡住'][md[i]], 24, y + 10, { z: 11, c: md[i] ? C.r : C.mute }); g.ln(128, y, sx, y, C.grid, 2);
+      g.txt(name[st[i]], sx + 10, y - 4, { z: 12, b: 1, c: [C.g, C.o, C.r][st[i]] }); g.txt(`心跳 ${f1(T - hb[i])} s 前${fr.v ? `，資料 ${f1(T - dc[i])} s 前` : ''}`, sx + 10, y + 13, { z: 11, c: C.mute }); });
+    pk.forEach(p => g.dot(lerp(128, sx, (T - p.t0) / .3), ys[p.i], 5, p.s === seen[p.i] && md[p.i] === 2 ? C.o : C.b));
+    const hid = [0, 1, 2].filter(i => md[i] === 2 && st[i] === 0).map(i => i + 1 + ' 號');
+    u.say('監控端判斷：' + st.map((s, i) => i + 1 + ' 號' + name[s]).join('，') + (hid.length ? `。${hid.join('、')}其實卡住了，只看心跳發現不了。` : '。'));
+  });
+});
 D('13.124', '安全狀態機：出事時該怎麼辦', '按按鈕製造事件。注意：有些錯誤只降速，有些要受控停止；停止後必須人工重設才能再動。', u => {
   const S = ['待機', '運轉', '降級', '受控停止', '緊急停止'], P = [[.12, .5], [.36, .5], [.62, .22], [.62, .72], [.88, .5]]; let s = 0, log = '系統待機中。'; const go = (f, t, m) => () => { if (f.includes(s)) { s = t; log = m; } else log = `目前是「${S[s]}」，這個事件不改變狀態。`; };
   u.btn('啟動', go([0], 1, '自檢通過，開始運轉。')); u.btn('溫度偏高', go([1], 2, '降低速度繼續工作。')); u.btn('溫度恢復', go([2], 1, '恢復正常速度。')); u.btn('通訊中斷', go([1, 2], 3, '收不到命令，沿安全軌跡減速停下。')); u.btn('急停', go([0, 1, 2, 3], 4, '按下急停：立刻執行停止程序。')); u.btn('人工檢查後重設', go([3, 4], 0, '確認安全，回到待機。')); const g = u.cv(250), E = [[0, 1], [1, 2], [1, 3], [2, 3], [2, 4], [1, 4], [3, 4]];

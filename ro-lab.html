@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 篇　附錄　動手做對照｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">ROS 2 篇　附錄　動手做對照</p><ul><li class="part"><a href="#h3">這份附錄是什麼</a></li><li class="part"><a href="#h4">版本與環境</a></li><li class="part"><a href="#h5">第一章　把機器人控制系統拆成節點</a></li><li class="part"><a href="#h6">其他各章</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">ROS 2 篇　附錄　動手做對照</h1>
+<h2 id="h2">Hands-on Lab Map</h2>
+<hr>
+<h1 id="h3">這份附錄是什麼</h1>
+<p>ROS 2 篇的本文講觀念，示範都在網頁裡模擬，不是真的 ROS 2。</p>
+<p>要真的動手做，請看另一份 <a href="https://github.com/gino07172002/ros2-learning-notes">ROS 2 學習筆記</a>：每個 phase 是一個可以編譯、執行的專案，附有步驟和踩雷紀錄。這份附錄只列出「本文的哪一節，對應筆記的哪一個 phase」，不重複筆記的內容。</p>
+<p>使用時的順序建議：</p>
+<ol>
+<li>先讀本文的一節，弄懂為什麼。</li>
+<li>再到對應的 phase 照著做。</li>
+<li>做完回來看本文的示範，對照真機或模擬器上看到的現象。</li>
+</ol>
+<hr>
+<h1 id="h4">版本與環境</h1>
+<ul>
+<li>學習筆記用的是 ROS 2 <strong>Humble</strong>，官方支援到 2027 年 5 月。</li>
+<li>本篇寫作時（2026 年），最新的長期支援版是 <strong>Lyrical</strong>（支援到 2031 年），前一個是 <strong>Jazzy</strong>（支援到 2029 年）。</li>
+<li>本文的觀念在這幾個版本都成立。指令和套件名稱偶爾會因版本不同而改變，照著筆記做時，以筆記所寫的版本為準。</li>
+<li>環境設定（雲端的 TheConstructSim，或本機的 WSL2）見筆記的 <a href="https://github.com/gino07172002/ros2-learning-notes/blob/main/SETUP.md">SETUP.md</a>。</li>
+</ul>
+<hr>
+<h1 id="h5">第一章　把機器人控制系統拆成節點</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>本文</th>
+<th>學習筆記</th>
+<th>做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1.1 Node、R1.2 Topic</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-01-cloud-env-first-publisher">Phase 01</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-03-subscriber-lidar-brake">Phase 03</a></td>
+<td>寫第一個發布者；訂閱光達、偵測到障礙物就煞車</td>
+</tr>
+<tr>
+<td>R1.2 資料舊了誰會發現</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-04-services-toggle">Phase 04</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-36-diagnostics-watchdog">Phase 36</a></td>
+<td>關掉避障後，前一筆速度命令還在；用心跳與逾時監控多個 topic</td>
+</tr>
+<tr>
+<td>R1.3 Interface</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-08-custom-interfaces">Phase 08</a></td>
+<td>自己定義 .msg、.srv、.action</td>
+</tr>
+<tr>
+<td>R1.4 Service</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-04-services-toggle">Phase 04</a></td>
+<td>用 Service 開關避障</td>
+</tr>
+<tr>
+<td>R1.5 Action</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-13-actions-advanced">Phase 13</a></td>
+<td>長時間任務：進度回報與取消</td>
+</tr>
+<tr>
+<td>R1.7 Parameter</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-06-parameters">Phase 06</a></td>
+<td>不改程式調整節點行為</td>
+</tr>
+<tr>
+<td>R1.8 Launch、R1.9 Namespace 與 Remap</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-10-launch-files-basics">Phase 10</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-11-launch-files-advanced">Phase 11</a></td>
+<td>一次開多個節點、條件啟動、命名空間</td>
+</tr>
+<tr>
+<td>R1.10 Lifecycle Node、R1.12 Composition</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-09-executors-lifecycle-composition">Phase 09</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-37-lifecycle-diagnostics">Phase 37</a></td>
+<td>受管節點的狀態切換；多個節點放進同一個程式</td>
+</tr>
+<tr>
+<td>R1.13 多台電腦</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20-multi-machine">Phase 20</a></td>
+<td>ROS_DOMAIN_ID 與跨電腦通訊</td>
+</tr>
+<tr>
+<td>整章總練習</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-07-mini-capstone-1">Phase 07</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-14-capstone-1">Capstone 1</a></td>
+<td>把參數、服務、光達、受管節點組成一個小系統</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="h6">其他各章</h1>
+<p>第二章以後的對照，會在各章完成時補上。</p>
+</div>
+</article>
+<nav class="pn"><a href="ro01.html">← ROS 2 篇　第一章　把機器人控制系統拆成節點</a><span></span></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

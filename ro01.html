@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 篇　第一章　把機器人控制系統拆成節點｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">ROS 2 篇　第一章　把機器人控制系統拆成節點</p><ul><li><a href="#sR1-0">R1.0 本章導論</a></li><li class="part"><a href="#h5">第一部分　節點與資料流</a></li><li><a href="#sR1-1">R1.1 Node</a></li><li><a href="#sR1-2">R1.2 Topic</a><span title="有互動示範"> ●</span></li><li><a href="#sR1-3">R1.3 Interface</a></li><li><a href="#sR1-4">R1.4 Service</a></li><li><a href="#sR1-5">R1.5 Action</a></li><li><a href="#sR1-6">R1.6 三種通訊怎麼選</a></li><li class="part"><a href="#h11">第二部分　設定與啟動</a></li><li><a href="#sR1-7">R1.7 Parameter</a></li><li><a href="#sR1-8">R1.8 Launch</a></li><li><a href="#sR1-9">R1.9 Namespace 與 Remap</a></li><li class="part"><a href="#h15">第三部分　節點的生命週期</a></li><li><a href="#sR1-10">R1.10 Lifecycle Node</a><span title="有互動示範"> ●</span></li><li><a href="#sR1-11">R1.11 啟動順序與相依</a></li><li><a href="#sR1-12">R1.12 Composition</a></li><li class="part"><a href="#h19">第四部分　放在哪裡跑</a></li><li><a href="#sR1-13">R1.13 多台電腦</a></li><li><a href="#sR1-14">R1.14 ROS 2 不該負責的事</a></li><li><a href="#sR1-15">R1.15 工程案例：一台移動機器人的節點圖</a></li><li><a href="#sR1-16">R1.16 本章技術知識地圖</a></li><li><a href="#sR1-17">R1.17 本章觀念複習</a></li><li><a href="#sR1-18">R1.18 本章總結</a></li><li class="part"><a href="#h21">延伸閱讀</a></li><li class="part"><a href="#h22">下一章　機器人描述與座標</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">ROS 2 篇　第一章　把機器人控制系統拆成節點</h1>
+<h2 id="h2">ROS 2 Overview: Splitting a Robot Control System into Nodes</h2>
+<hr>
+<h1 id="sR1-0">R1.0 本章導論</h1>
+<p>假設我們要把第十三章 13.0 那套分層控制系統，真的裝到一台移動機器人上。</p>
+<pre><code class="language-text">光達、相機、輪子編碼器
+      ↓
+定位
+      ↓
+導航（找路、避障）
+      ↓
+底盤控制器
+      ↓
+馬達驅動
+</code></pre>
+<p>每一層都是一段程式，而且常常是不同人寫的。這時候要回答：</p>
+<ul>
+<li>這些程式要怎麼分開？分得越細越好嗎？</li>
+<li>誰把資料交給誰？資料是一直送，還是問了才答？</li>
+<li>「開到門口」這種要做很久的事，怎麼回報進度、怎麼中途取消？</li>
+<li>控制增益要調整時，一定要改程式重新編譯嗎？</li>
+<li>十幾個程式要一起開，誰先誰後？</li>
+<li>其中一個程式當掉了，其他程式會發現嗎？</li>
+<li>哪些程式可以放在筆電上，哪些一定要放在機器人身上？</li>
+</ul>
+<p>ROS 2 就是用來回答這些問題的一套工具。第十三章 13.70～13.74 已經介紹過它的名詞；本篇不再重講定義，而是看<strong>這些設計怎麼影響控制</strong>。</p>
+<h2 id="h3">本篇和原稿的關係</h2>
+<p>原稿第十四章末尾預告了第十五章（機器人模擬）與第十六章（機器人運動控制軟體架構）。本篇涵蓋其中和 ROS 2 有關的部分，但不是原稿，由 Claude 撰寫。</p>
+<p>安裝、指令和程式碼不放在本篇，放在「ROS 2 篇附錄：動手做對照」，連到另一份 ROS 2 學習筆記。</p>
+<p>ROS 2 每年 5 月出一個版本。本篇寫作時（2026 年），最新的長期支援版是 Lyrical（支援到 2031 年），之前的 Jazzy 支援到 2029 年，Humble 支援到 2027 年。本篇只寫各版本都成立的觀念；和版本有關的地方會特別註明。</p>
+<h2 id="h4">本章知識架構</h2>
+<pre><code class="language-text">ROS 2 總覽
+│
+├── 節點與資料流
+│   ├── Node
+│   ├── Topic
+│   ├── Interface
+│   ├── Service
+│   └── Action
+│
+├── 設定與啟動
+│   ├── Parameter
+│   ├── Launch
+│   └── Namespace／Remap
+│
+├── 節點的生命週期
+│   ├── Lifecycle Node
+│   ├── 啟動順序
+│   └── Composition
+│
+└── 放在哪裡跑
+    ├── 多台電腦
+    ├── ROS 2 不該負責的事
+    └── 工程案例
+</code></pre>
+<hr>
+<h1 id="h5">第一部分　節點與資料流</h1>
+<h1 id="sR1-1">R1.1 Node</h1>
+<h2 id="h6">節點</h2>
+<p><strong>節點</strong>是一個獨立的程式單元，通常只做一件事：讀光達、算定位、算速度命令。</p>
+<p>為什麼要拆開？</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>好處</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一個壞掉，不一定拖垮全部</td>
+<td>相機程式當掉，底盤還能停下來</td>
+</tr>
+<tr>
+<td>可以替換</td>
+<td>換一種光達，只換光達的節點</td>
+</tr>
+<tr>
+<td>可以分工</td>
+<td>定位和導航由不同的人寫</td>
+</tr>
+<tr>
+<td>可以放在不同電腦</td>
+<td>重的運算放在另一台電腦</td>
+</tr>
+</tbody>
+</table></div><p>但拆開也有代價：每多一次交接，就多一次<strong>複製資料、排隊、等待</strong>（R3 會量給你看），也多一個可能出錯的地方。</p>
+<p>所以拆的原則是：<strong>照「責任」拆，不是照「程式行數」拆。</strong> 一個控制迴路裡緊密相關的計算，通常放在同一個節點裡。</p>
+<hr>
+<h1 id="sR1-2">R1.2 Topic</h1>
+<h2 id="h7">主題</h2>
+<p><strong>Topic</strong> 就是第十三章 13.65 的發布／訂閱：發布的一方一直送，訂閱的一方一直收。</p>
+<pre><code class="language-text">光達節點 ──/scan──→ 導航節點 ──/cmd_vel──→ 底盤驅動
+                          ↑
+定位節點 ──/pose──────────┘
+</code></pre>
+<p>它最適合<strong>一直在更新</strong>的資料：感測器讀數、位置、速度命令。</p>
+<p>但它有一個很重要的特性：<strong>發布的一方不知道誰在聽，聽的一方也不知道發布的一方還在不在。</strong></p>
+<p>光達節點當掉時，導航節點不會收到任何錯誤訊息，只是「沒有新資料進來」。如果程式沒有檢查資料多舊，它就會一直拿最後那一筆舊資料來算。</p>
+<p>這就是第十三章 13.80「資料新鮮度」與 13.104「逾時」在 ROS 2 裡最常出現的樣子。示範中，機器人要開到 2.5 公尺處；途中有人走過。第 1 秒時關掉一個節點，看看兩種保護各擋得住什麼：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>關掉的節點</th>
+<th>都沒保護</th>
+<th>只有底盤逾時</th>
+<th>只有導航檢查新鮮度</th>
+<th>兩種都有</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光達</td>
+<td>撞到人</td>
+<td>撞到人</td>
+<td>停下</td>
+<td>停下</td>
+</tr>
+<tr>
+<td>定位</td>
+<td>超過目標，靠光達停在牆前</td>
+<td>同左</td>
+<td>停下</td>
+<td>停下</td>
+</tr>
+<tr>
+<td>導航</td>
+<td>撞到人</td>
+<td>停下</td>
+<td>撞到人</td>
+<td>停下</td>
+</tr>
+</tbody>
+</table></div><p>看懂這張表：</p>
+<ul>
+<li><strong>底盤的逾時，只擋得住「送命令的人不見了」。</strong> 光達或定位壞掉時，導航節點還活著，還在送命令，只是命令是用舊資料算出來的。</li>
+<li><strong>導航檢查新鮮度，只擋得住「它收的資料舊了」。</strong> 導航自己當掉時，它什麼都檢查不了。</li>
+<li>所以兩種保護都要有。ros2_control 的差速底盤控制器（diff_drive_controller）就內建了命令逾時，預設 0.5 秒。</li>
+</ul>
+<section class="demo" data-demo="R1.2"></section>
+<hr>
+<h1 id="sR1-3">R1.3 Interface</h1>
+<h2 id="h8">介面</h2>
+<p>每個 Topic 都有固定的資料格式，叫<strong>介面</strong>。例如速度命令的格式裡，有前進速度與轉彎速度。</p>
+<p>介面寫在 <code>.msg</code>（Topic）、<code>.srv</code>（Service）、<code>.action</code>（Action）檔案裡。</p>
+<p>介面只規定「有哪些欄位」，<strong>不保證每個人對欄位的理解相同</strong>。例如：</p>
+<ul>
+<li>速度的單位是公尺／秒，還是公分／秒？</li>
+<li>x 軸是機器人前方，還是右方？</li>
+</ul>
+<p>ROS 2 社群用 REP 103 統一單位與座標方向（第二章已介紹 ENU、FLU 等慣例）。第十三章 13.82 的「介面契約」也是同一件事：<strong>欄位對得上，不代表意思對得上。</strong></p>
+<hr>
+<h1 id="sR1-4">R1.4 Service</h1>
+<h2 id="h9">服務</h2>
+<p><strong>Service</strong> 是問一次、答一次：</p>
+<pre><code class="language-text">導航節點 ──「請清除地圖上的舊障礙物」──→ 地圖節點
+導航節點 ←──────「清好了」────────────── 地圖節點
+</code></pre>
+<p>適合<strong>偶爾做一次、很快做完</strong>的事：切換模式、重設、查詢。</p>
+<p>不適合放進控制迴路：如果控制程式每一輪都要問一次、等答案，等待的時間就直接變成控制延遲。答案沒回來，這一輪就卡住（R3 會談 executor 怎麼讓這件事更糟）。</p>
+<hr>
+<h1 id="sR1-5">R1.5 Action</h1>
+<h2 id="h10">動作</h2>
+<p><strong>Action</strong> 給「要做很久」的事用，例如「開到門口」或「手臂照這條軌跡走」：</p>
+<pre><code class="language-text">送出目標：開到門口
+      ↓
+一路回報進度：還有 3 公尺、還有 1 公尺……
+      ↓
+最後回報結果：到了／失敗
+（中途隨時可以取消）
+</code></pre>
+<p>例子：</p>
+<ul>
+<li>Nav2 的「開到某個位置」是一個 Action。</li>
+<li>MoveIt 2 把規劃好的手臂軌跡，交給 ros2_control 的軌跡控制器執行，用的也是 Action。</li>
+</ul>
+<p>Action 能取消，這點很重要：機器人開到一半，有人按了停止，就要能把目標撤回，而不是等它自己做完。</p>
+<hr>
+<h1 id="sR1-6">R1.6 三種通訊怎麼選</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料或工作的特性</th>
+<th>選哪一種</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一直在更新，最新的最重要</td>
+<td>Topic</td>
+<td>光達、位置、速度命令</td>
+</tr>
+<tr>
+<td>偶爾做一次，很快做完</td>
+<td>Service</td>
+<td>切換模式、重設里程計</td>
+</tr>
+<tr>
+<td>要做很久，要看進度、要能取消</td>
+<td>Action</td>
+<td>導航到某處、執行手臂軌跡</td>
+</tr>
+</tbody>
+</table></div><p>常見的錯誤選法：</p>
+<ul>
+<li>用 Service 送速度命令：每次都要等回答，延遲變大。</li>
+<li>用 Topic 送「開到門口」：送出去就不知道有沒有到、也沒辦法取消。</li>
+</ul>
+<hr>
+<h1 id="h11">第二部分　設定與啟動</h1>
+<h1 id="sR1-7">R1.7 Parameter</h1>
+<h2 id="h12">參數</h2>
+<p><strong>參數</strong>讓同一個節點不改程式就能改設定：控制增益、最高速度、感測器的安裝位置。</p>
+<p>參數可以在程式執行中修改，這很方便，但對控制器有風險：</p>
+<ul>
+<li>增益突然變大，輸出可能跳一下（第六章談過增益要怎麼調）。</li>
+<li>打錯一個數字，例如最高速度從 0.5 打成 5，機器人就照做。</li>
+</ul>
+<p>所以控制器通常會：</p>
+<ol>
+<li>在參數被改之前先檢查，不合理的值直接拒絕（ROS 2 允許節點這樣做）。</li>
+<li>重要的參數只在啟動時讀，執行中不准改。</li>
+</ol>
+<hr>
+<h1 id="sR1-8">R1.8 Launch</h1>
+<h2 id="h13">啟動檔</h2>
+<p>一台機器人常有十幾到幾十個節點。<strong>啟動檔</strong>把「要開哪些節點、每個節點用哪些參數」寫在一起，一個指令全部開起來。</p>
+<p>啟動檔讓「開機」變成<strong>可以重複、可以檢查</strong>的步驟：今天的機器人和昨天的機器人，跑的是同一組設定。AI 篇第四章 A4.19 的測試報告要寫「受測版本與設定」，啟動檔就是設定的一部分。</p>
+<hr>
+<h1 id="sR1-9">R1.9 Namespace 與 Remap</h1>
+<h2 id="h14">命名空間與重新命名</h2>
+<p>同一個導航程式，要用在兩台機器人上，怎麼不打架？</p>
+<ul>
+<li><strong>Namespace</strong>：在名字前加一層，例如 <code>robot1/cmd_vel</code> 和 <code>robot2/cmd_vel</code>。</li>
+<li><strong>Remap</strong>：啟動時把程式裡的名字換掉，例如把 <code>cmd_vel</code> 接到 <code>robot1/cmd_vel</code>。</li>
+</ul>
+<p>所以寫節點時，名字最好寫成相對的 <code>cmd_vel</code>，不要寫死成某台機器人的名字，留給啟動檔決定。</p>
+<hr>
+<h1 id="h15">第三部分　節點的生命週期</h1>
+<h1 id="sR1-10">R1.10 Lifecycle Node</h1>
+<h2 id="h16">受管節點</h2>
+<p>一般節點一開起來就開始工作。<strong>受管節點</strong>（也叫 lifecycle node）不一樣，它有幾個固定的狀態，要由外面的人一步一步帶：</p>
+<pre><code class="language-text">未設定（Unconfigured）
+   ↓ configure：讀參數、開裝置
+待命（Inactive）：準備好了，但還不收不送
+   ↓ activate
+工作中（Active）：真正開始收資料、送命令
+   ↓ deactivate 回到待命
+</code></pre>
+<p>另外還有 cleanup（回到未設定）、shutdown（結束）兩種轉換，出錯時則會進入錯誤處理。</p>
+<p>這樣做的目的：<strong>先確定所有東西都準備好，再讓任何一個開始動。</strong></p>
+<p>示範比較兩種開機方式。每個節點準備好的時間是隨機的（0.2～1.2 秒）：</p>
+<ul>
+<li><strong>一起開</strong>：每個節點準備好就開始工作。</li>
+<li><strong>受管節點</strong>：先讓全部節點 configure，全部都到「待命」之後，再依序 activate：底盤驅動 → 感測器 → 控制器。</li>
+</ul>
+<p>示範算出的結果（20 次開機）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>開機方式</th>
+<th>控制器在還沒收到感測資料時，就送命令給底盤</th>
+<th>平均幾秒後開始控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一起開</td>
+<td>20 次中 6 次</td>
+<td>0.89 秒</td>
+</tr>
+<tr>
+<td>受管節點</td>
+<td>0 次</td>
+<td>1.04 秒</td>
+</tr>
+</tbody>
+</table></div><p>控制器沒收到感測資料時，常常拿預設值 0 當作目前位置，算出很大的誤差，底盤就會突然衝一下。</p>
+<p>受管節點的代價是<strong>慢一點才開始</strong>：要等最慢的那一個準備好。</p>
+<section class="demo" data-demo="R1.10"></section>
+<hr>
+<h1 id="sR1-11">R1.11 啟動順序與相依</h1>
+<h2 id="h17">Bring-up Order</h2>
+<p>受管節點通常由一個「管理者」負責帶：</p>
+<ul>
+<li><strong>Nav2</strong> 有自己的生命週期管理者，依序帶起地圖、定位、規劃等節點；其中一個沒起來，就不往下走。</li>
+<li><strong>ros2_control</strong> 的控制器也有同樣的狀態（R4 再談）：控制器要先 configure，再 activate，才會開始送命令。</li>
+</ul>
+<p>管理者帶起節點之後，還要繼續確認它們活著。這就是第十三章 13.103 的「心跳」：Nav2 的管理者用類似的連線檢查，發現有節點斷線，就把其他節點也一起停下來，不讓系統在缺一塊的情況下繼續跑。</p>
+<hr>
+<h1 id="sR1-12">R1.12 Composition</h1>
+<h2 id="h18">把多個節點放進同一個程式</h2>
+<p>節點是邏輯上的單位，但<strong>不一定要各自是一個程式</strong>。ROS 2 可以把好幾個節點放進同一個程式裡執行，叫 Composition。</p>
+<pre><code class="language-text">分開：相機節點（程式 A） ──複製一份影像──→ 偵測節點（程式 B）
+放一起：相機節點、偵測節點都在程式 C 裡，影像可以直接交給對方，不用複製
+</code></pre>
+<p>影像這種大資料，少複製一次，延遲和 CPU 用量都會下降。代價是：同一個程式裡的節點，一個當掉，全部一起倒。這又回到 R1.1 的取捨。</p>
+<hr>
+<h1 id="h19">第四部分　放在哪裡跑</h1>
+<h1 id="sR1-13">R1.13 多台電腦</h1>
+<h2 id="h20">Distributed System</h2>
+<p>ROS 2 的節點可以分散在好幾台電腦上，只要在同一個網路裡，彼此就能自動找到對方。</p>
+<ul>
+<li>同一個網路裡有好幾組機器人時，用 <strong>ROS_DOMAIN_ID</strong> 分組：號碼不同的就看不到彼此。</li>
+<li>常見的分法：機器人身上跑感測、定位、控制；筆電跑畫面顯示與遙控。</li>
+</ul>
+<p>最重要的原則：<strong>控制迴路不要跨過不穩定的網路。</strong> 無線網路的延遲可能突然變成幾百毫秒（第十三章 13.12 已經看過延遲與抖動的後果）。畫面卡一下沒關係，速度命令卡一下，機器人就會撞到東西。</p>
+<hr>
+<h1 id="sR1-14">R1.14 ROS 2 不該負責的事</h1>
+<p>第十三章 13.70 說過：ROS 2 不是即時作業系統。所以有些事<strong>不應該</strong>交給一般的 ROS 2 節點：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>工作</th>
+<th>一秒幾次</th>
+<th>通常放在哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>馬達電流控制</td>
+<td>數萬次</td>
+<td>馬達驅動器或微控制器</td>
+</tr>
+<tr>
+<td>緊急停止</td>
+<td>要立刻</td>
+<td>硬體電路（第十三章 13.127 的 STO）</td>
+</tr>
+<tr>
+<td>關節位置、速度控制</td>
+<td>數百到數千次</td>
+<td>ros2_control（要搭配即時設定），或驅動器</td>
+</tr>
+<tr>
+<td>導航、規劃</td>
+<td>數次到數十次</td>
+<td>一般 ROS 2 節點</td>
+</tr>
+<tr>
+<td>畫面、紀錄</td>
+<td>不固定</td>
+<td>一般 ROS 2 節點，可以在另一台電腦</td>
+</tr>
+</tbody>
+</table></div><p>這和 AI-5 A5.8 的「快慢兩層」是同一個道理：<strong>越快、越要準時的工作，越往下放。</strong></p>
+<hr>
+<h1 id="sR1-15">R1.15 工程案例：一台移動機器人的節點圖</h1>
+<p>把本章的東西放在一起：</p>
+<pre><code class="language-text">        ┌──────── 筆電 ────────┐
+        │  畫面顯示、遙控、紀錄 │
+        └──────────┬───────────┘
+                   │ 無線網路（不放控制迴路）
+┌──────────────────┴──────────────────────────┐
+│ 機器人上的電腦                               │
+│                                              │
+│  光達 ─/scan─┐                               │
+│              ↓                               │
+│  定位 ─/pose→ 導航（Nav2，受管節點）          │
+│              │ /cmd_vel（Topic）             │
+│              ↓                               │
+│  ros2_control：差速底盤控制器（命令逾時 0.5 秒）│
+└──────────────┬───────────────────────────────┘
+               ↓
+       馬達驅動器（電流控制）
+               ↓
+       硬體急停電路
+</code></pre>
+<ul>
+<li>「開到門口」從筆電用 Action 送給 Nav2。</li>
+<li>光達、定位、速度命令都用 Topic；導航要檢查資料新不新，底盤要有命令逾時（R1.2）。</li>
+<li>Nav2 和底盤控制器都是受管節點，開機時依序帶起（R1.10、R1.11）。</li>
+<li>最快、最要準時的事，放在 ROS 2 以外（R1.14）。</li>
+</ul>
+<hr>
+<h1 id="sR1-16">R1.16 本章技術知識地圖</h1>
+<pre><code class="language-text">責任怎麼拆 ─── Node、Composition
+     │
+資料怎麼送 ─── Topic（一直送）、Service（問一次）、Action（做很久）
+     │              └── Interface：欄位對，不代表意思對
+     │
+怎麼設定 ───── Parameter、Launch、Namespace／Remap
+     │
+怎麼開機 ───── Lifecycle Node、管理者、心跳
+     │
+放在哪裡 ───── 多台電腦、ROS_DOMAIN_ID、快的工作往下放
+</code></pre>
+<hr>
+<h1 id="sR1-17">R1.17 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>節點要照什麼拆？</td>
+<td>照責任拆，緊密相關的計算放在一起</td>
+</tr>
+<tr>
+<td>Topic 的發布者當掉，訂閱者會收到錯誤嗎？</td>
+<td>不會，只是沒有新資料</td>
+</tr>
+<tr>
+<td>底盤的命令逾時擋得住感測器壞掉嗎？</td>
+<td>擋不住，導航還在送用舊資料算出的命令</td>
+</tr>
+<tr>
+<td>為什麼不要用 Service 送速度命令？</td>
+<td>每次都要等回答，等待就是控制延遲</td>
+</tr>
+<tr>
+<td>什麼工作適合用 Action？</td>
+<td>要做很久、要看進度、要能取消的工作</td>
+</tr>
+<tr>
+<td>介面欄位對得上，就一定沒問題嗎？</td>
+<td>不一定，單位與座標方向也要一致</td>
+</tr>
+<tr>
+<td>執行中修改控制增益有什麼風險？</td>
+<td>輸出跳動、打錯數字直接照做，要先檢查</td>
+</tr>
+<tr>
+<td>受管節點的目的是什麼？</td>
+<td>確定全部準備好，再讓任何一個開始動</td>
+</tr>
+<tr>
+<td>受管節點的代價是什麼？</td>
+<td>要等最慢的節點準備好，比較晚開始</td>
+</tr>
+<tr>
+<td>什麼不該放在一般 ROS 2 節點？</td>
+<td>馬達電流控制、緊急停止等最快、最要準時的工作</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sR1-18">R1.18 本章總結</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>核心問題</th>
+<th>本章的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程式怎麼分？</td>
+<td>照責任分成節點</td>
+</tr>
+<tr>
+<td>資料怎麼送？</td>
+<td>Topic、Service、Action 各有適合的工作</td>
+</tr>
+<tr>
+<td>有人當掉怎麼辦？</td>
+<td>收資料的檢查新鮮度，收命令的設逾時</td>
+</tr>
+<tr>
+<td>怎麼開機？</td>
+<td>受管節點依序帶起，全部準備好才動</td>
+</tr>
+<tr>
+<td>放在哪裡跑？</td>
+<td>控制迴路不跨不穩定的網路；最快的工作放在 ROS 2 以外</td>
+</tr>
+</tbody>
+</table></div><p>本章最重要的觀念是：</p>
+<p><strong>ROS 2 負責把節點接起來，但「資料舊了」「送命令的人不見了」這些事，不會自動被發現，要由控制系統自己檢查。</strong></p>
+<hr>
+<h1 id="h21">延伸閱讀</h1>
+<ul>
+<li><a href="https://docs.ros.org/en/jazzy/Concepts/Basic.html">ROS 2 文件：Nodes、Topics、Services、Actions、Parameters 等基本觀念</a></li>
+<li><a href="https://design.ros2.org/articles/node_lifecycle.html">ROS 2 設計文件：Managed nodes（受管節點）</a></li>
+<li><a href="https://www.ros.org/reps/rep-0103.html">REP 103：單位與座標慣例</a></li>
+<li><a href="https://control.ros.org/jazzy/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html">ros2_control：diff_drive_controller（命令逾時等參數）</a></li>
+<li><a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/">Nav2：Lifecycle Manager（生命週期管理者）</a></li>
+</ul>
+<hr>
+<h1 id="h22">下一章　機器人描述與座標</h1>
+<h2 id="h23">Robot Description and Coordinate Frames</h2>
+<p>本章把系統拆成了節點。可是導航節點怎麼知道光達裝在機器人的哪裡？手臂的相機看到杯子，杯子在手臂底座的哪個位置？</p>
+<p>下一章介紹 URDF（描述機器人長什麼樣子）與 TF2（管理所有座標之間的關係），並看「時間」怎麼讓座標出錯。</p>
+</div>
+</article>
+<nav class="pn"><a href="ai07.html">← AI 篇　第七章　世界模型（進階）</a><a href="ro-lab.html">ROS 2 篇　附錄　動手做對照 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

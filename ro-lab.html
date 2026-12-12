@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">ROS 2 篇　附錄　動手做對照</p><ul><li class="part"><a href="#h3">這份附錄是什麼</a></li><li class="part"><a href="#h4">版本與環境</a></li><li class="part"><a href="#h5">第一章　把機器人控制系統拆成節點</a></li><li class="part"><a href="#h6">其他各章</a></li></ul></nav>
+<nav id="side"><p class="t">ROS 2 篇　附錄　動手做對照</p><ul><li class="part"><a href="#h3">這份附錄是什麼</a></li><li class="part"><a href="#h4">版本與環境</a></li><li class="part"><a href="#h5">第一章　把機器人控制系統拆成節點</a></li><li class="part"><a href="#h6">第二章　機器人描述與座標</a></li><li class="part"><a href="#h7">其他各章</a></li></ul></nav>
 <main>
 <article>
 <div class="body">
@@ -97,11 +97,52 @@
 </tr>
 </tbody>
 </table></div><hr>
-<h1 id="h6">其他各章</h1>
-<p>第二章以後的對照，會在各章完成時補上。</p>
+<h1 id="h6">第二章　機器人描述與座標</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>本文</th>
+<th>學習筆記</th>
+<th>做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2.1 URDF、R2.2 Xacro、R2.6 robot_state_publisher</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-15-urdf">Phase 15</a></td>
+<td>用 xacro 寫兩輪差速車，讓 robot_state_publisher 發出 TF 樹</td>
+</tr>
+<tr>
+<td>R2.2 Xacro（巨集與拆檔）</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20B-arm-urdf">Phase 20B</a></td>
+<td>用巨集寫六軸手臂，加上 MoveIt 要的 SRDF</td>
+</tr>
+<tr>
+<td>R2.5 TF 樹、R2.7 固定與會動的座標、R2.9～R2.11 座標的時間</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-16-tf2">Phase 16</a></td>
+<td>自己發布固定與會動的座標、查詢座標、看懂時間相關的錯誤</td>
+</tr>
+<tr>
+<td>R2.8 odom → base_link</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20A-odometry-ekf">Phase 20A</a></td>
+<td>里程計與 IMU 融合，發布 odom 座標</td>
+</tr>
+<tr>
+<td>R2.8 map → odom</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-21A-slam-toolbox">Phase 21A</a></td>
+<td>SLAM 建圖並發布 map → odom</td>
+</tr>
+<tr>
+<td>R2.12 模擬時間</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-17-gazebo">Phase 17</a></td>
+<td>在 Gazebo 裡放入機器人，檢查模擬中的 TF 樹</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="h7">其他各章</h1>
+<p>第三章以後的對照，會在各章完成時補上。</p>
 </div>
 </article>
-<nav class="pn"><a href="ro01.html">← ROS 2 篇　第一章　把機器人控制系統拆成節點</a><span></span></nav>
+<nav class="pn"><a href="ro02.html">← ROS 2 篇　第二章　機器人描述與座標</a><span></span></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

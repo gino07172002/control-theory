@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 篇　第二章　機器人描述與座標｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">ROS 2 篇　第二章　機器人描述與座標</p><ul><li><a href="#sR2-0">R2.0 本章導論</a></li><li class="part"><a href="#h4">第一部分　描述機器人</a></li><li><a href="#sR2-1">R2.1 URDF</a></li><li><a href="#sR2-2">R2.2 Xacro</a></li><li><a href="#sR2-3">R2.3 描述錯一點會怎樣</a><span title="有互動示範"> ●</span></li><li><a href="#sR2-4">R2.4 誰在用這份描述</a></li><li class="part"><a href="#h9">第二部分　TF2：座標之間的關係</a></li><li><a href="#sR2-5">R2.5 TF 樹</a></li><li><a href="#sR2-6">R2.6 robot_state_publisher</a></li><li><a href="#sR2-7">R2.7 固定與會動的座標</a></li><li><a href="#sR2-8">R2.8 map、odom、base_link 由誰發布</a></li><li class="part"><a href="#h14">第三部分　座標也有時間</a></li><li><a href="#sR2-9">R2.9 每個座標都帶時間</a></li><li><a href="#sR2-10">R2.10 查座標要用哪個時間</a><span title="有互動示範"> ●</span></li><li><a href="#sR2-11">R2.11 資料到了，座標還沒到</a><span title="有互動示範"> ●</span></li><li><a href="#sR2-12">R2.12 模擬時間</a></li><li class="part"><a href="#h19">第四部分　工程</a></li><li><a href="#sR2-13">R2.13 常見的 TF 錯誤</a></li><li><a href="#sR2-14">R2.14 工程案例：行動機械手臂抓杯子</a></li><li><a href="#sR2-15">R2.15 本章技術知識地圖</a></li><li><a href="#sR2-16">R2.16 本章觀念複習</a></li><li><a href="#sR2-17">R2.17 本章總結</a></li><li class="part"><a href="#h21">延伸閱讀</a></li><li class="part"><a href="#h22">下一章　通訊、時間與即時性</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">ROS 2 篇　第二章　機器人描述與座標</h1>
+<h2 id="h2">Robot Description, TF2 and Time</h2>
+<hr>
+<h1 id="sR2-0">R2.0 本章導論</h1>
+<p>一台移動底盤上裝了一支手臂，手臂末端有一台相機。相機看到桌上有一個杯子。</p>
+<pre><code class="language-text">相機：杯子在我前方 0.7 公尺、偏左 0.1 公尺
+      ↓
+手臂：那杯子在我底座的哪裡？
+      ↓
+導航：那杯子在地圖的哪裡？
+</code></pre>
+<p>同一個杯子，在相機、手臂底座、底盤、地圖上各有一個不同的位置。第二章 2.14 已經介紹過：只要知道相鄰座標之間的轉換，就能一路接起來。</p>
+<p>可是真的裝到機器人上，還要回答：</p>
+<ul>
+<li>相機裝在哪裡、手臂每一節多長，這些數字寫在哪裡？誰會用到？</li>
+<li>手臂在動、底盤在走，座標之間的關係一直在變，由誰負責更新？</li>
+<li>「地圖到底盤」的關係，由定位算，還是由輪子算？</li>
+<li>相機拍照到算出結果，中間過了 0.2 秒，機器人已經轉了一點，要用哪一刻的座標？</li>
+<li>要用的那一刻的座標還沒送到，怎麼辦？</li>
+</ul>
+<p>本章用 URDF 回答前兩個問題，用 TF2 回答後三個。</p>
+<h2 id="h3">本章知識架構</h2>
+<pre><code class="language-text">機器人描述與座標
+│
+├── 描述機器人
+│   ├── URDF
+│   ├── Xacro
+│   ├── 描述錯一點會怎樣
+│   └── 誰在用這份描述
+│
+├── TF2：座標之間的關係
+│   ├── TF 樹
+│   ├── robot_state_publisher
+│   ├── 固定與會動的座標
+│   └── map、odom、base_link 由誰發布
+│
+├── 座標也有時間
+│   ├── 每個座標都帶時間
+│   ├── 查座標要用哪個時間
+│   ├── 資料到了，座標還沒到
+│   └── 模擬時間
+│
+└── 工程
+    ├── 常見的 TF 錯誤
+    └── 工程案例
+</code></pre>
+<hr>
+<h1 id="h4">第一部分　描述機器人</h1>
+<h1 id="sR2-1">R2.1 URDF</h1>
+<h2 id="h5">機器人描述檔</h2>
+<p>第二章 2.20.3 介紹過 URDF：用連桿（link）和關節（joint）描述機器人的結構，包括關節的轉軸、活動範圍、外形、碰撞形狀、質量。</p>
+<p>在 ROS 2 裡，URDF 的角色是<strong>整台機器人唯一的一份尺寸資料</strong>。光達裝在底盤前方幾公分、相機往下傾斜幾度、手臂每一節多長，都只寫在這裡。</p>
+<p>為什麼要「唯一」？如果導航程式裡寫一份光達位置，避障程式裡又寫一份，總有一天其中一份改了、另一份忘了改。</p>
+<hr>
+<h1 id="sR2-2">R2.2 Xacro</h1>
+<h2 id="h6">用巨集寫 URDF</h2>
+<p>URDF 是 XML 檔，寫起來很長。一支六軸手臂有六節很像的連桿，左右兩個輪子也幾乎一樣。</p>
+<p><strong>Xacro</strong> 讓 URDF 可以：</p>
+<ul>
+<li>定義常數：輪子半徑寫一次，到處引用。</li>
+<li>定義巨集：「一節連桿加一個關節」寫成範本，呼叫六次。</li>
+<li>拆成好幾個檔案：底盤一個檔、手臂一個檔，再組起來。</li>
+</ul>
+<p>啟動時，Xacro 先展開成一般的 URDF，再交給其他節點使用。</p>
+<p>好處和寫程式一樣：<strong>同一個數字只寫一次</strong>，要改只改一個地方。</p>
+<hr>
+<h1 id="sR2-3">R2.3 描述錯一點會怎樣</h1>
+<h2 id="h7">When the Description Is Slightly Wrong</h2>
+<p>URDF 裡的數字是人量的，量錯或裝歪是常有的事。ROS 2 不會檢查這些數字對不對，它會照著寫的數字算。</p>
+<p>示範中，房間是 5 × 3 公尺，光達裝在底盤前方 0.25 公尺。機器人在房間中央原地轉一圈，把所有光達點畫在地圖上：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>URDF 寫錯的地方</th>
+<th>牆上的點最多偏多少</th>
+<th>同一面牆的點散開多厚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>都正確</td>
+<td>0</td>
+<td>0（一條細線）</td>
+</tr>
+<tr>
+<td>安裝角度差 2°</td>
+<td>10.9 cm</td>
+<td>2.0 cm</td>
+</tr>
+<tr>
+<td>安裝位置差 5 cm</td>
+<td>5.0 cm</td>
+<td>10.0 cm</td>
+</tr>
+</tbody>
+</table></div><p>兩種錯誤長得不一樣：</p>
+<ul>
+<li><strong>角度寫錯</strong>：牆整面歪掉，而且<strong>越遠偏越多</strong>（距離 × 角度）。但牆還是細的，所以很難從地圖上發現。</li>
+<li><strong>位置寫錯</strong>：誤差跟著機器人轉。機器人朝東時點往東偏，朝西時往西偏，同一面牆就變成<strong>一條粗帶</strong>。</li>
+</ul>
+<p>所以「原地轉一圈，看牆有沒有變糊」是一種簡單的檢查方法，可以看出感測器的安裝位置有沒有寫錯。這和第十一章的系統辨識是同一個想法：<strong>模型參數要用實驗數據檢查，不能只相信圖面。</strong></p>
+<section class="demo" data-demo="R2.3"></section>
+<hr>
+<h1 id="sR2-4">R2.4 誰在用這份描述</h1>
+<h2 id="h8">robot_description</h2>
+<p>URDF 展開後，通常放在一個叫 <code>robot_description</code> 的地方，讓需要的節點都拿同一份：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>使用者</th>
+<th>用 URDF 做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>robot_state_publisher</td>
+<td>算出每個連桿的座標（R2.6）</td>
+</tr>
+<tr>
+<td>RViz</td>
+<td>畫出機器人的樣子</td>
+</tr>
+<tr>
+<td>MoveIt 2</td>
+<td>算運動學、檢查手臂會不會撞到自己（另外搭配一份 SRDF）</td>
+</tr>
+<tr>
+<td>ros2_control</td>
+<td>讀取有哪些關節、哪些馬達介面（R4 再談）</td>
+</tr>
+<tr>
+<td>Gazebo 等模擬器</td>
+<td>建立模擬用的機器人（R6 再談）</td>
+</tr>
+</tbody>
+</table></div><p>所以 URDF 寫錯一個數字，影響的不是一個程式，是<strong>所有</strong>程式一起錯。好處是：改對一次，所有程式一起對。</p>
+<hr>
+<h1 id="h9">第二部分　TF2：座標之間的關係</h1>
+<h1 id="sR2-5">R2.5 TF 樹</h1>
+<h2 id="h10">Transform Tree</h2>
+<p>第二章 2.14.2 畫過座標樹：</p>
+<pre><code class="language-text">map
+ └── odom
+      └── base_link
+           ├── lidar_link
+           └── arm_base
+                └── ……
+                     └── camera_link
+</code></pre>
+<p>ROS 2 用 <strong>TF2</strong> 管理這棵樹。每一條「父座標 → 子座標」的關係，叫一個 transform，由某一個節點發布。TF2 把所有節點發布的關係收集起來，任何節點都可以問：</p>
+<blockquote>
+<p>「camera_link 裡的這個點，在 map 裡是哪裡？」</p>
+</blockquote>
+<p>TF2 會沿著樹找到路徑，把中間每一段接起來算好。</p>
+<p>這棵樹有一條規則：<strong>每個座標只能有一個父座標。</strong> 所以不會有兩條路徑算出兩個不同答案。</p>
+<hr>
+<h1 id="sR2-6">R2.6 robot_state_publisher</h1>
+<h2 id="h11">從關節角度算出每個連桿的座標</h2>
+<p>手臂的關節一直在轉，每一節連桿的座標也一直在變。誰來算？</p>
+<pre><code class="language-text">URDF（每一節多長、轉軸在哪）
+        +
+/joint_states（現在每個關節轉了幾度）
+        ↓
+robot_state_publisher
+        ↓
+每一節連桿的座標（發布到 TF）
+</code></pre>
+<p>這就是第二章 2.19 的<strong>正運動學</strong>，只是由一個現成的節點幫你算好、發出去。</p>
+<p>關節角度通常來自馬達驅動器或 ros2_control（R4 會看到 joint_state_broadcaster）。關節角度的資料慢了，連桿的座標就跟著慢，這會在第三部分變成問題。</p>
+<hr>
+<h1 id="sR2-7">R2.7 固定與會動的座標</h1>
+<h2 id="h12">Static and Dynamic Transforms</h2>
+<p>第二章 2.14.3 把座標關係分成固定的和會動的。TF2 也分兩種發布方式：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>種類</th>
+<th>例子</th>
+<th>怎麼發布</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定</td>
+<td>光達裝在底盤上的位置</td>
+<td>開機時發一次到 <code>/tf_static</code>，之後任何時間都有效</td>
+</tr>
+<tr>
+<td>會動</td>
+<td>手臂關節、底盤在地圖上的位置</td>
+<td>一直發到 <code>/tf</code>，每一筆都帶時間</td>
+</tr>
+</tbody>
+</table></div><p><code>/tf_static</code> 只發一次，那晚一點才開的節點怎麼拿到？ROS 2 讓這個 topic 把最後的資料留著，新加入的節點一訂閱就會收到（這是 R3 會談的 QoS 設定之一）。</p>
+<p>robot_state_publisher 就是這樣分的：URDF 裡的固定關節發到 <code>/tf_static</code>，會轉的關節發到 <code>/tf</code>。</p>
+<hr>
+<h1 id="sR2-8">R2.8 map、odom、base_link 由誰發布</h1>
+<h2 id="h13">Who Publishes Which Transform</h2>
+<p>第五章 5.37.4 介紹過這三個座標：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>座標</th>
+<th>特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>map</td>
+<td>長時間準確，但定位修正時會跳</td>
+</tr>
+<tr>
+<td>odom</td>
+<td>短時間連續、不跳，但會慢慢漂</td>
+</tr>
+<tr>
+<td>base_link</td>
+<td>機器人本體</td>
+</tr>
+</tbody>
+</table></div><p>在 ROS 2 裡，它們由不同的節點發布：</p>
+<pre><code class="language-text">map ──→ odom        由定位節點發布（例如 AMCL、SLAM）
+odom ──→ base_link  由里程計發布（例如底盤控制器、robot_localization）
+</code></pre>
+<p>奇怪的地方是：定位節點算出的是「機器人在地圖上的位置」，為什麼不直接發布 map → base_link？</p>
+<p>因為<strong>每個座標只能有一個父座標</strong>（R2.5）。base_link 已經有 odom 當父座標了。所以定位節點反過來算：「既然里程計說機器人在 odom 的這裡，那 map 和 odom 之間要差多少，機器人才會在地圖上正確的位置？」它發布的是這個差值。</p>
+<p>這樣安排的結果：</p>
+<ul>
+<li>底盤控制用 odom → base_link，平順、不會跳（第五章說過，跳動的位置不適合直接拿來做底層控制）。</li>
+<li>導航要知道在地圖哪裡，就查 map → base_link，TF2 會自動把兩段接起來。</li>
+<li>定位修正時，跳的是 map → odom 這一段，底盤控制不受影響。</li>
+</ul>
+<hr>
+<h1 id="h14">第三部分　座標也有時間</h1>
+<h1 id="sR2-9">R2.9 每個座標都帶時間</h1>
+<h2 id="h15">Every Transform Has a Timestamp</h2>
+<p>TF2 不只記住「現在」的座標，它把每一筆會動的座標連同<strong>時間戳記</strong>存起來，預設保留最近 10 秒。</p>
+<p>所以查座標時，除了問「從哪裡到哪裡」，還要說<strong>哪一個時間</strong>：</p>
+<pre><code class="language-text">問：t = 12.30 秒時，camera_link 在 map 的哪裡？
+TF2：我有 12.28 和 12.32 兩筆，取中間算給你。
+</code></pre>
+<p>TF2 會在前後兩筆之間<strong>內插</strong>。但它不會往後猜：要查的時間比手上最新的一筆還新，它會回報錯誤，而不是自己外推。</p>
+<p>時間戳記、單調時鐘、延遲量測，第十三章 13.75～13.79 已經談過。本節要看的是：這些事在座標轉換上會造成什麼結果。</p>
+<hr>
+<h1 id="sR2-10">R2.10 查座標要用哪個時間</h1>
+<h2 id="h16">Which Time to Look Up</h2>
+<p>回到導論的杯子。相機在某一刻拍下影像，影像處理花了一段時間，處理完才知道「杯子在相機前方哪裡」。這時要把杯子換算到地面座標，有兩種選擇：</p>
+<ul>
+<li><strong>用最新的座標</strong>：「現在」的底盤方向。</li>
+<li><strong>用拍照那一刻的座標</strong>：影像上的時間戳記。</li>
+</ul>
+<p>示範中，機器人以每秒 0.6 弧度原地轉，杯子在約 1 公尺外：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>影像處理時間</th>
+<th>用最新的座標：抓偏多少</th>
+<th>用拍照那一刻的座標</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0.1 秒</td>
+<td>5.7 cm</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0.2 秒</td>
+<td>11.4 cm</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0.3 秒</td>
+<td>17.1 cm</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div><p>原因很簡單：相機量到的是<strong>拍照那一刻</strong>杯子相對相機的位置。這段時間機器人又轉了，用「現在」的方向去換算，等於把舊的量測接到新的座標上。</p>
+<p>這就是第十三章 13.79「延遲量測」在座標上的樣子。規則是：</p>
+<p><strong>用資料本身的時間戳記去查座標，不要用「現在」。</strong></p>
+<p>TF2 讓這件事變得容易：只要感測資料的時間戳記是對的，查座標時把它帶進去就好。反過來說，<strong>時間戳記錯了，座標就會錯</strong>。例如驅動程式把「收到資料的時間」當成「量測的時間」，中間的傳輸延遲就變成座標誤差。</p>
+<section class="demo" data-demo="R2.10"></section>
+<hr>
+<h1 id="sR2-11">R2.11 資料到了，座標還沒到</h1>
+<h2 id="h17">When the Transform Has Not Arrived Yet</h2>
+<p>上一節的做法有一個麻煩：如果影像處理得很快，處理完的時候，<strong>拍照那一刻的座標可能還在路上</strong>。</p>
+<p>示範中，偵測只要 20 毫秒，底盤座標每次送到要 10 毫秒。查座標時，TF2 手上最新的一筆，常常比拍照的時間還舊。這時 TF2 會回報「要外插到未來」（extrapolation into the future）而查不到。</p>
+<p>三種處理方式（200 張影像）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>底盤座標每秒發布</th>
+<th>做法</th>
+<th>用了幾張</th>
+<th>平均多等</th>
+<th>杯子平均偏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 次</td>
+<td>查不到就丟掉</td>
+<td>82</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>50 次</td>
+<td>等座標送到（最多 0.1 秒）</td>
+<td>200</td>
+<td>3 毫秒</td>
+<td>0</td>
+</tr>
+<tr>
+<td>50 次</td>
+<td>改用手上最新的座標</td>
+<td>200</td>
+<td>0</td>
+<td>0.2 cm</td>
+</tr>
+<tr>
+<td>10 次</td>
+<td>查不到就丟掉</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10 次</td>
+<td>等座標送到（最多 0.1 秒）</td>
+<td>200</td>
+<td>65 毫秒</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10 次</td>
+<td>改用手上最新的座標</td>
+<td>200</td>
+<td>0</td>
+<td>1.4 cm</td>
+</tr>
+</tbody>
+</table></div><p>看懂這張表：</p>
+<ul>
+<li><strong>丟掉</strong>最糟：座標發得慢時，幾乎每一張都丟。這是初學者最常遇到的狀況，程式「有時候會動、有時候不會」。</li>
+<li><strong>等一下</strong>最常用：ROS 2 的查詢可以設一個等待上限；也有現成的工具（tf2 的 MessageFilter），把感測資料先排隊，等對應時間的座標到了再交出去。代價是<strong>延遲</strong>：座標發得越慢，等得越久。</li>
+<li><strong>用最新的</strong>不等待，但有誤差，而且誤差隨轉速和座標的發布間隔變大。只有在機器人幾乎不動、或誤差可以接受時才適合。</li>
+</ul>
+<p>這又是第十三章看過的取捨：<strong>等待換準確，或不等換延遲。</strong> 要讓兩者都好，方法是讓座標發得更快、送得更快（R3 談 QoS 與傳遞方式）。</p>
+<section class="demo" data-demo="R2.11"></section>
+<hr>
+<h1 id="sR2-12">R2.12 模擬時間</h1>
+<h2 id="h18">Simulation Time</h2>
+<p>在模擬器裡，時間不一定和牆上的時鐘一樣快：模擬可能跑得比真實慢，也可能暫停。</p>
+<p>ROS 2 的做法是：模擬器發布一個 <code>/clock</code> topic，節點設定 <code>use_sim_time</code> 之後，就用 <code>/clock</code> 的時間當作「現在」。</p>
+<p>常見的錯誤是<strong>有的節點用模擬時間，有的用電腦時間</strong>。兩邊差了好幾十年（電腦時間從 1970 年算起，模擬時間從 0 開始），每一次查座標都會因為時間對不上而失敗。</p>
+<p>錄下來的資料重播時（R6 的 rosbag），也會用同樣的方式提供時間。</p>
+<p>多台電腦之間的時鐘要同步，則是第十三章 13.77 的問題：兩台電腦的時鐘差 50 毫秒，R2.10 的誤差就會出現，而且看不出來是哪裡錯。</p>
+<hr>
+<h1 id="h19">第四部分　工程</h1>
+<h1 id="sR2-13">R2.13 常見的 TF 錯誤</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>現象</th>
+<th>常見原因</th>
+<th>回到哪一節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地圖上的牆歪了，或轉一圈後變糊</td>
+<td>URDF 裡感測器的安裝位置或角度量錯</td>
+<td>R2.3</td>
+</tr>
+<tr>
+<td>機器人在畫面上跳來跳去</td>
+<td>兩個節點都在發布同一個座標，例如里程計和定位都發 odom → base_link</td>
+<td>R2.5、R2.8</td>
+</tr>
+<tr>
+<td>樹斷成兩棵，查不到</td>
+<td>少了一段，例如忘了開 robot_state_publisher</td>
+<td>R2.6</td>
+</tr>
+<tr>
+<td>移動中抓東西、避障總是偏一點</td>
+<td>用「現在」查座標，而不是用資料的時間</td>
+<td>R2.10</td>
+</tr>
+<tr>
+<td>時好時壞，偶爾說要外插到未來</td>
+<td>資料比座標先到，查詢沒有等待</td>
+<td>R2.11</td>
+</tr>
+<tr>
+<td>每一次查詢都失敗</td>
+<td>模擬時間和電腦時間混用</td>
+<td>R2.12</td>
+</tr>
+<tr>
+<td>底盤一跳一跳的</td>
+<td>拿 map 座標做底層控制，定位修正時會跳</td>
+<td>R2.8</td>
+</tr>
+</tbody>
+</table></div><p>這些錯誤有一個共同點：<strong>程式不會當掉，只是算出的位置錯了。</strong> 所以和 R1 一樣，要靠系統自己檢查，例如在畫面上同時顯示感測資料和座標，看它們對不對得上。</p>
+<hr>
+<h1 id="sR2-14">R2.14 工程案例：行動機械手臂抓杯子</h1>
+<h2 id="h20">Mobile Manipulator Picking a Cup</h2>
+<p>把本章的東西放在一起：</p>
+<pre><code class="language-text">URDF（Xacro）：底盤、手臂、相機的尺寸
+        ↓
+robot_state_publisher ──→ /tf_static：光達、相機的安裝位置
+        │            └──→ /tf：手臂每一節的座標
+        ↑
+/joint_states（手臂關節角度）
+
+里程計 ──→ /tf：odom → base_link
+定位   ──→ /tf：map → odom
+
+相機影像（帶拍照時間）
+        ↓
+杯子偵測
+        ↓
+用「拍照時間」查 camera_link → arm_base（等座標送到，最多 0.1 秒）
+        ↓
+手臂規劃（MoveIt 2，R5 再談）
+</code></pre>
+<ul>
+<li>尺寸只寫在 URDF 一個地方；安裝位置用「原地轉一圈」檢查（R2.3）。</li>
+<li>每一段座標只有一個發布者；底盤控制用 odom，不用 map（R2.8）。</li>
+<li>查座標用資料的時間戳記，並設等待上限（R2.10、R2.11）。</li>
+<li>模擬時，所有節點一起用模擬時間（R2.12）。</li>
+</ul>
+<hr>
+<h1 id="sR2-15">R2.15 本章技術知識地圖</h1>
+<pre><code class="language-text">機器人長怎樣 ─── URDF、Xacro：尺寸只寫一份
+     │              └── 寫錯：角度錯越遠越偏，位置錯轉一圈變糊
+     │
+座標怎麼接 ───── TF 樹：每個座標只有一個父座標
+     │              ├── robot_state_publisher：關節角度 → 連桿座標
+     │              ├── /tf_static 固定、/tf 會動
+     │              └── map → odom（定位）、odom → base_link（里程計）
+     │
+座標的時間 ───── 每筆都帶時間，前後內插，不往後猜
+                    ├── 用資料的時間查，不用「現在」
+                    ├── 座標還沒到：丟掉、等待、用最新的
+                    └── 模擬時間、時鐘同步
+</code></pre>
+<hr>
+<h1 id="sR2-16">R2.16 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>為什麼尺寸只寫在 URDF 一個地方？</td>
+<td>寫在很多地方，改了一份忘了另一份，所有程式會各自錯</td>
+</tr>
+<tr>
+<td>光達安裝角度寫錯，地圖會怎樣？</td>
+<td>整面牆歪掉，越遠偏越多，但牆還是細的</td>
+</tr>
+<tr>
+<td>光達安裝位置寫錯，原地轉一圈會怎樣？</td>
+<td>誤差跟著機器人轉，同一面牆變成粗帶</td>
+</tr>
+<tr>
+<td>robot_state_publisher 做什麼？</td>
+<td>用 URDF 和關節角度算出每一節連桿的座標並發布</td>
+</tr>
+<tr>
+<td>為什麼定位節點發布 map → odom，不發布 map → base_link？</td>
+<td>每個座標只能有一個父座標，base_link 的父座標已經是 odom</td>
+</tr>
+<tr>
+<td>底盤控制為什麼用 odom 而不用 map？</td>
+<td>map 在定位修正時會跳，odom 連續</td>
+</tr>
+<tr>
+<td>查座標時為什麼要用資料的時間戳記？</td>
+<td>量測是在那一刻做的，用「現在」的座標會把舊量測接到新位置上</td>
+</tr>
+<tr>
+<td>TF2 查不到「拍照那一刻」的座標，常見原因是什麼？</td>
+<td>資料比座標先到，要查的時間比手上最新的座標還新</td>
+</tr>
+<tr>
+<td>「等座標送到」的代價是什麼？</td>
+<td>延遲，座標發得越慢等得越久</td>
+</tr>
+<tr>
+<td>模擬時最常見的時間錯誤是什麼？</td>
+<td>有的節點用模擬時間、有的用電腦時間</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sR2-17">R2.17 本章總結</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>核心問題</th>
+<th>本章的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>尺寸寫在哪裡？</td>
+<td>URDF，只寫一份，所有程式共用</td>
+</tr>
+<tr>
+<td>座標怎麼更新？</td>
+<td>TF2 收集各節點發布的座標，連成一棵樹</td>
+</tr>
+<tr>
+<td>地圖與底盤的關係誰負責？</td>
+<td>定位發 map → odom，里程計發 odom → base_link</td>
+</tr>
+<tr>
+<td>機器人在動時要用哪一刻的座標？</td>
+<td>資料本身的時間戳記</td>
+</tr>
+<tr>
+<td>那一刻的座標還沒到怎麼辦？</td>
+<td>通常等一下，設等待上限</td>
+</tr>
+</tbody>
+</table></div><p>本章最重要的觀念是：</p>
+<p><strong>座標不只是「在哪裡」，還有「在什麼時候」：用量測那一刻的座標去換算，機器人在動時才不會抓偏。</strong></p>
+<hr>
+<h1 id="h21">延伸閱讀</h1>
+<ul>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Learning-About-Tf2-And-Time-Cpp.html">ROS 2 文件：tf2 與時間（查詢時間、等待與外插錯誤）</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Debugging-Tf2-Problems.html">ROS 2 文件：Debugging tf2 problems</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/p/robot_state_publisher/">robot_state_publisher（/tf 與 /tf_static 的分工）</a></li>
+<li><a href="https://www.ros.org/reps/rep-0105.html">REP 105：移動機器人的座標名稱（map、odom、base_link）</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/URDF-Main.html">ROS 2 文件：URDF 教學</a></li>
+</ul>
+<hr>
+<h1 id="h22">下一章　通訊、時間與即時性</h1>
+<h2 id="h23">Communication, Timing and Real-time</h2>
+<p>本章看到：資料比座標先到，就要等；座標發得慢，就等得久。資料在節點之間是怎麼傳的？傳不到、傳太慢時，ROS 2 怎麼處理？</p>
+<p>下一章介紹 QoS（資料要可靠送到，還是只要最新的）、executor（誰來執行哪一段程式），並看一段很慢的影像處理，怎麼把同一個程式裡的控制迴路卡住。</p>
+</div>
+</article>
+<nav class="pn"><a href="ro01.html">← ROS 2 篇　第一章　把機器人控制系統拆成節點</a><a href="ro-lab.html">ROS 2 篇　附錄　動手做對照 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

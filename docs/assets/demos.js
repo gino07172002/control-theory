@@ -1033,6 +1033,21 @@ D('A7.4', '想像幾步才好？', '在想像裡打分數時，從真的出現�
   });
 });
 
+// A7.7：12 個控制器，用世界模型「考試」和真的考試比。成功＝2～4 秒平均離目標不到 0.06 弧度（先說清楚什麼叫成功，A4.2）。
+const I7P = [[5, 1, 0], [10, 1, 5], [20, 2, 9.3], [30, 3, 9.3], [40, 4, 9], [20, 2, 11.5], [30, 3, 11.5], [15, 2, 7], [25, 3, 7], [40, 4, 6], [50, 5, 9.3], [10, 1, 11.5]], I7OK = .06;
+function iHold(step, k) { let q = 0, w = 0, c = 0; for (let i = 0; i < 80; i++) { [q, w] = step(q, w, iPol(k, q, w)); if (!isFinite(q)) return 9; if (i >= 40) c += abs(q - QT7); } return min(9, c / 40); }
+D('A7.7', '用世界模型考控制器', '12 個控制器，每個都在世界模型裡考一次、在真實世界考一次。成功的標準：2～4 秒之間平均離目標不到 0.06 弧度。左上角的紅區是「模型說成功、真的卻失敗」。', u => {
+  const md = u.select('世界模型', ['直線模型', '多給一個 sin 特徵']), rg = u.select('學模型的資料範圍', ['±0.5 弧度', '±1.5 弧度', '±2.5 弧度']), g = u.cv(340), memo = {};
+  u.draw(() => {
+    const R = [.5, 1.5, 2.5][rg.v], M = memo[md.v + ',' + rg.v] ||= wFit(md.v, R), S = I7P.map(k => [iHold(M, k), iHold(wTrue, k)]), top = .3, c = v => min(top, v);
+    const P = g.plot({ ...wide(g, 30, 270), xr: [0, top], yr: [0, top], xl: '世界模型裡的成績（離目標，弧度）', yl: '真實世界的成績' });
+    g.rect(P.X(0), P.Y(top), P.X(I7OK) - P.X(0), P.Y(I7OK) - P.Y(top), 'rgba(208,59,59,.12)'); P.vl(I7OK, '模型說成功 ←'); P.hl(I7OK, '↓ 真的成功');
+    S.forEach(([m, r]) => P.pt(c(m), c(r), m < I7OK && r >= I7OK ? C.r : m < I7OK === r < I7OK ? C.b : C.o, 6));
+    const say = S.filter(s => s[0] < I7OK).length, fake = S.filter(s => s[0] < I7OK && s[1] >= I7OK).length, miss = S.filter(s => s[0] >= I7OK && s[1] < I7OK).length, real = S.filter(s => s[1] < I7OK).length;
+    u.say(`真的成功 ${real} 個；世界模型說成功 ${say} 個，其中 ${fake} 個其實失敗（想像中的成功），另外漏掉 ${miss} 個真的成功的。`);
+  });
+});
+
 D('1.4', '開迴路與閉迴路差在哪', '馬達在第 4 秒突然變重。看看哪一種控制會發現轉速掉了，並把它拉回來。', u => {
   const load = u.range('負載大小', 0, 1, .05, .5), kp = u.range('回授增益', 0, 10, .5, 4), ki = u.range('積分增益', 0, 10, .5, 4), g = u.cv(410); let p = 0, an = [0, 0], key = '', o, c; u.onch = () => { p = 0; an = [0, 0]; };
   u.loop(dt => {

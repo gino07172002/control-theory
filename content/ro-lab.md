@@ -43,6 +43,19 @@ ROS 2 篇的本文講觀念，示範都在網頁裡模擬，不是真的 ROS 2�
 
 ---
 
+# 第二章　機器人描述與座標
+
+| 本文 | 學習筆記 | 做什麼 |
+|---|---|---|
+| R2.1 URDF、R2.2 Xacro、R2.6 robot_state_publisher | [Phase 15](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-15-urdf) | 用 xacro 寫兩輪差速車，讓 robot_state_publisher 發出 TF 樹 |
+| R2.2 Xacro（巨集與拆檔） | [Phase 20B](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20B-arm-urdf) | 用巨集寫六軸手臂，加上 MoveIt 要的 SRDF |
+| R2.5 TF 樹、R2.7 固定與會動的座標、R2.9～R2.11 座標的時間 | [Phase 16](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-16-tf2) | 自己發布固定與會動的座標、查詢座標、看懂時間相關的錯誤 |
+| R2.8 odom → base_link | [Phase 20A](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20A-odometry-ekf) | 里程計與 IMU 融合，發布 odom 座標 |
+| R2.8 map → odom | [Phase 21A](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-21A-slam-toolbox) | SLAM 建圖並發布 map → odom |
+| R2.12 模擬時間 | [Phase 17](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-17-gazebo) | 在 Gazebo 裡放入機器人，檢查模擬中的 TF 樹 |
+
+---
+
 # 其他各章
 
-第二章以後的對照，會在各章完成時補上。
+第三章以後的對照，會在各章完成時補上。

@@ -49,7 +49,7 @@ function render(src, anchors) {
   if (anchors) for (let i = 0; i < tokens.length; i++) {
     if (tokens[i].type !== 'heading_open') continue;
     const title = tokens[i + 1].content, tag = tokens[i].tag;
-    const m = title.match(/^(A?\d+\.\d+)\s/);
+    const m = title.match(/^([AR]?\d+\.\d+)\s/);
     const id = m && tag === 'h1' ? 's' + m[1].replace('.', '-') : 'h' + (++n);
     tokens[i].attrSet('id', id);
     if (tag === 'h1') anchors.push({ id, title: title.replace(/(\d+)/g, (_, k) => maths[k].tex), sec: m?.[1], i });
@@ -97,19 +97,22 @@ export function build() {
   for (const f of fs.readdirSync(path.join(kd, 'fonts'))) if (f.endsWith('.woff2')) fs.copyFileSync(path.join(kd, 'fonts', f), path.join(OUT, 'assets/katex/fonts', f));
   for (const f of fs.readdirSync(p('src/images'))) fs.copyFileSync(p('src/images', f), path.join(OUT, 'assets/img', f));
 
-  const js = ['lib.js', 'lib3d.js', ...fs.readdirSync(p('src/demos')).filter(f => /^(ch|ai)\d+\.js$/.test(f)).sort()]
+  const js = ['lib.js', 'lib3d.js', ...fs.readdirSync(p('src/demos')).filter(f => /^(ch|ai|ro)\d+\.js$/.test(f)).sort()]
     .map(f => fs.readFileSync(p('src/demos', f), 'utf8')).join('\n');
   fs.writeFileSync(path.join(OUT, 'assets/demos.js'), `(function(){'use strict';\n${js}\nstart();\n})();\n`);
   // 示範編號就是小節編號，例如 1.4、1.6b
-  const demoIds = [...js.matchAll(/^D\('(A?\d+\.\d+)([a-z]?)',\s*'([^']+)'/gm)].map(m => ({ sec: m[1], id: m[1] + m[2], title: m[3] }));
+  const demoIds = [...js.matchAll(/^D\('([AR]?\d+\.\d+)([a-z]?)',\s*'([^']+)'/gm)].map(m => ({ sec: m[1], id: m[1] + m[2], title: m[3] }));
   const figs = JSON.parse(fs.readFileSync(p('src/figures.json'), 'utf8'));
 
-  const files = fs.readdirSync(p('content')).filter(f => /^(ch|ai)\d+\.md$/.test(f))
-    .sort((a, b) => a.startsWith('ai') - b.startsWith('ai') || (a < b ? -1 : 1)); // AI 篇排在十四章之後
+  // 順序：原稿十四章 → AI 篇 → ROS 2 篇（附錄 ro-lab 放在 ROS 2 篇最後）
+  const rank = f => f === 'ro-lab.md' ? 3 : f.startsWith('ro') ? 2 : f.startsWith('ai') ? 1 : 0;
+  const files = fs.readdirSync(p('content')).filter(f => /^(ch|ai|ro)\d+\.md$|^ro-lab\.md$/.test(f))
+    .sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1));
   const chapters = files.map(f => {
     const src = fs.readFileSync(p('content', f), 'utf8').replace(/\r\n/g, '\n');
     const parts = splitSource(src);
-    return { f, no: (f.startsWith('ai') ? 'A' : '') + +f.slice(2, 4), ai: f.startsWith('ai'), out: f.replace('.md', '.html'), parts, title: parts.body.match(/^# (.+)$/m)[1], en: (parts.body.match(/^## (.+)$/m) || [])[1] };
+    const kind = f.slice(0, 2), lab = f === 'ro-lab.md';
+    return { f, no: lab ? '' : ({ ai: 'A', ro: 'R' }[kind] || '') + +f.slice(2, 4), ai: kind === 'ai', ro: kind === 'ro', lab, out: f.replace('.md', '.html'), parts, title: parts.body.match(/^# (.+)$/m)[1], en: (parts.body.match(/^## (.+)$/m) || [])[1] };
   });
   const placed = new Set();
   chapters.forEach((c, ci) => {
@@ -146,14 +149,14 @@ export function build() {
   const cover = figs.find(f => f.cover);
   const list = cs => cs.map(c => {
     const ds = demoIds.filter(d => d.sec.split('.')[0] === c.no);
-    return `<li><a href="${c.out}">${esc(c.title)}</a><small>${esc(c.en || '')}</small>` +
-      `<details><summary>${ds.length} 個互動示範</summary><ul>${ds.map(d => `<li><a href="${c.out}#demo-${d.id.replace('.', '-')}">${d.sec}　${esc(d.title)}</a></li>`).join('')}</ul></details></li>`;
+    return `<li><a href="${c.out}">${esc(c.title)}</a><small>${esc(c.en || '')}</small>` + (c.lab ? '</li>' :
+      `<details><summary>${ds.length} 個互動示範</summary><ul>${ds.map(d => `<li><a href="${c.out}#demo-${d.id.replace('.', '-')}">${d.sec}　${esc(d.title)}</a></li>`).join('')}</ul></details></li>`);
   }).join('\n');
   fs.writeFileSync(path.join(OUT, 'index.html'), page({ title: BOOK, cls: 'home',
     side: '<p class="t">目錄</p><ul>' + chapters.map(c => `<li><a href="${c.out}">${esc(c.title)}</a></li>`).join('') + '</ul>',
     body: `<h1>${BOOK}</h1>\n<p><em>${BOOK_EN}</em></p>\n${cover ? figBox(cover) : ''}
 <p>全書十四章，內文保留原稿全文。小節末尾的藍框是可以動手操作的示範；數值只用來說明原理，不代表特定產品。</p>
-<ol class="chapters">\n${list(chapters.filter(c => !c.ai))}\n</ol>${chapters.some(c => c.ai) ? `\n<h2>AI 篇（新增中）</h2>\n<p>這一篇不是原稿，由 Claude 撰寫，數字與來源都附在各章。</p>\n<ul class="chapters">\n${list(chapters.filter(c => c.ai))}\n</ul>` : ''}` }));
+<ol class="chapters">\n${list(chapters.filter(c => !c.ai && !c.ro))}\n</ol>${chapters.some(c => c.ai) ? `\n<h2>AI 篇（新增中）</h2>\n<p>這一篇不是原稿，由 Claude 撰寫，數字與來源都附在各章。</p>\n<ul class="chapters">\n${list(chapters.filter(c => c.ai))}\n</ul>` : ''}${chapters.some(c => c.ro) ? `\n<h2>ROS 2 篇（新增中）</h2>\n<p>這一篇不是原稿，由 Claude 撰寫：講 ROS 2 怎麼影響控制。安裝、指令與程式碼放在附錄，連到另一份 ROS 2 學習筆記。</p>\n<ul class="chapters">\n${list(chapters.filter(c => c.ro))}\n</ul>` : ''}` }));
   console.log(`${chapters.length} 章，${demoIds.length} 個示範，${figs.length} 張圖`);
   return { chapters, demoIds, figs };
 }

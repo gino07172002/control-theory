@@ -33,7 +33,7 @@ for (const vp of [{ width: 1280, height: 900 }, { width: 375, height: 800 }]) {
       for (const t of await el.$$('button')) { await t.click(); ops++; await pg.waitForTimeout(30); await chk('按鈕'); }
       if (await el.$('canvas.drag')) { const c = await el.$('canvas'); await c.scrollIntoViewIfNeeded(); const bx = await c.boundingBox(); for (const [p, q] of [[.2, .3], [.5, .5], [.8, .6], [.05, .95]]) { await pg.mouse.move(bx.x + bx.width * p, bx.y + bx.height * q); await pg.mouse.down(); await pg.mouse.move(bx.x + bx.width * q, bx.y + bx.height * p, { steps: 4 }); await pg.mouse.up(); ops++; await pg.waitForTimeout(30); await chk('拖動'); } }
     }
-    const qz = await pg.$('.quiz button'); if (f !== 'index.html') { if (!qz) fails.push(`${tag} 沒有複習按鈕`); else await qz.click(); }
+    const qz = await pg.$('.quiz button'); if (f !== 'index.html' && f !== 'ro-lab.html') { if (!qz) fails.push(`${tag} 沒有複習按鈕`); else await qz.click(); }
     await pg.close();
   }
   await ctx.close();

@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">AI 篇　第七章　世界模型（進階）</p><ul><li><a href="#sA7-0">A7.0 本章導論</a></li><li class="part"><a href="#h3">第一部分　只有畫面，沒有角度</a></li><li><a href="#sA7-1">A7.1 機器人看到的是畫面，不是角度</a><span title="有互動示範"> ●</span></li><li><a href="#sA7-2">A7.2 預測畫面，還是只預測重點？</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h4">第二部分　在想像裡練習</a></li><li><a href="#sA7-3">A7.3 在想像裡練習</a><span title="有互動示範"> ●</span></li><li><a href="#sA7-4">A7.4 想像幾步才好？</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h5">第三部分　大型世界模型</a></li><li><a href="#sA7-5">A7.5 會產生畫面的世界模型</a></li><li><a href="#sA7-6">A7.6 世界動作模型：一邊想像，一邊決定動作</a></li><li><a href="#sA7-7">A7.7 用世界模型考機器人</a><span title="有互動示範"> ●</span></li></ul></nav>
+<nav id="side"><p class="t">AI 篇　第七章　世界模型（進階）</p><ul><li><a href="#sA7-0">A7.0 本章導論</a></li><li class="part"><a href="#h3">第一部分　只有畫面，沒有角度</a></li><li><a href="#sA7-1">A7.1 機器人看到的是畫面，不是角度</a><span title="有互動示範"> ●</span></li><li><a href="#sA7-2">A7.2 預測畫面，還是只預測重點？</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h4">第二部分　在想像裡練習</a></li><li><a href="#sA7-3">A7.3 在想像裡練習</a><span title="有互動示範"> ●</span></li><li><a href="#sA7-4">A7.4 想像幾步才好？</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h5">第三部分　大型世界模型</a></li><li><a href="#sA7-5">A7.5 會產生畫面的世界模型</a></li><li><a href="#sA7-6">A7.6 世界動作模型：一邊想像，一邊決定動作</a></li><li><a href="#sA7-7">A7.7 用世界模型考機器人</a><span title="有互動示範"> ●</span></li><li><a href="#sA7-8">A7.8 畫面看起來對，不代表力量和接觸是對的</a></li><li><a href="#sA7-9">A7.9 常見錯誤</a></li><li><a href="#sA7-10">A7.10 本章觀念複習</a></li><li><a href="#sA7-11">A7.11 本章重點</a></li><li class="part"><a href="#h6">本章參考資料</a></li></ul></nav>
 <main>
 <article>
 <div class="body">
@@ -296,7 +296,7 @@
 世界動作模型： 畫面＋指令 → 接下來的畫面＋動作
 </code></pre>
 <p>為什麼要多預測畫面？想法是：要畫得出「這樣做之後會看到什麼」，模型就得學會東西怎麼動、怎麼被推、怎麼掉下來。這些知識可以從大量影片中學，不一定要有機器人的動作資料。這和 A5.4 的道理一樣：先看過很多東西的模型，學新任務比較快；只是這次先看的是影片。</p>
-<p>兩個例子（都是預印本，成績是作者自己報告的）：</p>
+<p>兩個例子（成績都是作者自己報告的）：</p>
 <div class="tbl"><table><thead>
 <tr>
 <th>例子</th>
@@ -306,14 +306,14 @@
 </thead>
 <tbody>
 <tr>
-<td>DreamZero（2026 年 2 月）</td>
+<td>DreamZero（NVIDIA 等，2026 年 2 月）</td>
 <td>建立在一個已經會產生影片的大模型上，有 140 億個要調的數字</td>
 <td>一秒做 7 次決定；遇到新任務、新環境時，表現是同類 VLA 的兩倍以上</td>
 </tr>
 <tr>
-<td>Cosmos Policy（NVIDIA，2026 年）</td>
+<td>Cosmos Policy（NVIDIA 等，2026 年）</td>
 <td>把 Cosmos 的影片預測模型再訓練，讓它同時給出動作、未來畫面和「這樣做好不好」的分數</td>
-<td>在兩隻手臂的機器人上測試</td>
+<td>在兩隻手臂的真機器人上，比微調過的 VLA 好</td>
 </tr>
 </tbody>
 </table></div><p>用前面幾章的眼光看：</p>
@@ -374,7 +374,7 @@
 <li><strong>直線模型用 ±0.5 的資料學，則是反過來太悲觀</strong>：它沒看過 1.2 弧度附近，三個真的會成功的控制器，它一個都不認。</li>
 <li>模型的公式形式對（sin 特徵）時，模型考試和真實考試完全一致。可惜真實的世界模型很少這麼剛好。</li>
 </ul>
-<p>「想像中的成功」不只出現在迷你示範。PlayWorld（2026 年預印本）檢查幾種機器人世界模型時發現，這正是它們<strong>最常犯的錯</strong>：例如機器人其實沒抓到東西，模型畫出來卻是抓到了。</p>
+<p>「想像中的成功」不只出現在迷你示範。PlayWorld（2026 年預印本）檢查幾種機器人世界模型時發現，這正是它們<strong>最常犯的錯</strong>：例如機器人其實沒抓到東西，模型畫出來卻是抓到了。原因之一是：學模型用的多半是人收的示範，而示範大多是成功的（AI 篇第三章），模型很少看過失敗長什麼樣子。他們改讓機器人自己隨便玩、收各種結果，模型就比較會預測失敗。</p>
 <p>所以世界模型當考場，比較適合這樣用：</p>
 <ol>
 <li><strong>先篩選、排名次</strong>：在模型裡淘汰明顯不行的，省下真機的時間。</li>
@@ -383,6 +383,176 @@
 </ol>
 <section class="demo" data-demo="A7.7"></section>
 <hr>
+<h1 id="sA7-8">A7.8 畫面看起來對，不代表力量和接觸是對的</h1>
+<p>第十四章 14.82 最後說：「視覺預測合理，不代表力矩、接觸力量與物理可行性預測一定準確。」本章看完，可以把這句話說得更具體。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>世界模型可能出錯的地方</th>
+<th>本章哪裡看過</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>想像中的成功</td>
+<td>A7.7</td>
+<td>模型學錯了物理，壞控制器在模型裡也能成功</td>
+</tr>
+<tr>
+<td>看不到的東西</td>
+<td>A7.1、A7.2</td>
+<td>相機看不到力量：杯子多重、夾得多緊、桌子多滑，畫面上都差不多</td>
+</tr>
+<tr>
+<td>沒看過的情況</td>
+<td>A7.7（A6.2）</td>
+<td>資料裡很少有撞到、掉落、壓壞的畫面，模型只能亂猜</td>
+</tr>
+<tr>
+<td>想得太久</td>
+<td>A7.4（A6.3）</td>
+<td>錯會越積越多；Genie 3 也只維持幾分鐘</td>
+</tr>
+<tr>
+<td>換一種機器人</td>
+<td>A7.6</td>
+<td>手臂長度、馬達力氣不同，學到的經驗不一定能直接用</td>
+</tr>
+</tbody>
+</table></div><p>第三列特別要小心。WorldEval 的作者發現，給機器人做出危險動作時，他們的世界模型產生不出合理的畫面。危險的事本來就很少發生，資料裡很少有，模型自然學不好。<strong>偏偏這些最需要預測準。</strong></p>
+<p>所以世界模型再厲害，前面幾章的東西都還要留著：</p>
+<ul>
+<li>最底層的馬達控制，仍然由快而可靠的控制器負責（A5.8、第六章）。</li>
+<li>危險的命令，由安全過濾器先擋下（13.134～13.138、A5.10）。</li>
+<li>模型說成功的，上真機確認（A7.7、A4.18）。</li>
+</ul>
+<hr>
+<h1 id="sA7-9">A7.9 常見錯誤</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>常見錯誤</th>
+<th>應該怎麼做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接用整張畫面的差別當分數</td>
+<td>先壓縮成重點數字，再比較</td>
+</tr>
+<tr>
+<td>以為在想像裡練好，就一定行</td>
+<td>常常回真實世界收資料、修正模型</td>
+</tr>
+<tr>
+<td>想像得越遠越好</td>
+<td>只想一小段，從真實出現過的狀態開始想</td>
+</tr>
+<tr>
+<td>畫面很逼真，就相信模型懂物理</td>
+<td>力量、接觸、危險情況要另外檢查</td>
+</tr>
+<tr>
+<td>世界模型考試說成功，就算過關</td>
+<td>模型說成功的，上真機確認</td>
+</tr>
+<tr>
+<td>看到「比 VLA 好兩倍」就相信</td>
+<td>問清楚考了幾次、成功怎麼定義、是不是同一份考卷</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA7-10">A7.10 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有相機畫面時，世界模型要預測什麼？</td>
+<td>先把畫面壓成幾個重點數字（隱藏狀態），預測它們怎麼變</td>
+</tr>
+<tr>
+<td>為什麼不直接比整張畫面？</td>
+<td>不重要的格子（例如閃爍的背景）會蓋過真正重要的變化</td>
+</tr>
+<tr>
+<td>在想像裡練習，好處是什麼？</td>
+<td>大量的嘗試不用花真實的時間，少量真實資料就能學好</td>
+</tr>
+<tr>
+<td>想像得太短、太長會怎樣？</td>
+<td>太短看不到後果；太長模型的錯越積越多</td>
+</tr>
+<tr>
+<td>世界動作模型和 VLA 差在哪裡？</td>
+<td>除了動作，還要預測接下來的畫面</td>
+</tr>
+<tr>
+<td>什麼是「想像中的成功」？</td>
+<td>世界模型說成功，真實世界卻失敗</td>
+</tr>
+<tr>
+<td>世界模型可以代替真機考試嗎？</td>
+<td>不行，適合先篩選，成功的要上真機確認</td>
+</tr>
+<tr>
+<td>世界模型最不可靠的是哪裡？</td>
+<td>看不到的力量、資料裡很少的危險情況</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sA7-11">A7.11 本章重點</h1>
+<ol>
+<li>機器人看到的是畫面。世界模型通常先把畫面壓成幾個重點數字，再預測它們怎麼變。</li>
+<li>有了世界模型，可以在想像裡練習，大量減少真實嘗試。</li>
+<li>想像只往前想一小段，並且常常用新的真實資料修正模型。</li>
+<li>大型世界模型能產生逼真的影片，也開始同時給出動作；成績多半是作者自己報告的。</li>
+<li>世界模型可以當考場先篩選，但會有「想像中的成功」，最後還是要上真機。</li>
+<li>畫面看起來對，不代表力量和接觸是對的。</li>
+</ol>
+<p><strong>最重要的一句話：在想像裡練習很便宜，但最後的考試，一定要在真實世界。</strong></p>
+<hr>
+<h1 id="h6">本章參考資料</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料</th>
+<th>本章使用的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.09985">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</a>（Assran 等，2025）</td>
+<td>只預測隱藏狀態的世界模型；用 100 萬小時以上的影片先學，再用不到 62 小時的機器人影片接著學</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2509.24527">Training Agents Inside of Scalable World Models</a>（Hafner、Yan、Lillicrap，2025）</td>
+<td>Dreamer 4：只用錄好的資料，在世界模型裡練習，在 Minecraft 挖到鑽石</td>
+</tr>
+<tr>
+<td><a href="https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/">Genie 3: A new frontier for world models</a>（Google DeepMind，2025）</td>
+<td>可以即時操作的生成世界，與作者列出的限制</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.16163">Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning</a>（Kim 等，2026）</td>
+<td>把影片預測模型改成同時給出動作、未來畫面與分數</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.15922">World Action Models are Zero-shot Policies</a>（Ye 等，2026）</td>
+<td>世界動作模型：同時預測未來畫面與動作</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.19017">WorldEval: World Model as Real-World Robot Policies Evaluator</a>（Li 等，2025）</td>
+<td>用世界模型給機器人策略排名次，與真實考試比較；危險動作產生不出合理畫面</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.09030">PlayWorld: Learning Robot World Models from Autonomous Play</a>（Yin 等，2026）</td>
+<td>機器人世界模型最常見的錯是「想像中的成功」；只用人收的示範學，容易如此</td>
+</tr>
+</tbody>
+</table></div><p>第六章已列過的 Ha 與 Schmidhuber（2018）、DreamerV3，本章不重列。</p>
+<p>本章示範中的數字，例如 A7.3 的練習成績、A7.7 的考試結果，都來自示範本身的計算，只用來說明原理。</p>
 </div>
 </article>
 <nav class="pn"><a href="ai06.html">← AI 篇　第六章　世界模型與數學保證（選讀）</a><span></span></nav>

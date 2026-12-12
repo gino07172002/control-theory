@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 篇　第七章　世界模型（進階）｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">AI 篇　第七章　世界模型（進階）</p><ul><li><a href="#sA7-0">A7.0 本章導論</a></li><li class="part"><a href="#h3">第一部分　只有畫面，沒有角度</a></li><li><a href="#sA7-1">A7.1 機器人看到的是畫面，不是角度</a><span title="有互動示範"> ●</span></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">AI 篇　第七章　世界模型（進階）</h1>
+<h2 id="h2">World Models: Learning from Pixels and Practicing in Imagination</h2>
+<hr>
+<h1 id="sA7-0">A7.0 本章導論</h1>
+<p>本章是選讀，接著 AI 篇第六章。</p>
+<p>先把前面兩個問題放在一起看：</p>
+<ul>
+<li>AI 篇第二章（A2.11）：強化學習要練幾千次，真機器人練不起。</li>
+<li>AI 篇第六章：世界模型能預測「這樣做會怎樣」，讓機器人先在腦中想。</li>
+</ul>
+<p>把兩者接起來，就是本章的主題：<strong>先用少量真實資料學出世界模型，再讓 AI 在模型「想像出來的世界」裡大量練習。</strong></p>
+<p>不過第六章偷偷做了一個假設：機器人<strong>直接知道</strong>擺錘的角度和速度。真正的機器人常常只有相機，看到的是一張張畫面。本章就從這裡開始。</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>對應小節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有畫面、沒有角度，世界模型要預測什麼？</td>
+<td>A7.1～A7.2</td>
+</tr>
+<tr>
+<td>怎麼在想像裡練習？想像多久才好？</td>
+<td>A7.3～A7.4</td>
+</tr>
+<tr>
+<td>近年的大型世界模型做得到什麼？</td>
+<td>A7.5～A7.6</td>
+</tr>
+<tr>
+<td>能不能用世界模型代替真機器人來考試？</td>
+<td>A7.7</td>
+</tr>
+<tr>
+<td>世界模型在哪裡不可靠？</td>
+<td>A7.8</td>
+</tr>
+</tbody>
+</table></div><p>第六章已經講過的觀念，例如「預測越遠錯越多」（A6.2～A6.3）、「AI 會鑽模型的漏洞」（A6.5）、「好幾個模型一起猜」（A6.6），本章直接拿來用，不再重講。</p>
+<p>和第五章一樣，真正的大型世界模型網頁裡跑不動。本章的示範都是<strong>迷你版</strong>，用的是第六章同一種擺錘，數字只用來看懂道理。</p>
+<hr>
+<h1 id="h3">第一部分　只有畫面，沒有角度</h1>
+<h1 id="sA7-1">A7.1 機器人看到的是畫面，不是角度</h1>
+<p>第六章的世界模型，輸入是「角度、速度」兩個數字。可是相機給的是一張圖：示範中是 16×16＝256 個格子，每格一個亮度。</p>
+<p>直接拿 256 個數字去預測下一張 256 個數字，又大又浪費：大部分格子是空白，真正在變的只有擺錘那一小塊。</p>
+<p>所以世界模型通常先做一件事：<strong>把畫面壓縮成少數幾個數字</strong>，再預測這幾個數字怎麼變。</p>
+<pre><code class="language-text">相機畫面（256 個數字）
+      ↓ 壓縮
+幾個重點數字（隱藏狀態）
+      ↓ 世界模型
+下一刻的重點數字
+</code></pre>
+<p>第十四章 14.82 說的「隱藏狀態」z，就是這幾個重點數字。</p>
+<p>示範中，我們把擺錘轉一圈，拍下 120 張小圖，找出「最能代表這些圖差別的兩個方向」，每張圖都壓成兩個數字。這個方法叫<strong>主成分分析</strong>，是最簡單的壓縮方法；真正的世界模型用神經網路壓縮（AI 篇第一章），道理相同。</p>
+<p>示範的結果：</p>
+<ul>
+<li>120 張圖壓縮後的兩個數字，<strong>剛好排成一個圓</strong>。</li>
+<li>擺錘轉一圈，這個點也在圓上繞一圈。</li>
+<li>只看這兩個數字，就能反推擺錘的角度，誤差不到 1 度。</li>
+<li>相機有雜訊時就沒那麼準：示範中雜訊 0.1 時最多差約 11 度，0.3 時最多差約 33 度。</li>
+</ul>
+<p>沒有人告訴它「角度」是什麼，它自己從畫面裡找出了等於角度的東西。</p>
+<p>但要注意兩件事：</p>
+<ol>
+<li><strong>一張圖只看得出在哪，看不出往哪邊擺。</strong> 速度要比較連續兩張圖才知道。所以真正的世界模型會看好幾張畫面，或把過去的資訊記在隱藏狀態裡。</li>
+<li><strong>壓縮出來的數字不一定有物理意義。</strong> 這個例子剛好排成圓，很好懂；大型模型的隱藏狀態有幾百、幾千個數字，人通常看不懂，只能看它預測得準不準。</li>
+</ol>
+<section class="demo" data-demo="A7.1"></section>
+<hr>
+</div>
+</article>
+<nav class="pn"><a href="ai06.html">← AI 篇　第六章　世界模型與數學保證（選讀）</a><span></span></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

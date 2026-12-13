@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">ROS 2 篇　附錄　動手做對照</p><ul><li class="part"><a href="#h3">這份附錄是什麼</a></li><li class="part"><a href="#h4">版本與環境</a></li><li class="part"><a href="#h5">第一章　把機器人控制系統拆成節點</a></li><li class="part"><a href="#h6">第二章　機器人描述與座標</a></li><li class="part"><a href="#h7">其他各章</a></li></ul></nav>
+<nav id="side"><p class="t">ROS 2 篇　附錄　動手做對照</p><ul><li class="part"><a href="#h3">這份附錄是什麼</a></li><li class="part"><a href="#h4">版本與環境</a></li><li class="part"><a href="#h5">第一章　把機器人控制系統拆成節點</a></li><li class="part"><a href="#h6">第二章　機器人描述與座標</a></li><li class="part"><a href="#h7">第三章　通訊、時間與即時性</a></li><li class="part"><a href="#h8">其他各章</a></li></ul></nav>
 <main>
 <article>
 <div class="body">
@@ -138,11 +138,42 @@
 </tr>
 </tbody>
 </table></div><hr>
-<h1 id="h7">其他各章</h1>
-<p>第三章以後的對照，會在各章完成時補上。</p>
+<h1 id="h7">第三章　通訊、時間與即時性</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>本文</th>
+<th>學習筆記</th>
+<th>做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R3.2～R3.7 QoS（可靠度、佇列、Durability、Deadline、不相容）</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-26-dds-qos">Phase 26</a></td>
+<td>換不同 QoS 設定，看收不收得到；找出「收不到資料」的不相容設定</td>
+</tr>
+<tr>
+<td>R3.8～R3.10 Executor 與 Callback Group</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-09-executors-lifecycle-composition">Phase 09</a></td>
+<td>比較單執行緒與多執行緒 executor；改用 Reentrant callback group</td>
+</tr>
+<tr>
+<td>R3.12 同一個程式內傳遞</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-09-executors-lifecycle-composition">Phase 09</a></td>
+<td>多個節點放進同一個程式，比較大資料的 CPU 用量</td>
+</tr>
+<tr>
+<td>R3.13 中介軟體與網路</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20-multi-machine">Phase 20</a></td>
+<td>跨電腦通訊、Discovery Server、指定中介軟體</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="h8">其他各章</h1>
+<p>第四章以後的對照，會在各章完成時補上。</p>
 </div>
 </article>
-<nav class="pn"><a href="ro02.html">← ROS 2 篇　第二章　機器人描述與座標</a><span></span></nav>
+<nav class="pn"><a href="ro03.html">← ROS 2 篇　第三章　通訊、時間與即時性</a><span></span></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

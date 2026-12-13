@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 篇　第三章　通訊、時間與即時性｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">ROS 2 篇　第三章　通訊、時間與即時性</p><ul><li><a href="#sR3-0">R3.0 本章導論</a></li><li class="part"><a href="#h4">第一部分　QoS：資料要怎麼送</a></li><li><a href="#sR3-1">R3.1 QoS 在控制裡的意思</a></li><li><a href="#sR3-2">R3.2 Reliability</a><span title="有互動示範"> ●</span></li><li><a href="#sR3-3">R3.3 History 與 Depth</a><span title="有互動示範"> ●</span></li><li><a href="#sR3-4">R3.4 Durability</a></li><li><a href="#sR3-5">R3.5 Deadline、Lifespan、Liveliness</a></li><li><a href="#sR3-6">R3.6 QoS 不相容</a></li><li><a href="#sR3-7">R3.7 常用的設定</a></li><li class="part"><a href="#h11">第二部分　Executor：誰來執行</a></li><li><a href="#sR3-8">R3.8 Executor 與 Callback</a></li><li><a href="#sR3-9">R3.9 一條執行緒被卡住</a><span title="有互動示範"> ●</span></li><li><a href="#sR3-10">R3.10 Callback Group 與多執行緒</a></li><li><a href="#sR3-11">R3.11 Timer 不一定準時</a></li><li class="part"><a href="#h16">第三部分　傳得更快</a></li><li><a href="#sR3-12">R3.12 同一個程式內傳遞</a></li><li><a href="#sR3-13">R3.13 中介軟體與網路</a></li><li class="part"><a href="#h19">第四部分　即時</a></li><li><a href="#sR3-14">R3.14 即時需要什麼</a></li><li><a href="#sR3-15">R3.15 工程案例：同一台電腦上的影像與控制</a></li><li><a href="#sR3-16">R3.16 本章技術知識地圖</a></li><li><a href="#sR3-17">R3.17 本章觀念複習</a></li><li><a href="#sR3-18">R3.18 本章總結</a></li><li class="part"><a href="#h22">延伸閱讀</a></li><li class="part"><a href="#h23">下一章　ros2_control</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">ROS 2 篇　第三章　通訊、時間與即時性</h1>
+<h2 id="h2">Communication, Executors and Real-time</h2>
+<hr>
+<h1 id="sR3-0">R3.0 本章導論</h1>
+<p>第一章把系統拆成節點，第二章把座標接起來。這一章看資料<strong>在節點之間怎麼走</strong>，以及走的路上會被什麼耽擱。</p>
+<pre><code class="language-text">感測器節點
+   ↓ 送出（QoS：怎麼送、掉了要不要補）
+網路或同一台電腦
+   ↓ 排隊（佇列多深）
+訂閱者的 executor
+   ↓ 輪到了才執行（誰先誰後、會不會被卡住）
+控制程式
+</code></pre>
+<p>每一段都會讓資料變舊。要回答：</p>
+<ul>
+<li>網路掉封包時，要重送，還是只要最新的？</li>
+<li>處理得比資料進來慢時，佇列要設多深？</li>
+<li>晚一點才開的節點，拿得到之前送過的地圖嗎？</li>
+<li>發布者和訂閱者的設定不一樣，會發生什麼事？</li>
+<li>一段很慢的影像處理，會不會卡住同一個程式裡的控制迴路？</li>
+<li>要讓 ROS 2 的控制迴路準時，需要什麼？</li>
+</ul>
+<p>第十三章 13.71～13.73 已經介紹過 DDS、QoS 各項設定的名稱與 executor；本章不重講定義，用示範看<strong>這些設定選錯時，控制會發生什麼事</strong>。</p>
+<h2 id="h3">本章知識架構</h2>
+<pre><code class="language-text">通訊、時間與即時性
+│
+├── QoS：資料要怎麼送
+│   ├── Reliability
+│   ├── History 與 Depth
+│   ├── Durability
+│   ├── Deadline、Lifespan、Liveliness
+│   ├── QoS 不相容
+│   └── 常用的設定
+│
+├── Executor：誰來執行
+│   ├── Executor 與 Callback
+│   ├── 一條執行緒被卡住
+│   ├── Callback Group 與多執行緒
+│   └── Timer 不一定準時
+│
+├── 傳得更快
+│   ├── 同一個程式內傳遞
+│   └── 中介軟體與網路
+│
+└── 即時
+    ├── 即時需要什麼
+    └── 工程案例
+</code></pre>
+<hr>
+<h1 id="h4">第一部分　QoS：資料要怎麼送</h1>
+<h1 id="sR3-1">R3.1 QoS 在控制裡的意思</h1>
+<h2 id="h5">Quality of Service</h2>
+<p>第十三章 13.72 列過 QoS 的各項設定。對控制來說，它們都在回答同一個問題：</p>
+<blockquote>
+<p><strong>資料寧可晚一點但完整，還是寧可缺幾筆但最新？</strong></p>
+</blockquote>
+<p>不同的資料答案不同：</p>
+<ul>
+<li>地圖、參數、任務命令：缺一筆就錯，寧可晚一點。</li>
+<li>光達、IMU、相機：舊的資料沒有用，寧可缺幾筆。</li>
+</ul>
+<p>13.72 也說過：「Reliable 不等於保證在指定時間內送達。」下一節就來看這句話的後果。</p>
+<hr>
+<h1 id="sR3-2">R3.2 Reliability</h1>
+<h2 id="h6">掉了要不要補</h2>
+<ul>
+<li><strong>Reliable</strong>：掉了就重送，直到送到為止。</li>
+<li><strong>Best Effort</strong>：掉了就算了，等下一筆。</li>
+</ul>
+<p>在有線網路或同一台電腦上，幾乎不掉封包，兩者差不多。差別出現在<strong>無線網路</strong>。</p>
+<p>示範中，50 Hz 的資料走無線網路。這是簡化模型：每次重送要多等 100 毫秒；Reliable 的資料要照順序交給程式，所以一筆掉了，後面的資料也要等它補到。控制程式隨時看「手上最新的資料有多舊」（20 秒的統計）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>掉封包</th>
+<th>可靠度</th>
+<th>平均多舊</th>
+<th>最舊的 1%</th>
+<th>超過 100 ms 舊的時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>兩者相同</td>
+<td>15 ms</td>
+<td>25 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>Reliable</td>
+<td>27 ms</td>
+<td>123 ms</td>
+<td>5.6%</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>Best Effort</td>
+<td>16 ms</td>
+<td>40 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>Reliable</td>
+<td>95 ms</td>
+<td>330 ms</td>
+<td>40.7%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>Best Effort</td>
+<td>20 ms</td>
+<td>71 ms</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div><p>看懂這張表：</p>
+<ul>
+<li>Reliable 讓<strong>每一筆</strong>都送到，但為了等掉的那一筆，<strong>最新的資料也被卡住</strong>。</li>
+<li>Best Effort 缺了幾筆，但手上的資料一直是比較新的。</li>
+<li>對感測資料，舊資料沒有用，所以通常選 Best Effort。</li>
+</ul>
+<p>重送要等多久，要看中介軟體和網路設定，不一定是 100 毫秒；但「重送會讓後面的資料一起變舊」這件事，在各種設定下都會發生。</p>
+<section class="demo" data-demo="R3.2"></section>
+<hr>
+<h1 id="sR3-3">R3.3 History 與 Depth</h1>
+<h2 id="h7">佇列要多深</h2>
+<p>每個訂閱者都有一個佇列（第十三章 13.66）。<strong>Keep Last</strong>、深度 N 的意思是：最多留 N 筆，滿了就把最舊的丟掉。</p>
+<p>如果訂閱者處理得比資料進來快，佇列幾乎是空的，深度設多少都一樣。問題出在<strong>處理得比資料進來慢</strong>的時候。</p>
+<p>示範中，感測器每 10 毫秒送一筆，訂閱者照順序一筆一筆處理。看最後 1 秒，正在處理的資料平均有多舊：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>每筆處理時間</th>
+<th>深度 1</th>
+<th>深度 10</th>
+<th>深度 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 ms（比資料進來快）</td>
+<td>8 ms</td>
+<td>8 ms</td>
+<td>8 ms</td>
+</tr>
+<tr>
+<td>15 ms</td>
+<td>18 ms</td>
+<td>108 ms</td>
+<td>1008 ms</td>
+</tr>
+<tr>
+<td>30 ms</td>
+<td>30 ms</td>
+<td>120 ms</td>
+<td>1020 ms</td>
+</tr>
+</tbody>
+</table></div><p>每秒進來 100 筆，處理時間 15 毫秒時，每秒只處理得了 66 筆；30 毫秒時只有 33 筆。處理不完的，不管深度多少，都會被丟掉。差別只在<strong>丟的是哪些</strong>：</p>
+<ul>
+<li>深度大：佇列裡排著很多筆，滿了才把最舊的丟掉；每一筆輪到處理時，都已經排了很久。佇列排滿後，資料大約舊了「深度 × 發布間隔」：深度 100 就是 1 秒。</li>
+<li>深度 1：一定處理最新的那一筆。</li>
+</ul>
+<p>所以：<strong>給控制用的資料，處理不及時，佇列不要設深。</strong> 佇列深適合「每一筆都要處理、晚一點沒關係」的資料，例如要錄下來的紀錄。</p>
+<p>這就是第一章 R1.1 說的「每多一次交接，就多一次排隊」。</p>
+<section class="demo" data-demo="R3.3"></section>
+<hr>
+<h1 id="sR3-4">R3.4 Durability</h1>
+<h2 id="h8">晚來的人拿不拿得到</h2>
+<ul>
+<li><strong>Volatile</strong>：只送給<strong>現在</strong>在聽的訂閱者。晚加入的，就收不到之前的資料。</li>
+<li><strong>Transient Local</strong>：發布者把最後幾筆留著，晚加入的訂閱者一連上就會收到。</li>
+</ul>
+<p>第二章 R2.7 的 <code>/tf_static</code> 用的就是 Transient Local：固定的座標只發一次，晚開的節點也拿得到。地圖、機器人描述（<code>robot_description</code>）也常這樣送。</p>
+<p>如果地圖用 Volatile 送，導航節點比地圖節點晚開了一秒，就<strong>永遠收不到地圖</strong>，直到地圖節點再發一次。</p>
+<hr>
+<h1 id="sR3-5">R3.5 Deadline、Lifespan、Liveliness</h1>
+<h2 id="h9">讓 ROS 2 幫你發現資料舊了</h2>
+<p>第一章 R1.2 說過：發布者當掉，訂閱者不會收到錯誤，只是沒有新資料。這三個設定讓 ROS 2 幫忙發現一部分問題：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>設定</th>
+<th>意思</th>
+<th>對應到控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deadline</td>
+<td>「至少每 X 秒要有一筆」，超過就通知程式</td>
+<td>資料新鮮度（13.80）的自動檢查</td>
+</tr>
+<tr>
+<td>Lifespan</td>
+<td>「超過 X 秒的資料就不要交給我」</td>
+<td>不讓太舊的資料進佇列</td>
+</tr>
+<tr>
+<td>Liveliness</td>
+<td>發布者要定期表示「我還活著」</td>
+<td>心跳（13.103）</td>
+</tr>
+</tbody>
+</table></div><p>注意：這些設定只會<strong>通知</strong>程式，不會替你停車。收到通知之後要做什麼（停車、切換備援），還是要自己寫。</p>
+<hr>
+<h1 id="sR3-6">R3.6 QoS 不相容</h1>
+<h2 id="h10">設定不合，就收不到</h2>
+<p>ROS 2 的 QoS 是「訂閱者提出要求、發布者提供」。要求比提供的高，就連不上：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>發布者</th>
+<th>訂閱者</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliable</td>
+<td>Reliable</td>
+<td>連上</td>
+</tr>
+<tr>
+<td>Reliable</td>
+<td>Best Effort</td>
+<td>連上（訂閱者不要求補）</td>
+</tr>
+<tr>
+<td>Best Effort</td>
+<td>Best Effort</td>
+<td>連上</td>
+</tr>
+<tr>
+<td>Best Effort</td>
+<td>Reliable</td>
+<td><strong>連不上</strong></td>
+</tr>
+</tbody>
+</table></div><p>Durability 也一樣：發布者是 Volatile、訂閱者要求 Transient Local，就連不上。</p>
+<p>麻煩的地方是：連不上的時候，程式不會當掉，<strong>只是收不到任何資料</strong>。現象和「發布者沒開」一模一樣。ROS 2 可以通知程式「有不相容的設定」，指令工具也能列出每個 topic 兩端的 QoS，但要有人去看。</p>
+<p>最常見的例子：光達驅動用 Best Effort 發布，自己寫的節點用預設值（Reliable）訂閱，結果什麼都收不到。</p>
+<hr>
+<h1 id="sR3-7">R3.7 常用的設定</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>資料</th>
+<th>常見設定</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般 topic（預設值）</td>
+<td>Reliable、Keep Last 10、Volatile</td>
+<td>一般用途</td>
+</tr>
+<tr>
+<td>光達、相機、IMU</td>
+<td>Best Effort、佇列小</td>
+<td>舊的沒用，要最新的（R3.2、R3.3）</td>
+</tr>
+<tr>
+<td>地圖、<code>/tf_static</code>、<code>robot_description</code></td>
+<td>Reliable、Transient Local</td>
+<td>晚開的節點也要拿得到（R3.4）</td>
+</tr>
+<tr>
+<td>速度命令</td>
+<td>常用 Reliable、佇列小</td>
+<td>底盤還要有命令逾時（R1.2）</td>
+</tr>
+<tr>
+<td>要錄下來分析的資料</td>
+<td>Reliable、佇列深</td>
+<td>每一筆都要，晚一點沒關係</td>
+</tr>
+</tbody>
+</table></div><p>ROS 2 有一組現成的「感測器資料」設定（Best Effort、佇列較小），寫訂閱者時可以直接用。</p>
+<hr>
+<h1 id="h11">第二部分　Executor：誰來執行</h1>
+<h1 id="sR3-8">R3.8 Executor 與 Callback</h1>
+<h2 id="h12">輪到了才執行</h2>
+<p>資料送到了，不會馬上被處理。每個節點裡的 callback（收到資料、計時器到了、有人呼叫 Service 時要執行的程式），都由 <strong>executor</strong> 安排執行（第十三章 13.73）。</p>
+<p>最簡單的 executor 只有<strong>一條執行緒</strong>：一次只執行一個 callback，執行完才換下一個。</p>
+<pre><code class="language-text">時間 →
+[控制][影像處理………………………………][控制][控制]
+         ↑ 這段時間，控制的計時器到了也只能等
+</code></pre>
+<p>第一章 R1.4 提過一個更糟的情況：在 callback 裡呼叫 Service、停下來等回答。如果回答也要由<strong>同一條執行緒</strong>處理，它要等你這個 callback 結束才輪得到；而你在等它。兩邊互等，程式就永遠停在那裡。</p>
+<hr>
+<h1 id="sR3-9">R3.9 一條執行緒被卡住</h1>
+<h2 id="h13">推一下就看得出來</h2>
+<p>第十三章 13.73 說過：「長時間執行的影像 callback 可能阻塞控制 callback。」這件事平常不容易看出來。</p>
+<p>示範中，倒立擺的控制每 10 毫秒要算一次；同一個程式裡還有每秒 10 次的影像處理。平常擺很穩，看不出差別。但如果在<strong>影像處理剛開始的那一刻推一下</strong>：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>影像處理時間</th>
+<th>同一個 callback group：最大傾角</th>
+<th>控制最久隔多久才算到</th>
+<th>控制分開：最大傾角</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td>1.7°</td>
+<td>10 ms</td>
+<td>1.7°</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td>2.4°</td>
+<td>40 ms</td>
+<td>1.7°</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td>3.4°</td>
+<td>80 ms</td>
+<td>1.7°</td>
+</tr>
+<tr>
+<td>99 ms</td>
+<td>3.9°</td>
+<td>99 ms</td>
+<td>1.7°</td>
+</tr>
+</tbody>
+</table></div><p>控制放在同一個 callback group 裡時，推的那一刻控制剛好被卡住；擺倒向一邊的那幾十毫秒，控制完全沒有反應。</p>
+<p>這說明兩件事：</p>
+<ul>
+<li><strong>平常看起來沒問題，不代表沒問題。</strong> 最壞的情況，要在最壞的時機去試（第十三章 13.13 的 WCET 也是同一個想法）。</li>
+<li>卡住的時間就是控制的延遲，和第十三章 13.10 的延遲一樣，會讓控制變差，甚至不穩定。</li>
+</ul>
+<section class="demo" data-demo="R3.9"></section>
+<hr>
+<h1 id="sR3-10">R3.10 Callback Group 與多執行緒</h1>
+<h2 id="h14">把控制分出去</h2>
+<p>解決方法是讓控制不用排在影像處理後面：</p>
+<ul>
+<li><strong>多執行緒 executor</strong>：用好幾條執行緒執行 callback。</li>
+<li><strong>Callback Group</strong>：決定哪些 callback 可以同時執行。</li>
+</ul>
+<div class="tbl"><table><thead>
+<tr>
+<th>Callback Group 種類</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutually Exclusive（預設）</td>
+<td>同一組裡，一次只執行一個</td>
+</tr>
+<tr>
+<td>Reentrant</td>
+<td>同一組裡，可以同時執行好幾個</td>
+</tr>
+</tbody>
+</table></div><p>不同組的 callback，在多執行緒 executor 裡可以同時執行。所以常見的做法是：<strong>控制一組、影像處理另一組</strong>，再用多執行緒 executor 執行。</p>
+<p>更進一步，可以把控制放在<strong>自己專用的 executor 和執行緒</strong>裡，再提高這條執行緒的優先權（R3.14）。</p>
+<p>多執行緒的代價：兩個 callback 同時讀寫同一份資料時，要自己處理資料保護（第十三章 13.69 的無鎖通訊、13.39 的優先權反轉，都會在這裡出現）。</p>
+<hr>
+<h1 id="sR3-11">R3.11 Timer 不一定準時</h1>
+<h2 id="h15">Timers Are Not Guaranteed</h2>
+<p>ROS 2 的計時器說「每 10 毫秒執行一次」，實際上是「時間到了，<strong>等輪到的時候</strong>執行」。</p>
+<p>會讓它晚的原因：</p>
+<ul>
+<li>同一條執行緒上的其他 callback 還沒執行完（R3.9）。</li>
+<li>作業系統把 CPU 給了別的程式（第十三章 13.36）。</li>
+<li>一般的 Linux 不保證多快回應。</li>
+</ul>
+<p>晚的時間不固定，就是第十三章 13.11 的<strong>抖動</strong>。13.12 已經看過抖動對數位 PID 的影響。</p>
+<p>所以控制程式不要假設「每次間隔剛好 10 毫秒」：要用實際量到的時間間隔來算微分和積分，或是把需要準時的迴路放到更準時的地方（R3.14）。</p>
+<hr>
+<h1 id="h16">第三部分　傳得更快</h1>
+<h1 id="sR3-12">R3.12 同一個程式內傳遞</h1>
+<h2 id="h17">Intra-process Communication</h2>
+<p>第一章 R1.12 說過：好幾個節點可以放進同一個程式（Composition）。這時候 ROS 2 可以<strong>直接把資料交給對方</strong>，不用先轉成網路封包、再轉回來。</p>
+<pre><code class="language-text">不同程式：相機節點 → 轉成封包 → 複製 → 轉回資料 → 偵測節點
+同一個程式：相機節點 → 直接交出資料 → 偵測節點
+</code></pre>
+<p>對一張幾 MB 的影像，少了複製和轉換，延遲和 CPU 用量都會下降。部分中介軟體也支援讓不同程式透過<strong>共享記憶體</strong>交換大資料（第十三章 13.68），效果類似。</p>
+<hr>
+<h1 id="sR3-13">R3.13 中介軟體與網路</h1>
+<h2 id="h18">RMW and the Network</h2>
+<p>ROS 2 底下可以換不同的中介軟體（RMW）。寫作時：</p>
+<ul>
+<li>預設是 <strong>Fast DDS</strong>。</li>
+<li>另外有 Cyclone DDS 等其他 DDS 實作。</li>
+<li>從 Kilted 開始，<strong>Zenoh</strong> 也是官方一級支援的選項（不是 DDS）。</li>
+</ul>
+<p>換中介軟體不用改程式，但延遲、在無線網路上的表現、找到彼此（discovery）的方式都不一樣。遇到網路問題時，換一個試試是常見的排查方法。</p>
+<p>和控制有關的幾個網路問題：</p>
+<ul>
+<li><strong>大資料走無線網路</strong>：一張影像會被切成很多個封包，掉了其中一個，整張就不完整。用 Best Effort 就是整張丟掉；用 Reliable 就是重送、變慢（R3.2）。常見做法是壓縮影像，或只把畫面送到筆電、控制留在機器人上（R1.13）。</li>
+<li><strong>找到彼此的流量</strong>：節點很多時，DDS 互相打招呼的流量在無線網路上可能不小。</li>
+</ul>
+<hr>
+<h1 id="h19">第四部分　即時</h1>
+<h1 id="sR3-14">R3.14 即時需要什麼</h1>
+<h2 id="h20">Real-time Requirements</h2>
+<p>第十三章 13.70 說過：ROS 2 不是即時作業系統。要讓 ROS 2 裡的控制迴路<strong>準時</strong>，至少要做到：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>要做的事</th>
+<th>為什麼</th>
+<th>原稿哪裡談過</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用即時核心（例如 PREEMPT_RT 的 Linux）</td>
+<td>一般核心不保證多快回應</td>
+<td>13.36 搶占式排程</td>
+</tr>
+<tr>
+<td>提高控制執行緒的優先權</td>
+<td>不讓其他程式搶走 CPU</td>
+<td>13.37 Rate Monotonic</td>
+</tr>
+<tr>
+<td>控制放在自己的執行緒，不和影像處理排在一起</td>
+<td>不被卡住</td>
+<td>R3.9、R3.10</td>
+</tr>
+<tr>
+<td>迴圈裡不配置記憶體、不寫檔、不等網路</td>
+<td>這些動作花的時間不固定</td>
+<td>13.13 WCET</td>
+</tr>
+<tr>
+<td>控制和其他執行緒共用資料時，避免一般的鎖</td>
+<td>會發生優先權反轉</td>
+<td>13.39、13.69</td>
+</tr>
+</tbody>
+</table></div><p>ros2_control 的控制器管理者就是照這個方向設計的：在一條專用的執行緒上，固定週期地讀感測、算控制、寫命令（R4 再談）。</p>
+<p>即使都做到了，<strong>最快、最要準時的事仍然放在 ROS 2 以外</strong>：馬達電流控制在驅動器裡，急停在硬體電路上（R1.14）。</p>
+<hr>
+<h1 id="sR3-15">R3.15 工程案例：同一台電腦上的影像與控制</h1>
+<h2 id="h21">Camera and Control on One Computer</h2>
+<p>一台手臂，相機偵測物體位置，控制器追蹤目標：</p>
+<pre><code class="language-text">相機驅動 ──影像（Best Effort、佇列 1）──→ 偵測節點（自己一組 callback group）
+                                              │ 目標位置（Reliable、佇列小）
+                                              ↓
+關節感測 ──（同一個程式內傳遞）──→ 控制器（專用執行緒、高優先權）──→ 驅動器
+                                              ↑
+                    Deadline：0.1 秒沒有新目標就通知 → 控制器停在原地
+</code></pre>
+<ul>
+<li>影像用 Best Effort、佇列 1：處理不及時就丟掉舊的，一定拿最新的（R3.2、R3.3）。</li>
+<li>偵測和控制分開，偵測再慢也不會卡住控制（R3.9、R3.10）。</li>
+<li>用 Deadline 發現目標資料舊了，由控制器決定停下（R3.5）。</li>
+<li>控制器在專用的即時執行緒上（R3.14）。</li>
+</ul>
+<hr>
+<h1 id="sR3-16">R3.16 本章技術知識地圖</h1>
+<pre><code class="language-text">怎麼送 ───── Reliability：掉了補（完整）或不補（新）
+   │          Durability：晚來的拿不拿得到
+   │          Deadline／Lifespan／Liveliness：幫你發現資料舊了
+   │          不相容：連不上，只是收不到
+   │
+排多久 ───── Keep Last 深度：處理不及時，深度 × 發布間隔
+   │
+誰執行 ───── Executor：一條執行緒一次一個
+   │          Callback Group：控制和慢的工作分開
+   │          Timer：時間到了，輪到才執行
+   │
+傳多快 ───── 同一個程式內傳遞、共享記憶體、中介軟體
+   │
+準不準時 ─── 即時核心、優先權、專用執行緒、迴圈裡不做不固定的事
+</code></pre>
+<hr>
+<h1 id="sR3-17">R3.17 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無線網路掉封包時，為什麼 Reliable 的感測資料會變舊？</td>
+<td>掉的要重送，後面的資料也要等它補到</td>
+</tr>
+<tr>
+<td>感測資料通常選哪一種可靠度？</td>
+<td>Best Effort，舊的資料沒有用</td>
+</tr>
+<tr>
+<td>處理得比資料進來慢時，佇列深度 100 會怎樣？</td>
+<td>排滿後，處理的資料大約舊了 100 × 發布間隔</td>
+</tr>
+<tr>
+<td>給控制用的資料，處理不及時，佇列要怎麼設？</td>
+<td>設淺，例如 1，一定拿最新的</td>
+</tr>
+<tr>
+<td>地圖為什麼常用 Transient Local？</td>
+<td>晚開的節點也能收到之前發的地圖</td>
+</tr>
+<tr>
+<td>Deadline 設定會替你停車嗎？</td>
+<td>不會，只會通知程式，停不停要自己寫</td>
+</tr>
+<tr>
+<td>發布者 Best Effort、訂閱者 Reliable 會怎樣？</td>
+<td>連不上，訂閱者收不到資料，也不會當掉</td>
+</tr>
+<tr>
+<td>一條執行緒的 executor 有什麼風險？</td>
+<td>慢的 callback 會讓控制等，最壞時機推一下才看得出來</td>
+</tr>
+<tr>
+<td>控制和影像處理怎麼分開？</td>
+<td>放在不同的 callback group，用多執行緒 executor，或給控制專用執行緒</td>
+</tr>
+<tr>
+<td>ROS 2 的計時器為什麼不一定準時？</td>
+<td>時間到了要等輪到才執行，還受作業系統影響</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sR3-18">R3.18 本章總結</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>核心問題</th>
+<th>本章的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資料掉了要不要補？</td>
+<td>感測資料通常不補，要最新的；地圖、命令要補</td>
+</tr>
+<tr>
+<td>佇列要多深？</td>
+<td>給控制用、處理不及時的資料，設淺</td>
+</tr>
+<tr>
+<td>晚開的節點拿得到嗎？</td>
+<td>用 Transient Local 才拿得到</td>
+</tr>
+<tr>
+<td>設定不合會怎樣？</td>
+<td>連不上，只是收不到，要主動檢查</td>
+</tr>
+<tr>
+<td>慢的工作會卡住控制嗎？</td>
+<td>會，要用 callback group 或專用執行緒分開</td>
+</tr>
+<tr>
+<td>怎樣才準時？</td>
+<td>即時核心、優先權、專用執行緒；最快的事放在 ROS 2 以外</td>
+</tr>
+</tbody>
+</table></div><p>本章最重要的觀念是：</p>
+<p><strong>資料每經過一次送出、排隊、等待執行，就舊一點；QoS 和 executor 的設定，決定控制拿到的是「完整但舊」還是「缺幾筆但新」的資料。</strong></p>
+<hr>
+<h1 id="h22">延伸閱讀</h1>
+<ul>
+<li><a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html">ROS 2 文件：Quality of Service settings（各項設定、相容規則、事件）</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html">ROS 2 文件：Executors（executor 與 callback group）</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html">ROS 2 文件：Using Callback Groups</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Different-Middleware-Vendors.html">ROS 2 文件：Different middleware vendors（中介軟體的選擇）</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Demos/Intra-Process-Communication.html">ROS 2 文件：Setting up intra-process communication（同一個程式內傳遞）</a></li>
+</ul>
+<hr>
+<h1 id="h23">下一章　ros2_control</h1>
+<h2 id="h24">ros2_control: Controllers and Hardware Interfaces</h2>
+<p>本章看到：要準時，控制要放在專用的執行緒上，固定週期地讀、算、寫。ROS 2 裡做這件事的，就是 ros2_control。</p>
+<p>下一章介紹 ros2_control 的硬體介面、控制器管理者，看控制器怎麼接上第六章的 PID 與第四章的馬達驅動器，以及「換控制器」時命令會不會跳一下。</p>
+</div>
+</article>
+<nav class="pn"><a href="ro02.html">← ROS 2 篇　第二章　機器人描述與座標</a><a href="ro-lab.html">ROS 2 篇　附錄　動手做對照 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

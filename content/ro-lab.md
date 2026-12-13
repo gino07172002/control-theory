@@ -77,6 +77,19 @@ ROS 2 篇的本文講觀念，示範都在網頁裡模擬，不是真的 ROS 2�
 
 ---
 
+# 第五章　估測、導航與操作
+
+| 本文 | 學習筆記 | 做什麼 |
+|---|---|---|
+| R5.2 robot_localization、R5.3 訊息裡的誤差 | [Phase 20A](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20A-odometry-ekf) | 輪子里程計與 IMU 融合；填寫協方差，看融合後的累積誤差變小 |
+| R5.4 SLAM 與定位 | [Phase 21A](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-21A-slam-toolbox) | 用 slam_toolbox 建地圖 |
+| R5.5 Nav2 是一組伺服器、R5.6 代價地圖 | [Phase 22A](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-22A-nav2-basics) | 啟動 Nav2 的各個節點、載入地圖 |
+| R5.7 行為樹 | [Phase 23A](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-23A-nav2-bt-plugin)、[Phase 30](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-30-nav2-bt-advanced) | 自己寫行為樹節點：電量低就回去充電 |
+| R5.10 MoveIt 2、R5.12 交給 ros2_control | [Phase 21B](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-21B-moveit-setup-assistant)、[Phase 22B](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-22B-moveit-cpp) | 產生 MoveIt 2 的設定；用程式規劃手臂軌跡 |
+| 整章總練習 | [Capstone A](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-CapstoneA-mobile) | Gazebo、Nav2、SLAM、自訂行為樹組成一條自動巡航 |
+
+---
+
 # 其他各章
 
-第五章以後的對照，會在各章完成時補上。
+第六章以後的對照，會在各章完成時補上。

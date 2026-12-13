@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 篇　第四章　ros2_control｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">ROS 2 篇　第四章　ros2_control</p><ul><li><a href="#sR4-0">R4.0 本章導論</a></li><li class="part"><a href="#h4">第一部分　架構</a></li><li><a href="#sR4-1">R4.1 為什麼需要 ros2_control</a></li><li><a href="#sR4-2">R4.2 read → update → write</a></li><li><a href="#sR4-3">R4.3 硬體介面</a></li><li><a href="#sR4-4">R4.4 狀態介面與命令介面</a></li><li class="part"><a href="#h9">第二部分　控制器</a></li><li><a href="#sR4-5">R4.5 控制器管理者</a></li><li><a href="#sR4-6">R4.6 常用控制器</a></li><li><a href="#sR4-7">R4.7 Broadcaster</a></li><li><a href="#sR4-8">R4.8 控制器串接</a></li><li class="part"><a href="#h14">第三部分　時間與切換</a></li><li><a href="#sR4-9">R4.9 更新頻率與命令介面</a><span title="有互動示範"> ●</span></li><li><a href="#sR4-10">R4.10 一個週期做不完</a></li><li><a href="#sR4-11">R4.11 換控制器</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h18">第四部分　工程</a></li><li><a href="#sR4-12">R4.12 模擬與真機用同一套控制器</a></li><li><a href="#sR4-13">R4.13 限制與保護</a></li><li><a href="#sR4-14">R4.14 工程案例：六軸手臂</a></li><li><a href="#sR4-15">R4.15 本章技術知識地圖</a></li><li><a href="#sR4-16">R4.16 本章觀念複習</a></li><li><a href="#sR4-17">R4.17 本章總結</a></li><li class="part"><a href="#h22">延伸閱讀</a></li><li class="part"><a href="#h23">下一章　估測、導航與操作</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">ROS 2 篇　第四章　ros2_control</h1>
+<h2 id="h2">ros2_control: Hardware Interfaces and Controllers</h2>
+<hr>
+<h1 id="sR4-0">R4.0 本章導論</h1>
+<p>第三章的結論是：要準時，控制要放在專用的執行緒上，固定週期地讀感測、算命令、寫出去。</p>
+<p>一台六軸手臂，要讓 MoveIt 規劃好的軌跡真的動起來：</p>
+<pre><code class="language-text">MoveIt：一條軌跡（每個關節在每個時間要到哪裡）
+      ↓
+？？？：每 1 毫秒算一次，每個關節現在該輸出多少
+      ↓
+六顆馬達驅動器（透過 EtherCAT、CAN 或 USB）
+</code></pre>
+<p>中間那一層要回答：</p>
+<ul>
+<li>同一套控制器，怎麼同時用在模擬器、真手臂、另一家廠商的手臂上？</li>
+<li>送給驅動器的是位置、速度，還是力矩？差在哪裡？</li>
+<li>誰保證每 1 毫秒一定執行一次？</li>
+<li>兩個控制器都想控制同一個關節怎麼辦？</li>
+<li>手動模式切到自動模式時，手臂會不會突然衝出去？</li>
+</ul>
+<p>ROS 2 裡負責這一層的，就是 <strong>ros2_control</strong>。第十三章 13.74 已經畫過它的架構；本章看這個架構<strong>怎麼影響控制的結果</strong>。</p>
+<h2 id="h3">本章知識架構</h2>
+<pre><code class="language-text">ros2_control
+│
+├── 架構
+│   ├── 為什麼需要 ros2_control
+│   ├── read → update → write
+│   ├── 硬體介面
+│   └── 狀態介面與命令介面
+│
+├── 控制器
+│   ├── 控制器管理者
+│   ├── 常用控制器
+│   ├── Broadcaster
+│   └── 控制器串接
+│
+├── 時間與切換
+│   ├── 更新頻率與命令介面
+│   ├── 一個週期做不完
+│   └── 換控制器
+│
+└── 工程
+    ├── 模擬與真機用同一套控制器
+    ├── 限制與保護
+    └── 工程案例
+</code></pre>
+<hr>
+<h1 id="h4">第一部分　架構</h1>
+<h1 id="sR4-1">R4.1 為什麼需要 ros2_control</h1>
+<h2 id="h5">Why ros2_control</h2>
+<p>沒有 ros2_control 時，每台機器人都要自己寫一套「讀馬達、算控制、寫馬達」的程式。換一台手臂，控制器就要重寫；在模擬器裡測過的控制器，搬到真機上又要改。</p>
+<p>ros2_control 把這件事切成兩半：</p>
+<pre><code class="language-text">控制器：只管「拿到關節狀態，算出命令」
+   ↕ 標準的介面（位置、速度、力矩……）
+硬體介面：只管「怎麼跟這台機器的驅動器講話」
+</code></pre>
+<p>這樣：</p>
+<ul>
+<li>同一個軌跡控制器，可以接模擬器、可以接 A 廠的手臂、也可以接 B 廠的手臂。</li>
+<li>換硬體只要換硬體介面，控制器不用改。</li>
+</ul>
+<p>這和第一章 R1.1「照責任拆」是同一個想法，只是這裡拆開的兩半要在<strong>同一個即時迴圈裡</strong>合作，不能用一般的 Topic 交資料（R3 已經看過 Topic 會排隊、會變舊）。</p>
+<hr>
+<h1 id="sR4-2">R4.2 read → update → write</h1>
+<h2 id="h6">The Control Loop</h2>
+<p>ros2_control 的核心是<strong>控制器管理者</strong>（controller manager）裡的一個固定週期迴圈：</p>
+<pre><code class="language-text">每一個週期（例如每 1 毫秒）：
+  read()   ：硬體介面從驅動器讀回關節位置、速度、力矩
+  update() ：每個啟用中的控制器，用剛讀到的狀態算出命令
+  write()  ：硬體介面把命令寫給驅動器
+</code></pre>
+<p>這個迴圈的頻率由控制器管理者的 <code>update_rate</code> 參數設定。較新的版本裡，個別控制器也可以用比較低的頻率執行（例如每 10 個週期執行一次）。</p>
+<p>這就是第一章 1.20 的數位控制：取樣、計算、輸出，一個週期一次。差別在於，ros2_control 讓好幾個控制器共用同一個迴圈和同一份硬體資料。</p>
+<hr>
+<h1 id="sR4-3">R4.3 硬體介面</h1>
+<h2 id="h7">Hardware Components</h2>
+<p>硬體介面是一段外掛程式，負責和實際的驅動器溝通。分三種：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>種類</th>
+<th>意思</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>一個介面管好幾個關節</td>
+<td>一整支手臂共用一條 EtherCAT</td>
+</tr>
+<tr>
+<td>Actuator</td>
+<td>一個介面管一個關節</td>
+<td>一顆獨立的伺服馬達</td>
+</tr>
+<tr>
+<td>Sensor</td>
+<td>只讀不寫</td>
+<td>力感測器、IMU</td>
+</tr>
+</tbody>
+</table></div><p>要用哪一個硬體介面、它管哪些關節、提供哪些介面，寫在 URDF 的 <code>&lt;ros2_control&gt;</code> 區塊裡（第二章 R2.4 說過，ros2_control 也讀同一份 URDF）。</p>
+<p>硬體介面本身也有生命週期：先 configure（連上驅動器）、再 activate（開始送命令），和第一章 R1.10 的受管節點一樣。</p>
+<hr>
+<h1 id="sR4-4">R4.4 狀態介面與命令介面</h1>
+<h2 id="h8">State and Command Interfaces</h2>
+<p>每個關節提供兩種介面：</p>
+<ul>
+<li><strong>狀態介面</strong>：讀得到的，例如 <code>position</code>、<code>velocity</code>、<code>effort</code>（力矩）。</li>
+<li><strong>命令介面</strong>：寫得進去的，例如 <code>position</code>、<code>velocity</code>、<code>effort</code>。</li>
+</ul>
+<p>控制器啟動時要「認領」它需要的命令介面。<strong>同一個命令介面，同一時間只能有一個控制器認領。</strong> 兩個控制器都想寫同一個關節的位置，第二個就啟動不了。</p>
+<p>這是一條很重要的規則：它從架構上排除了「兩個控制器同時搶一個關節」的情況（第十三章 13.142 的命令仲裁，在這裡變成了「一次只有一個人能寫」）。狀態介面則可以讓很多控制器同時讀。</p>
+<hr>
+<h1 id="h9">第二部分　控制器</h1>
+<h1 id="sR4-5">R4.5 控制器管理者</h1>
+<h2 id="h10">Controller Manager</h2>
+<p>控制器管理者負責：</p>
+<ul>
+<li>執行 read → update → write 迴圈（R4.2）。</li>
+<li>載入控制器（控制器也是外掛程式）。</li>
+<li>帶控制器走生命週期：未設定 → 待命 → 工作中。</li>
+<li>處理「換控制器」的要求（R4.11）。</li>
+</ul>
+<p>控制器的生命週期和第一章 R1.10 一樣。<strong>只有「工作中」的控制器會在迴圈裡被執行</strong>，也只有它會認領命令介面。</p>
+<hr>
+<h1 id="sR4-6">R4.6 常用控制器</h1>
+<h2 id="h11">Common Controllers</h2>
+<p>ros2_controllers 套件裡有很多現成的控制器：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>控制器</th>
+<th>做什麼</th>
+<th>對應原稿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>joint_trajectory_controller</td>
+<td>照著一條關節軌跡走；MoveIt 用 Action 把軌跡交給它（R1.5）</td>
+<td>第七章 軌跡</td>
+</tr>
+<tr>
+<td>diff_drive_controller</td>
+<td>把速度命令換成左右輪速度；有命令逾時（R1.2）</td>
+<td>第二章 2.29</td>
+</tr>
+<tr>
+<td>forward_command_controller</td>
+<td>把收到的命令直接轉給硬體，不做計算</td>
+<td></td>
+</tr>
+<tr>
+<td>pid_controller</td>
+<td>一般的 PID</td>
+<td>第六章 6.7</td>
+</tr>
+<tr>
+<td>admittance_controller</td>
+<td>用力感測修正運動</td>
+<td>第九章 9.79.1</td>
+</tr>
+<tr>
+<td>joint_state_broadcaster</td>
+<td>只讀不寫，把關節狀態發成 Topic（R4.7）</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p>這些控制器都只是「控制律」的一種寫法。第六章到第九章的控制方法，都可以寫成一個 ros2_control 控制器。</p>
+<hr>
+<h1 id="sR4-7">R4.7 Broadcaster</h1>
+<h2 id="h12">把狀態發出去</h2>
+<p>控制器在即時迴圈裡跑，其他節點（RViz、MoveIt、導航）要怎麼知道關節現在的角度？</p>
+<p><strong>Broadcaster</strong> 是一種只讀不寫的控制器：在迴圈裡讀狀態介面，然後發成一般的 Topic。</p>
+<pre><code class="language-text">硬體介面 → 狀態介面 → joint_state_broadcaster → /joint_states
+                                                    ↓
+                                         robot_state_publisher（R2.6）
+                                                    ↓
+                                                 TF 座標
+</code></pre>
+<p>從即時迴圈把資料發到一般 Topic，不能讓迴圈等待發送完成。ros2_control 的控制器會用專門的「即時安全」工具：迴圈裡只把資料放進緩衝區，由另一條執行緒負責送出。反過來，從 Topic 收到的命令，也是先放進緩衝區，迴圈裡只拿最新的一筆。這就是第三章 R3.14「迴圈裡不等網路」的實際做法。</p>
+<hr>
+<h1 id="sR4-8">R4.8 控制器串接</h1>
+<h2 id="h13">Chaining Controllers</h2>
+<p>第六章 6.12 的串級控制，在 ros2_control 裡可以用<strong>控制器串接</strong>做出來：前一個控制器的輸出，直接當作後一個控制器的輸入，在<strong>同一個週期</strong>裡依序執行。</p>
+<pre><code class="language-text">diff_drive_controller（速度命令 → 左右輪目標速度）
+      ↓ 同一個週期內交給
+pid_controller × 2（輪子目標速度 → 馬達力矩）
+      ↓
+硬體介面
+</code></pre>
+<p>另一個例子是第九章 9.79.1 的導納控制：admittance_controller 用力感測修正軌跡，再交給下一個控制器。</p>
+<p>為什麼不用 Topic 串？因為 Topic 會排隊、會變舊（R3.3），而且不保證在同一個週期內送到。串接讓整條控制鏈<strong>在同一個週期內算完</strong>。</p>
+<hr>
+<h1 id="h14">第三部分　時間與切換</h1>
+<h1 id="sR4-9">R4.9 更新頻率與命令介面</h1>
+<h2 id="h15">Update Rate and Command Interface</h2>
+<p>送給驅動器的是<strong>力矩</strong>還是<strong>位置</strong>，決定了控制迴路在哪裡關起來：</p>
+<pre><code class="language-text">力矩命令：ros2_control 算 PD → 力矩 → 驅動器 → 馬達
+          （位置迴路在 ros2_control 裡，頻率 = update_rate）
+
+位置命令：ros2_control 送目標位置 → 驅動器自己算 PD → 馬達
+          （位置迴路在驅動器裡，每秒 4000 次）
+</code></pre>
+<p>示範中，一個關節要追一條正弦。兩種做法用同樣的 PD 增益，而且算出的命令都要<strong>晚一個週期</strong>才送到驅動器（讀、算、寫，再經過匯流排）。第 1 秒以後的平均誤差：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>ros2_control 每秒更新</th>
+<th>力矩命令</th>
+<th>位置命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000 次</td>
+<td>0.18°</td>
+<td>0.27°</td>
+</tr>
+<tr>
+<td>500 次</td>
+<td>0.18°</td>
+<td>0.42°</td>
+</tr>
+<tr>
+<td>250 次</td>
+<td>0.18°</td>
+<td>0.75°</td>
+</tr>
+<tr>
+<td>150 次</td>
+<td>0.18°</td>
+<td>1.21°</td>
+</tr>
+<tr>
+<td>125 次</td>
+<td>2.05°</td>
+<td>1.43°</td>
+</tr>
+<tr>
+<td>100 次</td>
+<td>失控</td>
+<td>1.77°</td>
+</tr>
+<tr>
+<td>50 次</td>
+<td>失控</td>
+<td>3.49°</td>
+</tr>
+</tbody>
+</table></div><p>看懂這張表：</p>
+<ul>
+<li><strong>力矩命令</strong>：頻率夠高時最準，但頻率掉到某個程度以下，<strong>突然</strong>失控。因為延遲在迴路裡面，延遲太長，相位裕度就沒了（第一章 1.17、1.21）。</li>
+<li><strong>位置命令</strong>：驅動器自己的迴路很快，ros2_control 頻率再低也不會失控；但目標每個週期才更新一次、又晚一個週期送到，誤差<strong>慢慢</strong>變大。</li>
+<li>這就是第四章 4.24 三環控制的道理：<strong>越快的迴路，越往驅動器裡面放</strong>（也是第一章 R1.14、AI 篇 A5.8 的快慢兩層）。</li>
+</ul>
+<p>所以選命令介面時要問：ros2_control 這台電腦，能不能<strong>每一個週期都準時</strong>？做不到，就讓驅動器負責快的迴路，ros2_control 送位置或速度。</p>
+<section class="demo" data-demo="R4.9"></section>
+<hr>
+<h1 id="sR4-10">R4.10 一個週期做不完</h1>
+<h2 id="h16">Overruns</h2>
+<p>如果某個週期裡，read、update、write 加起來超過一個週期的時間，下一個週期就會晚。這叫 <strong>overrun</strong>。</p>
+<p>常見原因：</p>
+<ul>
+<li>控制器裡做了花時間不固定的事：配置記憶體、寫檔、等網路（R3.14）。</li>
+<li>驅動器的通訊慢了，read 或 write 卡住。</li>
+<li>作業系統沒有即時設定，執行緒被別的程式搶走（R3.11）。</li>
+</ul>
+<p>較新版本的控制器管理者會在記錄裡警告 overrun。從 R4.9 可以看出：對力矩命令，偶爾晚一個週期，就等於延遲突然變長；如果原本就接近失控的邊緣，晚一次就可能出事。</p>
+<hr>
+<h1 id="sR4-11">R4.11 換控制器</h1>
+<h2 id="h17">Switching Controllers</h2>
+<p>常見的情況：先用搖桿手動把手臂移到某個位置（速度控制器），再切到自動模式（位置或軌跡控制器）。</p>
+<p>切換時，ros2_control 會在兩個週期之間停用舊的控制器、啟用新的控制器。新的控制器啟動時（從待命變成工作中），要決定它的第一個目標是什麼。</p>
+<p>示範中，關節先被手動移了 0.8 rad，然後換成位置控制器。位置控制器上次停用前的目標是 0°：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>切換前手動移了</th>
+<th>沿用上次的目標：關節又跑了</th>
+<th>最快速度</th>
+<th>從目前的位置開始</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2 rad</td>
+<td>11.5°</td>
+<td>每秒 3 rad</td>
+<td>0（不動）</td>
+</tr>
+<tr>
+<td>0.8 rad</td>
+<td>45.8°</td>
+<td>每秒 3 rad</td>
+<td>0（不動）</td>
+</tr>
+</tbody>
+</table></div><p>沿用舊目標時，關節以驅動器允許的最快速度衝回 0°，旁邊有人就會被打到。</p>
+<p>這就是第十三章 13.143 的無突變切換（Bumpless Transfer）。在 ros2_control 裡，具體的做法是：<strong>控制器在「啟動」那一步，用目前讀到的狀態當作第一個目標。</strong> 內建的軌跡控制器就是這樣做的：啟動時先停在目前的位置，等收到新的軌跡才動。自己寫控制器時，這一步要自己寫。</p>
+<p>另外，換控制器的要求可以設成「嚴格」：其中一個控制器啟動失敗，就全部不換，避免換到一半、有的關節沒有控制器。Jazzy 預設不是嚴格模式；Lyrical 改成預設嚴格。</p>
+<section class="demo" data-demo="R4.11"></section>
+<hr>
+<h1 id="h18">第四部分　工程</h1>
+<h1 id="sR4-12">R4.12 模擬與真機用同一套控制器</h1>
+<h2 id="h19">Same Controllers in Simulation and on Hardware</h2>
+<p>因為控制器只認標準介面（R4.1），只要換掉硬體介面，就能在不同地方測試同一套控制器：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>硬體介面</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mock_components（假硬體）</td>
+<td>命令直接當作狀態回傳，用來測試設定和控制器有沒有接對</td>
+</tr>
+<tr>
+<td>模擬器的外掛（例如 gz_ros2_control）</td>
+<td>在 Gazebo 裡用物理模擬測試</td>
+</tr>
+<tr>
+<td>真機的硬體介面</td>
+<td>真的驅動器</td>
+</tr>
+</tbody>
+</table></div><p>要注意：假硬體「命令等於狀態」，不會有延遲、摩擦、飽和，<strong>所以控制器在假硬體上永遠表現完美</strong>。R4.9 的失控、R4.10 的 overrun，在假硬體上都看不到。模擬與真機的差異，R6 再談（也見 AI 篇第四章）。</p>
+<hr>
+<h1 id="sR4-13">R4.13 限制與保護</h1>
+<h2 id="h20">Limits and Safeguards</h2>
+<p>ros2_control 這一層常見的保護：</p>
+<ul>
+<li><strong>關節限制</strong>：位置、速度、加速度、力矩的上下限（寫在 URDF 或參數裡）。有的控制器或硬體介面會把超過的命令截掉，但不是每一個都會，要確認自己用的那一個有沒有做（第十三章 13.122）。</li>
+<li><strong>命令逾時</strong>：例如差速底盤控制器 0.5 秒沒收到命令就停（R1.2、13.104）。</li>
+<li><strong>換控制器時的起點</strong>：從目前狀態開始（R4.11）。</li>
+</ul>
+<p>但和第一章 R1.14 說的一樣，這些都是<strong>軟體</strong>的保護。緊急停止、安全扭矩關斷（13.127 STO）仍然要在驅動器和硬體電路裡做，不能只靠 ros2_control。</p>
+<hr>
+<h1 id="sR4-14">R4.14 工程案例：六軸手臂</h1>
+<h2 id="h21">A Six-axis Arm</h2>
+<pre><code class="language-text">MoveIt 2 ──（Action：一條軌跡）──→ joint_trajectory_controller
+                                          │ 認領 6 個關節的 position 命令介面
+                                          ↓
+                控制器管理者（專用執行緒、每秒 1000 次）
+                     read → update → write
+                                          ↓
+                    硬體介面（EtherCAT，System 型）
+                                          ↓
+                  6 顆驅動器（各自每秒數千次的位置、速度、電流迴路）
+
+joint_state_broadcaster ──→ /joint_states ──→ robot_state_publisher ──→ TF
+</code></pre>
+<ul>
+<li>送<strong>位置</strong>命令：快的迴路在驅動器裡，ros2_control 偶爾晚一點也不會失控（R4.9、R4.10）。</li>
+<li>軌跡控制器啟動時先停在目前位置；從手動切到自動不會衝（R4.11）。</li>
+<li>同一套設定先用假硬體檢查接線，再用 Gazebo，最後上真機（R4.12）。</li>
+<li>急停在驅動器和硬體電路上（R4.13）。</li>
+</ul>
+<hr>
+<h1 id="sR4-15">R4.15 本章技術知識地圖</h1>
+<pre><code class="language-text">怎麼切 ───── 控制器（算命令）↔ 標準介面 ↔ 硬體介面（接驅動器）
+   │          URDF 的 &lt;ros2_control&gt; 區塊描述接法
+   │
+怎麼跑 ───── 控制器管理者：read → update → write，固定週期
+   │          一個命令介面只能被一個控制器認領
+   │
+怎麼組 ───── 常用控制器、Broadcaster、控制器串接（同一個週期算完）
+   │
+時間 ─────── 力矩命令：頻率不夠會突然失控
+   │          位置命令：誤差慢慢變大，快的迴路在驅動器
+   │          overrun：一個週期做不完
+   │
+切換與保護 ─ 啟動時從目前狀態開始；限制、逾時；急停在硬體
+</code></pre>
+<hr>
+<h1 id="sR4-16">R4.16 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ros2_control 把什麼和什麼分開？</td>
+<td>控制器（算命令）和硬體介面（接驅動器）</td>
+</tr>
+<tr>
+<td>為什麼控制器之間不用 Topic 傳資料？</td>
+<td>Topic 會排隊、會變舊，不保證在同一個週期內送到</td>
+</tr>
+<tr>
+<td>一個週期裡依序做哪三件事？</td>
+<td>read 讀狀態、update 算命令、write 寫命令</td>
+</tr>
+<tr>
+<td>兩個控制器能同時寫同一個關節的位置嗎？</td>
+<td>不能，一個命令介面同一時間只能被一個控制器認領</td>
+</tr>
+<tr>
+<td>送力矩命令時，更新頻率太低會怎樣？</td>
+<td>延遲在迴路裡，頻率低到某個程度會突然失控</td>
+</tr>
+<tr>
+<td>送位置命令時，更新頻率太低會怎樣？</td>
+<td>不會失控，但誤差慢慢變大</td>
+</tr>
+<tr>
+<td>什麼是 overrun？</td>
+<td>一個週期內做不完 read、update、write，下一個週期跟著晚</td>
+</tr>
+<tr>
+<td>新控制器啟動時，第一個目標應該是什麼？</td>
+<td>目前讀到的狀態，否則可能衝向舊目標</td>
+</tr>
+<tr>
+<td>為什麼在假硬體上測過還不夠？</td>
+<td>假硬體沒有延遲、摩擦、飽和，控制器永遠表現完美</td>
+</tr>
+<tr>
+<td>ros2_control 的保護能取代急停嗎？</td>
+<td>不能，急停要在驅動器和硬體電路裡做</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sR4-17">R4.17 本章總結</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>核心問題</th>
+<th>本章的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一套控制器怎麼用在不同硬體？</td>
+<td>控制器只認標準介面，換硬體只換硬體介面</td>
+</tr>
+<tr>
+<td>誰保證準時？</td>
+<td>控制器管理者的固定週期迴圈，加上第三章的即時設定</td>
+</tr>
+<tr>
+<td>誰能控制一個關節？</td>
+<td>認領了命令介面的那一個控制器</td>
+</tr>
+<tr>
+<td>送力矩還是送位置？</td>
+<td>看 ros2_control 能不能每個週期都準時；不能就讓驅動器負責快的迴路</td>
+</tr>
+<tr>
+<td>換控制器會不會衝？</td>
+<td>新控制器在啟動那一步從目前狀態開始，就不會</td>
+</tr>
+</tbody>
+</table></div><p>本章最重要的觀念是：</p>
+<p><strong>命令介面決定控制迴路在哪裡關起來：迴路在 ros2_control 裡，就要求 ros2_control 每個週期都準時；做不到，就把快的迴路留在驅動器裡。</strong></p>
+<hr>
+<h1 id="h22">延伸閱讀</h1>
+<ul>
+<li><a href="https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html">ros2_control 文件：Controller Manager（迴圈、生命週期、換控制器）</a></li>
+<li><a href="https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/hardware_components_userdoc.html">ros2_control 文件：Hardware Components（硬體介面的種類）</a></li>
+<li><a href="https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/controller_chaining.html">ros2_control 文件：Controller Chaining（控制器串接）</a></li>
+<li><a href="https://control.ros.org/jazzy/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html">ros2_controllers：joint_trajectory_controller</a></li>
+<li><a href="https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/mock_components_userdoc.html">ros2_control 文件：Mock Components（假硬體）</a></li>
+</ul>
+<hr>
+<h1 id="h23">下一章　估測、導航與操作</h1>
+<h2 id="h24">Estimation, Navigation and Manipulation</h2>
+<p>本章讓關節照著命令動。但「開到門口」「把杯子拿起來」這些命令，是誰算出來的？</p>
+<p>下一章介紹 Nav2 與 MoveIt 2 怎麼把第五章的估測、第七章的路徑規劃組成一個系統，並看規劃和控制的頻率不同時，會發生什麼事。</p>
+</div>
+</article>
+<nav class="pn"><a href="ro03.html">← ROS 2 篇　第三章　通訊、時間與即時性</a><a href="ro-lab.html">ROS 2 篇　附錄　動手做對照 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

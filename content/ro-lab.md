@@ -67,6 +67,16 @@ ROS 2 篇的本文講觀念，示範都在網頁裡模擬，不是真的 ROS 2�
 
 ---
 
+# 第四章　ros2_control
+
+| 本文 | 學習筆記 | 做什麼 |
+|---|---|---|
+| R4.2 read → update → write、R4.3 硬體介面、R4.5 控制器管理者、R4.7 Broadcaster、R4.12 假硬體 | [Phase 18](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-18-ros2-control) | 在 URDF 加 `<ros2_control>` 區塊，用假硬體載入控制器，送命令看狀態變化 |
+| R4.3 硬體介面與控制器都是外掛程式 | [Phase 19](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-19-pluginlib) | 自己寫一個外掛程式，在執行時載入 |
+| R4.12 在模擬器裡用同一套控制器 | [Phase 17](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-17-gazebo) | 在 Gazebo 裡放入機器人 |
+
+---
+
 # 其他各章
 
-第四章以後的對照，會在各章完成時補上。
+第五章以後的對照，會在各章完成時補上。

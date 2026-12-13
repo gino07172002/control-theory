@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 篇　第六章　模擬、記錄、診斷與部署｜機器人運動控制：原理、系統架構與工程應用</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
+<div class="wrap">
+<nav id="side"><p class="t">ROS 2 篇　第六章　模擬、記錄、診斷與部署</p><ul><li><a href="#sR6-0">R6.0 本章導論</a></li><li class="part"><a href="#h4">第一部分　模擬</a></li><li><a href="#sR6-1">R6.1 Gazebo 與 ROS 2</a></li><li><a href="#sR6-2">R6.2 模擬時間</a><span title="有互動示範"> ●</span></li><li><a href="#sR6-3">R6.3 模擬和真機不同的地方</a></li><li class="part"><a href="#h8">第二部分　記錄與重播</a></li><li><a href="#sR6-4">R6.4 rosbag2</a></li><li><a href="#sR6-5">R6.5 要記什麼</a></li><li><a href="#sR6-6">R6.6 重播的時間與速度</a><span title="有互動示範"> ●</span></li><li class="part"><a href="#h12">第三部分　診斷</a></li><li><a href="#sR6-7">R6.7 diagnostics</a></li><li><a href="#sR6-8">R6.8 診斷要接到行動</a></li><li><a href="#sR6-9">R6.9 查問題的工具</a></li><li class="part"><a href="#h16">第四部分　部署</a></li><li><a href="#sR6-10">R6.10 版本與相依</a></li><li><a href="#sR6-11">R6.11 容器</a></li><li><a href="#sR6-12">R6.12 自動測試</a></li><li class="part"><a href="#h20">第五部分　回顧</a></li><li><a href="#sR6-13">R6.13 工程案例：一次現場問題的調查</a></li><li><a href="#sR6-14">R6.14 ROS 2 篇回顧</a></li><li><a href="#sR6-15">R6.15 本章技術知識地圖</a></li><li><a href="#sR6-16">R6.16 本章觀念複習</a></li><li><a href="#sR6-17">R6.17 本章總結</a></li><li class="part"><a href="#h23">延伸閱讀</a></li><li class="part"><a href="#h24">本篇結束</a></li></ul></nav>
+<main>
+<article>
+<div class="body">
+<h1 id="h1">ROS 2 篇　第六章　模擬、記錄、診斷與部署</h1>
+<h2 id="h2">Simulation, Recording, Diagnostics and Deployment</h2>
+<hr>
+<h1 id="sR6-0">R6.0 本章導論</h1>
+<p>前五章把一台機器人的軟體組起來了：節點、座標、通訊、ros2_control、Nav2 與 MoveIt 2。這一章回答「組好之後」的問題：</p>
+<pre><code class="language-text">寫好 → 在模擬器裡測 → 上真機 → 錄下資料 → 出問題時查原因 → 修好 → 裝到很多台機器人上
+</code></pre>
+<ul>
+<li>模擬器跑得比真實慢時，控制器會發現嗎？</li>
+<li>現場錄下的資料拿回來重播，結果和現場一樣嗎？</li>
+<li>十幾個節點，怎麼知道哪一個不正常？</li>
+<li>同一套軟體裝到十台機器人，怎麼確定每台都一樣？</li>
+</ul>
+<p>第十三章 13.155～13.167 已經談過驗證層級、資料紀錄、時間追蹤；AI 篇第四章談過模擬不能代替真機。本章看的是：<strong>在 ROS 2 裡做這些事時，時間和設定會怎麼讓結果出錯</strong>。</p>
+<h2 id="h3">本章知識架構</h2>
+<pre><code class="language-text">模擬、記錄、診斷與部署
+│
+├── 模擬
+│   ├── Gazebo 與 ROS 2
+│   ├── 模擬時間
+│   └── 模擬和真機不同的地方
+│
+├── 記錄與重播
+│   ├── rosbag2
+│   ├── 要記什麼
+│   └── 重播的時間與速度
+│
+├── 診斷
+│   ├── diagnostics
+│   ├── 診斷要接到行動
+│   └── 查問題的工具
+│
+├── 部署
+│   ├── 版本與相依
+│   ├── 容器
+│   └── 自動測試
+│
+└── 回顧
+    ├── 工程案例：一次現場問題的調查
+    └── ROS 2 篇回顧
+</code></pre>
+<hr>
+<h1 id="h4">第一部分　模擬</h1>
+<h1 id="sR6-1">R6.1 Gazebo 與 ROS 2</h1>
+<h2 id="h5">Simulation with ROS 2</h2>
+<p>ROS 2 最常搭配的模擬器是 <strong>Gazebo</strong>。接起來的方式：</p>
+<pre><code class="language-text">URDF（R2.4）──→ 在 Gazebo 裡生成機器人
+Gazebo 的感測器 ──（橋接）──→ ROS 2 Topic（光達、相機、IMU）
+ros2_control ──（gz_ros2_control，R4.12）──→ Gazebo 裡的關節
+Gazebo ──→ /clock（模擬時間，R2.12）
+</code></pre>
+<p>好處是：Nav2、MoveIt 2、控制器這些節點<strong>完全不用改</strong>，只是資料來源從真的感測器換成模擬的。這就是第十三章 13.157 的軟體在迴路測試（SIL）。</p>
+<hr>
+<h1 id="sR6-2">R6.2 模擬時間</h1>
+<h2 id="h6">Simulation Time and the Real-time Factor</h2>
+<p>第二章 R2.12 說過：模擬器發布 <code>/clock</code>，節點設定 <code>use_sim_time</code> 之後，就用 <code>/clock</code> 當作「現在」。</p>
+<p>模擬器常常<strong>跑不到真實速度</strong>：場景複雜、電腦不夠快時，1 秒真實時間只模擬了 0.5 秒。這個比例叫<strong>即時倍率</strong>（real-time factor）。</p>
+<p>如果所有節點都用模擬時間，這不是問題：大家一起變慢，就像慢動作播放。問題出在<strong>有人用電腦時間</strong>。</p>
+<p>示範中，一個位置 PID 每 0.01 秒（模擬時間）執行一次。控制器算積分和微分時，用某一個時鐘量 dt：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>模擬速度</th>
+<th>用模擬時間算 dt：最多超出目標</th>
+<th>用電腦時間算 dt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 倍</td>
+<td>30%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>0.5 倍</td>
+<td>30%</td>
+<td>72%</td>
+</tr>
+<tr>
+<td>0.25 倍</td>
+<td>30%</td>
+<td>1289%，10 秒內沒有穩定</td>
+</tr>
+<tr>
+<td>0.1 倍</td>
+<td>30%</td>
+<td>失控</td>
+</tr>
+</tbody>
+</table></div><p>用電腦時間時，模擬慢一半，控制器以為每一步過了 0.02 秒：<strong>積分加了兩倍、微分只剩一半</strong>。等於偷偷改了第六章的 PID 增益。</p>
+<p>最麻煩的是第一列：模擬速度剛好 1 倍時，兩種時鐘結果一樣，<strong>錯誤完全看不出來</strong>。換一台慢一點的電腦跑模擬，或場景變複雜，才突然出問題。</p>
+<p>所以：</p>
+<ul>
+<li>控制器、計時器、逾時檢查，一律用 ROS 2 提供的時鐘（它會依 <code>use_sim_time</code> 自動切換），不要直接讀電腦的時間。</li>
+<li>測試時故意讓模擬跑慢一點，看結果有沒有變（和第三章 R3.9「在最壞的時機推一下」同一個想法）。</li>
+</ul>
+<section class="demo" data-demo="R6.2"></section>
+<hr>
+<h1 id="sR6-3">R6.3 模擬和真機不同的地方</h1>
+<h2 id="h7">Simulation Is Not Reality</h2>
+<p>AI 篇第四章 A4.18 說過：模擬可以幫忙，但不能代替真機。在 ROS 2 系統裡，常見的差異：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>模擬裡</th>
+<th>真機上</th>
+<th>本篇哪裡談過</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>感測器資料準時送到</td>
+<td>有延遲、會掉封包</td>
+<td>R3.2</td>
+</tr>
+<tr>
+<td>命令馬上生效</td>
+<td>晚一個週期以上才送到驅動器</td>
+<td>R4.9</td>
+</tr>
+<tr>
+<td>假硬體「命令等於狀態」</td>
+<td>有摩擦、飽和、背隙</td>
+<td>R4.12</td>
+</tr>
+<tr>
+<td>輪子不打滑</td>
+<td>地毯、斜坡上會打滑</td>
+<td>R5.3</td>
+</tr>
+<tr>
+<td>所有節點在同一台電腦</td>
+<td>跨網路、時鐘不同步</td>
+<td>R1.13、R2.12</td>
+</tr>
+</tbody>
+</table></div><p>模擬通過，只代表「在這些理想條件下沒問題」。上真機前，可以在模擬裡<strong>故意加入</strong>延遲、雜訊、掉封包，看系統還撐不撐得住（第十三章 13.162 的故障注入）。</p>
+<hr>
+<h1 id="h8">第二部分　記錄與重播</h1>
+<h1 id="sR6-4">R6.4 rosbag2</h1>
+<h2 id="h9">Recording and Replaying Topics</h2>
+<p><strong>rosbag2</strong> 把 Topic 上的資料連同時間錄下來，之後可以重播：</p>
+<pre><code class="language-text">現場：各節點 ──Topic──→ rosbag2 錄下 ──→ 檔案
+回家：檔案 ──→ rosbag2 重播 ──Topic──→ 要測試的節點
+</code></pre>
+<p>重播時，接收的節點分不出資料是現場來的還是檔案來的。所以可以：</p>
+<ul>
+<li>拿現場錄的光達資料，反覆測試新的定位參數。</li>
+<li>出問題時，把那一段重播出來，一步一步看。</li>
+<li>把有問題的片段存起來，當作以後的回歸測試資料（第十三章 13.164）。</li>
+</ul>
+<p>較新版本的 rosbag2 預設用 MCAP 格式存檔，可以用 Foxglove 等工具直接打開來看。</p>
+<hr>
+<h1 id="sR6-5">R6.5 要記什麼</h1>
+<h2 id="h10">What to Record</h2>
+<p>第十三章 13.165 列過一般機器人該記的資料。在 ROS 2 裡，還要特別注意這幾個：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>要記的</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/tf</code> 和 <code>/tf_static</code></td>
+<td>沒有座標，重播時感測資料換算不到地圖上（R2）</td>
+</tr>
+<tr>
+<td>感測資料<strong>原始的</strong>時間戳記</td>
+<td>重播時才能用正確的時間查座標（R2.10）</td>
+</tr>
+<tr>
+<td><code>/diagnostics</code></td>
+<td>出問題的時候，哪個節點先報警（R6.7）</td>
+</tr>
+<tr>
+<td>速度命令、控制器的目標與輸出</td>
+<td>分辨是規劃錯還是控制錯</td>
+</tr>
+<tr>
+<td>參數與啟動設定</td>
+<td>這次跑的是哪一組設定（R1.8）</td>
+</tr>
+</tbody>
+</table></div><p>注意 <code>/tf_static</code> 只在開機時發一次（R2.7）。如果錄影比節點晚開始，或檔案被切成好幾段，後面的檔案可能沒有固定座標。rosbag2 有選項可以在每段檔案開頭補上這類資料，重播時也可能要設定它的 QoS（R3.4），細節依版本不同。</p>
+<p>另外，錄影本身會用掉 CPU、硬碟和網路（第十三章 13.166）。相機影像這種大資料，不要和控制迴路擠在同一台電腦的同一顆硬碟上錄。</p>
+<hr>
+<h1 id="sR6-6">R6.6 重播的時間與速度</h1>
+<h2 id="h11">Replay Time and Rate</h2>
+<p>重播時有兩個時間問題。</p>
+<p><strong>第一，時鐘。</strong> 錄下的資料，時間戳記是<strong>錄的那一天</strong>。重播時如果節點用電腦時間，每一筆資料看起來都舊了好幾個小時：第一章 R1.2 的新鮮度檢查會把全部資料丟掉，第二章 R2.9 的座標查詢也查不到。</p>
+<p>解法和模擬一樣：重播時讓 rosbag2 發布 <code>/clock</code>（用 <code>--clock</code> 選項），節點設定 <code>use_sim_time</code>。</p>
+<p><strong>第二，速度。</strong> 重播可以加速，例如兩倍速，省時間。但<strong>節點處理一筆資料的時間不會跟著變快</strong>。</p>
+<p>示範中，現場錄下的光達資料每秒 20 筆（每 50 毫秒一筆），節點每筆要花 30 毫秒，佇列深度 10：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>重播速度</th>
+<th>處理了多少資料</th>
+<th>每筆處理完時，資料多舊（記錄裡的時間）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5 倍</td>
+<td>100%</td>
+<td>15 ms</td>
+</tr>
+<tr>
+<td>1 倍</td>
+<td>100%</td>
+<td>30 ms</td>
+</tr>
+<tr>
+<td>2 倍</td>
+<td>84%</td>
+<td>530 ms</td>
+</tr>
+<tr>
+<td>4 倍</td>
+<td>42%</td>
+<td>590 ms</td>
+</tr>
+</tbody>
+</table></div><p>兩倍速時，資料每 25 毫秒來一筆，節點處理不完，佇列排滿（第三章 R3.3），每一筆都在佇列裡等了很久才被處理。結果：<strong>重播得出的定位、偵測結果，和現場不一樣</strong>，而且這不是演算法的問題，是重播方式造成的。</p>
+<p>所以重播用來驗證時，速度要讓節點跟得上；要比較兩個版本的演算法，兩次重播的速度與電腦要一樣。</p>
+<section class="demo" data-demo="R6.6"></section>
+<hr>
+<h1 id="h12">第三部分　診斷</h1>
+<h1 id="sR6-7">R6.7 diagnostics</h1>
+<h2 id="h13">Diagnostics</h2>
+<p>第十三章 13.100～13.103 談過故障、看門狗與心跳。ROS 2 有一套統一的<strong>診斷訊息</strong>：每個節點把自己的狀態發到 <code>/diagnostics</code>，每一項有四個等級：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>等級</th>
+<th>意思</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OK</td>
+<td>正常</td>
+<td>光達每秒 10 筆，正常</td>
+</tr>
+<tr>
+<td>WARN</td>
+<td>注意</td>
+<td>光達只剩每秒 7 筆</td>
+</tr>
+<tr>
+<td>ERROR</td>
+<td>錯誤</td>
+<td>馬達驅動器溫度過高</td>
+</tr>
+<tr>
+<td>STALE</td>
+<td>很久沒有回報</td>
+<td>光達驅動節點不見了</td>
+</tr>
+</tbody>
+</table></div><p><strong>診斷彙整節點</strong>把幾十個項目整理成一棵樹（例如「感測器 → 光達 → 頻率」），上層的狀態取下層最糟的那一個。</p>
+<p>STALE 很重要：它就是 R1.2 說的「沒有新資料，不會有錯誤訊息」的解法。彙整節點<strong>主動</strong>發現某一項很久沒更新，把它標成過期。</p>
+<p>常見的檢查項目：</p>
+<ul>
+<li>Topic 的頻率是否在範圍內（第三章 R3.5 的 Deadline 是同一件事的另一種做法）。</li>
+<li>硬體的溫度、電壓、通訊錯誤次數。</li>
+<li>控制器管理者的 overrun 次數（R4.10）。</li>
+</ul>
+<hr>
+<h1 id="sR6-8">R6.8 診斷要接到行動</h1>
+<h2 id="h14">From Diagnostics to Action</h2>
+<p>和 R3.5 的 Deadline 一樣，<strong>診斷訊息只是報告</strong>，不會自己停車。</p>
+<p>要有一個節點<strong>根據診斷結果做事</strong>：</p>
+<pre><code class="language-text">/diagnostics（彙整後）
+      ↓
+安全監督節點（第十三章 13.120、13.124 的安全狀態機）
+      ↓
+WARN → 降速
+ERROR → 停車，切到安全狀態
+STALE → 當作 ERROR 處理（不知道狀態，就當作壞了）
+</code></pre>
+<p>最後一條特別重要：<strong>不知道，就當作壞了。</strong> 這和第十三章 13.123 的 Failsafe 是同一個原則。</p>
+<p>但這個監督節點本身也是一般的 ROS 2 節點。最終的安全仍要靠硬體（R1.14、13.127）。</p>
+<hr>
+<h1 id="sR6-9">R6.9 查問題的工具</h1>
+<h2 id="h15">Tools</h2>
+<p>ROS 2 的指令與圖形工具，可以從外面觀察系統：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>想知道</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>某個 Topic 每秒幾筆、延遲多少</td>
+<td>指令工具看頻率、看內容</td>
+</tr>
+<tr>
+<td>兩端的 QoS 是否相容（R3.6）</td>
+<td>指令工具列出 Topic 的詳細資訊</td>
+</tr>
+<tr>
+<td>座標樹長什麼樣、有沒有斷掉（R2.13）</td>
+<td>TF 工具畫出座標樹</td>
+</tr>
+<tr>
+<td>感測資料和座標對不對得上</td>
+<td>RViz、Foxglove 畫在同一個畫面上</td>
+</tr>
+<tr>
+<td>環境設定有沒有問題</td>
+<td>ros2 doctor</td>
+</tr>
+<tr>
+<td>每個 callback 什麼時候開始、執行多久</td>
+<td>ros2_tracing（第十三章 13.167 的時間追蹤）</td>
+</tr>
+</tbody>
+</table></div><p>查問題的順序通常是：<strong>先看資料有沒有來、多久來一次（Topic 頻率、診斷），再看資料對不對（畫面），最後才看演算法。</strong> 很多「演算法不準」的問題，最後發現是資料舊了、座標錯了、QoS 不相容。</p>
+<hr>
+<h1 id="h16">第四部分　部署</h1>
+<h1 id="sR6-10">R6.10 版本與相依</h1>
+<h2 id="h17">Versions and Dependencies</h2>
+<p>第一章 R1.0 說過，ROS 2 每年 5 月出一個版本，長期支援版支援 5 年。部署到機器人上時：</p>
+<ul>
+<li><strong>選長期支援版</strong>：Jazzy（到 2029 年）或 Lyrical（到 2031 年）。Humble 到 2027 年 5 月就停止支援。</li>
+<li><strong>所有機器人用同一個版本</strong>：不同版本之間，訊息格式、預設值（例如 R4.11 換控制器的預設嚴格模式）可能不同。</li>
+<li><strong>記下所有套件的版本</strong>：同一個版本號的 ROS 2，套件也會更新。今天裝的和三個月前裝的不一定一樣。</li>
+</ul>
+<p>這是 AI 篇第四章 A4.19 測試報告要寫「受測版本與設定」的原因：版本不同，測試結果就不能直接比。</p>
+<hr>
+<h1 id="sR6-11">R6.11 容器</h1>
+<h2 id="h18">Containers</h2>
+<p>把整套軟體（ROS 2、套件、自己的程式、設定）包成一個<strong>容器映像檔</strong>，每台機器人都跑同一個映像檔，就能確定「每台都一樣」。</p>
+<p>ROS 2 放進容器時，常見的問題：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>原因</th>
+<th>回到哪一節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>容器外的節點看不到容器裡的節點</td>
+<td>DDS 找彼此要用網路廣播，容器的網路設定擋住了</td>
+<td>R1.13、R3.13</td>
+</tr>
+<tr>
+<td>同一台電腦上，大資料傳得很慢</td>
+<td>共享記憶體沒有分享給容器</td>
+<td>R3.12</td>
+</tr>
+<tr>
+<td>控制執行緒拿不到高優先權</td>
+<td>容器預設沒有即時排程的權限</td>
+<td>R3.14</td>
+</tr>
+<tr>
+<td>讀不到馬達驅動器、相機</td>
+<td>裝置沒有交給容器</td>
+<td>R4.3</td>
+</tr>
+</tbody>
+</table></div><p>容器解決「每台都一樣」，但不會讓一般的 Linux 變成即時系統。即時核心要裝在機器人的作業系統上，容器只是在上面執行。</p>
+<hr>
+<h1 id="sR6-12">R6.12 自動測試</h1>
+<h2 id="h19">Continuous Integration</h2>
+<p>每次改程式，自動跑一組測試，確定沒有弄壞以前會的東西（第十三章 13.164 的回歸測試）：</p>
+<pre><code class="language-text">改程式
+  ↓
+自動建置
+  ↓
+單元測試：每個節點自己的函式
+  ↓
+啟動測試：開一組節點，檢查 Topic 有沒有出來、內容對不對
+  ↓
+重播測試：拿 R6.4 存下的問題片段重播，檢查結果
+  ↓
+模擬測試：在 Gazebo 裡跑完整任務
+</code></pre>
+<p>和本章前面的內容有關的注意事項：</p>
+<ul>
+<li>重播測試要用模擬時間、速度要讓節點跟得上（R6.6），否則測試結果每次不一樣。</li>
+<li>自動測試的電腦通常比較慢、比較忙。模擬速度不到 1 倍時，用錯時鐘的程式會在這裡出問題（R6.2）。這其實是好事：在這裡失敗，比在現場失敗好。</li>
+<li>測試會隨機失敗時，不要只是「再跑一次」。這通常是時間或順序的問題（R1.10 的開機順序、R2.11 的座標還沒到），在現場也會發生。</li>
+</ul>
+<hr>
+<h1 id="h20">第五部分　回顧</h1>
+<h1 id="sR6-13">R6.13 工程案例：一次現場問題的調查</h1>
+<h2 id="h21">Investigating a Field Problem</h2>
+<p>現場回報：「機器人在某條走廊上，偶爾會擦到牆。」</p>
+<p>用本篇的方法調查：</p>
+<ol>
+<li><strong>先看有沒有錄到</strong>：那個時段的資料有錄嗎？有 <code>/tf</code>、<code>/tf_static</code> 嗎？（R6.5）</li>
+<li><strong>重播</strong>：用 <code>/clock</code> 和模擬時間重播，速度要讓節點跟得上（R6.6）。</li>
+<li><strong>看診斷</strong>：擦牆前，有沒有節點報 WARN？光達頻率有沒有掉？（R6.7）</li>
+<li><strong>看座標</strong>：光達點和地圖對不對得上？原地轉的時候牆會不會變糊？（R2.3）</li>
+<li><strong>看定位</strong>：融合定位用的里程計，誤差是怎麼填的？那條走廊的地面會不會打滑？（R5.3）</li>
+<li><strong>看代價地圖</strong>：機器人的尺寸有沒有包含新加的貨架？膨脹半徑留了多少？（R5.6）</li>
+<li><strong>看時間</strong>：控制器 overrun 嗎？光達資料進到導航節點時多舊？（R4.10、R3.3）</li>
+</ol>
+<p>找到原因、修好之後，把這段資料存成回歸測試（R6.12）。</p>
+<p>這個順序就是 R6.9 說的：<strong>先看資料有沒有來、對不對，最後才看演算法。</strong></p>
+<hr>
+<h1 id="sR6-14">R6.14 ROS 2 篇回顧</h1>
+<h2 id="h22">Review of the ROS 2 Section</h2>
+<div class="tbl"><table><thead>
+<tr>
+<th>章</th>
+<th>主題</th>
+<th>最重要的觀念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一章</td>
+<td>節點</td>
+<td>資料舊了、送命令的人不見了，要由控制系統自己檢查</td>
+</tr>
+<tr>
+<td>第二章</td>
+<td>座標</td>
+<td>用量測那一刻的座標換算，機器人在動時才不會抓偏</td>
+</tr>
+<tr>
+<td>第三章</td>
+<td>通訊</td>
+<td>每經過一次送出、排隊、等待，資料就舊一點</td>
+</tr>
+<tr>
+<td>第四章</td>
+<td>ros2_control</td>
+<td>命令介面決定控制迴路在哪裡關起來</td>
+</tr>
+<tr>
+<td>第五章</td>
+<td>Nav2、MoveIt 2</td>
+<td>尺寸、誤差寫錯了，演算法再好結果也錯</td>
+</tr>
+<tr>
+<td>第六章</td>
+<td>模擬、記錄、診斷</td>
+<td>時鐘用錯、重播太快，測試結果就和現場不一樣</td>
+</tr>
+</tbody>
+</table></div><p>六章合起來，其實都在講同一件事：</p>
+<p><strong>ROS 2 把機器人的軟體拆成很多塊、再接起來；每一個接縫都會帶來延遲、舊資料或設定錯誤，而控制系統要自己發現它們。</strong></p>
+<hr>
+<h1 id="sR6-15">R6.15 本章技術知識地圖</h1>
+<pre><code class="language-text">模擬 ───── Gazebo + 橋接 + gz_ros2_control
+   │         模擬時間：所有節點都用 /clock，不然 PID 增益被偷偷改掉
+   │         模擬 ≠ 真機：延遲、打滑、摩擦
+   │
+記錄 ───── rosbag2：連時間一起錄
+   │         要記 /tf、/tf_static、原始時間戳記、診斷、設定
+   │         重播：用 /clock；速度要讓節點跟得上
+   │
+診斷 ───── OK／WARN／ERROR／STALE，彙整成一棵樹
+   │         只是報告，要接到安全監督；不知道就當作壞了
+   │         先看資料，最後才看演算法
+   │
+部署 ───── 長期支援版、同一版本、記下套件版本
+             容器：網路、共享記憶體、即時權限、裝置
+             自動測試：單元、啟動、重播、模擬
+</code></pre>
+<hr>
+<h1 id="sR6-16">R6.16 本章觀念複習</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>問題</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模擬跑得比真實慢時，用電腦時間的 PID 會怎樣？</td>
+<td>積分被放大、微分被縮小，等於偷偷改了增益</td>
+</tr>
+<tr>
+<td>為什麼模擬速度剛好 1 倍時看不出錯誤？</td>
+<td>兩種時鐘剛好一樣</td>
+</tr>
+<tr>
+<td>重播時節點用電腦時間，會怎樣？</td>
+<td>每筆資料看起來都舊了好幾個小時，新鮮度檢查和座標查詢都會失敗</td>
+</tr>
+<tr>
+<td>重播加速時，為什麼結果和現場不一樣？</td>
+<td>節點處理時間沒變，跟不上就排隊、丟資料</td>
+</tr>
+<tr>
+<td>錄資料時為什麼一定要錄 /tf_static？</td>
+<td>沒有固定座標，重播時感測資料換算不到地圖</td>
+</tr>
+<tr>
+<td>診斷的 STALE 是什麼意思？</td>
+<td>很久沒有回報，應該當作壞了</td>
+</tr>
+<tr>
+<td>診斷訊息會自己停車嗎？</td>
+<td>不會，要有監督節點根據它做事</td>
+</tr>
+<tr>
+<td>查現場問題的順序？</td>
+<td>先看資料有沒有來、對不對，最後才看演算法</td>
+</tr>
+<tr>
+<td>容器能讓 ROS 2 變成即時系統嗎？</td>
+<td>不能，即時核心要裝在機器人的作業系統上</td>
+</tr>
+<tr>
+<td>自動測試偶爾失敗時，該怎麼辦？</td>
+<td>查時間或順序的問題，不要只是再跑一次</td>
+</tr>
+</tbody>
+</table></div><hr>
+<h1 id="sR6-17">R6.17 本章總結</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>核心問題</th>
+<th>本章的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模擬時要注意什麼？</td>
+<td>所有節點都用模擬時間；模擬不能代替真機</td>
+</tr>
+<tr>
+<td>記錄要記什麼？</td>
+<td>座標、原始時間戳記、診斷、命令、設定</td>
+</tr>
+<tr>
+<td>重播要注意什麼？</td>
+<td>用 /clock；速度讓節點跟得上</td>
+</tr>
+<tr>
+<td>怎麼知道哪個節點不正常？</td>
+<td>診斷訊息，STALE 當作壞了，接到安全監督</td>
+</tr>
+<tr>
+<td>怎麼裝到很多台？</td>
+<td>同一個版本、容器映像檔、自動測試</td>
+</tr>
+</tbody>
+</table></div><p>本章最重要的觀念是：</p>
+<p><strong>測試和重播要用和現場一樣的時間：時鐘用錯、重播太快，測出來的就不是現場的系統。</strong></p>
+<hr>
+<h1 id="h23">延伸閱讀</h1>
+<ul>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">ROS 2 文件：Recording and playing back data（rosbag2）</a></li>
+<li><a href="https://github.com/ros2/rosbag2">rosbag2（記錄與重播的選項，含 --clock）</a></li>
+<li><a href="https://design.ros2.org/articles/clock_and_time.html">ROS 2 文件：Clock and Time（模擬時間）</a></li>
+<li><a href="https://docs.ros.org/en/jazzy/p/diagnostic_msgs/msg/DiagnosticStatus.html">diagnostic_msgs：DiagnosticStatus（四個等級）</a></li>
+<li><a href="https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html">ros2_control：gz_ros2_control（在 Gazebo 裡用 ros2_control）</a></li>
+</ul>
+<hr>
+<h1 id="h24">本篇結束</h1>
+<p>ROS 2 篇到這裡結束。要真的動手做，請看「ROS 2 篇附錄：動手做對照」，每一節都對應到 ROS 2 學習筆記裡可以執行的專案。</p>
+<p>回到本篇的開頭，第一章的導論問過：「其中一個程式當掉了，其他程式會發現嗎？」讀完六章，答案是：<strong>不會自動發現，但我們知道該在哪裡檢查了。</strong></p>
+</div>
+</article>
+<nav class="pn"><a href="ro05.html">← ROS 2 篇　第五章　估測、導航與操作</a><a href="ro-lab.html">ROS 2 篇　附錄　動手做對照 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">ROS 2 篇　附錄　動手做對照</p><ul><li class="part"><a href="#h3">這份附錄是什麼</a></li><li class="part"><a href="#h4">版本與環境</a></li><li class="part"><a href="#h5">第一章　把機器人控制系統拆成節點</a></li><li class="part"><a href="#h6">第二章　機器人描述與座標</a></li><li class="part"><a href="#h7">第三章　通訊、時間與即時性</a></li><li class="part"><a href="#h8">第四章　ros2_control</a></li><li class="part"><a href="#h9">第五章　估測、導航與操作</a></li><li class="part"><a href="#h10">其他各章</a></li></ul></nav>
+<nav id="side"><p class="t">ROS 2 篇　附錄　動手做對照</p><ul><li class="part"><a href="#h3">這份附錄是什麼</a></li><li class="part"><a href="#h4">版本與環境</a></li><li class="part"><a href="#h5">第一章　把機器人控制系統拆成節點</a></li><li class="part"><a href="#h6">第二章　機器人描述與座標</a></li><li class="part"><a href="#h7">第三章　通訊、時間與即時性</a></li><li class="part"><a href="#h8">第四章　ros2_control</a></li><li class="part"><a href="#h9">第五章　估測、導航與操作</a></li><li class="part"><a href="#h10">第六章　模擬、記錄、診斷與部署</a></li></ul></nav>
 <main>
 <article>
 <div class="body">
@@ -236,11 +236,54 @@
 </tr>
 </tbody>
 </table></div><hr>
-<h1 id="h10">其他各章</h1>
-<p>第六章以後的對照，會在各章完成時補上。</p>
-</div>
+<h1 id="h10">第六章　模擬、記錄、診斷與部署</h1>
+<div class="tbl"><table><thead>
+<tr>
+<th>本文</th>
+<th>學習筆記</th>
+<th>做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R6.1 Gazebo、R6.2 模擬時間</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-17-gazebo">Phase 17</a></td>
+<td>在 Gazebo 裡放入機器人，檢查模擬中的感測器與座標</td>
+</tr>
+<tr>
+<td>R6.4～R6.6 rosbag2</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-05-debug-tools">Phase 05</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-32-rosbag2-advanced">Phase 32</a></td>
+<td>錄製與重播；只錄需要的 Topic、QoS 設定、拿錄下的資料離線建圖</td>
+</tr>
+<tr>
+<td>R6.7、R6.8 診斷</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-36-diagnostics-watchdog">Phase 36</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-37-lifecycle-diagnostics">Phase 37</a></td>
+<td>監控多個 Topic，沒收到就標 ERROR；把受管節點的狀態接到診斷</td>
+</tr>
+<tr>
+<td>R6.9 查問題的工具</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-05-debug-tools">Phase 05</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-35-foxglove-bridge">Phase 35</a></td>
+<td>畫出通訊圖、即時繪圖；用瀏覽器看 Topic、座標與診斷</td>
+</tr>
+<tr>
+<td>R6.11 容器</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-24-docker">Phase 24</a></td>
+<td>把整套程式包成容器，一個指令開兩個容器互通</td>
+</tr>
+<tr>
+<td>R6.12 自動測試</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-12-testing">Phase 12</a>、<a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-25-ci-cd">Phase 25</a></td>
+<td>單元測試與整合測試；每次上傳程式自動跑測試、建映像檔</td>
+</tr>
+<tr>
+<td>全篇總練習</td>
+<td><a href="https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-Capstone-Final">Capstone Final</a></td>
+<td>把整套移動機器人系統包成容器，一個指令在任何電腦上重現</td>
+</tr>
+</tbody>
+</table></div></div>
 </article>
-<nav class="pn"><a href="ro05.html">← ROS 2 篇　第五章　估測、導航與操作</a><span></span></nav>
+<nav class="pn"><a href="ro06.html">← ROS 2 篇　第六章　模擬、記錄、診斷與部署</a><span></span></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

@@ -56,6 +56,17 @@ ROS 2 篇的本文講觀念，示範都在網頁裡模擬，不是真的 ROS 2�
 
 ---
 
+# 第三章　通訊、時間與即時性
+
+| 本文 | 學習筆記 | 做什麼 |
+|---|---|---|
+| R3.2～R3.7 QoS（可靠度、佇列、Durability、Deadline、不相容） | [Phase 26](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-26-dds-qos) | 換不同 QoS 設定，看收不收得到；找出「收不到資料」的不相容設定 |
+| R3.8～R3.10 Executor 與 Callback Group | [Phase 09](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-09-executors-lifecycle-composition) | 比較單執行緒與多執行緒 executor；改用 Reentrant callback group |
+| R3.12 同一個程式內傳遞 | [Phase 09](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-09-executors-lifecycle-composition) | 多個節點放進同一個程式，比較大資料的 CPU 用量 |
+| R3.13 中介軟體與網路 | [Phase 20](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-20-multi-machine) | 跨電腦通訊、Discovery Server、指定中介軟體 |
+
+---
+
 # 其他各章
 
-第三章以後的對照，會在各章完成時補上。
+第四章以後的對照，會在各章完成時補上。

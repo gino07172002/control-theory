@@ -90,6 +90,14 @@ ROS 2 篇的本文講觀念，示範都在網頁裡模擬，不是真的 ROS 2�
 
 ---
 
-# 其他各章
+# 第六章　模擬、記錄、診斷與部署
 
-第六章以後的對照，會在各章完成時補上。
+| 本文 | 學習筆記 | 做什麼 |
+|---|---|---|
+| R6.1 Gazebo、R6.2 模擬時間 | [Phase 17](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-17-gazebo) | 在 Gazebo 裡放入機器人，檢查模擬中的感測器與座標 |
+| R6.4～R6.6 rosbag2 | [Phase 05](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-05-debug-tools)、[Phase 32](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-32-rosbag2-advanced) | 錄製與重播；只錄需要的 Topic、QoS 設定、拿錄下的資料離線建圖 |
+| R6.7、R6.8 診斷 | [Phase 36](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-36-diagnostics-watchdog)、[Phase 37](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-37-lifecycle-diagnostics) | 監控多個 Topic，沒收到就標 ERROR；把受管節點的狀態接到診斷 |
+| R6.9 查問題的工具 | [Phase 05](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-05-debug-tools)、[Phase 35](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-35-foxglove-bridge) | 畫出通訊圖、即時繪圖；用瀏覽器看 Topic、座標與診斷 |
+| R6.11 容器 | [Phase 24](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-24-docker) | 把整套程式包成容器，一個指令開兩個容器互通 |
+| R6.12 自動測試 | [Phase 12](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-12-testing)、[Phase 25](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-25-ci-cd) | 單元測試與整合測試；每次上傳程式自動跑測試、建映像檔 |
+| 全篇總練習 | [Capstone Final](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-Capstone-Final) | 把整套移動機器人系統包成容器，一個指令在任何電腦上重現 |

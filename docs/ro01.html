@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">ROS 2 篇　第一章　把機器人控制系統拆成節點</p><ul><li><a href="#sR1-0">R1.0 本章導論</a></li><li class="part"><a href="#h5">第一部分　節點與資料流</a></li><li><a href="#sR1-1">R1.1 Node</a></li><li><a href="#sR1-2">R1.2 Topic</a><span title="有互動示範"> ●</span></li><li><a href="#sR1-3">R1.3 Interface</a></li><li><a href="#sR1-4">R1.4 Service</a></li><li><a href="#sR1-5">R1.5 Action</a></li><li><a href="#sR1-6">R1.6 三種通訊怎麼選</a></li><li class="part"><a href="#h11">第二部分　設定與啟動</a></li><li><a href="#sR1-7">R1.7 Parameter</a></li><li><a href="#sR1-8">R1.8 Launch</a></li><li><a href="#sR1-9">R1.9 Namespace 與 Remap</a></li><li class="part"><a href="#h15">第三部分　節點的生命週期</a></li><li><a href="#sR1-10">R1.10 Lifecycle Node</a><span title="有互動示範"> ●</span></li><li><a href="#sR1-11">R1.11 啟動順序與相依</a></li><li><a href="#sR1-12">R1.12 Composition</a></li><li class="part"><a href="#h19">第四部分　放在哪裡跑</a></li><li><a href="#sR1-13">R1.13 多台電腦</a></li><li><a href="#sR1-14">R1.14 ROS 2 不該負責的事</a></li><li><a href="#sR1-15">R1.15 工程案例：一台移動機器人的節點圖</a></li><li><a href="#sR1-16">R1.16 本章技術知識地圖</a></li><li><a href="#sR1-17">R1.17 本章觀念複習</a></li><li><a href="#sR1-18">R1.18 本章總結</a></li><li class="part"><a href="#h21">延伸閱讀</a></li><li class="part"><a href="#h22">下一章　機器人描述與座標</a></li></ul></nav>
+<nav id="side"><p class="t">ROS 2 篇　第一章　把機器人控制系統拆成節點</p><ul><li><a href="#sR1-0">R1.0 本章導論</a></li><li class="part"><a href="#h5">第一部分　節點與資料流</a></li><li><a href="#sR1-1">R1.1 Node</a></li><li><a href="#sR1-2">R1.2 Topic</a><span title="有互動示範"> ●</span></li><li><a href="#sR1-3">R1.3 Service</a></li><li><a href="#sR1-4">R1.4 Action</a></li><li><a href="#sR1-5">R1.5 三種通訊怎麼選</a></li><li><a href="#sR1-6">R1.6 Interface</a></li><li class="part"><a href="#h11">第二部分　設定與啟動</a></li><li><a href="#sR1-7">R1.7 Parameter</a></li><li><a href="#sR1-8">R1.8 Launch</a></li><li><a href="#sR1-9">R1.9 Namespace 與 Remap</a></li><li class="part"><a href="#h15">第三部分　節點的生命週期</a></li><li><a href="#sR1-10">R1.10 Lifecycle Node</a><span title="有互動示範"> ●</span></li><li><a href="#sR1-11">R1.11 啟動順序與相依</a></li><li><a href="#sR1-12">R1.12 Composition</a></li><li class="part"><a href="#h19">第四部分　放在哪裡跑</a></li><li><a href="#sR1-13">R1.13 多台電腦</a></li><li><a href="#sR1-14">R1.14 ROS 2 不該負責的事</a></li><li><a href="#sR1-15">R1.15 工程案例：一台移動機器人的節點圖</a></li><li><a href="#sR1-16">R1.16 本章技術知識地圖</a></li><li><a href="#sR1-17">R1.17 本章觀念複習</a></li><li><a href="#sR1-18">R1.18 本章總結</a></li><li class="part"><a href="#h21">延伸閱讀</a></li><li class="part"><a href="#h22">下一章　機器人描述與座標</a></li></ul></nav>
 <main>
 <article>
 <div class="body">
@@ -51,9 +51,10 @@
 <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">節</span><span class="w2">點</span><span class="w2">與</span><span class="w2">資</span><span class="w2">料</span><span class="w2">流</span>
 <span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Node
 <span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Topic
-<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Interface
 <span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Service
-<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Action
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Action
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">三</span><span class="w2">種</span><span class="w2">通</span><span class="w2">訊</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">選</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Interface
 <span class="w1 k k2502">│</span>
 <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">設</span><span class="w2">定</span><span class="w2">與</span><span class="w2">啟</span><span class="w2">動</span>
 <span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Parameter
@@ -152,21 +153,11 @@
 <li><strong>導航檢查新鮮度，只擋得住「它收的資料舊了」。</strong> 導航自己當掉時，它什麼都檢查不了。</li>
 <li>所以兩種保護都要有。ros2_control 的差速底盤控制器（diff_drive_controller）就內建了命令逾時，預設 0.5 秒。</li>
 </ul>
+<p>這裡第一次出現 <strong>ros2_control</strong>，先簡單說明：它是 ROS 2 裡負責「最後一層」的框架。上層節點送來速度命令或軌跡，它以固定的頻率反覆做三件事：讀馬達現在的位置與速度、用控制器算出輸出、寫給馬達驅動器。同一個控制器可以接模擬器，也可以接真的馬達。本章只要知道它是「把命令變成馬達動作的那一層」就夠了；第十三章 13.74 畫過它的架構，第四章 R4 專門談它怎麼影響控制結果。</p>
 <section class="demo" data-demo="R1.2"></section>
 <hr>
-<h1 id="sR1-3">R1.3 Interface</h1>
-<h2 id="h8">介面</h2>
-<p>每個 Topic 都有固定的資料格式，叫<strong>介面</strong>。例如速度命令的格式裡，有前進速度與轉彎速度。</p>
-<p>介面寫在 <code>.msg</code>（Topic）、<code>.srv</code>（Service）、<code>.action</code>（Action）檔案裡。</p>
-<p>介面只規定「有哪些欄位」，<strong>不保證每個人對欄位的理解相同</strong>。例如：</p>
-<ul>
-<li>速度的單位是公尺／秒，還是公分／秒？</li>
-<li>x 軸是機器人前方，還是右方？</li>
-</ul>
-<p>ROS 2 社群用 REP 103 統一單位與座標方向（第二章已介紹 ENU、FLU 等慣例）。第十三章 13.82 的「介面契約」也是同一件事：<strong>欄位對得上，不代表意思對得上。</strong></p>
-<hr>
-<h1 id="sR1-4">R1.4 Service</h1>
-<h2 id="h9">服務</h2>
+<h1 id="sR1-3">R1.3 Service</h1>
+<h2 id="h8">服務</h2>
 <p><strong>Service</strong> 是問一次、答一次：</p>
 <pre class="grid"><code class="language-text"><span class="w2">導</span><span class="w2">航</span><span class="w2">節</span><span class="w2">點</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">「</span><span class="w2">請</span><span class="w2">清</span><span class="w2">除</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">上</span><span class="w2">的</span><span class="w2">舊</span><span class="w2">障</span><span class="w2">礙</span><span class="w2">物</span><span class="w2">」</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">地</span><span class="w2">圖</span><span class="w2">節</span><span class="w2">點</span>
 <span class="w2">導</span><span class="w2">航</span><span class="w2">節</span><span class="w2">點</span> <span class="w1">←</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">「</span><span class="w2">清</span><span class="w2">好</span><span class="w2">了</span><span class="w2">」</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">圖</span><span class="w2">節</span><span class="w2">點</span>
@@ -174,8 +165,8 @@
 <p>適合<strong>偶爾做一次、很快做完</strong>的事：切換模式、重設、查詢。</p>
 <p>不適合放進控制迴路：如果控制程式每一輪都要問一次、等答案，等待的時間就直接變成控制延遲。答案沒回來，這一輪就卡住（R3 會談 executor 怎麼讓這件事更糟）。</p>
 <hr>
-<h1 id="sR1-5">R1.5 Action</h1>
-<h2 id="h10">動作</h2>
+<h1 id="sR1-4">R1.4 Action</h1>
+<h2 id="h9">動作</h2>
 <p><strong>Action</strong> 給「要做很久」的事用，例如「開到門口」或「手臂照這條軌跡走」：</p>
 <pre class="grid"><code class="language-text"><span class="w2">送</span><span class="w2">出</span><span class="w2">目</span><span class="w2">標</span><span class="w2">：</span><span class="w2">開</span><span class="w2">到</span><span class="w2">門</span><span class="w2">口</span>
       <span class="w1">↓</span>
@@ -191,7 +182,7 @@
 </ul>
 <p>Action 能取消，這點很重要：機器人開到一半，有人按了停止，就要能把目標撤回，而不是等它自己做完。</p>
 <hr>
-<h1 id="sR1-6">R1.6 三種通訊怎麼選</h1>
+<h1 id="sR1-5">R1.5 三種通訊怎麼選</h1>
 <div class="tbl"><table><thead>
 <tr>
 <th>資料或工作的特性</th>
@@ -221,6 +212,17 @@
 <li>用 Service 送速度命令：每次都要等回答，延遲變大。</li>
 <li>用 Topic 送「開到門口」：送出去就不知道有沒有到、也沒辦法取消。</li>
 </ul>
+<hr>
+<h1 id="sR1-6">R1.6 Interface</h1>
+<h2 id="h10">介面</h2>
+<p>前面三種通訊傳的資料，都有固定的格式，叫<strong>介面</strong>。例如速度命令的格式裡，有前進速度與轉彎速度。</p>
+<p>三種通訊各有自己的介面檔：<code>.msg</code>（Topic）、<code>.srv</code>（Service 的問與答）、<code>.action</code>（Action 的目標、進度與結果）。</p>
+<p>介面只規定「有哪些欄位」，<strong>不保證每個人對欄位的理解相同</strong>。例如：</p>
+<ul>
+<li>速度的單位是公尺／秒，還是公分／秒？</li>
+<li>x 軸是機器人前方，還是右方？</li>
+</ul>
+<p>ROS 2 社群用 REP 103 統一單位與座標方向（第二章已介紹 ENU、FLU 等慣例）。第十三章 13.82 的「介面契約」也是同一件事：<strong>欄位對得上，不代表意思對得上。</strong></p>
 <hr>
 <h1 id="h11">第二部分　設定與啟動</h1>
 <h1 id="sR1-7">R1.7 Parameter</h1>

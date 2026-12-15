@@ -124,7 +124,7 @@ odom <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span
 </tr>
 </tbody>
 </table></div><p>輪子說自己很準，融合節點就幾乎只相信輪子，IMU 等於白裝。</p>
-<p>這是第一章 R1.3 說的「欄位對得上，不代表意思對得上」最典型的例子：訊息格式完全正確，數字也都在合理範圍，但<strong>填錯的誤差讓融合變成了不融合</strong>。</p>
+<p>這是第一章 R1.6 說的「欄位對得上，不代表意思對得上」最典型的例子：訊息格式完全正確，數字也都在合理範圍，但<strong>填錯的誤差讓融合變成了不融合</strong>。</p>
 <p>檢查方法：讓機器人原地轉幾圈（和第二章 R2.3 的檢查一樣），比較輪子、IMU、融合結果各自算出轉了幾度。</p>
 <p>另外，ROS 訊息的慣例是：協方差<strong>全部填 0</strong>，代表「不知道」，不是「完全準確」。各套件怎麼處理「不知道」不一定相同，所以驅動程式最好填一個量測過的數字。</p>
 <section class="demo" data-demo="R5.3"></section>
@@ -192,7 +192,7 @@ odom <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span
 <td>R1.11</td>
 </tr>
 </tbody>
-</table></div><p>節點之間大多用 Action 溝通（R1.5）：bt_navigator 對 planner_server 說「算一條路」，對 controller_server 說「跟著這條路走」。</p>
+</table></div><p>節點之間大多用 Action 溝通（R1.4）：bt_navigator 對 planner_server 說「算一條路」，對 controller_server 說「跟著這條路走」。</p>
 <p>每個伺服器裡的演算法都是<strong>外掛</strong>：全域規劃用哪一種搜尋、局部規劃用 DWB 還是 MPPI，改設定檔就好，不用改程式。這和第四章 R4.1 的想法一樣：架構固定，演算法可以換。</p>
 <hr>
 <h1 id="sR5-6">R5.6 代價地圖的設定</h1>

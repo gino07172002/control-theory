@@ -32,9 +32,9 @@ ROS 2 篇的本文講觀念，示範都在網頁裡模擬，不是真的 ROS 2�
 |---|---|---|
 | R1.1 Node、R1.2 Topic | [Phase 01](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-01-cloud-env-first-publisher)、[Phase 03](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-03-subscriber-lidar-brake) | 寫第一個發布者；訂閱光達、偵測到障礙物就煞車 |
 | R1.2 資料舊了誰會發現 | [Phase 04](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-04-services-toggle)、[Phase 36](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-36-diagnostics-watchdog) | 關掉避障後，前一筆速度命令還在；用心跳與逾時監控多個 topic |
-| R1.3 Interface | [Phase 08](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-08-custom-interfaces) | 自己定義 .msg、.srv、.action |
-| R1.4 Service | [Phase 04](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-04-services-toggle) | 用 Service 開關避障 |
-| R1.5 Action | [Phase 13](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-13-actions-advanced) | 長時間任務：進度回報與取消 |
+| R1.3 Service | [Phase 04](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-04-services-toggle) | 用 Service 開關避障 |
+| R1.4 Action | [Phase 13](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-13-actions-advanced) | 長時間任務：進度回報與取消 |
+| R1.6 Interface | [Phase 08](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-08-custom-interfaces) | 自己定義 .msg、.srv、.action |
 | R1.7 Parameter | [Phase 06](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-06-parameters) | 不改程式調整節點行為 |
 | R1.8 Launch、R1.9 Namespace 與 Remap | [Phase 10](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-10-launch-files-basics)、[Phase 11](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-11-launch-files-advanced) | 一次開多個節點、條件啟動、命名空間 |
 | R1.10 Lifecycle Node、R1.12 Composition | [Phase 09](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-09-executors-lifecycle-composition)、[Phase 37](https://github.com/gino07172002/ros2-learning-notes/tree/main/phase-37-lifecycle-diagnostics) | 受管節點的狀態切換；多個節點放進同一個程式 |

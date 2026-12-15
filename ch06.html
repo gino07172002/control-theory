@@ -123,79 +123,79 @@
 </tbody>
 </table></div><p>這些方法並不只是數學形式不同，而是對於控制問題採用了不同的處理思想。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">基礎與進階控制演算法
-│
-├── 傳統控制 Classical Control
-│   ├── P / PI / PD / PID
-│   ├── Cascade Control
-│   ├── Feedforward
-│   ├── Anti-windup
-│   ├── Two-degree-of-freedom PID
-│   └── Gain Scheduling
-│
-├── 系統動態與頻域分析
-│   ├── Transfer Function
-│   ├── Poles &amp; Zeros
-│   ├── Step Response
-│   ├── Bode Plot
-│   ├── Nyquist Criterion
-│   ├── Root Locus
-│   ├── Stability Margin
-│   └── Loop Shaping
-│
-├── 狀態空間與最佳控制
-│   ├── State-space Control
-│   ├── Controllability
-│   ├── State Feedback
-│   ├── Pole Placement
-│   ├── LQR / LQI
-│   ├── TVLQR
-│   ├── LQG
-│   └── Optimal Control
-│
-├── 非線性控制
-│   ├── Lyapunov Stability
-│   ├── Feedback Linearization
-│   ├── Computed Torque
-│   ├── Sliding Mode Control
-│   ├── Backstepping
-│   ├── Energy-based Control
-│   └── Geometric Control
-│
-├── 強健與適應控制
-│   ├── Robust Control
-│   ├── H-infinity Control
-│   ├── Adaptive Control
-│   ├── MRAC
-│   ├── Disturbance Observer
-│   ├── ADRC / ESO
-│   └── Incremental Nonlinear
-│       Dynamic Inversion
-│
-├── 最佳化與預測控制
-│   ├── MPC
-│   ├── Linear MPC
-│   ├── Nonlinear MPC
-│   ├── Robust MPC
-│   ├── iLQR / DDP
-│   ├── MPPI
-│   ├── CLF / CBF
-│   └── Control Allocation
-│
-├── 學習式與混合控制
-│   ├── Reinforcement Learning
-│   ├── Neural Network Control
-│   ├── Residual Learning
-│   ├── Hybrid Control
-│   └── Safety Filter
-│
-└── 工程實現
-    ├── Digital Control
-    ├── Controller Tuning
-    ├── System Identification
-    ├── Real-time Implementation
-    ├── Performance Evaluation
-    └── Stability Verification
+<pre class="grid"><code class="language-text"><span class="w2">基</span><span class="w2">礎</span><span class="w2">與</span><span class="w2">進</span><span class="w2">階</span><span class="w2">控</span><span class="w2">制</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">傳</span><span class="w2">統</span><span class="w2">控</span><span class="w2">制</span> Classical Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> P / PI / PD / PID
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cascade Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedforward
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Anti-windup
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Two-degree-of-freedom PID
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gain Scheduling
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">系</span><span class="w2">統</span><span class="w2">動</span><span class="w2">態</span><span class="w2">與</span><span class="w2">頻</span><span class="w2">域</span><span class="w2">分</span><span class="w2">析</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Transfer Function
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Poles &amp; Zeros
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Step Response
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bode Plot
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Nyquist Criterion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Root Locus
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stability Margin
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Loop Shaping
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span><span class="w2">空</span><span class="w2">間</span><span class="w2">與</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State-space Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Controllability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Feedback
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Pole Placement
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LQR / LQI
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> TVLQR
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LQG
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Optimal Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">非</span><span class="w2">線</span><span class="w2">性</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lyapunov Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedback Linearization
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Computed Torque
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sliding Mode Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Backstepping
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Energy-based Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Geometric Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">強</span><span class="w2">健</span><span class="w2">與</span><span class="w2">適</span><span class="w2">應</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> H-infinity Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Adaptive Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MRAC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ADRC / ESO
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Incremental Nonlinear
+<span class="w1 k k2502">│</span>       Dynamic Inversion
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span><span class="w2">與</span><span class="w2">預</span><span class="w2">測</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Linear MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Nonlinear MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> iLQR / DDP
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MPPI
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CLF / CBF
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Allocation
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">學</span><span class="w2">習</span><span class="w2">式</span><span class="w2">與</span><span class="w2">混</span><span class="w2">合</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reinforcement Learning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Neural Network Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Residual Learning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hybrid Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety Filter
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">實</span><span class="w2">現</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Digital Control
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Controller Tuning
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> System Identification
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Implementation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Performance Evaluation
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stability Verification
 </code></pre>
 <hr>
 <h1 id="s6-1">6.1 什麼是控制演算法？</h1>
@@ -287,19 +287,19 @@
 </tbody>
 </table></div><p>因此理解任何控制演算法之前，首先應確認它所處理的控制對象、控制目標及輸出物理量。</p>
 <h2 id="h6">6.1.2 控制器與被控系統</h2>
-<pre><code class="language-text">參考目標 r
-     ↓
-控制器 Controller
-     ↓
-控制輸出 u
-     ↓
-被控系統 Plant ← 外部干擾 d
-     ↓
-實際輸出 y
-     ↓
-感測與估測
-     │
-     └─────── 回授至控制器
+<pre class="grid"><code class="language-text"><span class="w2">參</span><span class="w2">考</span><span class="w2">目</span><span class="w2">標</span> r
+     <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span> Controller
+     <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span> u
+     <span class="w1">↓</span>
+<span class="w2">被</span><span class="w2">控</span><span class="w2">系</span><span class="w2">統</span> Plant <span class="w1">←</span> <span class="w2">外</span><span class="w2">部</span><span class="w2">干</span><span class="w2">擾</span> d
+     <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">輸</span><span class="w2">出</span> y
+     <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">與</span><span class="w2">估</span><span class="w2">測</span>
+     <span class="w1 k k2502">│</span>
+     <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">回</span><span class="w2">授</span><span class="w2">至</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
 </code></pre>
 <p>控制器負責決定如何操作系統。</p>
 <p>Plant 則代表受到控制作用後，實際產生物理反應的對象。</p>
@@ -456,9 +456,9 @@
 <p>回授控制根據目標與實際狀態之間的差異，產生修正作用。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>e</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">e=r-y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub><mo>=</mo><mi>C</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u_{fb}=C(e)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">e</span><span class="mclose">)</span></span></span></span></span></p>
-<pre><code class="language-text">目標 ──→ 誤差計算 ──→ 控制器 ──→ Plant
-             ↑                      │
-             └────── 實際回授 ──────┘
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">誤</span><span class="w2">差</span><span class="w2">計</span><span class="w2">算</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Plant
+             <span class="w1">↑</span>                      <span class="w1 k k2502">│</span>
+             <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">實</span><span class="w2">際</span><span class="w2">回</span><span class="w2">授</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>回授控制的主要優勢，是即使物理模型不完全準確，也可以根據實際誤差進行修正。</p>
 <p>但回授控制通常需要先觀察到相應的誤差或狀態變化，才能產生修正作用。</p>
@@ -468,14 +468,14 @@
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>r</mi><mo>¨</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u_{ff}=f(r,\dot r,\ddot r,\hat d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2079em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">¨</span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">d</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <h2 id="h16">6.3.3 回授與前饋整合</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>u</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u=u_{ff}+u_{fb}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
-<pre><code class="language-text">目標運動
-   │
-   ├──→ 動力學模型 ──→ Feedforward ──┐
-   │                                  │
-   └──→ 誤差控制 ────→ Feedback ─────┤
-                                      ↓
-                                  控制輸出
-                                      ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">運</span><span class="w2">動</span>
+   <span class="w1 k k2502">│</span>
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">動</span><span class="w2">力</span><span class="w2">學</span><span class="w2">模</span><span class="w2">型</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Feedforward <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+   <span class="w1 k k2502">│</span>                                  <span class="w1 k k2502">│</span>
+   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">誤</span><span class="w2">差</span><span class="w2">控</span><span class="w2">制</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Feedback <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+                                      <span class="w1">↓</span>
+                                  <span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span>
+                                      <span class="w1">↓</span>
                                     Plant
 </code></pre>
 <div class="tbl"><table><thead>
@@ -519,13 +519,13 @@
 <p>例如機械手臂關節目標為 90°，實際位置為 80°，則位置誤差為 10°。</p>
 <p>若比例控制器直接輸出力矩，誤差增加時，所要求的修正力矩也會增加。</p>
 <h2 id="h19">6.4.2 比例控制的外觀</h2>
-<pre><code class="language-text">控制輸出 u
- ↑
- │              ╱
- │           ╱
- │        ╱
- │     ╱
- └────────────────→ 誤差 e
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span> u
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>              <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>           <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>        <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>     <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">誤</span><span class="w2">差</span> e
 </code></pre>
 <p>斜率就是比例增益 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">K_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>。</p>
 <h2 id="h20">6.4.3 Kp 的影響</h2>
@@ -671,11 +671,11 @@ K_d\dot e(t)</annotation></semantics></math></span><span class="katex-html" aria
 <td>改善阻尼與動態響應</td>
 </tr>
 </tbody>
-</table></div><pre><code class="language-text">                     ┌── P ──┐
-                     │       │
-目標與實際誤差 ──────┼── I ──┼──→ 控制輸出
-                     │       │
-                     └── D ──┘
+</table></div><pre class="grid"><code class="language-text">                     <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> P <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+                     <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">與</span><span class="w2">實</span><span class="w2">際</span><span class="w2">誤</span><span class="w2">差</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> I <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span>
+                     <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>
+                     <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> D <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>D 項並不是真正預測未來，而是利用目前的變化率提供具有前瞻效果的修正。</p>
 <h2 id="h32">6.7.2 PID 的不同組合</h2>
@@ -739,41 +739,41 @@ K_d\dot e(t)</annotation></semantics></math></span><span class="katex-html" aria
 <h2 id="h35">PID Tuning &amp; Response</h2>
 <p>以下是不同控制器設定可能造成的典型階躍響應外觀。</p>
 <h3 id="h36">反應過慢</h3>
-<pre><code class="language-text">輸出
- ↑
- │                     ─── 目標
- │                 ╭───
- │             ╭───
- │        ╭────
- │   ╭────
- └────────────────────────→ 時間
+<pre class="grid"><code class="language-text"><span class="w2">輸</span><span class="w2">出</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>                     <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">目</span><span class="w2">標</span>
+ <span class="w1 k k2502">│</span>                 <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>             <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>        <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>   <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <h3 id="h37">超越量過大</h3>
-<pre><code class="language-text">輸出
- ↑
- │          ╭╮
- │         ╱  ╲
- │────────╱────╲─────── 目標
- │       ╱      ╰──────
- │      ╱
- └────────────────────────→ 時間
+<pre class="grid"><code class="language-text"><span class="w2">輸</span><span class="w2">出</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>          <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span>         <span class="w1 k k2571">╱</span>  <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2571">╱</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2572">╲</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">目</span><span class="w2">標</span>
+ <span class="w1 k k2502">│</span>       <span class="w1 k k2571">╱</span>      <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>      <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <h3 id="h38">持續振盪</h3>
-<pre><code class="language-text">輸出
- ↑
- │       ╭╮    ╭╮    ╭╮
- │──────╱──╲──╱──╲──╱──╲─ 目標
- │          ╰╯    ╰╯
- └────────────────────────→ 時間
+<pre class="grid"><code class="language-text"><span class="w2">輸</span><span class="w2">出</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>       <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>    <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>    <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2571">╱</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2572">╲</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2571">╱</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2572">╲</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2571">╱</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2572">╲</span><span class="w1 k k2500">─</span> <span class="w2">目</span><span class="w2">標</span>
+ <span class="w1 k k2502">│</span>          <span class="w1 k k2570">╰</span><span class="w1 k k256f">╯</span>    <span class="w1 k k2570">╰</span><span class="w1 k k256f">╯</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <h3 id="h39">具有良好安定性的響應</h3>
-<pre><code class="language-text">輸出
- ↑
- │            ╭────────── 目標
- │          ╭─╯
- │        ╭─╯
- │     ╭──╯
- └────────────────────────→ 時間
+<pre class="grid"><code class="language-text"><span class="w2">輸</span><span class="w2">出</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">目</span><span class="w2">標</span>
+ <span class="w1 k k2502">│</span>          <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
+ <span class="w1 k k2502">│</span>        <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
+ <span class="w1 k k2502">│</span>     <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <h2 id="h40">6.8.1 常見增益調整方向</h2>
 <div class="tbl"><table><thead>
@@ -818,17 +818,17 @@ K_d\dot e(t)</annotation></semantics></math></span><span class="katex-html" aria
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>a</mi><mi>c</mi><mi>t</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">sat</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u_{actual}=\operatorname{sat}(u_{cmd})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">sat</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <p>控制器內部可能仍持續計算超出實際能力的輸出。</p>
 <p>如果誤差一直存在，積分項就可能持續累積。</p>
-<pre><code class="language-text">目標誤差持續存在
-        ↓
-積分持續增加
-        ↓
-控制器命令超出限制
-        ↓
-致動器輸出飽和
-        ↓
-誤差仍未消除
-        ↓
-積分繼續增加
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">持</span><span class="w2">續</span><span class="w2">存</span><span class="w2">在</span>
+        <span class="w1">↓</span>
+<span class="w2">積</span><span class="w2">分</span><span class="w2">持</span><span class="w2">續</span><span class="w2">增</span><span class="w2">加</span>
+        <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">命</span><span class="w2">令</span><span class="w2">超</span><span class="w2">出</span><span class="w2">限</span><span class="w2">制</span>
+        <span class="w1">↓</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">飽</span><span class="w2">和</span>
+        <span class="w1">↓</span>
+<span class="w2">誤</span><span class="w2">差</span><span class="w2">仍</span><span class="w2">未</span><span class="w2">消</span><span class="w2">除</span>
+        <span class="w1">↓</span>
+<span class="w2">積</span><span class="w2">分</span><span class="w2">繼</span><span class="w2">續</span><span class="w2">增</span><span class="w2">加</span>
 </code></pre>
 <p>當系統終於接近目標時，過大的積分作用可能繼續推動系統，造成嚴重超越或恢復緩慢。</p>
 <p>這稱為 Integral Windup。</p>
@@ -895,21 +895,21 @@ K_d(\gamma\dot r-\dot y)</annotation></semantics></math></span><span class="kate
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><msub><mi>P</mi><mi>k</mi></msub><mo>+</mo><msub><mi>I</mi><mi>k</mi></msub><mo>+</mo><msub><mi>D</mi><mi>k</mi></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>f</mi><mi>f</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u_k=P_k+I_k+D_k+u_{ff,k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">T_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 為控制週期。</p>
 <h2 id="h52">6.11.2 實際演算法架構</h2>
-<pre><code class="language-text">讀取目標與狀態
-       ↓
-計算控制誤差
-       ↓
-計算 P 項
-       ↓
-更新 I 項
-       ↓
-計算經濾波的 D 項
-       ↓
-加入前饋
-       ↓
-輸出限制與 Anti-windup
-       ↓
-輸出至致動器
+<pre class="grid"><code class="language-text"><span class="w2">讀</span><span class="w2">取</span><span class="w2">目</span><span class="w2">標</span><span class="w2">與</span><span class="w2">狀</span><span class="w2">態</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">控</span><span class="w2">制</span><span class="w2">誤</span><span class="w2">差</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span> P <span class="w2">項</span>
+       <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span> I <span class="w2">項</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">經</span><span class="w2">濾</span><span class="w2">波</span><span class="w2">的</span> D <span class="w2">項</span>
+       <span class="w1">↓</span>
+<span class="w2">加</span><span class="w2">入</span><span class="w2">前</span><span class="w2">饋</span>
+       <span class="w1">↓</span>
+<span class="w2">輸</span><span class="w2">出</span><span class="w2">限</span><span class="w2">制</span><span class="w2">與</span> Anti-windup
+       <span class="w1">↓</span>
+<span class="w2">輸</span><span class="w2">出</span><span class="w2">至</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span>
 </code></pre>
 <h2 id="h53">6.11.3 數位控制需要考慮的問題</h2>
 <div class="tbl"><table><thead>
@@ -964,37 +964,37 @@ K_d(\gamma\dot r-\dot y)</annotation></semantics></math></span><span class="kate
 <p>第四章介紹的馬達位置、速度及電流三環控制，就是典型的串級控制。</p>
 <h2 id="h56">6.12.1 基本概念</h2>
 <p>串級控制將複雜的控制問題，拆分成不同時間尺度及物理責任的控制迴路。</p>
-<pre><code class="language-text">外環控制器
-     ↓
-內環目標
-     ↓
-內環控制器
-     ↓
+<pre class="grid"><code class="language-text"><span class="w2">外</span><span class="w2">環</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+     <span class="w1">↓</span>
+<span class="w2">內</span><span class="w2">環</span><span class="w2">目</span><span class="w2">標</span>
+     <span class="w1">↓</span>
+<span class="w2">內</span><span class="w2">環</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+     <span class="w1">↓</span>
 Plant
 </code></pre>
 <p>外環不需要直接操作所有底層物理變數，而是透過內環提供的控制能力，實現自身目標。</p>
 <h2 id="h57">6.12.2 馬達伺服案例</h2>
-<pre><code class="language-text">Position Controller
-        ↓ 目標速度
+<pre class="grid"><code class="language-text">Position Controller
+        <span class="w1">↓</span> <span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span>
 Velocity Controller
-        ↓ 目標力矩
+        <span class="w1">↓</span> <span class="w2">目</span><span class="w2">標</span><span class="w2">力</span><span class="w2">矩</span>
 Current Controller
-        ↓ 電壓
+        <span class="w1">↓</span> <span class="w2">電</span><span class="w2">壓</span>
 Motor
 </code></pre>
 <h2 id="h58">6.12.3 無人機案例</h2>
-<pre><code class="language-text">Position Controller
-        ↓ 目標速度
+<pre class="grid"><code class="language-text">Position Controller
+        <span class="w1">↓</span> <span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span>
 Velocity Controller
-        ↓ 目標加速度
+        <span class="w1">↓</span> <span class="w2">目</span><span class="w2">標</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
 Thrust &amp; Attitude Conversion
-        ↓ 目標姿態與推力
+        <span class="w1">↓</span> <span class="w2">目</span><span class="w2">標</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">與</span><span class="w2">推</span><span class="w2">力</span>
 Attitude Controller
-        ↓ 目標角速度
+        <span class="w1">↓</span> <span class="w2">目</span><span class="w2">標</span><span class="w2">角</span><span class="w2">速</span><span class="w2">度</span>
 Angular Rate Controller
-        ↓ 力矩命令
+        <span class="w1">↓</span> <span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
 Control Allocation
-        ↓
+        <span class="w1">↓</span>
 ESC / Motor / Propeller
 </code></pre>
 <h2 id="h59">6.12.4 串級控制的設計原則</h2>
@@ -1223,16 +1223,16 @@ K\frac{\prod_i(s-z_i)}
 <td>可能存在持續振盪或其他邊界行為</td>
 </tr>
 </tbody>
-</table></div><pre><code class="language-text">                Imaginary Axis
-                      ↑
-                      │
-       穩定區域        │      不穩定區域
-          ×           │           ×
-                      │
-──────────────────────┼──────────────→ Real Axis
-                      │
-          ×           │
-                      │
+</table></div><pre class="grid"><code class="language-text">                Imaginary Axis
+                      <span class="w1">↑</span>
+                      <span class="w1 k k2502">│</span>
+       <span class="w2">穩</span><span class="w2">定</span><span class="w2">區</span><span class="w2">域</span>       <span class="w1 k k2502">│</span>      <span class="w2">不</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">區</span><span class="w2">域</span>
+          <span class="w1">×</span>           <span class="w1 k k2502">│</span>           <span class="w1">×</span>
+                      <span class="w1 k k2502">│</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Real Axis
+                      <span class="w1 k k2502">│</span>
+          <span class="w1">×</span>           <span class="w1 k k2502">│</span>
+                      <span class="w1 k k2502">│</span>
 </code></pre>
 <p>若完整系統的所有動態極點都位於左半平面，則連續線性系統具有漸近穩定性。</p>
 <p>虛軸上的極點需要進一步分析其重數及系統結構。</p>
@@ -1394,13 +1394,13 @@ K\frac{\prod_i(s-z_i)}
 <li>Phase Plot：相位曲線。</li>
 </ul>
 <h2 id="h89">6.19.1 增益曲線</h2>
-<pre><code class="language-text">增益 dB
- ↑
- │────────────╮
- │            ╲
- │             ╲
- │              ╲
- └────────────────────→ 頻率（對數）
+<pre class="grid"><code class="language-text"><span class="w2">增</span><span class="w2">益</span> dB
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>             <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>              <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">頻</span><span class="w2">率</span><span class="w2">（</span><span class="w2">對</span><span class="w2">數</span><span class="w2">）</span>
 </code></pre>
 <p>低頻可能具有較高追蹤能力，高頻則可能因為物理限制而衰減。</p>
 <p>增益常以 dB 表示：</p>
@@ -1408,24 +1408,24 @@ K\frac{\prod_i(s-z_i)}
 =
 20\log_{10}|G(j\omega)|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">ni</span><span class="mord mathnormal">t</span><span class="mord mathnormal">u</span><span class="mord mathnormal">d</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord mathnormal">G</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="mclose">)</span><span class="mord">∣</span></span></span></span></span></p>
 <h2 id="h90">6.19.2 相位曲線</h2>
-<pre><code class="language-text">相位
-  0° ─────────╮
-              ╲
--90°           ╲─────
-                ╲
--180°            ╰────
- └────────────────────→ 頻率（對數）
+<pre class="grid"><code class="language-text"><span class="w2">相</span><span class="w2">位</span>
+  0<span class="w1">°</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+              <span class="w1 k k2572">╲</span>
+-90<span class="w1">°</span>           <span class="w1 k k2572">╲</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+                <span class="w1 k k2572">╲</span>
+-180<span class="w1">°</span>            <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">頻</span><span class="w2">率</span><span class="w2">（</span><span class="w2">對</span><span class="w2">數</span><span class="w2">）</span>
 </code></pre>
 <p>相位落後代表輸出與輸入之間存在動態延遲關係。</p>
 <h2 id="h91">6.19.3 共振峰</h2>
-<pre><code class="language-text">增益
- ↑
- │           ╭╮
- │          ╱  ╲
- │─────────╯    ╲
- │               ╲
- └────────────────────→ 頻率
-             共振
+<pre class="grid"><code class="language-text"><span class="w2">增</span><span class="w2">益</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>           <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span>          <span class="w1 k k2571">╱</span>  <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>    <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>               <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">頻</span><span class="w2">率</span>
+             <span class="w2">共</span><span class="w2">振</span>
 </code></pre>
 <p>機械手臂減速機、柔性連桿、無人機機架及馬達負載，都可能具有共振峰。</p>
 <p>如果控制器在共振附近提供過高增益，可能激發不希望的機械振動。</p>
@@ -1501,11 +1501,11 @@ K\frac{\prod_i(s-z_i)}
 <p>也就是：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L(s)=-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></span></p>
 <p>因此 Nyquist 分析會特別關注開迴路頻率響應與複數平面上 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">-1+j0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mord">0</span></span></span></span> 點之間的關係。</p>
-<pre><code class="language-text">Imaginary
-     ↑
-     │           ╭────╮
-     │          ╱      ╲
-─────×─────────╯────────╰────→ Real
+<pre class="grid"><code class="language-text">Imaginary
+     <span class="w1">↑</span>
+     <span class="w1 k k2502">│</span>           <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+     <span class="w1 k k2502">│</span>          <span class="w1 k k2571">╱</span>      <span class="w1 k k2572">╲</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">×</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Real
     -1
 </code></pre>
 <p>完整判斷需要同時考慮開迴路不穩定極點數量，以及 Nyquist 軌跡對臨界點的環繞情況。</p>
@@ -1541,13 +1541,13 @@ K\frac{\prod_i(s-z_i)}
 <p>閉迴路特徵方程式：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>+</mo><mi>K</mi><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1+KG(s)=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mord mathnormal">G</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>隨著 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> 改變，閉迴路極點的位置可能逐漸移動。</p>
-<pre><code class="language-text">Imaginary
-     ↑
-     │       ↖
-     │        ×
-─────×───────────────→ Real
-     │        ×
-     │       ↙
+<pre class="grid"><code class="language-text">Imaginary
+     <span class="w1">↑</span>
+     <span class="w1 k k2502">│</span>       <span class="w1">↖</span>
+     <span class="w1 k k2502">│</span>        <span class="w1">×</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">×</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Real
+     <span class="w1 k k2502">│</span>        <span class="w1">×</span>
+     <span class="w1 k k2502">│</span>       <span class="w1">↙</span>
 </code></pre>
 <p>Root Locus 可以協助理解為什麼提高增益，有時可以加快系統響應，有時卻會降低阻尼，甚至使極點進入不穩定區域。</p>
 <section class="demo" data-demo="6.22"></section>
@@ -1616,14 +1616,14 @@ K\frac{1+sT}{1+s\beta T}</annotation></semantics></math></span><span class="kate
 <p>適當設計時，可以改善低頻相對於高頻的增益特性，提升部分穩態性能。</p>
 <h2 id="h110">6.24.3 Loop Shaping</h2>
 <p>Loop Shaping 的主要思想，是透過控制器與濾波器設計，建立期望的開迴路頻率響應。</p>
-<pre><code class="language-text">低頻區域
- └─ 提高追蹤與干擾抑制
+<pre class="grid"><code class="language-text"><span class="w2">低</span><span class="w2">頻</span><span class="w2">區</span><span class="w2">域</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span> <span class="w2">提</span><span class="w2">高</span><span class="w2">追</span><span class="w2">蹤</span><span class="w2">與</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">抑</span><span class="w2">制</span>
 
-中頻區域
- └─ 建立適當交越頻率及穩定裕度
+<span class="w2">中</span><span class="w2">頻</span><span class="w2">區</span><span class="w2">域</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span> <span class="w2">建</span><span class="w2">立</span><span class="w2">適</span><span class="w2">當</span><span class="w2">交</span><span class="w2">越</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">及</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">裕</span><span class="w2">度</span>
 
-高頻區域
- └─ 降低雜訊與未建模動態影響
+<span class="w2">高</span><span class="w2">頻</span><span class="w2">區</span><span class="w2">域</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span> <span class="w2">降</span><span class="w2">低</span><span class="w2">雜</span><span class="w2">訊</span><span class="w2">與</span><span class="w2">未</span><span class="w2">建</span><span class="w2">模</span><span class="w2">動</span><span class="w2">態</span><span class="w2">影</span><span class="w2">響</span>
 </code></pre>
 <p>常見設計元件包括：</p>
 <div class="tbl"><table><thead>
@@ -1766,18 +1766,18 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"/></svg></span></span
 <p>但在接近水平懸停時，可以建立較簡化的局部線性模型，用於 PID 分析、LQR 或 Linear MPC。</p>
 <h2 id="h118">6.26.3 平衡機器人案例</h2>
 <p>倒單擺具有兩個明顯不同的平衡位置：</p>
-<pre><code class="language-text">垂直向上：不穩定平衡
+<pre class="grid"><code class="language-text"><span class="w2">垂</span><span class="w2">直</span><span class="w2">向</span><span class="w2">上</span><span class="w2">：</span><span class="w2">不</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">平</span><span class="w2">衡</span>
 
-    ●
-    │
-   車體
+    <span class="w1">●</span>
+    <span class="w1 k k2502">│</span>
+   <span class="w2">車</span><span class="w2">體</span>
 
 
-垂直向下：穩定平衡
+<span class="w2">垂</span><span class="w2">直</span><span class="w2">向</span><span class="w2">下</span><span class="w2">：</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">平</span><span class="w2">衡</span>
 
-   支點
-    │
-    ●
+   <span class="w2">支</span><span class="w2">點</span>
+    <span class="w1 k k2502">│</span>
+    <span class="w1">●</span>
 </code></pre>
 <p>在兩個工作點附近建立的線性模型，可能具有完全不同的穩定特性。</p>
 <p>因此控制器必須與對應工作條件相匹配。</p>
@@ -1873,13 +1873,13 @@ M347 1759 V0 H263 V1759 v1200 v1759 h84z"/></svg></span></span></span><span clas
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mi>K</mi><mo stretchy="false">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\dot x=(A-BK)x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mclose">)</span><span class="mord mathnormal">x</span></span></span></span></span></p>
 <p>Pole Placement 的目標，就是選擇適當的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span>，使閉迴路矩陣 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">A-BK</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> 具有期望的極點。</p>
 <h2 id="h128">6.29.1 主要思想</h2>
-<pre><code class="language-text">系統動態 A、B
-       ↓
-設定期望閉迴路極點
-       ↓
-計算狀態回授增益 K
-       ↓
-建立期望閉迴路動態
+<pre class="grid"><code class="language-text"><span class="w2">系</span><span class="w2">統</span><span class="w2">動</span><span class="w2">態</span> A<span class="w2">、</span>B
+       <span class="w1">↓</span>
+<span class="w2">設</span><span class="w2">定</span><span class="w2">期</span><span class="w2">望</span><span class="w2">閉</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">極</span><span class="w2">點</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">回</span><span class="w2">授</span><span class="w2">增</span><span class="w2">益</span> K
+       <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">期</span><span class="w2">望</span><span class="w2">閉</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">動</span><span class="w2">態</span>
 </code></pre>
 <h2 id="h129">6.29.2 優勢與限制</h2>
 <div class="tbl"><table><thead>
@@ -1958,17 +1958,17 @@ x^TQx+u^TRu
 </table></div><h2 id="h133">6.30.2 LQR 的基本思想</h2>
 <p>如果某個狀態非常重要，可以提高其相關權重。</p>
 <p>如果希望降低馬達輸出或避免過度激烈的控制，可以提高控制代價。</p>
-<pre><code class="language-text">狀態誤差太大
-      ↓
-增加狀態代價
+<pre class="grid"><code class="language-text"><span class="w2">狀</span><span class="w2">態</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">太</span><span class="w2">大</span>
+      <span class="w1">↓</span>
+<span class="w2">增</span><span class="w2">加</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">代</span><span class="w2">價</span>
 
-控制輸出太大
-      ↓
-增加控制代價
+<span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">太</span><span class="w2">大</span>
+      <span class="w1">↓</span>
+<span class="w2">增</span><span class="w2">加</span><span class="w2">控</span><span class="w2">制</span><span class="w2">代</span><span class="w2">價</span>
 
-兩者共同最佳化
-      ↓
-尋找適當控制策略
+<span class="w2">兩</span><span class="w2">者</span><span class="w2">共</span><span class="w2">同</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span>
+      <span class="w1">↓</span>
+<span class="w2">尋</span><span class="w2">找</span><span class="w2">適</span><span class="w2">當</span><span class="w2">控</span><span class="w2">制</span><span class="w2">策</span><span class="w2">略</span>
 </code></pre>
 <h2 id="h134">6.30.3 LQR 控制律</h2>
 <p>在適當的可穩定化及可偵測等條件下：</p>
@@ -2049,13 +2049,13 @@ x\\
 <p>控制器可以在不同軌跡位置，使用不同的線性模型及控制增益。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>u</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>K</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">[</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>x</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">u(t)=
 u_d(t)-K(t)[x(t)-x_d(t)]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">u</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mopen">[</span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)]</span></span></span></span></span></p>
-<pre><code class="language-text">名義軌跡
-    ↓
-沿軌跡建立線性模型
-    ↓
-計算各時間點控制增益
-    ↓
-即時修正軌跡偏差
+<pre class="grid"><code class="language-text"><span class="w2">名</span><span class="w2">義</span><span class="w2">軌</span><span class="w2">跡</span>
+    <span class="w1">↓</span>
+<span class="w2">沿</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">建</span><span class="w2">立</span><span class="w2">線</span><span class="w2">性</span><span class="w2">模</span><span class="w2">型</span>
+    <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">各</span><span class="w2">時</span><span class="w2">間</span><span class="w2">點</span><span class="w2">控</span><span class="w2">制</span><span class="w2">增</span><span class="w2">益</span>
+    <span class="w1">↓</span>
+<span class="w2">即</span><span class="w2">時</span><span class="w2">修</span><span class="w2">正</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">偏</span><span class="w2">差</span>
 </code></pre>
 <p>例如人形機器人的起身動作、機械手臂高速運動及無人機敏捷飛行，都可能需要不同工作狀態下的局部穩定控制。</p>
 <hr>
@@ -2063,16 +2063,16 @@ u_d(t)-K(t)[x(t)-x_d(t)]</annotation></semantics></math></span><span class="kate
 <h2 id="h140">Linear Quadratic Gaussian Control</h2>
 <p>LQG 將 LQR 與 Kalman Filter 結合。</p>
 <p>LQR 負責控制，Kalman Filter 負責估測無法直接量測的系統狀態。</p>
-<pre><code class="language-text">感測器量測
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+      <span class="w1">↓</span>
 Kalman Filter
-      ↓
-估測狀態 x̂
-      ↓
+      <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">狀</span><span class="w2">態</span> <span class="w1">x̂</span>
+      <span class="w1">↓</span>
 LQR Controller
-      ↓
-控制輸出 u
-      ↓
+      <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span> u
+      <span class="w1">↓</span>
 Plant
 </code></pre>
 <p>控制律：</p>
@@ -2271,12 +2271,12 @@ Plant
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>V</mi><mo>˙</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot V(x)&lt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1702em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>則可以在其他適當條件下建立漸近穩定性的結論。</p>
 <h2 id="h152">6.35.2 能量類比</h2>
-<pre><code class="language-text">               ● 初始狀態
-             ╱
-           ╱
-         ╱
-       ╱
-      ● 最低點
+<pre class="grid"><code class="language-text">               <span class="w1">●</span> <span class="w2">初</span><span class="w2">始</span><span class="w2">狀</span><span class="w2">態</span>
+             <span class="w1 k k2571">╱</span>
+           <span class="w1 k k2571">╱</span>
+         <span class="w1 k k2571">╱</span>
+       <span class="w1 k k2571">╱</span>
+      <span class="w1">●</span> <span class="w2">最</span><span class="w2">低</span><span class="w2">點</span>
 </code></pre>
 <p>可以將 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> 類比為某種廣義能量。</p>
 <p>如果控制器能讓這項能量持續下降，系統就可能逐漸接近目標狀態。</p>
@@ -2330,13 +2330,13 @@ Plant
 K_p(q_d-q)+
 K_d(\dot q_d-\dot q)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <h2 id="h157">6.36.2 核心思想</h2>
-<pre><code class="language-text">原始非線性系統
-        ↓
-利用模型補償非線性
-        ↓
-建立較簡單的等效動態
-        ↓
-設計回授控制器
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">始</span><span class="w2">非</span><span class="w2">線</span><span class="w2">性</span><span class="w2">系</span><span class="w2">統</span>
+        <span class="w1">↓</span>
+<span class="w2">利</span><span class="w2">用</span><span class="w2">模</span><span class="w2">型</span><span class="w2">補</span><span class="w2">償</span><span class="w2">非</span><span class="w2">線</span><span class="w2">性</span>
+        <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">較</span><span class="w2">簡</span><span class="w2">單</span><span class="w2">的</span><span class="w2">等</span><span class="w2">效</span><span class="w2">動</span><span class="w2">態</span>
+        <span class="w1">↓</span>
+<span class="w2">設</span><span class="w2">計</span><span class="w2">回</span><span class="w2">授</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
 </code></pre>
 <h2 id="h158">6.36.3 限制</h2>
 <p>需要考慮：</p>
@@ -2438,11 +2438,11 @@ g(q)</annotation></semantics></math></span><span class="katex-html" aria-hidden=
 </table></div><p>上述形式需要與 Plant 的控制方向及干擾條件相容。</p>
 <h2 id="h166">6.38.3 Chattering</h2>
 <p>傳統滑模控制的切換作用，在真實系統中可能造成快速反覆切換。</p>
-<pre><code class="language-text">控制輸出
- ↑
- │ ┌─┐ ┌─┐ ┌─┐ ┌─┐
- │ │ │ │ │ │ │ │ │
- └─┘ └─┘ └─┘ └─┘ └────→ 時間
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span> <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span> <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span> <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span> <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+ <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span> <span class="w1 k k2502">│</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span> <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span> <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span> <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span> <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <p>這稱為 Chattering（顫振）。</p>
 <p>可能影響：</p>
@@ -2488,13 +2488,13 @@ g(q)</annotation></semantics></math></span><span class="katex-html" aria-hidden=
 <p>Backstepping 是一種針對具有特定階層動態結構的非線性系統，逐步建立控制器的方法。</p>
 <h2 id="h170">6.39.1 基本思想</h2>
 <p>假設位置受到速度影響，而速度又受到實際控制力影響。</p>
-<pre><code class="language-text">位置
- ↓
-建立期望速度（虛擬控制）
- ↓
-速度
- ↓
-建立實際控制力
+<pre class="grid"><code class="language-text"><span class="w2">位</span><span class="w2">置</span>
+ <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">期</span><span class="w2">望</span><span class="w2">速</span><span class="w2">度</span><span class="w2">（</span><span class="w2">虛</span><span class="w2">擬</span><span class="w2">控</span><span class="w2">制</span><span class="w2">）</span>
+ <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span>
+ <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">實</span><span class="w2">際</span><span class="w2">控</span><span class="w2">制</span><span class="w2">力</span>
 </code></pre>
 <p>第一階段先將速度視為可以選擇的虛擬控制輸入，使位置誤差朝目標收斂。</p>
 <p>第二階段再設計實際控制力，使真正的速度追蹤前一階段的虛擬控制目標。</p>
@@ -2546,15 +2546,15 @@ g(q)</annotation></semantics></math></span><span class="katex-html" aria-hidden=
 <h2 id="h175">6.40.2 倒單擺擺起</h2>
 <p>倒單擺若初始處於垂直向下的位置，直接使用只適合直立附近的 LQR，可能無法使它擺到上方。</p>
 <p>一種方法是先利用能量控制，逐步增加適當的機械能。</p>
-<pre><code class="language-text">垂直向下
-    ↓
-能量控制
-    ↓
-逐步增加擺動幅度
-    ↓
-接近垂直向上
-    ↓
-切換至局部平衡控制
+<pre class="grid"><code class="language-text"><span class="w2">垂</span><span class="w2">直</span><span class="w2">向</span><span class="w2">下</span>
+    <span class="w1">↓</span>
+<span class="w2">能</span><span class="w2">量</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1">↓</span>
+<span class="w2">逐</span><span class="w2">步</span><span class="w2">增</span><span class="w2">加</span><span class="w2">擺</span><span class="w2">動</span><span class="w2">幅</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">接</span><span class="w2">近</span><span class="w2">垂</span><span class="w2">直</span><span class="w2">向</span><span class="w2">上</span>
+    <span class="w1">↓</span>
+<span class="w2">切</span><span class="w2">換</span><span class="w2">至</span><span class="w2">局</span><span class="w2">部</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>簡化能量誤差：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>E</mi></msub><mo>=</mo><msub><mi>E</mi><mi>d</mi></msub><mo>−</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">e_E=E_d-E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span></p>
@@ -2783,14 +2783,14 @@ c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v2400 v585 h43z"/></svg></span></span
 </tr>
 </tbody>
 </table></div><h2 id="h190">6.43.2 控制器架構</h2>
-<pre><code class="language-text">目前工作條件
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">工</span><span class="w2">作</span><span class="w2">條</span><span class="w2">件</span>
+      <span class="w1">↓</span>
 Gain Scheduler
-      ↓
-選擇或插值控制器增益
-      ↓
+      <span class="w1">↓</span>
+<span class="w2">選</span><span class="w2">擇</span><span class="w2">或</span><span class="w2">插</span><span class="w2">值</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">增</span><span class="w2">益</span>
+      <span class="w1">↓</span>
 Feedback Controller
-      ↓
+      <span class="w1">↓</span>
 Plant
 </code></pre>
 <p>例如機械手臂收縮時與伸直時具有不同等效慣量，可以使用不同速度控制器參數。</p>
@@ -2840,30 +2840,30 @@ Plant
 </tr>
 </tbody>
 </table></div><h2 id="h194">6.44.2 基本架構</h2>
-<pre><code class="language-text">目前系統模型
-      ↓
-控制器
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">系</span><span class="w2">統</span><span class="w2">模</span><span class="w2">型</span>
+      <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+      <span class="w1">↓</span>
 Plant
-      ↓
-量測實際反應
-      ↓
-比較預期與實際行為
-      ↓
+      <span class="w1">↓</span>
+<span class="w2">量</span><span class="w2">測</span><span class="w2">實</span><span class="w2">際</span><span class="w2">反</span><span class="w2">應</span>
+      <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span><span class="w2">預</span><span class="w2">期</span><span class="w2">與</span><span class="w2">實</span><span class="w2">際</span><span class="w2">行</span><span class="w2">為</span>
+      <span class="w1">↓</span>
 Adaptive Law
-      ↓
-更新模型或控制參數
+      <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">模</span><span class="w2">型</span><span class="w2">或</span><span class="w2">控</span><span class="w2">制</span><span class="w2">參</span><span class="w2">數</span>
 </code></pre>
 <h2 id="h195">6.44.3 Direct Adaptive Control</h2>
 <p>直接適應控制直接調整控制器參數。</p>
 <h2 id="h196">6.44.4 Indirect Adaptive Control</h2>
 <p>間接適應控制先估測 Plant 參數，再根據新模型重新設計或更新控制器。</p>
 <p>例如：</p>
-<pre><code class="language-text">估測機械手臂負載慣量
-          ↓
-更新動力學模型
-          ↓
-更新控制器增益
+<pre class="grid"><code class="language-text"><span class="w2">估</span><span class="w2">測</span><span class="w2">機</span><span class="w2">械</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">負</span><span class="w2">載</span><span class="w2">慣</span><span class="w2">量</span>
+          <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span><span class="w2">模</span><span class="w2">型</span>
+          <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">增</span><span class="w2">益</span>
 </code></pre>
 <h2 id="h197">6.44.5 Persistent Excitation</h2>
 <p>適應控制與系統辨識密切相關。</p>
@@ -2886,12 +2886,12 @@ Adaptive Law
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>m</mi></msub><mo>=</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">e_m=x-x_m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>調整控制參數，使實際系統逐漸接近參考模型。</p>
 <h2 id="h200">6.45.2 演算法架構</h2>
-<pre><code class="language-text">目標命令 ──→ Reference Model ──→ 理想響應
-    │                                │
-    ↓                                ↓
-Adaptive Controller ──→ Plant ──→ 實際響應
-          ↑                          │
-          └──── Adaptive Law ────────┘
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">命</span><span class="w2">令</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Reference Model <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">理</span><span class="w2">想</span><span class="w2">響</span><span class="w2">應</span>
+    <span class="w1 k k2502">│</span>                                <span class="w1 k k2502">│</span>
+    <span class="w1">↓</span>                                <span class="w1">↓</span>
+Adaptive Controller <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Plant <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">實</span><span class="w2">際</span><span class="w2">響</span><span class="w2">應</span>
+          <span class="w1">↑</span>                          <span class="w1 k k2502">│</span>
+          <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Adaptive Law <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <h2 id="h201">6.45.3 工程案例</h2>
 <p>假設無人機更換電池與酬載後，機體慣量發生變化。</p>
@@ -2914,17 +2914,17 @@ Adaptive Controller ──→ Plant ──→ 實際響應
 <p>控制命令可以加入：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi></mrow></msub><mo>=</mo><msub><mi>τ</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>o</mi><mi>l</mi><mi>l</mi><mi>e</mi><mi>r</mi></mrow></msub><mo>+</mo><mover accent="true"><mi>d</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\tau_{cmd}=\tau_{controller}+\hat d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">co</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9579em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">d</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">^</span></span></span></span></span></span></span></span></span></span></span></p>
 <h2 id="h204">6.46.2 完整控制思想</h2>
-<pre><code class="language-text">控制器原始命令
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">原</span><span class="w2">始</span><span class="w2">命</span><span class="w2">令</span>
         +
-估測干擾補償
-        ↓
+<span class="w2">估</span><span class="w2">測</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">補</span><span class="w2">償</span>
+        <span class="w1">↓</span>
        Plant
-        ↓
-實際運動狀態
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span><span class="w2">狀</span><span class="w2">態</span>
+        <span class="w1">↓</span>
 Disturbance Observer
-        ↓
-估測總干擾
+        <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">總</span><span class="w2">干</span><span class="w2">擾</span>
 </code></pre>
 <h2 id="h205">6.46.3 Q-filter</h2>
 <p>傳統 DOB 經常使用名義 Plant 的反模型與 Q-filter：</p>
@@ -2995,17 +2995,17 @@ P_n^{-1}(s)y(s)-u(s)
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><msub><mover accent="true"><mi>d</mi><mo>^</mo></mover><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><msub><mi>b</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">u=\frac{u_0-\hat d_{total}}{b_0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4709em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6349em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">d</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">u_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 為希望系統具有的基本控制作用。</p>
 <h2 id="h211">6.47.4 ADRC 架構</h2>
-<pre><code class="language-text">參考命令
-    ↓
-Tracking Differentiator（視設計選用）
-    ↓
-基本回授控制
-    ↓
-總干擾補償 ← ESO
-    ↓          ↑
-Control Input  │
-    ↓          │
-   Plant ──────┘
+<pre class="grid"><code class="language-text"><span class="w2">參</span><span class="w2">考</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
+Tracking Differentiator<span class="w2">（</span><span class="w2">視</span><span class="w2">設</span><span class="w2">計</span><span class="w2">選</span><span class="w2">用</span><span class="w2">）</span>
+    <span class="w1">↓</span>
+<span class="w2">基</span><span class="w2">本</span><span class="w2">回</span><span class="w2">授</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1">↓</span>
+<span class="w2">總</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">補</span><span class="w2">償</span> <span class="w1">←</span> ESO
+    <span class="w1">↓</span>          <span class="w1">↑</span>
+Control Input  <span class="w1 k k2502">│</span>
+    <span class="w1">↓</span>          <span class="w1 k k2502">│</span>
+   Plant <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <h2 id="h212">6.47.5 ADRC 與 DOB</h2>
 <div class="tbl"><table><thead>
@@ -3055,17 +3055,17 @@ B_{eff}^{\dagger}
 (\dot x_d-\dot x_{measured})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.4044em;vertical-align:-0.4374em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.967em;"><span style="top:-2.3987em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span style="top:-3.1809em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">†</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4374em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">u_k=u_{k-1}+\Delta u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">u</span></span></span></span></span></p>
 <h2 id="h215">6.48.2 工程案例：無人機角加速度控制</h2>
-<pre><code class="language-text">期望角加速度
+<pre class="grid"><code class="language-text"><span class="w2">期</span><span class="w2">望</span><span class="w2">角</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
         +
-目前實際角加速度
-        ↓
-計算角加速度差異
-        ↓
+<span class="w2">目</span><span class="w2">前</span><span class="w2">實</span><span class="w2">際</span><span class="w2">角</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
+        <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">角</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">差</span><span class="w2">異</span>
+        <span class="w1">↓</span>
 Control Effectiveness Model
-        ↓
-計算控制輸出增量
-        ↓
-更新馬達／力矩命令
+        <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">增</span><span class="w2">量</span>
+        <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">／</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
 </code></pre>
 <p>INDI 可以降低對完整非線性動力學模型的依賴，但仍需要足夠準確的控制效能模型。</p>
 <h2 id="h216">6.48.3 主要限制</h2>
@@ -3086,26 +3086,26 @@ Control Effectiveness Model
 <h2 id="h218">6.49.1 MPC 與一般回授控制的差異</h2>
 <p>PID 主要根據目前及過去的誤差，產生控制輸出。</p>
 <p>MPC 則利用動力學模型，預測不同控制輸入在未來一段時間內可能造成的行為。</p>
-<pre><code class="language-text">目前機器人狀態
-       ↓
-建立多組未來控制方案
-       ↓
-動力學模型預測
-       ↓
-評估追蹤、能源與限制
-       ↓
-求取最佳或足夠可行的方案
-       ↓
-執行第一步控制
-       ↓
-取得新狀態後重新計算
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">狀</span><span class="w2">態</span>
+       <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">多</span><span class="w2">組</span><span class="w2">未</span><span class="w2">來</span><span class="w2">控</span><span class="w2">制</span><span class="w2">方</span><span class="w2">案</span>
+       <span class="w1">↓</span>
+<span class="w2">動</span><span class="w2">力</span><span class="w2">學</span><span class="w2">模</span><span class="w2">型</span><span class="w2">預</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">評</span><span class="w2">估</span><span class="w2">追</span><span class="w2">蹤</span><span class="w2">、</span><span class="w2">能</span><span class="w2">源</span><span class="w2">與</span><span class="w2">限</span><span class="w2">制</span>
+       <span class="w1">↓</span>
+<span class="w2">求</span><span class="w2">取</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">或</span><span class="w2">足</span><span class="w2">夠</span><span class="w2">可</span><span class="w2">行</span><span class="w2">的</span><span class="w2">方</span><span class="w2">案</span>
+       <span class="w1">↓</span>
+<span class="w2">執</span><span class="w2">行</span><span class="w2">第</span><span class="w2">一</span><span class="w2">步</span><span class="w2">控</span><span class="w2">制</span>
+       <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span><span class="w2">新</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">後</span><span class="w2">重</span><span class="w2">新</span><span class="w2">計</span><span class="w2">算</span>
 </code></pre>
 <h2 id="h219">6.49.2 Prediction Horizon</h2>
 <p>Prediction Horizon 代表控制器所考慮的未來時間範圍。</p>
-<pre><code class="language-text">現在
-  ↓
-  ●──○──○──○──○──○──○
-     └──────────────┘
+<pre class="grid"><code class="language-text"><span class="w2">現</span><span class="w2">在</span>
+  <span class="w1">↓</span>
+  <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span>
+     <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
        Prediction Horizon
 </code></pre>
 <p>假設：</p>
@@ -3118,16 +3118,16 @@ Control Effectiveness Model
 <p>MPC 通常不會將整組最佳控制命令一次全部執行。</p>
 <p>它通常只執行目前最前面的控制動作，之後利用最新狀態重新最佳化。</p>
 <p>這稱為 Receding Horizon Control。</p>
-<pre><code class="language-text">第一次最佳化：
+<pre class="grid"><code class="language-text"><span class="w2">第</span><span class="w2">一</span><span class="w2">次</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span><span class="w2">：</span>
 
-現在 → u0 → u1 → u2 → u3
+<span class="w2">現</span><span class="w2">在</span> <span class="w1">→</span> u0 <span class="w1">→</span> u1 <span class="w1">→</span> u2 <span class="w1">→</span> u3
 
-只執行 u0
+<span class="w2">只</span><span class="w2">執</span><span class="w2">行</span> u0
 
 
-第二次最佳化：
+<span class="w2">第</span><span class="w2">二</span><span class="w2">次</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span><span class="w2">：</span>
 
-       現在 → u0' → u1' → u2' → u3'
+       <span class="w2">現</span><span class="w2">在</span> <span class="w1">→</span> u0' <span class="w1">→</span> u1' <span class="w1">→</span> u2' <span class="w1">→</span> u3'
 </code></pre>
 <p>如此可以在每次更新時，利用實際回授修正原本的未來預測。</p>
 <hr>
@@ -3258,17 +3258,17 @@ u_k-u_{k-1}
 <li>機體角速度。</li>
 </ul>
 <p>並計算各支撐足端的接觸力。</p>
-<pre><code class="language-text">目標機體運動
-       ↓
-簡化質心／剛體模型
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">機</span><span class="w2">體</span><span class="w2">運</span><span class="w2">動</span>
+       <span class="w1">↓</span>
+<span class="w2">簡</span><span class="w2">化</span><span class="w2">質</span><span class="w2">心</span><span class="w2">／</span><span class="w2">剛</span><span class="w2">體</span><span class="w2">模</span><span class="w2">型</span>
+       <span class="w1">↓</span>
 Linear MPC
-       ↓
-各足端接觸力
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">足</span><span class="w2">端</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">力</span>
+       <span class="w1">↓</span>
 Jacobian / Whole-Body Control
-       ↓
-各關節力矩
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span>
 </code></pre>
 <p>接觸力最佳化可以考慮法向力非負、摩擦錐的線性近似、支撐足端配置及輸出能力。</p>
 <h2 id="h229">6.51.2 Linear MPC 的優勢</h2>
@@ -3444,11 +3444,11 @@ Jacobian / Whole-Body Control
 <p>Robust MPC 將指定範圍內的不確定性納入預測及限制設計。</p>
 <h2 id="h242">6.54.2 Tube MPC</h2>
 <p>Tube MPC 可以從以下概念理解：</p>
-<pre><code class="language-text">              可允許偏差區域
-           ╭────────────────╮
-名義軌跡 ──┼────────────────┼──
-           ╰────────────────╯
-              實際軌跡範圍
+<pre class="grid"><code class="language-text">              <span class="w2">可</span><span class="w2">允</span><span class="w2">許</span><span class="w2">偏</span><span class="w2">差</span><span class="w2">區</span><span class="w2">域</span>
+           <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+<span class="w2">名</span><span class="w2">義</span><span class="w2">軌</span><span class="w2">跡</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+           <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
+              <span class="w2">實</span><span class="w2">際</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">範</span><span class="w2">圍</span>
 </code></pre>
 <p>主控制器建立名義預測軌跡，另外使用回授控制器限制實際系統偏離名義軌跡的程度。</p>
 <h2 id="h243">6.54.3 Stochastic MPC</h2>
@@ -3497,19 +3497,19 @@ Jacobian / Whole-Body Control
 <li>向前重新模擬運動。</li>
 <li>持續更新直到滿足終止條件。</li>
 </ol>
-<pre><code class="language-text">初始控制軌跡
-      ↓
-局部線性化
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">初</span><span class="w2">始</span><span class="w2">控</span><span class="w2">制</span><span class="w2">軌</span><span class="w2">跡</span>
+      <span class="w1">↓</span>
+<span class="w2">局</span><span class="w2">部</span><span class="w2">線</span><span class="w2">性</span><span class="w2">化</span>
+      <span class="w1">↓</span>
 Backward Pass
-      ↓
-控制策略更新
-      ↓
+      <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">策</span><span class="w2">略</span><span class="w2">更</span><span class="w2">新</span>
+      <span class="w1">↓</span>
 Forward Rollout
-      ↓
-重新取得運動軌跡
-      ↓
-重複
+      <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">新</span><span class="w2">取</span><span class="w2">得</span><span class="w2">運</span><span class="w2">動</span><span class="w2">軌</span><span class="w2">跡</span>
+      <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">複</span>
 </code></pre>
 <h2 id="h247">6.55.2 DDP</h2>
 <p>DDP 與 iLQR 具有密切關係，但標準 DDP 進一步利用動力學的二階導數資訊。</p>
@@ -3545,19 +3545,19 @@ Forward Rollout
 <h2 id="h249">Model Predictive Path Integral Control</h2>
 <p>MPPI 是一種利用大量候選控制序列及動態模擬，更新預測控制策略的方法。</p>
 <h2 id="h250">6.56.1 基本架構</h2>
-<pre><code class="language-text">目前控制序列
-       ↓
-產生多組控制擾動
-       ↓
-並行模擬大量未來軌跡
-       ↓
-計算各軌跡成本
-       ↓
-較低成本軌跡取得較高權重
-       ↓
-更新控制序列
-       ↓
-執行第一步控制
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">控</span><span class="w2">制</span><span class="w2">序</span><span class="w2">列</span>
+       <span class="w1">↓</span>
+<span class="w2">產</span><span class="w2">生</span><span class="w2">多</span><span class="w2">組</span><span class="w2">控</span><span class="w2">制</span><span class="w2">擾</span><span class="w2">動</span>
+       <span class="w1">↓</span>
+<span class="w2">並</span><span class="w2">行</span><span class="w2">模</span><span class="w2">擬</span><span class="w2">大</span><span class="w2">量</span><span class="w2">未</span><span class="w2">來</span><span class="w2">軌</span><span class="w2">跡</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">各</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">成</span><span class="w2">本</span>
+       <span class="w1">↓</span>
+<span class="w2">較</span><span class="w2">低</span><span class="w2">成</span><span class="w2">本</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">取</span><span class="w2">得</span><span class="w2">較</span><span class="w2">高</span><span class="w2">權</span><span class="w2">重</span>
+       <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">控</span><span class="w2">制</span><span class="w2">序</span><span class="w2">列</span>
+       <span class="w1">↓</span>
+<span class="w2">執</span><span class="w2">行</span><span class="w2">第</span><span class="w2">一</span><span class="w2">步</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <h2 id="h251">6.56.2 成本權重概念</h2>
 <p>候選軌跡可以使用類似以下形式建立權重：</p>
@@ -3680,14 +3680,14 @@ R&amp;p\\
 <p>許多機器人具有連續運動與離散事件同時存在的特性。</p>
 <p>例如四足機器人的關節角度連續變化，但足端接觸與離地則會造成動態模式切換。</p>
 <h2 id="h260">6.58.1 Hybrid System</h2>
-<pre><code class="language-text">Mode A：連續動態
-       ↓
-事件發生
-       ↓
-Mode B：不同連續動態
-       ↓
-另一個事件
-       ↓
+<pre class="grid"><code class="language-text">Mode A<span class="w2">：</span><span class="w2">連</span><span class="w2">續</span><span class="w2">動</span><span class="w2">態</span>
+       <span class="w1">↓</span>
+<span class="w2">事</span><span class="w2">件</span><span class="w2">發</span><span class="w2">生</span>
+       <span class="w1">↓</span>
+Mode B<span class="w2">：</span><span class="w2">不</span><span class="w2">同</span><span class="w2">連</span><span class="w2">續</span><span class="w2">動</span><span class="w2">態</span>
+       <span class="w1">↓</span>
+<span class="w2">另</span><span class="w2">一</span><span class="w2">個</span><span class="w2">事</span><span class="w2">件</span>
+       <span class="w1">↓</span>
 Mode C
 </code></pre>
 <h2 id="h261">6.58.2 常見案例</h2>
@@ -3772,14 +3772,14 @@ Mode C
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>h</mi><mo>˙</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>u</mi><mo stretchy="false">)</mo><mo>+</mo><mi>α</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot h(x,u)+\alpha(h(x))\geq0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1813em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">h</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>這項條件限制機器人接近安全邊界的行為。</p>
 <h2 id="h268">6.60.3 Safety Filter</h2>
-<pre><code class="language-text">原始控制器
-      ↓
-期望控制輸出
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">始</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+      <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span>
+      <span class="w1">↓</span>
 CBF Safety Filter
-      ↓
-符合安全條件的控制輸出
-      ↓
+      <span class="w1">↓</span>
+<span class="w2">符</span><span class="w2">合</span><span class="w2">安</span><span class="w2">全</span><span class="w2">條</span><span class="w2">件</span><span class="w2">的</span><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span>
+      <span class="w1">↓</span>
 Robot
 </code></pre>
 <p>典型最佳化形式：</p>
@@ -3925,24 +3925,24 @@ Robot
 \sum_t\gamma^tr_t
 \right]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.3479em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7521em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbb">E</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">[</span></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">]</span></span></span></span></span></span></span></p>
 <h2 id="h278">6.62.2 訓練與部署</h2>
-<pre><code class="language-text">訓練階段：
+<pre class="grid"><code class="language-text"><span class="w2">訓</span><span class="w2">練</span><span class="w2">階</span><span class="w2">段</span><span class="w2">：</span>
 
-模擬環境／實際資料
-          ↓
-控制策略反覆學習
-          ↓
-取得 Policy
+<span class="w2">模</span><span class="w2">擬</span><span class="w2">環</span><span class="w2">境</span><span class="w2">／</span><span class="w2">實</span><span class="w2">際</span><span class="w2">資</span><span class="w2">料</span>
+          <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">策</span><span class="w2">略</span><span class="w2">反</span><span class="w2">覆</span><span class="w2">學</span><span class="w2">習</span>
+          <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span> Policy
 
 
-部署階段：
+<span class="w2">部</span><span class="w2">署</span><span class="w2">階</span><span class="w2">段</span><span class="w2">：</span>
 
-機器人感測狀態
-          ↓
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">感</span><span class="w2">測</span><span class="w2">狀</span><span class="w2">態</span>
+          <span class="w1">↓</span>
 Policy Inference
-          ↓
-關節／速度／力矩命令
-          ↓
-底層控制器
+          <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">／</span><span class="w2">速</span><span class="w2">度</span><span class="w2">／</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+          <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">層</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
 </code></pre>
 <p>學習策略的輸出不一定是馬達電壓。</p>
 <p>例如四足機器人的神經網路可能只輸出關節位置目標，再由傳統 PD 與 FOC 控制器執行。</p>
@@ -3983,9 +3983,9 @@ Policy Inference
 <p>高性能機器人不一定需要完全移除傳統控制器。</p>
 <p>一種常見混合思想：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>u</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi><mo>−</mo><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>l</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>n</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u=u_{model-based}+u_{learned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">ba</span><span class="mord mathnormal mtight">se</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
-<pre><code class="language-text">物理模型控制器 ──────┐
-                     ├── 控制輸出
-神經網路補償 ────────┘
+<pre class="grid"><code class="language-text"><span class="w2">物</span><span class="w2">理</span><span class="w2">模</span><span class="w2">型</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+                     <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span>
+<span class="w2">神</span><span class="w2">經</span><span class="w2">網</span><span class="w2">路</span><span class="w2">補</span><span class="w2">償</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <h2 id="h281">6.62.5 學習式控制的工程限制</h2>
 <div class="tbl"><table><thead>
@@ -4035,32 +4035,32 @@ Policy Inference
 <p>PX4 是將多種基本控制技術整合成完整實際系統的工程案例。</p>
 <p>本節以標準多旋翼控制架構為主。</p>
 <h2 id="h283">6.63.1 典型控制鏈</h2>
-<pre><code class="language-text">Trajectory Setpoint
-        ↓
+<pre class="grid"><code class="language-text">Trajectory Setpoint
+        <span class="w1">↓</span>
 Position Controller
-        ↓
+        <span class="w1">↓</span>
 Velocity Setpoint
-        ↓
+        <span class="w1">↓</span>
 Velocity Controller
-        ↓
+        <span class="w1">↓</span>
 Acceleration Setpoint
-        ↓
+        <span class="w1">↓</span>
 Thrust &amp; Attitude Conversion
-        ↓
+        <span class="w1">↓</span>
 Attitude Setpoint
-        ↓
+        <span class="w1">↓</span>
 Attitude Controller
-        ↓
+        <span class="w1">↓</span>
 Body Rate Setpoint
-        ↓
+        <span class="w1">↓</span>
 Angular Rate Controller
-        ↓
+        <span class="w1">↓</span>
 Torque &amp; Thrust Setpoint
-        ↓
+        <span class="w1">↓</span>
 Control Allocation
-        ↓
+        <span class="w1">↓</span>
 Actuator Commands
-        ↓
+        <span class="w1">↓</span>
 ESC / Motor / Propeller
 </code></pre>
 <h2 id="h284">6.63.2 各控制層的數學定位</h2>
@@ -4223,35 +4223,35 @@ K_{ff}\omega_d</annotation></semantics></math></span><span class="katex-html" ar
 <h2 id="h290">Manipulator Control Architecture</h2>
 <p>機械手臂可以具有多種不同控制方式。</p>
 <h2 id="h291">6.64.1 傳統工業伺服架構</h2>
-<pre><code class="language-text">末端目標
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">末</span><span class="w2">端</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
 Inverse Kinematics
-    ↓
-關節軌跡
-    ↓
+    <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">軌</span><span class="w2">跡</span>
+    <span class="w1">↓</span>
 Position / Velocity Control
-    ↓
+    <span class="w1">↓</span>
 Motor Current Control
 </code></pre>
 <p>其主要目標是高精度位置追蹤及重複性。</p>
 <h2 id="h292">6.64.2 模型式力矩控制</h2>
-<pre><code class="language-text">關節目標軌跡
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">關</span><span class="w2">節</span><span class="w2">目</span><span class="w2">標</span><span class="w2">軌</span><span class="w2">跡</span>
+       <span class="w1">↓</span>
 Computed Torque Controller
-       ↓
-關節力矩
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span>
+       <span class="w1">↓</span>
 FOC Current Control
 </code></pre>
 <p>適合需要動力學補償及高動態追蹤的操作。</p>
 <h2 id="h293">6.64.3 接觸控制</h2>
-<pre><code class="language-text">目標位置／接觸力量
-           ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span><span class="w2">／</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">力</span><span class="w2">量</span>
+           <span class="w1">↓</span>
 Impedance / Admittance Control
-           ↓
-關節位置或力矩命令
-           ↓
-底層伺服控制
+           <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">或</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+           <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">層</span><span class="w2">伺</span><span class="w2">服</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>適合協作、組裝、研磨及其他接觸操作。</p>
 <p>機械手臂不一定需要使用相同控制器完成所有任務。</p>
@@ -4260,18 +4260,18 @@ Impedance / Admittance Control
 <h1 id="s6-65">6.65 AMR 與輪式機器人控制架構</h1>
 <h2 id="h294">Mobile Robot Control</h2>
 <h2 id="h295">6.65.1 基本控制鏈</h2>
-<pre><code class="language-text">導航路徑
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">導</span><span class="w2">航</span><span class="w2">路</span><span class="w2">徑</span>
+    <span class="w1">↓</span>
 Path Tracking Controller
-    ↓
-車體速度／角速度
-    ↓
+    <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">體</span><span class="w2">速</span><span class="w2">度</span><span class="w2">／</span><span class="w2">角</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
 Inverse Kinematics
-    ↓
-各車輪速度目標
-    ↓
+    <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">速</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
 Motor Velocity PI
-    ↓
+    <span class="w1">↓</span>
 Current Control
 </code></pre>
 <h2 id="h296">6.65.2 常見路徑追蹤方法</h2>
@@ -4320,20 +4320,20 @@ Current Control
 <h2 id="h299">Quadruped Control</h2>
 <p>四足機器人同時需要管理機體運動、足端接觸、關節力矩與步態時序。</p>
 <h2 id="h300">6.66.1 典型模型式控制架構</h2>
-<pre><code class="language-text">速度與姿態目標
-        ↓
-步態與足端規劃
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">速</span><span class="w2">度</span><span class="w2">與</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">目</span><span class="w2">標</span>
+        <span class="w1">↓</span>
+<span class="w2">步</span><span class="w2">態</span><span class="w2">與</span><span class="w2">足</span><span class="w2">端</span><span class="w2">規</span><span class="w2">劃</span>
+        <span class="w1">↓</span>
 MPC / Centroidal Controller
-        ↓
-期望地面反作用力
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span><span class="w2">地</span><span class="w2">面</span><span class="w2">反</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span>
+        <span class="w1">↓</span>
 Whole-Body Controller
-        ↓
-關節力矩與阻抗命令
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">與</span><span class="w2">阻</span><span class="w2">抗</span><span class="w2">命</span><span class="w2">令</span>
+        <span class="w1">↓</span>
 Actuator Controller
-        ↓
+        <span class="w1">↓</span>
 FOC
 </code></pre>
 <h2 id="h301">6.66.2 不同層級的控制方法</h2>
@@ -4370,16 +4370,16 @@ FOC
 </tr>
 </tbody>
 </table></div><h2 id="h302">6.66.3 學習式控制架構</h2>
-<pre><code class="language-text">目標速度
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span>
     +
-機體與關節狀態
-    ↓
+<span class="w2">機</span><span class="w2">體</span><span class="w2">與</span><span class="w2">關</span><span class="w2">節</span><span class="w2">狀</span><span class="w2">態</span>
+    <span class="w1">↓</span>
 Neural Network Policy
-    ↓
-關節位置／力矩目標
-    ↓
-低層 PD／Torque Control
-    ↓
+    <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">／</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
+<span class="w2">低</span><span class="w2">層</span> PD<span class="w2">／</span>Torque Control
+    <span class="w1">↓</span>
 FOC
 </code></pre>
 <p>即使上層使用強化學習，底層仍然可能大量使用傳統控制技術。</p>
@@ -4396,21 +4396,21 @@ FOC
 <li>所有關節都不能超出力矩能力。</li>
 </ul>
 <h2 id="h304">6.67.1 典型架構</h2>
-<pre><code class="language-text">多項全身任務
-    │
-    ├── 質心目標
-    ├── 身體姿態
-    ├── 足端位置
-    ├── 手部操作
-    └── 平衡與安全限制
-             ↓
+<pre class="grid"><code class="language-text"><span class="w2">多</span><span class="w2">項</span><span class="w2">全</span><span class="w2">身</span><span class="w2">任</span><span class="w2">務</span>
+    <span class="w1 k k2502">│</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">質</span><span class="w2">心</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">身</span><span class="w2">體</span><span class="w2">姿</span><span class="w2">態</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">足</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">手</span><span class="w2">部</span><span class="w2">操</span><span class="w2">作</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">平</span><span class="w2">衡</span><span class="w2">與</span><span class="w2">安</span><span class="w2">全</span><span class="w2">限</span><span class="w2">制</span>
+             <span class="w1">↓</span>
       Whole-Body Control
-             ↓
-         QP／HQP
-             ↓
-        各關節力矩
-             ↓
-       致動器控制器
+             <span class="w1">↓</span>
+         QP<span class="w2">／</span>HQP
+             <span class="w1">↓</span>
+        <span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span>
+             <span class="w1">↓</span>
+       <span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
 </code></pre>
 <h2 id="h305">6.67.2 控制最佳化</h2>
 <p>概念性形式：</p>
@@ -4605,29 +4605,29 @@ S^T\tau+J_c^T\lambda</annotation></semantics></math></span><span class="katex-ht
 <h2 id="h310">Combined Control Architecture</h2>
 <p>實際機器人很少只使用一種控制演算法。</p>
 <p>例如高性能足式機器人可能同時使用：</p>
-<pre><code class="language-text">步態規劃
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">步</span><span class="w2">態</span><span class="w2">規</span><span class="w2">劃</span>
+    <span class="w1">↓</span>
 MPC
-    ↓
+    <span class="w1">↓</span>
 Whole-Body Control
-    ↓
+    <span class="w1">↓</span>
 Joint PD Impedance
-    ↓
+    <span class="w1">↓</span>
 Current PI
-    ↓
+    <span class="w1">↓</span>
 FOC / SVPWM
-    ↓
+    <span class="w1">↓</span>
 Motor
 </code></pre>
 <p>同時另外具有：</p>
-<pre><code class="language-text">IMU / Encoder / Force Sensor
-              ↓
+<pre class="grid"><code class="language-text">IMU / Encoder / Force Sensor
+              <span class="w1">↓</span>
 EKF / State Observer
-              ↓
-提供各控制層回授
+              <span class="w1">↓</span>
+<span class="w2">提</span><span class="w2">供</span><span class="w2">各</span><span class="w2">控</span><span class="w2">制</span><span class="w2">層</span><span class="w2">回</span><span class="w2">授</span>
 </code></pre>
 <p>並配合：</p>
-<pre><code class="language-text">DOB
+<pre class="grid"><code class="language-text">DOB
 Notch Filter
 Gain Scheduling
 Anti-windup
@@ -4725,13 +4725,13 @@ Fault Monitoring
 <p>假設 MPC 每 20 ms 更新一次。</p>
 <p>即使平均求解時間只有 5 ms，若某些情況下需要 100 ms，仍然可能造成控制中斷或命令延遲。</p>
 <h2 id="h315">6.70.3 多速率控制</h2>
-<pre><code class="language-text">MPC：低頻更新目標
-         ↓
-WBC：較高頻執行
-         ↓
-Joint Controller：快速修正
-         ↓
-Current Loop：高頻電磁控制
+<pre class="grid"><code class="language-text">MPC<span class="w2">：</span><span class="w2">低</span><span class="w2">頻</span><span class="w2">更</span><span class="w2">新</span><span class="w2">目</span><span class="w2">標</span>
+         <span class="w1">↓</span>
+WBC<span class="w2">：</span><span class="w2">較</span><span class="w2">高</span><span class="w2">頻</span><span class="w2">執</span><span class="w2">行</span>
+         <span class="w1">↓</span>
+Joint Controller<span class="w2">：</span><span class="w2">快</span><span class="w2">速</span><span class="w2">修</span><span class="w2">正</span>
+         <span class="w1">↓</span>
+Current Loop<span class="w2">：</span><span class="w2">高</span><span class="w2">頻</span><span class="w2">電</span><span class="w2">磁</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>這種架構可以兼顧上層演算法的運算複雜度，以及底層控制所需要的快速響應。</p>
 <h2 id="h316">6.70.4 控制輸出有效性</h2>
@@ -4823,25 +4823,25 @@ Current Loop：高頻電磁控制
 </tbody>
 </table></div><p>Ziegler-Nichols 等歷史方法可作為理解自動調校的基礎，但不應在高風險機器人上直接透過無保護的持續振盪測試取得參數。</p>
 <h2 id="h319">6.71.2 建議調校流程</h2>
-<pre><code class="language-text">確認機械與電氣系統正常
-           ↓
-確認感測器及估測品質
-           ↓
-建立 Plant 或量測響應
-           ↓
-確認致動器能力與限制
-           ↓
-從內環建立穩定控制
-           ↓
-分析時間與頻率響應
-           ↓
-逐步建立外環控制
-           ↓
-加入前饋及干擾補償
-           ↓
-測試不同負載與工作條件
-           ↓
-驗證整體穩定性及安全性
+<pre class="grid"><code class="language-text"><span class="w2">確</span><span class="w2">認</span><span class="w2">機</span><span class="w2">械</span><span class="w2">與</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">系</span><span class="w2">統</span><span class="w2">正</span><span class="w2">常</span>
+           <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">及</span><span class="w2">估</span><span class="w2">測</span><span class="w2">品</span><span class="w2">質</span>
+           <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span> Plant <span class="w2">或</span><span class="w2">量</span><span class="w2">測</span><span class="w2">響</span><span class="w2">應</span>
+           <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">能</span><span class="w2">力</span><span class="w2">與</span><span class="w2">限</span><span class="w2">制</span>
+           <span class="w1">↓</span>
+<span class="w2">從</span><span class="w2">內</span><span class="w2">環</span><span class="w2">建</span><span class="w2">立</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">控</span><span class="w2">制</span>
+           <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">時</span><span class="w2">間</span><span class="w2">與</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">響</span><span class="w2">應</span>
+           <span class="w1">↓</span>
+<span class="w2">逐</span><span class="w2">步</span><span class="w2">建</span><span class="w2">立</span><span class="w2">外</span><span class="w2">環</span><span class="w2">控</span><span class="w2">制</span>
+           <span class="w1">↓</span>
+<span class="w2">加</span><span class="w2">入</span><span class="w2">前</span><span class="w2">饋</span><span class="w2">及</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">補</span><span class="w2">償</span>
+           <span class="w1">↓</span>
+<span class="w2">測</span><span class="w2">試</span><span class="w2">不</span><span class="w2">同</span><span class="w2">負</span><span class="w2">載</span><span class="w2">與</span><span class="w2">工</span><span class="w2">作</span><span class="w2">條</span><span class="w2">件</span>
+           <span class="w1">↓</span>
+<span class="w2">驗</span><span class="w2">證</span><span class="w2">整</span><span class="w2">體</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">性</span><span class="w2">及</span><span class="w2">安</span><span class="w2">全</span><span class="w2">性</span>
 </code></pre>
 <h2 id="h320">6.71.3 自動調校不等於自動設計完整控制器</h2>
 <p>Autotune 可以協助取得適合特定模型及測試條件的控制參數。</p>
@@ -4922,27 +4922,27 @@ Current Loop：高頻電磁控制
 </tbody>
 </table></div><h2 id="h322">6.72.1 案例一：無人機提高 Rate P 後開始振盪</h2>
 <p>可能因果關係：</p>
-<pre><code class="language-text">Rate P 增加
-     ↓
-迴路頻寬提高
-     ↓
-進入馬達延遲或機架共振區域
-     ↓
-有效穩定裕度下降
-     ↓
-出現振盪
+<pre class="grid"><code class="language-text">Rate P <span class="w2">增</span><span class="w2">加</span>
+     <span class="w1">↓</span>
+<span class="w2">迴</span><span class="w2">路</span><span class="w2">頻</span><span class="w2">寬</span><span class="w2">提</span><span class="w2">高</span>
+     <span class="w1">↓</span>
+<span class="w2">進</span><span class="w2">入</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">延</span><span class="w2">遲</span><span class="w2">或</span><span class="w2">機</span><span class="w2">架</span><span class="w2">共</span><span class="w2">振</span><span class="w2">區</span><span class="w2">域</span>
+     <span class="w1">↓</span>
+<span class="w2">有</span><span class="w2">效</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">裕</span><span class="w2">度</span><span class="w2">下</span><span class="w2">降</span>
+     <span class="w1">↓</span>
+<span class="w2">出</span><span class="w2">現</span><span class="w2">振</span><span class="w2">盪</span>
 </code></pre>
 <p>應分析機體角速度、目標角速度、控制輸出、陀螺儀頻譜、馬達響應及濾波延遲。</p>
 <p>不能只根據振盪外觀就判斷必然是 P 或 D 的問題。</p>
 <h2 id="h323">6.72.2 案例二：機械手臂在不同姿態下需要不同 PID</h2>
 <p>可能原因：</p>
-<pre><code class="language-text">關節構型改變
-      ↓
-等效質量矩陣改變
-      ↓
-相同力矩造成不同加速度
-      ↓
-原有控制增益不再具有相同響應
+<pre class="grid"><code class="language-text"><span class="w2">關</span><span class="w2">節</span><span class="w2">構</span><span class="w2">型</span><span class="w2">改</span><span class="w2">變</span>
+      <span class="w1">↓</span>
+<span class="w2">等</span><span class="w2">效</span><span class="w2">質</span><span class="w2">量</span><span class="w2">矩</span><span class="w2">陣</span><span class="w2">改</span><span class="w2">變</span>
+      <span class="w1">↓</span>
+<span class="w2">相</span><span class="w2">同</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">造</span><span class="w2">成</span><span class="w2">不</span><span class="w2">同</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
+      <span class="w1">↓</span>
+<span class="w2">原</span><span class="w2">有</span><span class="w2">控</span><span class="w2">制</span><span class="w2">增</span><span class="w2">益</span><span class="w2">不</span><span class="w2">再</span><span class="w2">具</span><span class="w2">有</span><span class="w2">相</span><span class="w2">同</span><span class="w2">響</span><span class="w2">應</span>
 </code></pre>
 <p>可能改善方向：</p>
 <div class="tbl"><table><thead>
@@ -4983,13 +4983,13 @@ Current Loop：高頻電磁控制
 <p>這說明 MPC 並不是平衡能力的自動保證。</p>
 <h2 id="h325">6.72.4 案例四：AMR 車輪速度控制良好但路徑追蹤失敗</h2>
 <p>可能因果關係：</p>
-<pre><code class="language-text">車輪速度追蹤正確
-        ↓
-但車輪與地面發生滑動
-        ↓
-車體實際運動不符合運動學模型
-        ↓
-位置與航向產生偏差
+<pre class="grid"><code class="language-text"><span class="w2">車</span><span class="w2">輪</span><span class="w2">速</span><span class="w2">度</span><span class="w2">追</span><span class="w2">蹤</span><span class="w2">正</span><span class="w2">確</span>
+        <span class="w1">↓</span>
+<span class="w2">但</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">與</span><span class="w2">地</span><span class="w2">面</span><span class="w2">發</span><span class="w2">生</span><span class="w2">滑</span><span class="w2">動</span>
+        <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">體</span><span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span><span class="w2">不</span><span class="w2">符</span><span class="w2">合</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">模</span><span class="w2">型</span>
+        <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">航</span><span class="w2">向</span><span class="w2">產</span><span class="w2">生</span><span class="w2">偏</span><span class="w2">差</span>
 </code></pre>
 <p>此時可能需要滑動估測、車體運動回授、牽引力限制或重新設計路徑追蹤控制。</p>
 <hr>
@@ -5093,19 +5093,19 @@ Current Loop：高頻電磁控制
 <h1 id="s6-74">6.74 控制系統驗證</h1>
 <h2 id="h331">Control System Verification</h2>
 <h2 id="h332">6.74.1 驗證層級</h2>
-<pre><code class="language-text">數學模型與控制律檢查
-           ↓
+<pre class="grid"><code class="language-text"><span class="w2">數</span><span class="w2">學</span><span class="w2">模</span><span class="w2">型</span><span class="w2">與</span><span class="w2">控</span><span class="w2">制</span><span class="w2">律</span><span class="w2">檢</span><span class="w2">查</span>
+           <span class="w1">↓</span>
 Model-in-the-loop
-           ↓
+           <span class="w1">↓</span>
 Software-in-the-loop
-           ↓
+           <span class="w1">↓</span>
 Hardware-in-the-loop
-           ↓
-致動器台架測試
-           ↓
-受限制的實體機器人測試
-           ↓
-完整工作條件驗證
+           <span class="w1">↓</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">台</span><span class="w2">架</span><span class="w2">測</span><span class="w2">試</span>
+           <span class="w1">↓</span>
+<span class="w2">受</span><span class="w2">限</span><span class="w2">制</span><span class="w2">的</span><span class="w2">實</span><span class="w2">體</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">測</span><span class="w2">試</span>
+           <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">整</span><span class="w2">工</span><span class="w2">作</span><span class="w2">條</span><span class="w2">件</span><span class="w2">驗</span><span class="w2">證</span>
 </code></pre>
 <h2 id="h333">6.74.2 Model-in-the-loop</h2>
 <p>利用數學模型驗證控制演算法的基本行為。</p>
@@ -5169,21 +5169,21 @@ Hardware-in-the-loop
 <p>模擬成功不代表實機一定成功。</p>
 <p>短時間測試成功，也不代表所有工作條件都已經獲得驗證。</p>
 <p>完整控制系統需要逐步確認：</p>
-<pre><code class="language-text">演算法正確
+<pre class="grid"><code class="language-text"><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span><span class="w2">正</span><span class="w2">確</span>
      +
-數值實現正確
+<span class="w2">數</span><span class="w2">值</span><span class="w2">實</span><span class="w2">現</span><span class="w2">正</span><span class="w2">確</span>
      +
-物理模型合理
+<span class="w2">物</span><span class="w2">理</span><span class="w2">模</span><span class="w2">型</span><span class="w2">合</span><span class="w2">理</span>
      +
-感測資訊可靠
+<span class="w2">感</span><span class="w2">測</span><span class="w2">資</span><span class="w2">訊</span><span class="w2">可</span><span class="w2">靠</span>
      +
-致動器能力足夠
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">能</span><span class="w2">力</span><span class="w2">足</span><span class="w2">夠</span>
      +
-即時執行可靠
+<span class="w2">即</span><span class="w2">時</span><span class="w2">執</span><span class="w2">行</span><span class="w2">可</span><span class="w2">靠</span>
      +
-異常處理有效
-     ↓
-可信的機器人控制系統
+<span class="w2">異</span><span class="w2">常</span><span class="w2">處</span><span class="w2">理</span><span class="w2">有</span><span class="w2">效</span>
+     <span class="w1">↓</span>
+<span class="w2">可</span><span class="w2">信</span><span class="w2">的</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span>
 </code></pre>
 <hr>
 <h1 id="s6-75">6.75 本章核心公式</h1>
@@ -5403,95 +5403,95 @@ Hardware-in-the-loop
 </tbody>
 </table></div><hr>
 <h1 id="s6-76">6.76 本章技術知識地圖</h1>
-<pre><code class="language-text">Control Algorithms
-│
-├── Classical Control
-│   ├── P
-│   ├── PI
-│   ├── PD
-│   ├── PID
-│   ├── Anti-windup
-│   ├── Feedforward
-│   └── Cascade Control
-│
-├── System Analysis
-│   ├── Transfer Function
-│   ├── First / Second-order System
-│   ├── Poles &amp; Zeros
-│   ├── Step Response
-│   ├── Frequency Response
-│   ├── Bode Plot
-│   ├── Nyquist Criterion
-│   ├── Root Locus
-│   ├── Stability Margin
-│   ├── Sensitivity Function
-│   └── Loop Shaping
-│
-├── Modern Control
-│   ├── State-space
-│   ├── Linearization
-│   ├── Controllability
-│   ├── State Feedback
-│   ├── Pole Placement
-│   ├── LQR
-│   ├── LQI
-│   ├── TVLQR
-│   └── LQG
-│
-├── Nonlinear Control
-│   ├── Lyapunov Stability
-│   ├── Feedback Linearization
-│   ├── Computed Torque
-│   ├── Sliding Mode
-│   ├── Backstepping
-│   ├── Energy Shaping
-│   ├── Passivity
-│   ├── Geometric Control
-│   └── Hybrid Control
-│
-├── Robust &amp; Adaptive Control
-│   ├── Robust Stability
-│   ├── Robust Performance
-│   ├── H-infinity
-│   ├── Gain Scheduling
-│   ├── Adaptive Control
-│   ├── MRAC
-│   ├── DOB
-│   ├── ADRC / ESO
-│   └── INDI
-│
-├── Optimal &amp; Predictive Control
-│   ├── Optimal Control
-│   ├── Linear MPC
-│   ├── NMPC
-│   ├── Robust MPC
-│   ├── Tube MPC
-│   ├── Stochastic MPC
-│   ├── iLQR
-│   ├── DDP
-│   └── MPPI
-│
-├── Constrained &amp; Safety Control
-│   ├── Control Allocation
-│   ├── QP / NLP
-│   ├── CLF
-│   ├── CBF
-│   └── Safety Filter
-│
-├── Learning-based Control
-│   ├── Reinforcement Learning
-│   ├── Model-based Learning
-│   ├── Neural Dynamics
-│   ├── Residual Control
-│   └── Hybrid Learning Control
-│
-└── Engineering
-    ├── System Identification
-    ├── Controller Tuning
-    ├── Real-time Implementation
-    ├── Performance Evaluation
-    ├── Fault Handling
-    └── Control Verification
+<pre class="grid"><code class="language-text">Control Algorithms
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Classical Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> P
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PI
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PD
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PID
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Anti-windup
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedforward
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cascade Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> System Analysis
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Transfer Function
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> First / Second-order System
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Poles &amp; Zeros
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Step Response
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Frequency Response
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bode Plot
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Nyquist Criterion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Root Locus
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stability Margin
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensitivity Function
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Loop Shaping
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Modern Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State-space
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Linearization
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Controllability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Feedback
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Pole Placement
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LQR
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LQI
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> TVLQR
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LQG
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Nonlinear Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lyapunov Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedback Linearization
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Computed Torque
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sliding Mode
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Backstepping
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Energy Shaping
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Passivity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Geometric Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hybrid Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust &amp; Adaptive Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Performance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> H-infinity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gain Scheduling
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Adaptive Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MRAC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DOB
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ADRC / ESO
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> INDI
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Optimal &amp; Predictive Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Optimal Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Linear MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> NMPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Tube MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stochastic MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> iLQR
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DDP
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MPPI
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Constrained &amp; Safety Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Allocation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> QP / NLP
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CLF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CBF
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety Filter
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Learning-based Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reinforcement Learning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Model-based Learning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Neural Dynamics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Residual Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hybrid Learning Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Engineering
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> System Identification
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Controller Tuning
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Implementation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Performance Evaluation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault Handling
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Verification
 </code></pre>
 <hr>
 <h1 id="s6-77">6.77 本章觀念複習</h1>
@@ -5774,19 +5774,19 @@ Hardware-in-the-loop
 <h1 id="h350">下一章　路徑與軌跡規劃</h1>
 <h2 id="h351">Path &amp; Trajectory Planning</h2>
 <p>前六章已經建立：</p>
-<pre><code class="language-text">控制系統基礎
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span><span class="w2">基</span><span class="w2">礎</span>
        +
-運動學
+<span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
        +
-動力學
+<span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
        +
-馬達與致動器控制
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
        +
-狀態估測
+<span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
        +
-控制演算法
-       ↓
-完整的機器人運動控制能力
+<span class="w2">控</span><span class="w2">制</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+       <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">整</span><span class="w2">的</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">能</span><span class="w2">力</span>
 </code></pre>
 <p>但目前仍然有一項尚未完整討論的問題：</p>
 <p><strong>控制器所追蹤的目標，究竟是如何產生的？</strong></p>

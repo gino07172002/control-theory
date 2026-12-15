@@ -20,15 +20,15 @@
 <hr>
 <h1 id="sR1-0">R1.0 本章導論</h1>
 <p>假設我們要把第十三章 13.0 那套分層控制系統，真的裝到一台移動機器人上。</p>
-<pre><code class="language-text">光達、相機、輪子編碼器
-      ↓
-定位
-      ↓
-導航（找路、避障）
-      ↓
-底盤控制器
-      ↓
-馬達驅動
+<pre class="grid"><code class="language-text"><span class="w2">光</span><span class="w2">達</span><span class="w2">、</span><span class="w2">相</span><span class="w2">機</span><span class="w2">、</span><span class="w2">輪</span><span class="w2">子</span><span class="w2">編</span><span class="w2">碼</span><span class="w2">器</span>
+      <span class="w1">↓</span>
+<span class="w2">定</span><span class="w2">位</span>
+      <span class="w1">↓</span>
+<span class="w2">導</span><span class="w2">航</span><span class="w2">（</span><span class="w2">找</span><span class="w2">路</span><span class="w2">、</span><span class="w2">避</span><span class="w2">障</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">盤</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">驅</span><span class="w2">動</span>
 </code></pre>
 <p>每一層都是一段程式，而且常常是不同人寫的。這時候要回答：</p>
 <ul>
@@ -46,29 +46,29 @@
 <p>安裝、指令和程式碼不放在本篇，放在「ROS 2 篇附錄：動手做對照」，連到另一份 ROS 2 學習筆記。</p>
 <p>ROS 2 每年 5 月出一個版本。本篇寫作時（2026 年），最新的長期支援版是 Lyrical（支援到 2031 年），之前的 Jazzy 支援到 2029 年，Humble 支援到 2027 年。本篇只寫各版本都成立的觀念；和版本有關的地方會特別註明。</p>
 <h2 id="h4">本章知識架構</h2>
-<pre><code class="language-text">ROS 2 總覽
-│
-├── 節點與資料流
-│   ├── Node
-│   ├── Topic
-│   ├── Interface
-│   ├── Service
-│   └── Action
-│
-├── 設定與啟動
-│   ├── Parameter
-│   ├── Launch
-│   └── Namespace／Remap
-│
-├── 節點的生命週期
-│   ├── Lifecycle Node
-│   ├── 啟動順序
-│   └── Composition
-│
-└── 放在哪裡跑
-    ├── 多台電腦
-    ├── ROS 2 不該負責的事
-    └── 工程案例
+<pre class="grid"><code class="language-text">ROS 2 <span class="w2">總</span><span class="w2">覽</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">節</span><span class="w2">點</span><span class="w2">與</span><span class="w2">資</span><span class="w2">料</span><span class="w2">流</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Node
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Topic
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Interface
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Service
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Action
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">設</span><span class="w2">定</span><span class="w2">與</span><span class="w2">啟</span><span class="w2">動</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Parameter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Launch
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Namespace<span class="w2">／</span>Remap
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">節</span><span class="w2">點</span><span class="w2">的</span><span class="w2">生</span><span class="w2">命</span><span class="w2">週</span><span class="w2">期</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lifecycle Node
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">啟</span><span class="w2">動</span><span class="w2">順</span><span class="w2">序</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Composition
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">放</span><span class="w2">在</span><span class="w2">哪</span><span class="w2">裡</span><span class="w2">跑</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">多</span><span class="w2">台</span><span class="w2">電</span><span class="w2">腦</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ROS 2 <span class="w2">不</span><span class="w2">該</span><span class="w2">負</span><span class="w2">責</span><span class="w2">的</span><span class="w2">事</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">案</span><span class="w2">例</span>
 </code></pre>
 <hr>
 <h1 id="h5">第一部分　節點與資料流</h1>
@@ -106,9 +106,9 @@
 <h1 id="sR1-2">R1.2 Topic</h1>
 <h2 id="h7">主題</h2>
 <p><strong>Topic</strong> 就是第十三章 13.65 的發布／訂閱：發布的一方一直送，訂閱的一方一直收。</p>
-<pre><code class="language-text">光達節點 ──/scan──→ 導航節點 ──/cmd_vel──→ 底盤驅動
-                          ↑
-定位節點 ──/pose──────────┘
+<pre class="grid"><code class="language-text"><span class="w2">光</span><span class="w2">達</span><span class="w2">節</span><span class="w2">點</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>/scan<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">導</span><span class="w2">航</span><span class="w2">節</span><span class="w2">點</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>/cmd_vel<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">底</span><span class="w2">盤</span><span class="w2">驅</span><span class="w2">動</span>
+                          <span class="w1">↑</span>
+<span class="w2">定</span><span class="w2">位</span><span class="w2">節</span><span class="w2">點</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>/pose<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>它最適合<strong>一直在更新</strong>的資料：感測器讀數、位置、速度命令。</p>
 <p>但它有一個很重要的特性：<strong>發布的一方不知道誰在聽，聽的一方也不知道發布的一方還在不在。</strong></p>
@@ -168,8 +168,8 @@
 <h1 id="sR1-4">R1.4 Service</h1>
 <h2 id="h9">服務</h2>
 <p><strong>Service</strong> 是問一次、答一次：</p>
-<pre><code class="language-text">導航節點 ──「請清除地圖上的舊障礙物」──→ 地圖節點
-導航節點 ←──────「清好了」────────────── 地圖節點
+<pre class="grid"><code class="language-text"><span class="w2">導</span><span class="w2">航</span><span class="w2">節</span><span class="w2">點</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">「</span><span class="w2">請</span><span class="w2">清</span><span class="w2">除</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">上</span><span class="w2">的</span><span class="w2">舊</span><span class="w2">障</span><span class="w2">礙</span><span class="w2">物</span><span class="w2">」</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">地</span><span class="w2">圖</span><span class="w2">節</span><span class="w2">點</span>
+<span class="w2">導</span><span class="w2">航</span><span class="w2">節</span><span class="w2">點</span> <span class="w1">←</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">「</span><span class="w2">清</span><span class="w2">好</span><span class="w2">了</span><span class="w2">」</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">圖</span><span class="w2">節</span><span class="w2">點</span>
 </code></pre>
 <p>適合<strong>偶爾做一次、很快做完</strong>的事：切換模式、重設、查詢。</p>
 <p>不適合放進控制迴路：如果控制程式每一輪都要問一次、等答案，等待的時間就直接變成控制延遲。答案沒回來，這一輪就卡住（R3 會談 executor 怎麼讓這件事更糟）。</p>
@@ -177,12 +177,12 @@
 <h1 id="sR1-5">R1.5 Action</h1>
 <h2 id="h10">動作</h2>
 <p><strong>Action</strong> 給「要做很久」的事用，例如「開到門口」或「手臂照這條軌跡走」：</p>
-<pre><code class="language-text">送出目標：開到門口
-      ↓
-一路回報進度：還有 3 公尺、還有 1 公尺……
-      ↓
-最後回報結果：到了／失敗
-（中途隨時可以取消）
+<pre class="grid"><code class="language-text"><span class="w2">送</span><span class="w2">出</span><span class="w2">目</span><span class="w2">標</span><span class="w2">：</span><span class="w2">開</span><span class="w2">到</span><span class="w2">門</span><span class="w2">口</span>
+      <span class="w1">↓</span>
+<span class="w2">一</span><span class="w2">路</span><span class="w2">回</span><span class="w2">報</span><span class="w2">進</span><span class="w2">度</span><span class="w2">：</span><span class="w2">還</span><span class="w2">有</span> 3 <span class="w2">公</span><span class="w2">尺</span><span class="w2">、</span><span class="w2">還</span><span class="w2">有</span> 1 <span class="w2">公</span><span class="w2">尺</span><span class="w1">…</span><span class="w1">…</span>
+      <span class="w1">↓</span>
+<span class="w2">最</span><span class="w2">後</span><span class="w2">回</span><span class="w2">報</span><span class="w2">結</span><span class="w2">果</span><span class="w2">：</span><span class="w2">到</span><span class="w2">了</span><span class="w2">／</span><span class="w2">失</span><span class="w2">敗</span>
+<span class="w2">（</span><span class="w2">中</span><span class="w2">途</span><span class="w2">隨</span><span class="w2">時</span><span class="w2">可</span><span class="w2">以</span><span class="w2">取</span><span class="w2">消</span><span class="w2">）</span>
 </code></pre>
 <p>例子：</p>
 <ul>
@@ -255,12 +255,12 @@
 <h1 id="sR1-10">R1.10 Lifecycle Node</h1>
 <h2 id="h16">受管節點</h2>
 <p>一般節點一開起來就開始工作。<strong>受管節點</strong>（也叫 lifecycle node）不一樣，它有幾個固定的狀態，要由外面的人一步一步帶：</p>
-<pre><code class="language-text">未設定（Unconfigured）
-   ↓ configure：讀參數、開裝置
-待命（Inactive）：準備好了，但還不收不送
-   ↓ activate
-工作中（Active）：真正開始收資料、送命令
-   ↓ deactivate 回到待命
+<pre class="grid"><code class="language-text"><span class="w2">未</span><span class="w2">設</span><span class="w2">定</span><span class="w2">（</span>Unconfigured<span class="w2">）</span>
+   <span class="w1">↓</span> configure<span class="w2">：</span><span class="w2">讀</span><span class="w2">參</span><span class="w2">數</span><span class="w2">、</span><span class="w2">開</span><span class="w2">裝</span><span class="w2">置</span>
+<span class="w2">待</span><span class="w2">命</span><span class="w2">（</span>Inactive<span class="w2">）</span><span class="w2">：</span><span class="w2">準</span><span class="w2">備</span><span class="w2">好</span><span class="w2">了</span><span class="w2">，</span><span class="w2">但</span><span class="w2">還</span><span class="w2">不</span><span class="w2">收</span><span class="w2">不</span><span class="w2">送</span>
+   <span class="w1">↓</span> activate
+<span class="w2">工</span><span class="w2">作</span><span class="w2">中</span><span class="w2">（</span>Active<span class="w2">）</span><span class="w2">：</span><span class="w2">真</span><span class="w2">正</span><span class="w2">開</span><span class="w2">始</span><span class="w2">收</span><span class="w2">資</span><span class="w2">料</span><span class="w2">、</span><span class="w2">送</span><span class="w2">命</span><span class="w2">令</span>
+   <span class="w1">↓</span> deactivate <span class="w2">回</span><span class="w2">到</span><span class="w2">待</span><span class="w2">命</span>
 </code></pre>
 <p>另外還有 cleanup（回到未設定）、shutdown（結束）兩種轉換，出錯時則會進入錯誤處理。</p>
 <p>這樣做的目的：<strong>先確定所有東西都準備好，再讓任何一個開始動。</strong></p>
@@ -305,8 +305,8 @@
 <h1 id="sR1-12">R1.12 Composition</h1>
 <h2 id="h18">把多個節點放進同一個程式</h2>
 <p>節點是邏輯上的單位，但<strong>不一定要各自是一個程式</strong>。ROS 2 可以把好幾個節點放進同一個程式裡執行，叫 Composition。</p>
-<pre><code class="language-text">分開：相機節點（程式 A） ──複製一份影像──→ 偵測節點（程式 B）
-放一起：相機節點、偵測節點都在程式 C 裡，影像可以直接交給對方，不用複製
+<pre class="grid"><code class="language-text"><span class="w2">分</span><span class="w2">開</span><span class="w2">：</span><span class="w2">相</span><span class="w2">機</span><span class="w2">節</span><span class="w2">點</span><span class="w2">（</span><span class="w2">程</span><span class="w2">式</span> A<span class="w2">）</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">複</span><span class="w2">製</span><span class="w2">一</span><span class="w2">份</span><span class="w2">影</span><span class="w2">像</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">偵</span><span class="w2">測</span><span class="w2">節</span><span class="w2">點</span><span class="w2">（</span><span class="w2">程</span><span class="w2">式</span> B<span class="w2">）</span>
+<span class="w2">放</span><span class="w2">一</span><span class="w2">起</span><span class="w2">：</span><span class="w2">相</span><span class="w2">機</span><span class="w2">節</span><span class="w2">點</span><span class="w2">、</span><span class="w2">偵</span><span class="w2">測</span><span class="w2">節</span><span class="w2">點</span><span class="w2">都</span><span class="w2">在</span><span class="w2">程</span><span class="w2">式</span> C <span class="w2">裡</span><span class="w2">，</span><span class="w2">影</span><span class="w2">像</span><span class="w2">可</span><span class="w2">以</span><span class="w2">直</span><span class="w2">接</span><span class="w2">交</span><span class="w2">給</span><span class="w2">對</span><span class="w2">方</span><span class="w2">，</span><span class="w2">不</span><span class="w2">用</span><span class="w2">複</span><span class="w2">製</span>
 </code></pre>
 <p>影像這種大資料，少複製一次，延遲和 CPU 用量都會下降。代價是：同一個程式裡的節點，一個當掉，全部一起倒。這又回到 R1.1 的取捨。</p>
 <hr>
@@ -360,24 +360,24 @@
 <hr>
 <h1 id="sR1-15">R1.15 工程案例：一台移動機器人的節點圖</h1>
 <p>把本章的東西放在一起：</p>
-<pre><code class="language-text">        ┌──────── 筆電 ────────┐
-        │  畫面顯示、遙控、紀錄 │
-        └──────────┬───────────┘
-                   │ 無線網路（不放控制迴路）
-┌──────────────────┴──────────────────────────┐
-│ 機器人上的電腦                               │
-│                                              │
-│  光達 ─/scan─┐                               │
-│              ↓                               │
-│  定位 ─/pose→ 導航（Nav2，受管節點）          │
-│              │ /cmd_vel（Topic）             │
-│              ↓                               │
-│  ros2_control：差速底盤控制器（命令逾時 0.5 秒）│
-└──────────────┬───────────────────────────────┘
-               ↓
-       馬達驅動器（電流控制）
-               ↓
-       硬體急停電路
+<pre class="grid"><code class="language-text">        <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">筆</span><span class="w2">電</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+        <span class="w1 k k2502">│</span> <span class="w2">畫</span><span class="w2">面</span><span class="w2">顯</span><span class="w2">示</span><span class="w2">、</span><span class="w2">遙</span><span class="w2">控</span><span class="w2">、</span><span class="w2">紀</span><span class="w2">錄</span> <span class="w1 k k2502">│</span>
+        <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+                   <span class="w1 k k2502">│</span> <span class="w2">無</span><span class="w2">線</span><span class="w2">網</span><span class="w2">路</span><span class="w2">（</span><span class="w2">不</span><span class="w2">放</span><span class="w2">控</span><span class="w2">制</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">）</span>
+<span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2502">│</span> <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">上</span><span class="w2">的</span><span class="w2">電</span><span class="w2">腦</span>                               <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>                                              <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>  <span class="w2">光</span><span class="w2">達</span> <span class="w1 k k2500">─</span>/scan<span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>                               <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>              <span class="w1">↓</span>                               <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>  <span class="w2">定</span><span class="w2">位</span> <span class="w1 k k2500">─</span>/pose<span class="w1">→</span> <span class="w2">導</span><span class="w2">航</span><span class="w2">（</span>Nav2<span class="w2">，</span><span class="w2">受</span><span class="w2">管</span><span class="w2">節</span><span class="w2">點</span><span class="w2">）</span>         <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>              <span class="w1 k k2502">│</span> /cmd_vel<span class="w2">（</span>Topic<span class="w2">）</span>             <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>              <span class="w1">↓</span>                               <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>  ros2_control <span class="w2">差</span><span class="w2">速</span><span class="w2">底</span><span class="w2">盤</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">（</span><span class="w2">逾</span><span class="w2">時</span> 0.5 <span class="w2">秒</span><span class="w2">）</span>  <span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+               <span class="w1">↓</span>
+       <span class="w2">馬</span><span class="w2">達</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">（</span><span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span><span class="w2">）</span>
+               <span class="w1">↓</span>
+       <span class="w2">硬</span><span class="w2">體</span><span class="w2">急</span><span class="w2">停</span><span class="w2">電</span><span class="w2">路</span>
 </code></pre>
 <ul>
 <li>「開到門口」從筆電用 Action 送給 Nav2。</li>
@@ -387,16 +387,16 @@
 </ul>
 <hr>
 <h1 id="sR1-16">R1.16 本章技術知識地圖</h1>
-<pre><code class="language-text">責任怎麼拆 ─── Node、Composition
-     │
-資料怎麼送 ─── Topic（一直送）、Service（問一次）、Action（做很久）
-     │              └── Interface：欄位對，不代表意思對
-     │
-怎麼設定 ───── Parameter、Launch、Namespace／Remap
-     │
-怎麼開機 ───── Lifecycle Node、管理者、心跳
-     │
-放在哪裡 ───── 多台電腦、ROS_DOMAIN_ID、快的工作往下放
+<pre class="grid"><code class="language-text"><span class="w2">責</span><span class="w2">任</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">拆</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Node<span class="w2">、</span>Composition
+     <span class="w1 k k2502">│</span>
+<span class="w2">資</span><span class="w2">料</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">送</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Topic<span class="w2">（</span><span class="w2">一</span><span class="w2">直</span><span class="w2">送</span><span class="w2">）</span><span class="w2">、</span>Service<span class="w2">（</span><span class="w2">問</span><span class="w2">一</span><span class="w2">次</span><span class="w2">）</span><span class="w2">、</span>Action<span class="w2">（</span><span class="w2">做</span><span class="w2">很</span><span class="w2">久</span><span class="w2">）</span>
+     <span class="w1 k k2502">│</span>              <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Interface<span class="w2">：</span><span class="w2">欄</span><span class="w2">位</span><span class="w2">對</span><span class="w2">，</span><span class="w2">不</span><span class="w2">代</span><span class="w2">表</span><span class="w2">意</span><span class="w2">思</span><span class="w2">對</span>
+     <span class="w1 k k2502">│</span>
+<span class="w2">怎</span><span class="w2">麼</span><span class="w2">設</span><span class="w2">定</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Parameter<span class="w2">、</span>Launch<span class="w2">、</span>Namespace<span class="w2">／</span>Remap
+     <span class="w1 k k2502">│</span>
+<span class="w2">怎</span><span class="w2">麼</span><span class="w2">開</span><span class="w2">機</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lifecycle Node<span class="w2">、</span><span class="w2">管</span><span class="w2">理</span><span class="w2">者</span><span class="w2">、</span><span class="w2">心</span><span class="w2">跳</span>
+     <span class="w1 k k2502">│</span>
+<span class="w2">放</span><span class="w2">在</span><span class="w2">哪</span><span class="w2">裡</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">多</span><span class="w2">台</span><span class="w2">電</span><span class="w2">腦</span><span class="w2">、</span>ROS_DOMAIN_ID<span class="w2">、</span><span class="w2">快</span><span class="w2">的</span><span class="w2">工</span><span class="w2">作</span><span class="w2">往</span><span class="w2">下</span><span class="w2">放</span>
 </code></pre>
 <hr>
 <h1 id="sR1-17">R1.17 本章觀念複習</h1>

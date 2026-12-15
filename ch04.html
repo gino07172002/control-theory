@@ -29,87 +29,87 @@
 <p>在第三章中，我們建立了力量、力矩、質量、慣量及運動之間的物理關係。</p>
 <p>透過動力學模型，可以計算機器人完成指定運動所需要的力矩、推力及接觸力。然而，這些數學結果本身並不會使機器人產生運動，真正執行這些命令的是致動器（Actuator）。</p>
 <p>以電動機器人為例，從控制命令到實際運動，需要經過以下過程：</p>
-<pre><code class="language-text">機器人運動目標
-        ↓
-運動學與動力學
-        ↓
-關節力矩／速度／位置命令
-        ↓
-馬達與致動器控制器
-        ↓
-功率電子驅動電路
-        ↓
-馬達電流
-        ↓
-電磁力矩
-        ↓
-機械傳動
-        ↓
-機器人實際運動
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">目</span><span class="w2">標</span>
+        <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">與</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
+        <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">／</span><span class="w2">速</span><span class="w2">度</span><span class="w2">／</span><span class="w2">位</span><span class="w2">置</span><span class="w2">命</span><span class="w2">令</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+        <span class="w1">↓</span>
+<span class="w2">功</span><span class="w2">率</span><span class="w2">電</span><span class="w2">子</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">電</span><span class="w2">路</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">電</span><span class="w2">流</span>
+        <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">磁</span><span class="w2">力</span><span class="w2">矩</span>
+        <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">械</span><span class="w2">傳</span><span class="w2">動</span>
+        <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>如果馬達控制性能不足，即使上層運動規劃、動力學模型及控制演算法都非常完善，機器人仍然可能出現振動、延遲、追蹤誤差、力量不足或不穩定的行為。</p>
 <p>因此，馬達與致動器控制不只是電機工程的一個獨立領域，也是整個機器人運動控制系統的物理基礎。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">馬達與致動器控制
-│
-├── 馬達與電磁原理
-│   ├── DC Motor
-│   ├── BLDC
-│   ├── PMSM
-│   ├── Stepper Motor
-│   ├── Electromagnetic Torque
-│   ├── Back EMF
-│   └── Motor Parameters
-│
-├── 功率電子與驅動
-│   ├── Inverter
-│   ├── MOSFET
-│   ├── Gate Driver
-│   ├── Commutation
-│   ├── PWM / SVPWM
-│   └── Current Sensing
-│
-├── 馬達控制演算法
-│   ├── Six-step Control
-│   ├── Sinusoidal Control
-│   ├── Clarke Transform
-│   ├── Park Transform
-│   ├── FOC
-│   ├── DTC
-│   ├── MTPA / MTPV
-│   └── Field Weakening
-│
-├── 伺服控制
-│   ├── Current Control
-│   ├── Torque Control
-│   ├── Velocity Control
-│   ├── Position Control
-│   ├── Cascade Control
-│   └── Dual Encoder Control
-│
-├── 機器人關節控制
-│   ├── Direct Drive
-│   ├── Quasi-Direct Drive
-│   ├── Series Elastic Actuator
-│   ├── Joint Torque Control
-│   └── Joint Impedance Control
-│
-├── 性能改善
-│   ├── Sensorless Control
-│   ├── Feedforward
-│   ├── Friction Compensation
-│   ├── Cogging Compensation
-│   ├── Disturbance Observer
-│   └── Resonance Suppression
-│
-└── 工程實現
-    ├── Servo Drive / ESC
-    ├── Real-time Firmware
-    ├── Motor Communication
-    ├── Calibration
-    ├── Electrical Protection
-    ├── Thermal Management
-    └── Testing &amp; Verification
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">電</span><span class="w2">磁</span><span class="w2">原</span><span class="w2">理</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DC Motor
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> BLDC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PMSM
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stepper Motor
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Electromagnetic Torque
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Back EMF
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Parameters
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">功</span><span class="w2">率</span><span class="w2">電</span><span class="w2">子</span><span class="w2">與</span><span class="w2">驅</span><span class="w2">動</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inverter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MOSFET
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gate Driver
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Commutation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PWM / SVPWM
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current Sensing
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">馬</span><span class="w2">達</span><span class="w2">控</span><span class="w2">制</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Six-step Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sinusoidal Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Clarke Transform
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Park Transform
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FOC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DTC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MTPA / MTPV
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Field Weakening
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">伺</span><span class="w2">服</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Velocity Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Position Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cascade Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dual Encoder Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">關</span><span class="w2">節</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Direct Drive
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Quasi-Direct Drive
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Series Elastic Actuator
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Torque Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Impedance Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">性</span><span class="w2">能</span><span class="w2">改</span><span class="w2">善</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensorless Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedforward
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Friction Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cogging Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Resonance Suppression
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">實</span><span class="w2">現</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Servo Drive / ESC
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Firmware
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Communication
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Electrical Protection
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Thermal Management
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Testing &amp; Verification
 </code></pre>
 <hr>
 <h1 id="s4-1">4.1 什麼是致動器？</h1>
@@ -217,39 +217,39 @@
 </tr>
 </tbody>
 </table></div><p>一個完整的機器人關節可能包含：</p>
-<pre><code class="language-text">Joint Actuator
-│
-├── Motor Controller
-├── Power Electronics
-├── Electric Motor
-├── Gearbox
-├── Motor Encoder
-├── Joint Encoder
-├── Torque Sensor
-├── Temperature Sensor
-├── Brake
-└── Communication Interface
+<pre class="grid"><code class="language-text">Joint Actuator
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Controller
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Power Electronics
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Electric Motor
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gearbox
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Encoder
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Encoder
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Sensor
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Temperature Sensor
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Brake
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Communication Interface
 </code></pre>
 <p>因此，機器人關節控制並不只是控制一顆馬達，而是控制由電氣、機械、感測及運算系統組成的完整模組。</p>
 <hr>
 <h1 id="s4-2">4.2 機器人底層控制的系統邊界</h1>
 <h2 id="h7">Low-level Control Architecture</h2>
 <p>在完整機器人中，底層控制可以進一步分成多個層級。</p>
-<pre><code class="language-text">上層運動控制器
-        ↓
-關節／車輪／推進器控制
-        ↓
-馬達位置與速度控制
-        ↓
-馬達力矩控制
-        ↓
-馬達電流控制
-        ↓
-電壓調變與換相控制
-        ↓
-功率電子開關
-        ↓
-電磁與機械系統
+<pre class="grid"><code class="language-text"><span class="w2">上</span><span class="w2">層</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+        <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">／</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">／</span><span class="w2">推</span><span class="w2">進</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">控</span><span class="w2">制</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span>
+        <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">壓</span><span class="w2">調</span><span class="w2">變</span><span class="w2">與</span><span class="w2">換</span><span class="w2">相</span><span class="w2">控</span><span class="w2">制</span>
+        <span class="w1">↓</span>
+<span class="w2">功</span><span class="w2">率</span><span class="w2">電</span><span class="w2">子</span><span class="w2">開</span><span class="w2">關</span>
+        <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">磁</span><span class="w2">與</span><span class="w2">機</span><span class="w2">械</span><span class="w2">系</span><span class="w2">統</span>
 </code></pre>
 <h2 id="h8">4.2.1 各層控制的責任</h2>
 <div class="tbl"><table><thead>
@@ -356,15 +356,15 @@
 </tr>
 </tbody>
 </table></div><p>對永磁同步馬達而言，轉子具有永久磁鐵，定子繞組通過電流後會產生可控制的磁場。</p>
-<pre><code class="language-text">定子繞組通電
-      ↓
-建立定子磁場
-      ↓
-與轉子永久磁鐵交互作用
-      ↓
-產生電磁力矩
-      ↓
-轉子旋轉
+<pre class="grid"><code class="language-text"><span class="w2">定</span><span class="w2">子</span><span class="w2">繞</span><span class="w2">組</span><span class="w2">通</span><span class="w2">電</span>
+      <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">定</span><span class="w2">子</span><span class="w2">磁</span><span class="w2">場</span>
+      <span class="w1">↓</span>
+<span class="w2">與</span><span class="w2">轉</span><span class="w2">子</span><span class="w2">永</span><span class="w2">久</span><span class="w2">磁</span><span class="w2">鐵</span><span class="w2">交</span><span class="w2">互</span><span class="w2">作</span><span class="w2">用</span>
+      <span class="w1">↓</span>
+<span class="w2">產</span><span class="w2">生</span><span class="w2">電</span><span class="w2">磁</span><span class="w2">力</span><span class="w2">矩</span>
+      <span class="w1">↓</span>
+<span class="w2">轉</span><span class="w2">子</span><span class="w2">旋</span><span class="w2">轉</span>
 </code></pre>
 <h2 id="h12">4.3.3 為什麼馬達不能只使用固定電流？</h2>
 <p>假設定子只建立一個固定方向的磁場。</p>
@@ -388,15 +388,15 @@
 <h2 id="h14">Electric Motor Types</h2>
 <h2 id="h15">4.4.1 有刷直流馬達（Brushed DC Motor）</h2>
 <p>有刷直流馬達透過電刷及機械換向器，在轉子旋轉時切換繞組電流方向。</p>
-<pre><code class="language-text">DC 電源
-   ↓
-電刷與換向器
-   ↓
-轉子電流
-   ↓
-電磁力矩
-   ↓
-旋轉
+<pre class="grid"><code class="language-text">DC <span class="w2">電</span><span class="w2">源</span>
+   <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">刷</span><span class="w2">與</span><span class="w2">換</span><span class="w2">向</span><span class="w2">器</span>
+   <span class="w1">↓</span>
+<span class="w2">轉</span><span class="w2">子</span><span class="w2">電</span><span class="w2">流</span>
+   <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">磁</span><span class="w2">力</span><span class="w2">矩</span>
+   <span class="w1">↓</span>
+<span class="w2">旋</span><span class="w2">轉</span>
 </code></pre>
 <p>其控制方式相對簡單，可以透過改變電壓、PWM Duty Cycle 或電流控制輸出。</p>
 <div class="tbl"><table><thead>
@@ -569,11 +569,11 @@
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>θ</mi><mi>m</mi></msub><mo>=</mo><msup><mn>360</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_m=360^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7241em;"></span><span class="mord">36</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span></p>
 <h2 id="h24">4.5.2 磁極與極對數</h2>
 <p>永磁馬達的轉子可能具有多組 N 極與 S 極。</p>
-<pre><code class="language-text">2 極馬達：1 組 N-S 磁極
+<pre class="grid"><code class="language-text">2 <span class="w2">極</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">：</span>1 <span class="w2">組</span> N-S <span class="w2">磁</span><span class="w2">極</span>
 
-4 極馬達：2 組 N-S 磁極
+4 <span class="w2">極</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">：</span>2 <span class="w2">組</span> N-S <span class="w2">磁</span><span class="w2">極</span>
 
-14 極馬達：7 組 N-S 磁極
+14 <span class="w2">極</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">：</span>7 <span class="w2">組</span> N-S <span class="w2">磁</span><span class="w2">極</span>
 </code></pre>
 <p>極對數（Pole Pairs）為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>p</mi><mi>o</mi><mi>l</mi><mi>e</mi><mi>s</mi></mrow></msub><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">p=\frac{N_{poles}}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">es</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
@@ -719,23 +719,23 @@
 </tr>
 </tbody>
 </table></div><h2 id="h35">4.6.7 完整耦合關係</h2>
-<pre><code class="language-text">驅動電壓
-    ↓
-電阻與電感動態
-    ↓
-馬達電流
-    ↓
-電磁力矩
-    ↓
-機械慣量與負載
-    ↓
-角加速度
-    ↓
-馬達轉速
-    ↓
-反電動勢
-    │
-    └──── 回到電氣動態
+<pre class="grid"><code class="language-text"><span class="w2">驅</span><span class="w2">動</span><span class="w2">電</span><span class="w2">壓</span>
+    <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">阻</span><span class="w2">與</span><span class="w2">電</span><span class="w2">感</span><span class="w2">動</span><span class="w2">態</span>
+    <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">電</span><span class="w2">流</span>
+    <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">磁</span><span class="w2">力</span><span class="w2">矩</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">械</span><span class="w2">慣</span><span class="w2">量</span><span class="w2">與</span><span class="w2">負</span><span class="w2">載</span>
+    <span class="w1">↓</span>
+<span class="w2">角</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">轉</span><span class="w2">速</span>
+    <span class="w1">↓</span>
+<span class="w2">反</span><span class="w2">電</span><span class="w2">動</span><span class="w2">勢</span>
+    <span class="w1 k k2502">│</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">回</span><span class="w2">到</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">動</span><span class="w2">態</span>
 </code></pre>
 <p>這表示馬達並不是一個單純的「輸入油門、輸出轉速」裝置。</p>
 <p>電壓、電流、力矩、轉速及負載之間存在相互耦合的物理關係。</p>
@@ -878,32 +878,32 @@ P_{motor}+P_{loss}</annotation></semantics></math></span><span class="katex-html
 <p>馬達控制器通常不能直接透過微控制器腳位驅動高功率馬達。</p>
 <p>控制器所計算的電壓命令，需要透過功率電子電路轉換為實際馬達電壓。</p>
 <h2 id="h43">4.8.1 典型硬體架構</h2>
-<pre><code class="language-text">電池／直流電源
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">電</span><span class="w2">池</span><span class="w2">／</span><span class="w2">直</span><span class="w2">流</span><span class="w2">電</span><span class="w2">源</span>
+        <span class="w1">↓</span>
 DC Bus
-        ↓
-三相逆變器 ─────────→ 三相馬達
-        ↑                  │
-    Gate Driver            │
-        ↑                  ↓
-    PWM 訊號          電流／位置感測
-        ↑                  │
-        └──── MCU／DSP ────┘
+        <span class="w1">↓</span>
+<span class="w2">三</span><span class="w2">相</span><span class="w2">逆</span><span class="w2">變</span><span class="w2">器</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">三</span><span class="w2">相</span><span class="w2">馬</span><span class="w2">達</span>
+        <span class="w1">↑</span>                  <span class="w1 k k2502">│</span>
+    Gate Driver            <span class="w1 k k2502">│</span>
+        <span class="w1">↑</span>                  <span class="w1">↓</span>
+    PWM <span class="w2">訊</span><span class="w2">號</span>          <span class="w2">電</span><span class="w2">流</span><span class="w2">／</span><span class="w2">位</span><span class="w2">置</span><span class="w2">感</span><span class="w2">測</span>
+        <span class="w1">↑</span>                  <span class="w1 k k2502">│</span>
+        <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MCU<span class="w2">／</span>DSP <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <h2 id="h44">4.8.2 三相逆變器</h2>
 <p>典型兩電平三相逆變器由六個主要功率開關組成。</p>
-<pre><code class="language-text">              DC+
-               │
-       ┌───────┼───────┐
-       │       │       │
+<pre class="grid"><code class="language-text">              DC+
+               <span class="w1 k k2502">│</span>
+       <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>
       AH      BH      CH
-       │       │       │
-       A       B       C ── 三相馬達
-       │       │       │
+       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>
+       A       B       C <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">三</span><span class="w2">相</span><span class="w2">馬</span><span class="w2">達</span>
+       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>
       AL      BL      CL
-       │       │       │
-       └───────┼───────┘
-               │
+       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>       <span class="w1 k k2502">│</span>
+       <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+               <span class="w1 k k2502">│</span>
               DC-
 </code></pre>
 <p>每一相包含：</p>
@@ -970,22 +970,22 @@ DC Bus
 <p>對簡化的單端開關輸出：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>a</mi><mi>v</mi><mi>g</mi></mrow></msub><mo>≈</mo><mi>D</mi><msub><mi>V</mi><mrow><mi>d</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{avg}\approx DV_{dc}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <h2 id="h50">4.9.2 PWM 的外觀</h2>
-<pre><code class="language-text">25% Duty
+<pre class="grid"><code class="language-text">25% Duty
 
- ┌──┐      ┌──┐
-─┘  └──────┘  └──────
+ <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>      <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>  <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>  <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
 
 50% Duty
 
- ┌────┐    ┌────┐
-─┘    └────┘    └────
+ <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>    <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
 
 75% Duty
 
- ┌──────┐  ┌──────┐
-─┘      └──┘      └──
+ <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>  <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 </code></pre>
 <p>馬達繞組具有電感，因此快速切換的電壓會形成相對連續但帶有紋波的電流。</p>
 <h2 id="h51">4.9.3 PWM 頻率</h2>
@@ -1293,15 +1293,15 @@ DC Bus
 <li>不適合重建相電流的開關區段。</li>
 </ul>
 <p>因此高性能馬達控制器通常會讓 ADC 電流取樣與 PWM 時序同步。</p>
-<pre><code class="language-text">PWM 開關週期
-        ↓
-選擇有效電流取樣時刻
-        ↓
-ADC 量測
-        ↓
-電流控制運算
-        ↓
-更新下一組 PWM
+<pre class="grid"><code class="language-text">PWM <span class="w2">開</span><span class="w2">關</span><span class="w2">週</span><span class="w2">期</span>
+        <span class="w1">↓</span>
+<span class="w2">選</span><span class="w2">擇</span><span class="w2">有</span><span class="w2">效</span><span class="w2">電</span><span class="w2">流</span><span class="w2">取</span><span class="w2">樣</span><span class="w2">時</span><span class="w2">刻</span>
+        <span class="w1">↓</span>
+ADC <span class="w2">量</span><span class="w2">測</span>
+        <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span><span class="w2">運</span><span class="w2">算</span>
+        <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">下</span><span class="w2">一</span><span class="w2">組</span> PWM
 </code></pre>
 <p>電流感測品質不足，可能直接影響力矩輸出、控制穩定性及過電流保護。</p>
 <hr>
@@ -1311,21 +1311,21 @@ ADC 量測
 <p>它是永磁同步馬達及高性能機器人伺服系統的重要控制技術。</p>
 <h2 id="h69">4.13.1 為什麼三相馬達控制比較複雜？</h2>
 <p>三相馬達的電流具有持續變化的週期性。</p>
-<pre><code class="language-text">ia：持續變化的三相電流之一
-ib：相位相差 120°
-ic：相位相差 120°
+<pre class="grid"><code class="language-text">ia<span class="w2">：</span><span class="w2">持</span><span class="w2">續</span><span class="w2">變</span><span class="w2">化</span><span class="w2">的</span><span class="w2">三</span><span class="w2">相</span><span class="w2">電</span><span class="w2">流</span><span class="w2">之</span><span class="w2">一</span>
+ib<span class="w2">：</span><span class="w2">相</span><span class="w2">位</span><span class="w2">相</span><span class="w2">差</span> 120<span class="w1">°</span>
+ic<span class="w2">：</span><span class="w2">相</span><span class="w2">位</span><span class="w2">相</span><span class="w2">差</span> 120<span class="w1">°</span>
 </code></pre>
 <p>如果直接控制三個持續快速變化的電流訊號，就需要處理與轉子位置相關的電磁關係。</p>
 <p>FOC 的核心思想，是將三相電流轉換到與轉子磁場同步旋轉的座標系統。</p>
 <p>如此一來，原本持續變化的三相交流電流，可以在穩定運轉條件下轉換成近似固定的兩個電流分量。</p>
 <h2 id="h70">4.13.2 d 軸與 q 軸</h2>
 <p>FOC 使用兩個互相垂直的旋轉座標軸。</p>
-<pre><code class="language-text">             q 軸
-              ↑
-              │
-              │
-              ●────────→ d 軸
-             轉子
+<pre class="grid"><code class="language-text">             q <span class="w2">軸</span>
+              <span class="w1">↑</span>
+              <span class="w1 k k2502">│</span>
+              <span class="w1 k k2502">│</span>
+              <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> d <span class="w2">軸</span>
+             <span class="w2">轉</span><span class="w2">子</span>
 </code></pre>
 <p>其中：</p>
 <ul>
@@ -1368,12 +1368,12 @@ ic：相位相差 120°
 <h1 id="s4-14">4.14 Clarke Transform</h1>
 <h2 id="h72">克拉克座標轉換</h2>
 <p>Clarke Transform 將三相電流表示，轉換為二維固定座標表示。</p>
-<pre><code class="language-text">三相電流
-ia、ib、ic
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">三</span><span class="w2">相</span><span class="w2">電</span><span class="w2">流</span>
+ia<span class="w2">、</span>ib<span class="w2">、</span>ic
+      <span class="w1">↓</span>
 Clarke Transform
-      ↓
-iα、iβ
+      <span class="w1">↓</span>
+i<span class="w1">α</span><span class="w2">、</span>i<span class="w1">β</span>
 </code></pre>
 <h2 id="h73">4.14.1 為什麼三相電流可以轉換成兩個變數？</h2>
 <p>在無零序電流的三相系統中：</p>
@@ -1442,17 +1442,17 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h2 id="h75">帕克座標轉換</h2>
 <p>Park Transform 進一步將固定的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> 座標轉換至與轉子同步旋轉的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">dq</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> 座標。</p>
 <h2 id="h76">4.15.1 固定座標與旋轉座標</h2>
-<pre><code class="language-text">固定座標 αβ
+<pre class="grid"><code class="language-text"><span class="w2">固</span><span class="w2">定</span><span class="w2">座</span><span class="w2">標</span> <span class="w1">α</span><span class="w1">β</span>
 
-定子電流向量持續旋轉
-            ↓
+<span class="w2">定</span><span class="w2">子</span><span class="w2">電</span><span class="w2">流</span><span class="w2">向</span><span class="w2">量</span><span class="w2">持</span><span class="w2">續</span><span class="w2">旋</span><span class="w2">轉</span>
+            <span class="w1">↓</span>
 
-旋轉座標 dq
+<span class="w2">旋</span><span class="w2">轉</span><span class="w2">座</span><span class="w2">標</span> dq
 
-觀察座標與轉子同步旋轉
-            ↓
+<span class="w2">觀</span><span class="w2">察</span><span class="w2">座</span><span class="w2">標</span><span class="w2">與</span><span class="w2">轉</span><span class="w2">子</span><span class="w2">同</span><span class="w2">步</span><span class="w2">旋</span><span class="w2">轉</span>
+            <span class="w1">↓</span>
 
-電流向量分量可以近似保持固定
+<span class="w2">電</span><span class="w2">流</span><span class="w2">向</span><span class="w2">量</span><span class="w2">分</span><span class="w2">量</span><span class="w2">可</span><span class="w2">以</span><span class="w2">近</span><span class="w2">似</span><span class="w2">保</span><span class="w2">持</span><span class="w2">固</span><span class="w2">定</span>
 </code></pre>
 <p>這個概念類似第二章介紹的 World Frame 與 Body Frame。</p>
 <p>從世界座標觀察旋轉物體，向量方向持續變化；但如果觀察座標跟著物體一起旋轉，相同向量可能呈現近似固定的方向。</p>
@@ -1656,38 +1656,38 @@ L_q\frac{di_q}{dt}
 <h1 id="s4-18">4.18 完整 FOC 控制架構</h1>
 <h2 id="h87">Field-Oriented Control Architecture</h2>
 <p>典型 FOC 系統可以整理為以下架構。</p>
-<pre><code class="language-text">               目標力矩
-                   ↓
-           電流目標分配
-              id*、iq*
-                   ↓
-        ┌── d 軸電流 PI ──┐
-        │                 │
-        └── q 軸電流 PI ──┘
-                   ↓
-          解耦／電壓限制
-                   ↓
-               vd、vq
-                   ↓
+<pre class="grid"><code class="language-text">               <span class="w2">目</span><span class="w2">標</span><span class="w2">力</span><span class="w2">矩</span>
+                   <span class="w1">↓</span>
+           <span class="w2">電</span><span class="w2">流</span><span class="w2">目</span><span class="w2">標</span><span class="w2">分</span><span class="w2">配</span>
+              id*<span class="w2">、</span>iq*
+                   <span class="w1">↓</span>
+        <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> d <span class="w2">軸</span><span class="w2">電</span><span class="w2">流</span> PI <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+        <span class="w1 k k2502">│</span>                 <span class="w1 k k2502">│</span>
+        <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> q <span class="w2">軸</span><span class="w2">電</span><span class="w2">流</span> PI <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+                   <span class="w1">↓</span>
+          <span class="w2">解</span><span class="w2">耦</span><span class="w2">／</span><span class="w2">電</span><span class="w2">壓</span><span class="w2">限</span><span class="w2">制</span>
+                   <span class="w1">↓</span>
+               vd<span class="w2">、</span>vq
+                   <span class="w1">↓</span>
             Inverse Park
-                   ↓
-             vα、vβ
-                   ↓
+                   <span class="w1">↓</span>
+             v<span class="w1">α</span><span class="w2">、</span>v<span class="w1">β</span>
+                   <span class="w1">↓</span>
               SVPWM
-                   ↓
-            三相逆變器
-                   ↓
-                馬達
-                   │
-            三相電流回授
-                   ↓
+                   <span class="w1">↓</span>
+            <span class="w2">三</span><span class="w2">相</span><span class="w2">逆</span><span class="w2">變</span><span class="w2">器</span>
+                   <span class="w1">↓</span>
+                <span class="w2">馬</span><span class="w2">達</span>
+                   <span class="w1 k k2502">│</span>
+            <span class="w2">三</span><span class="w2">相</span><span class="w2">電</span><span class="w2">流</span><span class="w2">回</span><span class="w2">授</span>
+                   <span class="w1">↓</span>
                Clarke
-                   ↓
-                Park ← 轉子電氣角度
-                   ↓
-              id、iq
-                   │
-                   └── 回授至電流 PI
+                   <span class="w1">↓</span>
+                Park <span class="w1">←</span> <span class="w2">轉</span><span class="w2">子</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">角</span><span class="w2">度</span>
+                   <span class="w1">↓</span>
+              id<span class="w2">、</span>iq
+                   <span class="w1 k k2502">│</span>
+                   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">回</span><span class="w2">授</span><span class="w2">至</span><span class="w2">電</span><span class="w2">流</span> PI
 </code></pre>
 <h2 id="h88">4.18.1 每個控制週期的運算流程</h2>
 <div class="tbl"><table><thead>
@@ -1833,10 +1833,10 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>兩個零電壓向量。</li>
 </ul>
 <p>概念示意：</p>
-<pre><code class="language-text">                 V3
+<pre class="grid"><code class="language-text">                 V3
             V4        V2
 
-                 ●
+                 <span class="w1">●</span>
 
             V5        V1
                  V6
@@ -1940,15 +1940,15 @@ K_{iq}\int e_q\,dt</annotation></semantics></math></span><span class="katex-html
 <p>馬達力矩控制的目標，是讓馬達輸出指定的電磁力矩。</p>
 <p>對適用簡化線性模型的永磁馬達：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>i</mi><mi>q</mi><mo>∗</mo></msubsup><mo>=</mo><mfrac><msub><mi>τ</mi><mi>d</mi></msub><msub><mi>K</mi><mi>t</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">i_q^*=\frac{\tau_d}{K_t}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1218em;vertical-align:-0.3831em;"></span><span class="mord"><span class="mord mathnormal">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.9436em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
-<pre><code class="language-text">目標馬達力矩
-       ↓
-力矩－電流模型
-       ↓
-目標 q 軸電流
-       ↓
-FOC 電流閉迴路
-       ↓
-實際電磁力矩
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">力</span><span class="w2">矩</span>
+       <span class="w1">↓</span>
+<span class="w2">力</span><span class="w2">矩</span><span class="w2">－</span><span class="w2">電</span><span class="w2">流</span><span class="w2">模</span><span class="w2">型</span>
+       <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span> q <span class="w2">軸</span><span class="w2">電</span><span class="w2">流</span>
+       <span class="w1">↓</span>
+FOC <span class="w2">電</span><span class="w2">流</span><span class="w2">閉</span><span class="w2">迴</span><span class="w2">路</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">電</span><span class="w2">磁</span><span class="w2">力</span><span class="w2">矩</span>
 </code></pre>
 <h2 id="h102">4.21.2 電流控制是否等於力矩控制？</h2>
 <p>這需要區分兩種情況。</p>
@@ -1985,19 +1985,19 @@ FOC 電流閉迴路
 <p>因此精確控制馬達電磁力矩，不代表能同樣精確地控制負載端關節力矩。</p>
 <h2 id="h104">4.21.4 關節力矩感測器</h2>
 <p>部分高性能機器人會在關節輸出端安裝力矩感測器，直接取得負載端力量資訊。</p>
-<pre><code class="language-text">目標關節力矩
-        ↓
-關節力矩控制器
-        ↓
-馬達力矩目標
-        ↓
-電流控制器
-        ↓
-馬達與減速機
-        ↓
-實際關節力矩
-        │
-        └──── Torque Sensor 回授
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span>
+        <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">目</span><span class="w2">標</span>
+        <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">減</span><span class="w2">速</span><span class="w2">機</span>
+        <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span>
+        <span class="w1 k k2502">│</span>
+        <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Sensor <span class="w2">回</span><span class="w2">授</span>
 </code></pre>
 <p>這種架構有助於改善接觸力控制、柔順控制及外力感知。</p>
 <p>但新增的力矩控制迴路仍然需要考慮感測器頻寬、傳動彈性及閉迴路穩定性。</p>
@@ -2006,17 +2006,17 @@ FOC 電流閉迴路
 <h2 id="h105">Velocity Control</h2>
 <p>速度控制的目標是讓馬達或機械負載維持指定速度。</p>
 <h2 id="h106">4.22.1 基本架構</h2>
-<pre><code class="language-text">目標速度
-    ↓
-速度誤差 ← 實際速度
-    ↓
-速度 PI 控制器
-    ↓
-目標力矩
-    ↓
-電流控制器
-    ↓
-馬達與負載
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">誤</span><span class="w2">差</span> <span class="w1">←</span> <span class="w2">實</span><span class="w2">際</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span> PI <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">力</span><span class="w2">矩</span>
+    <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">負</span><span class="w2">載</span>
 </code></pre>
 <p>典型速度控制器：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>ω</mi></msub><mo>=</mo><msub><mi>ω</mi><mi>d</mi></msub><mo>−</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">e_\omega=\omega_d-\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">ω</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span></span></p>
@@ -2027,17 +2027,17 @@ K_i\int e_\omega\,dt+
 <h2 id="h107">4.22.2 負載改變案例</h2>
 <p>假設馬達需要維持 3000 RPM。</p>
 <p>當外部負載突然增加：</p>
-<pre><code class="language-text">負載力矩增加
-       ↓
-實際轉速下降
-       ↓
-速度誤差增加
-       ↓
-速度控制器提高力矩命令
-       ↓
-q 軸電流增加
-       ↓
-馬達嘗試恢復目標轉速
+<pre class="grid"><code class="language-text"><span class="w2">負</span><span class="w2">載</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">增</span><span class="w2">加</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">轉</span><span class="w2">速</span><span class="w2">下</span><span class="w2">降</span>
+       <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">增</span><span class="w2">加</span>
+       <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">提</span><span class="w2">高</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+       <span class="w1">↓</span>
+q <span class="w2">軸</span><span class="w2">電</span><span class="w2">流</span><span class="w2">增</span><span class="w2">加</span>
+       <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">嘗</span><span class="w2">試</span><span class="w2">恢</span><span class="w2">復</span><span class="w2">目</span><span class="w2">標</span><span class="w2">轉</span><span class="w2">速</span>
 </code></pre>
 <p>若所需力矩超出馬達能力，速度控制器即使持續增加命令，也無法完全恢復轉速。</p>
 <h2 id="h108">4.22.3 速度估測</h2>
@@ -2118,21 +2118,21 @@ q 軸電流增加
 <p>在傳統串級架構中，位置控制器可以使用比例控制產生速度命令。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>θ</mi></msub><mo>=</mo><msub><mi>θ</mi><mi>d</mi></msub><mo>−</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">e_\theta=\theta_d-\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mi>d</mi></msub><mo>=</mo><msub><mi>K</mi><mi>p</mi></msub><msub><mi>e</mi><mi>θ</mi></msub><mo>+</mo><msub><mi>ω</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\omega_d=K_pe_\theta+\omega_{ff}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
-<pre><code class="language-text">目標位置
-    ↓
-位置誤差 ← 實際位置
-    ↓
-位置控制器
-    ↓
-目標速度
-    ↓
-速度控制器
-    ↓
-目標力矩
-    ↓
-電流控制器
-    ↓
-馬達運動
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span>
+    <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">誤</span><span class="w2">差</span> <span class="w1">←</span> <span class="w2">實</span><span class="w2">際</span><span class="w2">位</span><span class="w2">置</span>
+    <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">力</span><span class="w2">矩</span>
+    <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <h2 id="h112">4.23.2 位置控制與軌跡控制</h2>
 <p>如果直接將目標位置從 0° 改成 180°，位置控制器可能立即產生很大的速度命令。</p>
@@ -2145,12 +2145,12 @@ q 軸電流增加
 <li>負載滑動。</li>
 </ul>
 <p>因此實際機器人通常使用軌跡規劃器，先產生具有適當速度及加速度限制的參考位置。</p>
-<pre><code class="language-text">最終目標位置
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">最</span><span class="w2">終</span><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span>
+        <span class="w1">↓</span>
 Trajectory Generator
-        ↓
-連續位置、速度、加速度目標
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">連</span><span class="w2">續</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span>
+        <span class="w1">↓</span>
 Position Controller
 </code></pre>
 <p>軌跡規劃器決定應該如何平順移動，位置控制器則負責讓實際運動追蹤該軌跡。</p>
@@ -2164,27 +2164,27 @@ Position Controller
 <h2 id="h114">Cascaded Servo Control</h2>
 <p>位置、速度及電流串級控制是工業伺服與機器人致動器的重要控制架構。</p>
 <h2 id="h115">4.24.1 完整三環架構</h2>
-<pre><code class="language-text">目標位置 q*
-      ↓
-Position Controller ← 位置回授 q
-      ↓
-目標速度 ω*
-      ↓
-Velocity Controller ← 速度回授 ω
-      ↓
-目標力矩 τ*
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span> q*
+      <span class="w1">↓</span>
+Position Controller <span class="w1">←</span> <span class="w2">位</span><span class="w2">置</span><span class="w2">回</span><span class="w2">授</span> q
+      <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span> <span class="w1">ω</span>*
+      <span class="w1">↓</span>
+Velocity Controller <span class="w1">←</span> <span class="w2">速</span><span class="w2">度</span><span class="w2">回</span><span class="w2">授</span> <span class="w1">ω</span>
+      <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">力</span><span class="w2">矩</span> <span class="w1">τ</span>*
+      <span class="w1">↓</span>
 Torque-to-current
-      ↓
-目標電流 iq*
-      ↓
-Current Controller ← 電流回授 iq
-      ↓
-電壓命令
-      ↓
-PWM／Inverter
-      ↓
-Motor／Transmission／Load
+      <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">電</span><span class="w2">流</span> iq*
+      <span class="w1">↓</span>
+Current Controller <span class="w1">←</span> <span class="w2">電</span><span class="w2">流</span><span class="w2">回</span><span class="w2">授</span> iq
+      <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">壓</span><span class="w2">命</span><span class="w2">令</span>
+      <span class="w1">↓</span>
+PWM<span class="w2">／</span>Inverter
+      <span class="w1">↓</span>
+Motor<span class="w2">／</span>Transmission<span class="w2">／</span>Load
 </code></pre>
 <h2 id="h116">4.24.2 各控制環的責任</h2>
 <div class="tbl"><table><thead>
@@ -2286,19 +2286,19 @@ Motor／Transmission／Load
 <p>這可能造成外環與內環互相干擾。</p>
 <p>因此傳統串級系統通常需要足夠的頻寬分離。</p>
 <h2 id="h120">4.24.6 調校順序</h2>
-<pre><code class="language-text">確認感測器與馬達參數
-          ↓
-確認換相及電氣角度
-          ↓
-調校電流控制環
-          ↓
-調校速度控制環
-          ↓
-調校位置控制環
-          ↓
-加入前饋及補償
-          ↓
-整體負載測試
+<pre class="grid"><code class="language-text"><span class="w2">確</span><span class="w2">認</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">參</span><span class="w2">數</span>
+          <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">換</span><span class="w2">相</span><span class="w2">及</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">角</span><span class="w2">度</span>
+          <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">校</span><span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span><span class="w2">環</span>
+          <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">校</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">環</span>
+          <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">校</span><span class="w2">位</span><span class="w2">置</span><span class="w2">控</span><span class="w2">制</span><span class="w2">環</span>
+          <span class="w1">↓</span>
+<span class="w2">加</span><span class="w2">入</span><span class="w2">前</span><span class="w2">饋</span><span class="w2">及</span><span class="w2">補</span><span class="w2">償</span>
+          <span class="w1">↓</span>
+<span class="w2">整</span><span class="w2">體</span><span class="w2">負</span><span class="w2">載</span><span class="w2">測</span><span class="w2">試</span>
 </code></pre>
 <p>外環性能問題有時源自內環，因此不能只靠提高位置 PID 解決所有運動問題。</p>
 <section class="demo" data-demo="4.24"></section>
@@ -2306,16 +2306,16 @@ Motor／Transmission／Load
 <h1 id="s4-25">4.25 單編碼器與雙編碼器控制</h1>
 <h2 id="h121">Single &amp; Dual Encoder Control</h2>
 <h2 id="h122">4.25.1 單編碼器架構</h2>
-<pre><code class="language-text">Motor Encoder
-      ↓
-    Motor → Gearbox → Joint
+<pre class="grid"><code class="language-text">Motor Encoder
+      <span class="w1">↓</span>
+    Motor <span class="w1">→</span> Gearbox <span class="w1">→</span> Joint
 </code></pre>
 <p>控制器根據馬達編碼器位置及減速比，推算關節位置。</p>
 <p>這種架構相對簡單，但無法直接取得傳動機構造成的輸出端位置誤差。</p>
 <h2 id="h123">4.25.2 雙編碼器架構</h2>
-<pre><code class="language-text">Motor Encoder           Joint Encoder
-      ↓                       ↓
-    Motor ── Gearbox ─────── Joint
+<pre class="grid"><code class="language-text">Motor Encoder           Joint Encoder
+      <span class="w1">↓</span>                       <span class="w1">↓</span>
+    Motor <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gearbox <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint
 </code></pre>
 <p>兩個編碼器分別量測：</p>
 <div class="tbl"><table><thead>
@@ -2336,15 +2336,15 @@ Motor／Transmission／Load
 </tbody>
 </table></div><h2 id="h124">4.25.3 雙迴路控制</h2>
 <p>一種常見架構為：</p>
-<pre><code class="language-text">關節目標位置
-       ↓
-關節位置控制 ← Joint Encoder
-       ↓
-馬達速度命令
-       ↓
-馬達速度控制 ← Motor Encoder
-       ↓
-馬達力矩／電流控制
+<pre class="grid"><code class="language-text"><span class="w2">關</span><span class="w2">節</span><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span>
+       <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">控</span><span class="w2">制</span> <span class="w1">←</span> Joint Encoder
+       <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span>
+       <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span> <span class="w1">←</span> Motor Encoder
+       <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">／</span><span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>這種架構可以直接利用負載端位置，修正部分減速機誤差。</p>
 <p>但是由於馬達與負載之間可能存在機械彈性及共振，雙編碼器控制不一定能任意提高位置增益。</p>
@@ -2375,7 +2375,7 @@ Motor／Transmission／Load
 <p>機器人關節的性能除了取決於馬達控制，也取決於傳動方式及機械結構。</p>
 <h2 id="h127">4.26.1 Direct Drive（直接驅動）</h2>
 <p>馬達直接驅動負載，不使用或幾乎不使用減速機。</p>
-<pre><code class="language-text">Motor ───── Joint
+<pre class="grid"><code class="language-text">Motor <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint
 </code></pre>
 <div class="tbl"><table><thead>
 <tr>
@@ -2402,7 +2402,7 @@ Motor／Transmission／Load
 </tr>
 </tbody>
 </table></div><h2 id="h128">4.26.2 高減速比伺服致動器</h2>
-<pre><code class="language-text">高速馬達 → 高減速比減速機 → 關節
+<pre class="grid"><code class="language-text"><span class="w2">高</span><span class="w2">速</span><span class="w2">馬</span><span class="w2">達</span> <span class="w1">→</span> <span class="w2">高</span><span class="w2">減</span><span class="w2">速</span><span class="w2">比</span><span class="w2">減</span><span class="w2">速</span><span class="w2">機</span> <span class="w1">→</span> <span class="w2">關</span><span class="w2">節</span>
 </code></pre>
 <p>透過減速機提高關節輸出力矩。</p>
 <p>常見傳動方式包括：</p>
@@ -2445,7 +2445,7 @@ Motor／Transmission／Load
 <p>QDD 經常出現在高動態四足機器人及部分人形機器人關節中。</p>
 <h2 id="h130">4.26.4 Series Elastic Actuator（SEA）</h2>
 <p>SEA 在馬達與負載之間加入串聯彈性元件。</p>
-<pre><code class="language-text">Motor → Gearbox → Spring → Joint
+<pre class="grid"><code class="language-text">Motor <span class="w1">→</span> Gearbox <span class="w1">→</span> Spring <span class="w1">→</span> Joint
 </code></pre>
 <p>若彈性元件近似線性，力矩可以表示為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo>=</mo><msub><mi>k</mi><mi>s</mi></msub><mi mathvariant="normal">Δ</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\tau_s=k_s\Delta\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span></p>
@@ -2577,13 +2577,13 @@ K_d(\dot q_d-\dot q)+
 </tr>
 </tbody>
 </table></div><h2 id="h135">4.27.2 虛擬彈簧與阻尼</h2>
-<pre><code class="language-text">虛擬目標位置
-       │
-   虛擬彈簧 Kp
-       │
-   虛擬阻尼 Kd
-       │
-   實際機器人關節
+<pre class="grid"><code class="language-text"><span class="w2">虛</span><span class="w2">擬</span><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span>
+       <span class="w1 k k2502">│</span>
+   <span class="w2">虛</span><span class="w2">擬</span><span class="w2">彈</span><span class="w2">簧</span> Kp
+       <span class="w1 k k2502">│</span>
+   <span class="w2">虛</span><span class="w2">擬</span><span class="w2">阻</span><span class="w2">尼</span> Kd
+       <span class="w1 k k2502">│</span>
+   <span class="w2">實</span><span class="w2">際</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">關</span><span class="w2">節</span>
 </code></pre>
 <p>當關節受到外力而偏離目標時，控制器產生與位置誤差及速度相關的力矩。</p>
 <h2 id="h136">4.27.3 不同剛性的行為</h2>
@@ -2665,7 +2665,7 @@ K_d(\dot q_d-\dot q)+
 </table></div><p>需要注意，關節 PD 形式是建立關節阻抗的一種方法，完整阻抗控制還可能需要考慮慣量、動力學補償、接觸穩定性及硬體限制。</p>
 <h2 id="h138">4.27.5 整合式關節命令</h2>
 <p>部分機器人致動器採用五項命令介面，形式類似：</p>
-<pre><code class="language-text">Position Target
+<pre class="grid"><code class="language-text">Position Target
 Velocity Target
 Position Gain Kp
 Velocity Gain Kd
@@ -2678,18 +2678,18 @@ Feedforward Torque
 <h2 id="h139">Sensorless Motor Control</h2>
 <p>Sensorless Control 是指不使用專門的機械轉子位置感測器，而利用馬達的電氣量測及模型估測轉子位置與速度。</p>
 <h2 id="h140">4.28.1 基本架構</h2>
-<pre><code class="language-text">馬達電流
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">電</span><span class="w2">流</span>
     +
-驅動電壓資訊
+<span class="w2">驅</span><span class="w2">動</span><span class="w2">電</span><span class="w2">壓</span><span class="w2">資</span><span class="w2">訊</span>
     +
-馬達參數
-    ↓
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">參</span><span class="w2">數</span>
+    <span class="w1">↓</span>
 Rotor State Estimator
-    ↓
-估測電氣角度
-估測轉速
-    ↓
-換相或 FOC
+    <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">角</span><span class="w2">度</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">轉</span><span class="w2">速</span>
+    <span class="w1">↓</span>
+<span class="w2">換</span><span class="w2">相</span><span class="w2">或</span> FOC
 </code></pre>
 <p>無感測器並不代表完全沒有感測器。</p>
 <p>例如 Sensorless FOC 通常仍需要電流感測，並利用電壓命令、母線電壓及馬達模型估測轉子狀態。</p>
@@ -2701,30 +2701,30 @@ Rotor State Estimator
 <h2 id="h142">4.28.3 Sliding Mode Observer</h2>
 <p>Sliding Mode Observer（SMO）利用馬達模型與實際電流之間的誤差，建立反電動勢或磁通相關估測。</p>
 <p>其基本架構為：</p>
-<pre><code class="language-text">電壓與電流
-      ↓
-馬達電氣模型
-      ↓
-估測誤差修正
-      ↓
-反電動勢估測
-      ↓
-轉子角度與速度
+<pre class="grid"><code class="language-text"><span class="w2">電</span><span class="w2">壓</span><span class="w2">與</span><span class="w2">電</span><span class="w2">流</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">模</span><span class="w2">型</span>
+      <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">修</span><span class="w2">正</span>
+      <span class="w1">↓</span>
+<span class="w2">反</span><span class="w2">電</span><span class="w2">動</span><span class="w2">勢</span><span class="w2">估</span><span class="w2">測</span>
+      <span class="w1">↓</span>
+<span class="w2">轉</span><span class="w2">子</span><span class="w2">角</span><span class="w2">度</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span>
 </code></pre>
 <p>SMO 具有一定的強健性優勢，但實際設計仍可能需要處理切換雜訊、濾波及相位延遲。</p>
 <h2 id="h143">4.28.4 PLL 估測</h2>
 <p>PLL（Phase-Locked Loop）可以持續追蹤磁場或反電動勢相關訊號的相位。</p>
-<pre><code class="language-text">估測磁場方向
-       ↓
-相位誤差計算
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">估</span><span class="w2">測</span><span class="w2">磁</span><span class="w2">場</span><span class="w2">方</span><span class="w2">向</span>
+       <span class="w1">↓</span>
+<span class="w2">相</span><span class="w2">位</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">計</span><span class="w2">算</span>
+       <span class="w1">↓</span>
 PLL Controller
-       ↓
-估測角速度
-       ↓
-角度積分
-       ↓
-估測電氣角度
+       <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">角</span><span class="w2">速</span><span class="w2">度</span>
+       <span class="w1">↓</span>
+<span class="w2">角</span><span class="w2">度</span><span class="w2">積</span><span class="w2">分</span>
+       <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">角</span><span class="w2">度</span>
 </code></pre>
 <p>PLL 經常作為其他反電動勢或磁通估測器的角度追蹤模組。</p>
 <h2 id="h144">4.28.5 低速與零速問題</h2>
@@ -2830,16 +2830,16 @@ E\rightarrow0</annotation></semantics></math></span><span class="katex-html" ari
 <p>因此增加負 d 軸電流，可能減少可用於力矩輸出的 q 軸電流。</p>
 <p>弱磁並不是免費提高轉速，而是以電流容量、力矩能力、效率及其他物理限制換取高速運轉能力。</p>
 <h2 id="h150">4.29.4 Torque-Speed Envelope</h2>
-<pre><code class="language-text">可用最大力矩
- ↑
- │────────────╮
- │            │╲
- │            │ ╲
- │            │  ╲
- │            │   ╲
- └────────────┴────────────→ 速度
-          基速附近
-     定力矩區    弱磁／功率受限區
+<pre class="grid"><code class="language-text"><span class="w2">可</span><span class="w2">用</span><span class="w2">最</span><span class="w2">大</span><span class="w2">力</span><span class="w2">矩</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span><span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span> <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>  <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>   <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">速</span><span class="w2">度</span>
+          <span class="w2">基</span><span class="w2">速</span><span class="w2">附</span><span class="w2">近</span>
+     <span class="w2">定</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">區</span>    <span class="w2">弱</span><span class="w2">磁</span><span class="w2">／</span><span class="w2">功</span><span class="w2">率</span><span class="w2">受</span><span class="w2">限</span><span class="w2">區</span>
 </code></pre>
 <p>在適當設計下，部分馬達系統可以在基速以下維持近似定力矩，在更高速度區域進入近似定功率運轉。</p>
 <p>但最終仍受到電壓、電流、磁鐵退磁、轉子機械強度及熱限制。</p>
@@ -2879,15 +2879,15 @@ E\rightarrow0</annotation></semantics></math></span><span class="katex-html" ari
 </tr>
 </tbody>
 </table></div><p>這些策略通常位於電流目標分配層，而不是取代 FOC 電流閉迴路。</p>
-<pre><code class="language-text">力矩與轉速需求
-       ↓
-MTPA／弱磁／MTPV
-       ↓
-最佳化 id*、iq*
-       ↓
-FOC 電流控制
-       ↓
-實際馬達輸出
+<pre class="grid"><code class="language-text"><span class="w2">力</span><span class="w2">矩</span><span class="w2">與</span><span class="w2">轉</span><span class="w2">速</span><span class="w2">需</span><span class="w2">求</span>
+       <span class="w1">↓</span>
+MTPA<span class="w2">／</span><span class="w2">弱</span><span class="w2">磁</span><span class="w2">／</span>MTPV
+       <span class="w1">↓</span>
+<span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span> id*<span class="w2">、</span>iq*
+       <span class="w1">↓</span>
+FOC <span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">輸</span><span class="w2">出</span>
 </code></pre>
 <hr>
 <h1 id="s4-31">4.31 不同馬達控制演算法</h1>
@@ -2900,15 +2900,15 @@ FOC 電流控制
 <h2 id="h157">4.31.2 Direct Torque Control</h2>
 <p>DTC（Direct Torque Control）利用估測的馬達磁通及電磁力矩，直接決定合適的電壓向量。</p>
 <p>傳統 DTC 通常包含：</p>
-<pre><code class="language-text">電壓與電流
-       ↓
-磁通與力矩估測
-       ↓
-磁通及力矩誤差
-       ↓
-電壓向量選擇
-       ↓
-逆變器
+<pre class="grid"><code class="language-text"><span class="w2">電</span><span class="w2">壓</span><span class="w2">與</span><span class="w2">電</span><span class="w2">流</span>
+       <span class="w1">↓</span>
+<span class="w2">磁</span><span class="w2">通</span><span class="w2">與</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">估</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">磁</span><span class="w2">通</span><span class="w2">及</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">誤</span><span class="w2">差</span>
+       <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">壓</span><span class="w2">向</span><span class="w2">量</span><span class="w2">選</span><span class="w2">擇</span>
+       <span class="w1">↓</span>
+<span class="w2">逆</span><span class="w2">變</span><span class="w2">器</span>
 </code></pre>
 <p>其特點是直接處理力矩與磁通控制，但傳統方法可能存在較明顯的力矩紋波及不固定的切換頻率。</p>
 <p>現代 DTC 也具有搭配空間向量調變等改良形式。</p>
@@ -3088,17 +3088,17 @@ B\dot q</annotation></semantics></math></span><span class="katex-html" aria-hidd
 </ul>
 <p>實際 DOB 通常使用適當的模型反算與 Q-filter，避免直接微分造成過大的雜訊放大。</p>
 <h2 id="h174">4.34.3 控制架構</h2>
-<pre><code class="language-text">原始力矩命令
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">始</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
        +
-干擾補償力矩
-       ↓
-馬達與負載
-       ↓
-實際速度及位置
-       ↓
+<span class="w2">干</span><span class="w2">擾</span><span class="w2">補</span><span class="w2">償</span><span class="w2">力</span><span class="w2">矩</span>
+       <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">負</span><span class="w2">載</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">速</span><span class="w2">度</span><span class="w2">及</span><span class="w2">位</span><span class="w2">置</span>
+       <span class="w1">↓</span>
 Disturbance Observer
-       ↓
-估測干擾力矩
+       <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">力</span><span class="w2">矩</span>
 </code></pre>
 <h2 id="h175">4.34.4 DOB 的限制</h2>
 <p>DOB 估測的干擾可能同時包含：</p>
@@ -3121,13 +3121,13 @@ Disturbance Observer
 <p>機器人馬達經常透過具有彈性的減速機或機械結構驅動負載。</p>
 <p>因此提高控制增益時，可能激發機械共振。</p>
 <h2 id="h178">4.35.1 共振的來源</h2>
-<pre><code class="language-text">馬達慣量
-    ↓
-傳動彈性
-    ↓
-負載慣量
-    ↓
-形成振動模態
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">慣</span><span class="w2">量</span>
+    <span class="w1">↓</span>
+<span class="w2">傳</span><span class="w2">動</span><span class="w2">彈</span><span class="w2">性</span>
+    <span class="w1">↓</span>
+<span class="w2">負</span><span class="w2">載</span><span class="w2">慣</span><span class="w2">量</span>
+    <span class="w1">↓</span>
+<span class="w2">形</span><span class="w2">成</span><span class="w2">振</span><span class="w2">動</span><span class="w2">模</span><span class="w2">態</span>
 </code></pre>
 <p>典型工程現象包括：</p>
 <ul>
@@ -3138,13 +3138,13 @@ Disturbance Observer
 </ul>
 <h2 id="h179">4.35.2 Notch Filter</h2>
 <p>陷波濾波器可以降低特定頻率附近的訊號增益。</p>
-<pre><code class="language-text">增益
- ↑
- │──────────╮       ╭──────────
- │           ╲     ╱
- │            ╲___╱
- └─────────────────────────────→ 頻率
-              共振附近
+<pre class="grid"><code class="language-text"><span class="w2">增</span><span class="w2">益</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>       <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>           <span class="w1 k k2572">╲</span>     <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2572">╲</span>___<span class="w1 k k2571">╱</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">頻</span><span class="w2">率</span>
+              <span class="w2">共</span><span class="w2">振</span><span class="w2">附</span><span class="w2">近</span>
 </code></pre>
 <p>它可以用於抑制控制迴路對特定機械振動模態的激發或回授放大。</p>
 <h2 id="h180">4.35.3 Active Damping</h2>
@@ -3251,19 +3251,19 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>足式機器人可能需要在落地或加速時短暫使用峰值力矩，但整體步態仍需要符合連續熱負載能力。</p>
 <h2 id="h187">4.36.5 Torque-Speed Envelope 的工程用途</h2>
 <p>選擇馬達時，需要將任務要求的力矩與速度同時放入可用工作範圍分析。</p>
-<pre><code class="language-text">任務速度與加速度
-       ↓
-機器人逆動力學
-       ↓
-關節力矩及速度需求
-       ↓
-傳動比轉換
-       ↓
-馬達力矩及速度需求
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">任</span><span class="w2">務</span><span class="w2">速</span><span class="w2">度</span><span class="w2">與</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
+       <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">逆</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
+       <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">及</span><span class="w2">速</span><span class="w2">度</span><span class="w2">需</span><span class="w2">求</span>
+       <span class="w1">↓</span>
+<span class="w2">傳</span><span class="w2">動</span><span class="w2">比</span><span class="w2">轉</span><span class="w2">換</span>
+       <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">及</span><span class="w2">速</span><span class="w2">度</span><span class="w2">需</span><span class="w2">求</span>
+       <span class="w1">↓</span>
 Torque-Speed Envelope
-       ↓
-確認物理可行性
+       <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">物</span><span class="w2">理</span><span class="w2">可</span><span class="w2">行</span><span class="w2">性</span>
 </code></pre>
 <p>單純選擇最大力矩大於任務需求的馬達，仍然可能在高速運動時發生輸出不足。</p>
 <section class="demo" data-demo="4.36"></section>
@@ -3346,17 +3346,17 @@ P_{loss}
 <p>短時間高電流可能尚未造成過高溫度，但持續高電流可能使溫度逐漸升高。</p>
 <h2 id="h191">4.37.3 Thermal Derating</h2>
 <p>當馬達或驅動器接近溫度限制時，可以逐步降低允許電流與力矩。</p>
-<pre><code class="language-text">正常溫度
-    ↓
-允許完整輸出
-    ↓
-溫度上升
-    ↓
-降低最大電流
-    ↓
-限制輸出力矩
-    ↓
-必要時停止輸出
+<pre class="grid"><code class="language-text"><span class="w2">正</span><span class="w2">常</span><span class="w2">溫</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">允</span><span class="w2">許</span><span class="w2">完</span><span class="w2">整</span><span class="w2">輸</span><span class="w2">出</span>
+    <span class="w1">↓</span>
+<span class="w2">溫</span><span class="w2">度</span><span class="w2">上</span><span class="w2">升</span>
+    <span class="w1">↓</span>
+<span class="w2">降</span><span class="w2">低</span><span class="w2">最</span><span class="w2">大</span><span class="w2">電</span><span class="w2">流</span>
+    <span class="w1">↓</span>
+<span class="w2">限</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">力</span><span class="w2">矩</span>
+    <span class="w1">↓</span>
+<span class="w2">必</span><span class="w2">要</span><span class="w2">時</span><span class="w2">停</span><span class="w2">止</span><span class="w2">輸</span><span class="w2">出</span>
 </code></pre>
 <p>這稱為 Thermal Derating（熱降額）。</p>
 <h2 id="h192">4.37.4 工程案例</h2>
@@ -3447,25 +3447,25 @@ P_{loss}
 <p>ESC 代表 Electronic Speed Controller，常譯為電子變速器或電子調速器。</p>
 <p>但 ESC 的名稱本身，並不能證明它具有單顆馬達的 RPM 閉迴路控制。</p>
 <h2 id="h199">4.39.1 典型無人機控制鏈</h2>
-<pre><code class="language-text">Flight Controller
-       ↓
-機體推力與力矩需求
-       ↓
+<pre class="grid"><code class="language-text">Flight Controller
+       <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">推</span><span class="w2">力</span><span class="w2">與</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">需</span><span class="w2">求</span>
+       <span class="w1">↓</span>
 Control Allocation
-       ↓
-各馬達控制命令
-       ↓
-DShot／PWM／DroneCAN
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">控</span><span class="w2">制</span><span class="w2">命</span><span class="w2">令</span>
+       <span class="w1">↓</span>
+DShot<span class="w2">／</span>PWM<span class="w2">／</span>DroneCAN
+       <span class="w1">↓</span>
 ESC
-       ↓
-電子換相／FOC／功率控制
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">子</span><span class="w2">換</span><span class="w2">相</span><span class="w2">／</span>FOC<span class="w2">／</span><span class="w2">功</span><span class="w2">率</span><span class="w2">控</span><span class="w2">制</span>
+       <span class="w1">↓</span>
 Motor
-       ↓
+       <span class="w1">↓</span>
 Propeller
-       ↓
-實際推力
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">推</span><span class="w2">力</span>
 </code></pre>
 <h2 id="h200">4.39.2 ESC 的主要功能</h2>
 <div class="tbl"><table><thead>
@@ -3515,25 +3515,25 @@ Propeller
 </table></div><p>並不是所有 ESC 都包含完整的電流閉迴路、力矩閉迴路或速度控制器。</p>
 <h2 id="h201">4.39.3 油門控制與 RPM 控制</h2>
 <h3 id="h202">油門命令控制</h3>
-<pre><code class="language-text">油門命令
-    ↓
-ESC 驅動策略
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">油</span><span class="w2">門</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
+ESC <span class="w2">驅</span><span class="w2">動</span><span class="w2">策</span><span class="w2">略</span>
+    <span class="w1">↓</span>
 Motor
-    ↓
-實際 RPM
+    <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span> RPM
 </code></pre>
 <p>馬達實際轉速由驅動策略、電源電壓、負載及螺旋槳動態共同決定。</p>
 <h3 id="h203">RPM 閉迴路控制</h3>
-<pre><code class="language-text">目標 RPM
-    ↓
-轉速誤差 ← 實際 RPM
-    ↓
-速度控制器
-    ↓
-馬達驅動
-    ↓
-實際 RPM
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span> RPM
+    <span class="w1">↓</span>
+<span class="w2">轉</span><span class="w2">速</span><span class="w2">誤</span><span class="w2">差</span> <span class="w1">←</span> <span class="w2">實</span><span class="w2">際</span> RPM
+    <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">驅</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span> RPM
 </code></pre>
 <p>RPM 閉迴路需要根據速度誤差調整控制輸出。</p>
 <p>這是兩種不同的控制架構。</p>
@@ -3608,16 +3608,16 @@ Motor
 </ul>
 <p>那麼 RPM 雖然回傳至飛控，但並沒有因此形成單顆馬達的速度閉迴路。</p>
 <p>例如：</p>
-<pre><code class="language-text">PX4 馬達命令 → ESC → Motor
-                        │
-                        ↓
+<pre class="grid"><code class="language-text">PX4 <span class="w2">馬</span><span class="w2">達</span><span class="w2">命</span><span class="w2">令</span> <span class="w1">→</span> ESC <span class="w1">→</span> Motor
+                        <span class="w1 k k2502">│</span>
+                        <span class="w1">↓</span>
                        RPM
-                        │
-                        ↓
+                        <span class="w1 k k2502">│</span>
+                        <span class="w1">↓</span>
                 Dynamic Notch Filter
-                        │
-                        ↓
-                 改善 IMU 訊號
+                        <span class="w1 k k2502">│</span>
+                        <span class="w1">↓</span>
+                 <span class="w2">改</span><span class="w2">善</span> IMU <span class="w2">訊</span><span class="w2">號</span>
 </code></pre>
 <p>此處 RPM 資料參與的是飛行器角速度控制所使用的訊號處理，而不是讓單顆馬達追蹤指定轉速。</p>
 <h2 id="h207">4.39.7 與其他機器人的類比</h2>
@@ -3835,46 +3835,46 @@ Motor
 </tr>
 </tbody>
 </table></div><h2 id="h216">4.41.2 典型韌體分層</h2>
-<pre><code class="language-text">Application Layer
- ├── Position Control
- ├── Velocity Control
- ├── Torque Control
- └── Command Interface
+<pre class="grid"><code class="language-text">Application Layer
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Position Control
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Velocity Control
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Control
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Command Interface
 
 Motor Control Layer
- ├── FOC
- ├── Current PI
- ├── Rotor Estimation
- ├── Field Weakening
- └── Protection
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FOC
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current PI
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rotor Estimation
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Field Weakening
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Protection
 
 Hardware Abstraction Layer
- ├── ADC
- ├── PWM
- ├── Encoder
- ├── Gate Driver
- └── Timer
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ADC
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PWM
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Encoder
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gate Driver
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timer
 
 Hardware
- ├── Inverter
- ├── Motor
- └── Sensors
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inverter
+ <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensors
 </code></pre>
 <h2 id="h217">4.41.3 高頻控制任務</h2>
 <p>典型電流控制任務可能由 PWM 或 ADC 事件觸發。</p>
-<pre><code class="language-text">PWM 定時事件
-      ↓
-ADC 電流取樣
-      ↓
-中斷服務程序
-      ↓
-讀取轉子角度
-      ↓
-FOC 運算
-      ↓
-更新 PWM
-      ↓
-等待下一次取樣
+<pre class="grid"><code class="language-text">PWM <span class="w2">定</span><span class="w2">時</span><span class="w2">事</span><span class="w2">件</span>
+      <span class="w1">↓</span>
+ADC <span class="w2">電</span><span class="w2">流</span><span class="w2">取</span><span class="w2">樣</span>
+      <span class="w1">↓</span>
+<span class="w2">中</span><span class="w2">斷</span><span class="w2">服</span><span class="w2">務</span><span class="w2">程</span><span class="w2">序</span>
+      <span class="w1">↓</span>
+<span class="w2">讀</span><span class="w2">取</span><span class="w2">轉</span><span class="w2">子</span><span class="w2">角</span><span class="w2">度</span>
+      <span class="w1">↓</span>
+FOC <span class="w2">運</span><span class="w2">算</span>
+      <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span> PWM
+      <span class="w1">↓</span>
+<span class="w2">等</span><span class="w2">待</span><span class="w2">下</span><span class="w2">一</span><span class="w2">次</span><span class="w2">取</span><span class="w2">樣</span>
 </code></pre>
 <p>速度、位置、通訊及溫度監測等任務，可以根據需求使用不同更新頻率。</p>
 <h2 id="h218">4.41.4 執行頻率範例</h2>
@@ -3922,19 +3922,19 @@ FOC 運算
 <p>如果一次運算超過允許時間，即使平均 CPU 使用率不高，也可能造成控制延遲、PWM 更新遺失或不穩定。</p>
 <h2 id="h220">4.41.6 韌體狀態機</h2>
 <p>馬達韌體通常不只是持續執行 FOC，還需要管理不同運作狀態。</p>
-<pre><code class="language-text">Power On
-   ↓
+<pre class="grid"><code class="language-text">Power On
+   <span class="w1">↓</span>
 Self Check
-   ↓
+   <span class="w1">↓</span>
 Calibration
-   ↓
+   <span class="w1">↓</span>
 Ready
-   ↓
+   <span class="w1">↓</span>
 Enable
-   ↓
+   <span class="w1">↓</span>
 Closed-loop Operation
-   ↓
-Disable／Fault／Safe Stop
+   <span class="w1">↓</span>
+Disable<span class="w2">／</span>Fault<span class="w2">／</span>Safe Stop
 </code></pre>
 <p>狀態機負責確認系統目前是否允許輸出力矩，並在感測器、電源或通訊異常時進入適當的處理狀態。</p>
 <hr>
@@ -4039,17 +4039,17 @@ F_c\operatorname{sign}(\omega)</annotation></semantics></math></span><span class
 <h2 id="h226">Motor Controller Tuning</h2>
 <h2 id="h227">4.43.1 調校不只是尋找 PID 數值</h2>
 <p>完整調校需要考慮：</p>
-<pre><code class="language-text">馬達物理參數
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">物</span><span class="w2">理</span><span class="w2">參</span><span class="w2">數</span>
        +
-電氣與機械模型
+<span class="w2">電</span><span class="w2">氣</span><span class="w2">與</span><span class="w2">機</span><span class="w2">械</span><span class="w2">模</span><span class="w2">型</span>
        +
-感測器品質
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">品</span><span class="w2">質</span>
        +
-硬體限制
+<span class="w2">硬</span><span class="w2">體</span><span class="w2">限</span><span class="w2">制</span>
        +
-控制性能需求
-       ↓
-控制架構及參數設計
+<span class="w2">控</span><span class="w2">制</span><span class="w2">性</span><span class="w2">能</span><span class="w2">需</span><span class="w2">求</span>
+       <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">架</span><span class="w2">構</span><span class="w2">及</span><span class="w2">參</span><span class="w2">數</span><span class="w2">設</span><span class="w2">計</span>
 </code></pre>
 <p>相同的控制器增益不一定適用於不同馬達、不同減速機或不同負載。</p>
 <h2 id="h228">4.43.2 電流迴路調校</h2>
@@ -4266,17 +4266,17 @@ F_c\operatorname{sign}(\omega)</annotation></semantics></math></span><span class
 <p>對雙作用液壓缸，簡化關係可以表示為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><msub><mi>P</mi><mi>A</mi></msub><msub><mi>A</mi><mi>A</mi></msub><mo>−</mo><msub><mi>P</mi><mi>B</mi></msub><msub><mi>A</mi><mi>B</mi></msub><mo>−</mo><msub><mi>F</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">F=P_AA_A-P_BA_B-F_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>控制架構可能包含：</p>
-<pre><code class="language-text">目標位置／力量
-       ↓
-液壓控制器
-       ↓
-閥門命令
-       ↓
-流量與壓力
-       ↓
-液壓缸作用力
-       ↓
-實際運動
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span><span class="w2">／</span><span class="w2">力</span><span class="w2">量</span>
+       <span class="w1">↓</span>
+<span class="w2">液</span><span class="w2">壓</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+       <span class="w1">↓</span>
+<span class="w2">閥</span><span class="w2">門</span><span class="w2">命</span><span class="w2">令</span>
+       <span class="w1">↓</span>
+<span class="w2">流</span><span class="w2">量</span><span class="w2">與</span><span class="w2">壓</span><span class="w2">力</span>
+       <span class="w1">↓</span>
+<span class="w2">液</span><span class="w2">壓</span><span class="w2">缸</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>主要控制問題包括壓力建立、流量、閥門死區、流體壓縮性及洩漏。</p>
 <h2 id="h239">4.45.2 氣壓致動器</h2>
@@ -4366,35 +4366,35 @@ F_c\operatorname{sign}(\omega)</annotation></semantics></math></span><span class
 </tr>
 </tbody>
 </table></div><p>典型架構：</p>
-<pre><code class="language-text">軌跡控制
-    ↓
-關節位置命令
-    ↓
-工業伺服三環控制
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">軌</span><span class="w2">跡</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
+<span class="w2">工</span><span class="w2">業</span><span class="w2">伺</span><span class="w2">服</span><span class="w2">三</span><span class="w2">環</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1">↓</span>
 Motor + Gearbox
 </code></pre>
 <h2 id="h244">4.46.2 協作機器人</h2>
 <p>主要重視力矩感測、外力估測、柔順控制及安全限制。</p>
-<pre><code class="language-text">位置／接觸力目標
-        ↓
-Impedance／Force Control
-        ↓
-關節力矩命令
-        ↓
-馬達電流控制
+<pre class="grid"><code class="language-text"><span class="w2">位</span><span class="w2">置</span><span class="w2">／</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">力</span><span class="w2">目</span><span class="w2">標</span>
+        <span class="w1">↓</span>
+Impedance<span class="w2">／</span>Force Control
+        <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+        <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>其致動器設計需要兼顧定位能力與人機接觸行為。</p>
 <h2 id="h245">4.46.3 AMR</h2>
 <p>主要重視低速平順性、車輪速度控制、牽引力、效率及煞車。</p>
-<pre><code class="language-text">底盤速度命令
-      ↓
-各車輪速度命令
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">底</span><span class="w2">盤</span><span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span>
+      <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span>
+      <span class="w1">↓</span>
 Velocity Controller
-      ↓
-Torque／Current Controller
-      ↓
+      <span class="w1">↓</span>
+Torque<span class="w2">／</span>Current Controller
+      <span class="w1">↓</span>
 Wheel Motor
 </code></pre>
 <h2 id="h246">4.46.4 四足機器人</h2>
@@ -4408,14 +4408,14 @@ Wheel Motor
 <li>瞬間功率及熱管理。</li>
 </ul>
 <p>典型架構：</p>
-<pre><code class="language-text">身體與足端控制
-       ↓
-足端接觸力需求
-       ↓
-Jacobian／Inverse Dynamics
-       ↓
-關節力矩及阻抗命令
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">身</span><span class="w2">體</span><span class="w2">與</span><span class="w2">足</span><span class="w2">端</span><span class="w2">控</span><span class="w2">制</span>
+       <span class="w1">↓</span>
+<span class="w2">足</span><span class="w2">端</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">力</span><span class="w2">需</span><span class="w2">求</span>
+       <span class="w1">↓</span>
+Jacobian<span class="w2">／</span>Inverse Dynamics
+       <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">及</span><span class="w2">阻</span><span class="w2">抗</span><span class="w2">命</span><span class="w2">令</span>
+       <span class="w1">↓</span>
 FOC Current Control
 </code></pre>
 <h2 id="h247">4.46.5 人形機器人</h2>
@@ -4518,15 +4518,15 @@ FOC Current Control
 </table></div><p>以上現象需要配合量測資料分析，不能直接從外觀確定唯一原因。</p>
 <h2 id="h251">4.47.1 案例一：馬達電流很大，但輸出力矩很小</h2>
 <p>可能的因果關係：</p>
-<pre><code class="language-text">轉子電氣角度錯誤
-         ↓
-dq 電流分解錯誤
-         ↓
-部分電流未形成有效力矩
-         ↓
-電流增加、發熱增加
-         ↓
-實際力矩仍然不足
+<pre class="grid"><code class="language-text"><span class="w2">轉</span><span class="w2">子</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">角</span><span class="w2">度</span><span class="w2">錯</span><span class="w2">誤</span>
+         <span class="w1">↓</span>
+dq <span class="w2">電</span><span class="w2">流</span><span class="w2">分</span><span class="w2">解</span><span class="w2">錯</span><span class="w2">誤</span>
+         <span class="w1">↓</span>
+<span class="w2">部</span><span class="w2">分</span><span class="w2">電</span><span class="w2">流</span><span class="w2">未</span><span class="w2">形</span><span class="w2">成</span><span class="w2">有</span><span class="w2">效</span><span class="w2">力</span><span class="w2">矩</span>
+         <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">增</span><span class="w2">加</span><span class="w2">、</span><span class="w2">發</span><span class="w2">熱</span><span class="w2">增</span><span class="w2">加</span>
+         <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">仍</span><span class="w2">然</span><span class="w2">不</span><span class="w2">足</span>
 </code></pre>
 <p>應檢查的資料包括：</p>
 <ul>
@@ -4573,37 +4573,37 @@ dq 電流分解錯誤
 <p>需要交叉分析馬達 RPM、ESC 電壓電流、命令輸出及故障資訊。</p>
 <h2 id="h254">4.47.4 案例四：四足機器人長時間運作後無法維持原本步態</h2>
 <p>可能的因果關係：</p>
-<pre><code class="language-text">關節長時間高力矩輸出
-           ↓
-馬達溫度升高
-           ↓
-驅動器進入 Thermal Derating
-           ↓
-實際可用力矩下降
-           ↓
-足端接觸力不足
-           ↓
-步態及平衡性能下降
+<pre class="grid"><code class="language-text"><span class="w2">關</span><span class="w2">節</span><span class="w2">長</span><span class="w2">時</span><span class="w2">間</span><span class="w2">高</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">輸</span><span class="w2">出</span>
+           <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">溫</span><span class="w2">度</span><span class="w2">升</span><span class="w2">高</span>
+           <span class="w1">↓</span>
+<span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">進</span><span class="w2">入</span> Thermal Derating
+           <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">可</span><span class="w2">用</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">下</span><span class="w2">降</span>
+           <span class="w1">↓</span>
+<span class="w2">足</span><span class="w2">端</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">力</span><span class="w2">不</span><span class="w2">足</span>
+           <span class="w1">↓</span>
+<span class="w2">步</span><span class="w2">態</span><span class="w2">及</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">性</span><span class="w2">能</span><span class="w2">下</span><span class="w2">降</span>
 </code></pre>
 <p>這類問題需要同時檢查致動器熱設計、控制限制及上層步態需求。</p>
 <h2 id="h255">4.47.5 系統化診斷流程</h2>
-<pre><code class="language-text">確認目標命令及控制模式
-            ↓
-確認電源、溫度及故障狀態
-            ↓
-確認感測器方向及標定
-            ↓
-確認電氣角度及換相
-            ↓
-分析相電流與 dq 電流
-            ↓
-分析電壓及電流飽和
-            ↓
-分析力矩與速度響應
-            ↓
-檢查傳動及負載端動態
-            ↓
-檢查外層控制器與通訊
+<pre class="grid"><code class="language-text"><span class="w2">確</span><span class="w2">認</span><span class="w2">目</span><span class="w2">標</span><span class="w2">命</span><span class="w2">令</span><span class="w2">及</span><span class="w2">控</span><span class="w2">制</span><span class="w2">模</span><span class="w2">式</span>
+            <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">電</span><span class="w2">源</span><span class="w2">、</span><span class="w2">溫</span><span class="w2">度</span><span class="w2">及</span><span class="w2">故</span><span class="w2">障</span><span class="w2">狀</span><span class="w2">態</span>
+            <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">方</span><span class="w2">向</span><span class="w2">及</span><span class="w2">標</span><span class="w2">定</span>
+            <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">電</span><span class="w2">氣</span><span class="w2">角</span><span class="w2">度</span><span class="w2">及</span><span class="w2">換</span><span class="w2">相</span>
+            <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">相</span><span class="w2">電</span><span class="w2">流</span><span class="w2">與</span> dq <span class="w2">電</span><span class="w2">流</span>
+            <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">電</span><span class="w2">壓</span><span class="w2">及</span><span class="w2">電</span><span class="w2">流</span><span class="w2">飽</span><span class="w2">和</span>
+            <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span><span class="w2">響</span><span class="w2">應</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">傳</span><span class="w2">動</span><span class="w2">及</span><span class="w2">負</span><span class="w2">載</span><span class="w2">端</span><span class="w2">動</span><span class="w2">態</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">外</span><span class="w2">層</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">與</span><span class="w2">通</span><span class="w2">訊</span>
 </code></pre>
 <p>這個流程可以將底層電氣問題、馬達控制問題、傳動問題及上層機器人控制問題分離。</p>
 <hr>
@@ -4707,23 +4707,23 @@ dq 電流分解錯誤
 <h1 id="s4-49">4.49 馬達與致動器測試驗證</h1>
 <h2 id="h261">Motor &amp; Actuator Verification</h2>
 <h2 id="h262">4.49.1 測試層級</h2>
-<pre><code class="language-text">電氣元件驗證
-      ↓
-感測器與功率驅動驗證
-      ↓
-馬達空載測試
-      ↓
-電流控制測試
-      ↓
-負載與力矩測試
-      ↓
-速度及位置控制測試
-      ↓
-關節整合測試
-      ↓
-多軸機器人測試
-      ↓
-完整工作條件驗證
+<pre class="grid"><code class="language-text"><span class="w2">電</span><span class="w2">氣</span><span class="w2">元</span><span class="w2">件</span><span class="w2">驗</span><span class="w2">證</span>
+      <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">功</span><span class="w2">率</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">驗</span><span class="w2">證</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">空</span><span class="w2">載</span><span class="w2">測</span><span class="w2">試</span>
+      <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">控</span><span class="w2">制</span><span class="w2">測</span><span class="w2">試</span>
+      <span class="w1">↓</span>
+<span class="w2">負</span><span class="w2">載</span><span class="w2">與</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">測</span><span class="w2">試</span>
+      <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">及</span><span class="w2">位</span><span class="w2">置</span><span class="w2">控</span><span class="w2">制</span><span class="w2">測</span><span class="w2">試</span>
+      <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">整</span><span class="w2">合</span><span class="w2">測</span><span class="w2">試</span>
+      <span class="w1">↓</span>
+<span class="w2">多</span><span class="w2">軸</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">測</span><span class="w2">試</span>
+      <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">整</span><span class="w2">工</span><span class="w2">作</span><span class="w2">條</span><span class="w2">件</span><span class="w2">驗</span><span class="w2">證</span>
 </code></pre>
 <h2 id="h263">4.49.2 電流控制測試</h2>
 <p>需要觀察：</p>
@@ -4827,34 +4827,34 @@ dq 電流分解錯誤
 <h1 id="s4-50">4.50 馬達控制與完整機器人控制的整合</h1>
 <h2 id="h267">Integration with Robotic Motion Control</h2>
 <p>馬達控制在整個機器人系統中的位置，可以整理為以下架構。</p>
-<pre><code class="language-text">任務目標
-    ↓
-運動規劃
-    ↓
-軌跡與步態生成
-    ↓
-運動學與動力學
-    ↓
-機體／末端／全身控制
-    ↓
-關節力矩、速度及位置命令
-    ↓
-致動器控制器
-    ↓
-電流與磁場控制
-    ↓
-功率電子驅動
-    ↓
-電磁力矩
-    ↓
-機械傳動與接觸
-    ↓
-實際機器人運動
-    │
-    ▼
-感測器與狀態估測
-    │
-    └────── 回授至各控制層級
+<pre class="grid"><code class="language-text"><span class="w2">任</span><span class="w2">務</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">規</span><span class="w2">劃</span>
+    <span class="w1">↓</span>
+<span class="w2">軌</span><span class="w2">跡</span><span class="w2">與</span><span class="w2">步</span><span class="w2">態</span><span class="w2">生</span><span class="w2">成</span>
+    <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">與</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">／</span><span class="w2">末</span><span class="w2">端</span><span class="w2">／</span><span class="w2">全</span><span class="w2">身</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">及</span><span class="w2">位</span><span class="w2">置</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">與</span><span class="w2">磁</span><span class="w2">場</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1">↓</span>
+<span class="w2">功</span><span class="w2">率</span><span class="w2">電</span><span class="w2">子</span><span class="w2">驅</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">磁</span><span class="w2">力</span><span class="w2">矩</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">械</span><span class="w2">傳</span><span class="w2">動</span><span class="w2">與</span><span class="w2">接</span><span class="w2">觸</span>
+    <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span>
+    <span class="w1 k k2502">│</span>
+    <span class="w1">▼</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+    <span class="w1 k k2502">│</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">回</span><span class="w2">授</span><span class="w2">至</span><span class="w2">各</span><span class="w2">控</span><span class="w2">制</span><span class="w2">層</span><span class="w2">級</span>
 </code></pre>
 <h2 id="h268">4.50.1 各技術的責任邊界</h2>
 <div class="tbl"><table><thead>
@@ -5122,97 +5122,97 @@ dq 電流分解錯誤
 </table></div><p>這些公式需要與馬達參數、電流尺度、座標慣例及適用的物理模型保持一致。</p>
 <hr>
 <h1 id="s4-52">4.52 本章技術知識地圖</h1>
-<pre><code class="language-text">Motor &amp; Actuator Control
-│
-├── Motor Physics
-│   ├── Electromagnetic Force
-│   ├── Electromagnetic Torque
-│   ├── Stator / Rotor
-│   ├── Back EMF
-│   ├── Resistance / Inductance
-│   ├── Torque Constant
-│   └── Mechanical / Electrical Angle
-│
-├── Motor Types
-│   ├── Brushed DC
-│   ├── BLDC
-│   ├── PMSM
-│   ├── SPMSM / IPMSM
-│   ├── Stepper
-│   └── Induction Motor
-│
-├── Power Electronics
-│   ├── DC Bus
-│   ├── Inverter
-│   ├── MOSFET / IGBT
-│   ├── Gate Driver
-│   ├── Dead Time
-│   ├── PWM
-│   └── SVPWM
-│
-├── Sensing &amp; Estimation
-│   ├── Hall Sensor
-│   ├── Encoder
-│   ├── Resolver
-│   ├── Current Sensing
-│   ├── ADC Synchronization
-│   ├── Sensorless Control
-│   ├── SMO
-│   └── PLL
-│
-├── Electromagnetic Control
-│   ├── Six-step Commutation
-│   ├── Sinusoidal Control
-│   ├── Clarke Transform
-│   ├── Park Transform
-│   ├── FOC
-│   ├── Current PI
-│   ├── dq Decoupling
-│   ├── Field Weakening
-│   ├── MTPA / MTPV
-│   └── DTC / Predictive Control
-│
-├── Servo Control
-│   ├── Current Loop
-│   ├── Torque Loop
-│   ├── Velocity Loop
-│   ├── Position Loop
-│   ├── Cascade Control
-│   └── Dual Encoder
-│
-├── Robotic Joint Control
-│   ├── Direct Drive
-│   ├── High-ratio Transmission
-│   ├── QDD
-│   ├── SEA
-│   ├── Torque Control
-│   └── Impedance Control
-│
-├── Compensation
-│   ├── Feedforward
-│   ├── Friction Compensation
-│   ├── Anti-cogging
-│   ├── Disturbance Observer
-│   ├── ESO
-│   └── Active Damping
-│
-├── Physical Limits
-│   ├── Current Limit
-│   ├── Voltage Limit
-│   ├── Torque-Speed Envelope
-│   ├── Power Limit
-│   ├── Thermal Derating
-│   └── Regenerative Braking
-│
-└── Engineering Implementation
-    ├── Servo Drive
-    ├── ESC
-    ├── DShot / CAN / EtherCAT
-    ├── Real-time Firmware
-    ├── Calibration
-    ├── System Identification
-    ├── Protection / STO
-    └── Performance Verification
+<pre class="grid"><code class="language-text">Motor &amp; Actuator Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Physics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Electromagnetic Force
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Electromagnetic Torque
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stator / Rotor
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Back EMF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Resistance / Inductance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Constant
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mechanical / Electrical Angle
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Types
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Brushed DC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> BLDC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PMSM
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SPMSM / IPMSM
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stepper
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Induction Motor
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Power Electronics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DC Bus
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inverter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MOSFET / IGBT
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gate Driver
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dead Time
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PWM
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SVPWM
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensing &amp; Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hall Sensor
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Encoder
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Resolver
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current Sensing
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ADC Synchronization
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensorless Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SMO
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PLL
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Electromagnetic Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Six-step Commutation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sinusoidal Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Clarke Transform
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Park Transform
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FOC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current PI
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> dq Decoupling
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Field Weakening
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MTPA / MTPV
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DTC / Predictive Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Servo Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current Loop
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Loop
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Velocity Loop
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Position Loop
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cascade Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dual Encoder
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robotic Joint Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Direct Drive
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> High-ratio Transmission
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> QDD
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SEA
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Impedance Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedforward
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Friction Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Anti-cogging
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESO
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Active Damping
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Physical Limits
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current Limit
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Voltage Limit
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque-Speed Envelope
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Power Limit
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Thermal Derating
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Regenerative Braking
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Engineering Implementation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Servo Drive
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESC
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DShot / CAN / EtherCAT
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Firmware
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> System Identification
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Protection / STO
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Performance Verification
 </code></pre>
 <hr>
 <h1 id="s4-53">4.53 本章觀念複習</h1>

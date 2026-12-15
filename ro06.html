@@ -20,7 +20,7 @@
 <hr>
 <h1 id="sR6-0">R6.0 本章導論</h1>
 <p>前五章把一台機器人的軟體組起來了：節點、座標、通訊、ros2_control、Nav2 與 MoveIt 2。這一章回答「組好之後」的問題：</p>
-<pre><code class="language-text">寫好 → 在模擬器裡測 → 上真機 → 錄下資料 → 出問題時查原因 → 修好 → 裝到很多台機器人上
+<pre class="grid"><code class="language-text"><span class="w2">寫</span><span class="w2">好</span> <span class="w1">→</span> <span class="w2">在</span><span class="w2">模</span><span class="w2">擬</span><span class="w2">器</span><span class="w2">裡</span><span class="w2">測</span> <span class="w1">→</span> <span class="w2">上</span><span class="w2">真</span><span class="w2">機</span> <span class="w1">→</span> <span class="w2">錄</span><span class="w2">下</span><span class="w2">資</span><span class="w2">料</span> <span class="w1">→</span> <span class="w2">出</span><span class="w2">問</span><span class="w2">題</span><span class="w2">時</span><span class="w2">查</span><span class="w2">原</span><span class="w2">因</span> <span class="w1">→</span> <span class="w2">修</span><span class="w2">好</span> <span class="w1">→</span> <span class="w2">裝</span><span class="w2">到</span><span class="w2">很</span><span class="w2">多</span><span class="w2">台</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">上</span>
 </code></pre>
 <ul>
 <li>模擬器跑得比真實慢時，控制器會發現嗎？</li>
@@ -30,41 +30,41 @@
 </ul>
 <p>第十三章 13.155～13.167 已經談過驗證層級、資料紀錄、時間追蹤；AI 篇第四章談過模擬不能代替真機。本章看的是：<strong>在 ROS 2 裡做這些事時，時間和設定會怎麼讓結果出錯</strong>。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">模擬、記錄、診斷與部署
-│
-├── 模擬
-│   ├── Gazebo 與 ROS 2
-│   ├── 模擬時間
-│   └── 模擬和真機不同的地方
-│
-├── 記錄與重播
-│   ├── rosbag2
-│   ├── 要記什麼
-│   └── 重播的時間與速度
-│
-├── 診斷
-│   ├── diagnostics
-│   ├── 診斷要接到行動
-│   └── 查問題的工具
-│
-├── 部署
-│   ├── 版本與相依
-│   ├── 容器
-│   └── 自動測試
-│
-└── 回顧
-    ├── 工程案例：一次現場問題的調查
-    └── ROS 2 篇回顧
+<pre class="grid"><code class="language-text"><span class="w2">模</span><span class="w2">擬</span><span class="w2">、</span><span class="w2">記</span><span class="w2">錄</span><span class="w2">、</span><span class="w2">診</span><span class="w2">斷</span><span class="w2">與</span><span class="w2">部</span><span class="w2">署</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">模</span><span class="w2">擬</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gazebo <span class="w2">與</span> ROS 2
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">模</span><span class="w2">擬</span><span class="w2">時</span><span class="w2">間</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">模</span><span class="w2">擬</span><span class="w2">和</span><span class="w2">真</span><span class="w2">機</span><span class="w2">不</span><span class="w2">同</span><span class="w2">的</span><span class="w2">地</span><span class="w2">方</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">記</span><span class="w2">錄</span><span class="w2">與</span><span class="w2">重</span><span class="w2">播</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> rosbag2
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">要</span><span class="w2">記</span><span class="w2">什</span><span class="w2">麼</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">重</span><span class="w2">播</span><span class="w2">的</span><span class="w2">時</span><span class="w2">間</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">診</span><span class="w2">斷</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> diagnostics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">診</span><span class="w2">斷</span><span class="w2">要</span><span class="w2">接</span><span class="w2">到</span><span class="w2">行</span><span class="w2">動</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">查</span><span class="w2">問</span><span class="w2">題</span><span class="w2">的</span><span class="w2">工</span><span class="w2">具</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">部</span><span class="w2">署</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">版</span><span class="w2">本</span><span class="w2">與</span><span class="w2">相</span><span class="w2">依</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">容</span><span class="w2">器</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">自</span><span class="w2">動</span><span class="w2">測</span><span class="w2">試</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">回</span><span class="w2">顧</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">案</span><span class="w2">例</span><span class="w2">：</span><span class="w2">一</span><span class="w2">次</span><span class="w2">現</span><span class="w2">場</span><span class="w2">問</span><span class="w2">題</span><span class="w2">的</span><span class="w2">調</span><span class="w2">查</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ROS 2 <span class="w2">篇</span><span class="w2">回</span><span class="w2">顧</span>
 </code></pre>
 <hr>
 <h1 id="h4">第一部分　模擬</h1>
 <h1 id="sR6-1">R6.1 Gazebo 與 ROS 2</h1>
 <h2 id="h5">Simulation with ROS 2</h2>
 <p>ROS 2 最常搭配的模擬器是 <strong>Gazebo</strong>。接起來的方式：</p>
-<pre><code class="language-text">URDF（R2.4）──→ 在 Gazebo 裡生成機器人
-Gazebo 的感測器 ──（橋接）──→ ROS 2 Topic（光達、相機、IMU）
-ros2_control ──（gz_ros2_control，R4.12）──→ Gazebo 裡的關節
-Gazebo ──→ /clock（模擬時間，R2.12）
+<pre class="grid"><code class="language-text">URDF<span class="w2">（</span>R2.4<span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">在</span> Gazebo <span class="w2">裡</span><span class="w2">生</span><span class="w2">成</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span>
+Gazebo <span class="w2">的</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">（</span><span class="w2">橋</span><span class="w2">接</span><span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> ROS 2 Topic<span class="w2">（</span><span class="w2">光</span><span class="w2">達</span><span class="w2">、</span><span class="w2">相</span><span class="w2">機</span><span class="w2">、</span>IMU<span class="w2">）</span>
+ros2_control <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">（</span>gz_ros2_control<span class="w2">，</span>R4.12<span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Gazebo <span class="w2">裡</span><span class="w2">的</span><span class="w2">關</span><span class="w2">節</span>
+Gazebo <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> /clock<span class="w2">（</span><span class="w2">模</span><span class="w2">擬</span><span class="w2">時</span><span class="w2">間</span><span class="w2">，</span>R2.12<span class="w2">）</span>
 </code></pre>
 <p>好處是：Nav2、MoveIt 2、控制器這些節點<strong>完全不用改</strong>，只是資料來源從真的感測器換成模擬的。這就是第十三章 13.157 的軟體在迴路測試（SIL）。</p>
 <hr>
@@ -155,8 +155,8 @@ Gazebo ──→ /clock（模擬時間，R2.12）
 <h1 id="sR6-4">R6.4 rosbag2</h1>
 <h2 id="h9">Recording and Replaying Topics</h2>
 <p><strong>rosbag2</strong> 把 Topic 上的資料連同時間錄下來，之後可以重播：</p>
-<pre><code class="language-text">現場：各節點 ──Topic──→ rosbag2 錄下 ──→ 檔案
-回家：檔案 ──→ rosbag2 重播 ──Topic──→ 要測試的節點
+<pre class="grid"><code class="language-text"><span class="w2">現</span><span class="w2">場</span><span class="w2">：</span><span class="w2">各</span><span class="w2">節</span><span class="w2">點</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>Topic<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> rosbag2 <span class="w2">錄</span><span class="w2">下</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">檔</span><span class="w2">案</span>
+<span class="w2">回</span><span class="w2">家</span><span class="w2">：</span><span class="w2">檔</span><span class="w2">案</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> rosbag2 <span class="w2">重</span><span class="w2">播</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>Topic<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">要</span><span class="w2">測</span><span class="w2">試</span><span class="w2">的</span><span class="w2">節</span><span class="w2">點</span>
 </code></pre>
 <p>重播時，接收的節點分不出資料是現場來的還是檔案來的。所以可以：</p>
 <ul>
@@ -286,13 +286,13 @@ Gazebo ──→ /clock（模擬時間，R2.12）
 <h2 id="h14">From Diagnostics to Action</h2>
 <p>和 R3.5 的 Deadline 一樣，<strong>診斷訊息只是報告</strong>，不會自己停車。</p>
 <p>要有一個節點<strong>根據診斷結果做事</strong>：</p>
-<pre><code class="language-text">/diagnostics（彙整後）
-      ↓
-安全監督節點（第十三章 13.120、13.124 的安全狀態機）
-      ↓
-WARN → 降速
-ERROR → 停車，切到安全狀態
-STALE → 當作 ERROR 處理（不知道狀態，就當作壞了）
+<pre class="grid"><code class="language-text">/diagnostics<span class="w2">（</span><span class="w2">彙</span><span class="w2">整</span><span class="w2">後</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">安</span><span class="w2">全</span><span class="w2">監</span><span class="w2">督</span><span class="w2">節</span><span class="w2">點</span><span class="w2">（</span><span class="w2">第</span><span class="w2">十</span><span class="w2">三</span><span class="w2">章</span> 13.120<span class="w2">、</span>13.124 <span class="w2">的</span><span class="w2">安</span><span class="w2">全</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">機</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+WARN <span class="w1">→</span> <span class="w2">降</span><span class="w2">速</span>
+ERROR <span class="w1">→</span> <span class="w2">停</span><span class="w2">車</span><span class="w2">，</span><span class="w2">切</span><span class="w2">到</span><span class="w2">安</span><span class="w2">全</span><span class="w2">狀</span><span class="w2">態</span>
+STALE <span class="w1">→</span> <span class="w2">當</span><span class="w2">作</span> ERROR <span class="w2">處</span><span class="w2">理</span><span class="w2">（</span><span class="w2">不</span><span class="w2">知</span><span class="w2">道</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">，</span><span class="w2">就</span><span class="w2">當</span><span class="w2">作</span><span class="w2">壞</span><span class="w2">了</span><span class="w2">）</span>
 </code></pre>
 <p>最後一條特別重要：<strong>不知道，就當作壞了。</strong> 這和第十三章 13.123 的 Failsafe 是同一個原則。</p>
 <p>但這個監督節點本身也是一般的 ROS 2 節點。最終的安全仍要靠硬體（R1.14、13.127）。</p>
@@ -383,17 +383,17 @@ STALE → 當作 ERROR 處理（不知道狀態，就當作壞了）
 <h1 id="sR6-12">R6.12 自動測試</h1>
 <h2 id="h19">Continuous Integration</h2>
 <p>每次改程式，自動跑一組測試，確定沒有弄壞以前會的東西（第十三章 13.164 的回歸測試）：</p>
-<pre><code class="language-text">改程式
-  ↓
-自動建置
-  ↓
-單元測試：每個節點自己的函式
-  ↓
-啟動測試：開一組節點，檢查 Topic 有沒有出來、內容對不對
-  ↓
-重播測試：拿 R6.4 存下的問題片段重播，檢查結果
-  ↓
-模擬測試：在 Gazebo 裡跑完整任務
+<pre class="grid"><code class="language-text"><span class="w2">改</span><span class="w2">程</span><span class="w2">式</span>
+  <span class="w1">↓</span>
+<span class="w2">自</span><span class="w2">動</span><span class="w2">建</span><span class="w2">置</span>
+  <span class="w1">↓</span>
+<span class="w2">單</span><span class="w2">元</span><span class="w2">測</span><span class="w2">試</span><span class="w2">：</span><span class="w2">每</span><span class="w2">個</span><span class="w2">節</span><span class="w2">點</span><span class="w2">自</span><span class="w2">己</span><span class="w2">的</span><span class="w2">函</span><span class="w2">式</span>
+  <span class="w1">↓</span>
+<span class="w2">啟</span><span class="w2">動</span><span class="w2">測</span><span class="w2">試</span><span class="w2">：</span><span class="w2">開</span><span class="w2">一</span><span class="w2">組</span><span class="w2">節</span><span class="w2">點</span><span class="w2">，</span><span class="w2">檢</span><span class="w2">查</span> Topic <span class="w2">有</span><span class="w2">沒</span><span class="w2">有</span><span class="w2">出</span><span class="w2">來</span><span class="w2">、</span><span class="w2">內</span><span class="w2">容</span><span class="w2">對</span><span class="w2">不</span><span class="w2">對</span>
+  <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">播</span><span class="w2">測</span><span class="w2">試</span><span class="w2">：</span><span class="w2">拿</span> R6.4 <span class="w2">存</span><span class="w2">下</span><span class="w2">的</span><span class="w2">問</span><span class="w2">題</span><span class="w2">片</span><span class="w2">段</span><span class="w2">重</span><span class="w2">播</span><span class="w2">，</span><span class="w2">檢</span><span class="w2">查</span><span class="w2">結</span><span class="w2">果</span>
+  <span class="w1">↓</span>
+<span class="w2">模</span><span class="w2">擬</span><span class="w2">測</span><span class="w2">試</span><span class="w2">：</span><span class="w2">在</span> Gazebo <span class="w2">裡</span><span class="w2">跑</span><span class="w2">完</span><span class="w2">整</span><span class="w2">任</span><span class="w2">務</span>
 </code></pre>
 <p>和本章前面的內容有關的注意事項：</p>
 <ul>
@@ -464,21 +464,21 @@ STALE → 當作 ERROR 處理（不知道狀態，就當作壞了）
 <p><strong>ROS 2 把機器人的軟體拆成很多塊、再接起來；每一個接縫都會帶來延遲、舊資料或設定錯誤，而控制系統要自己發現它們。</strong></p>
 <hr>
 <h1 id="sR6-15">R6.15 本章技術知識地圖</h1>
-<pre><code class="language-text">模擬 ───── Gazebo + 橋接 + gz_ros2_control
-   │         模擬時間：所有節點都用 /clock，不然 PID 增益被偷偷改掉
-   │         模擬 ≠ 真機：延遲、打滑、摩擦
-   │
-記錄 ───── rosbag2：連時間一起錄
-   │         要記 /tf、/tf_static、原始時間戳記、診斷、設定
-   │         重播：用 /clock；速度要讓節點跟得上
-   │
-診斷 ───── OK／WARN／ERROR／STALE，彙整成一棵樹
-   │         只是報告，要接到安全監督；不知道就當作壞了
-   │         先看資料，最後才看演算法
-   │
-部署 ───── 長期支援版、同一版本、記下套件版本
-             容器：網路、共享記憶體、即時權限、裝置
-             自動測試：單元、啟動、重播、模擬
+<pre class="grid"><code class="language-text"><span class="w2">模</span><span class="w2">擬</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gazebo + <span class="w2">橋</span><span class="w2">接</span> + gz_ros2_control
+   <span class="w1 k k2502">│</span>         <span class="w2">模</span><span class="w2">擬</span><span class="w2">時</span><span class="w2">間</span><span class="w2">：</span><span class="w2">所</span><span class="w2">有</span><span class="w2">節</span><span class="w2">點</span><span class="w2">都</span><span class="w2">用</span> /clock<span class="w2">，</span><span class="w2">不</span><span class="w2">然</span> PID <span class="w2">增</span><span class="w2">益</span><span class="w2">被</span><span class="w2">偷</span><span class="w2">偷</span><span class="w2">改</span><span class="w2">掉</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">模</span><span class="w2">擬</span> <span class="w1">≠</span> <span class="w2">真</span><span class="w2">機</span><span class="w2">：</span><span class="w2">延</span><span class="w2">遲</span><span class="w2">、</span><span class="w2">打</span><span class="w2">滑</span><span class="w2">、</span><span class="w2">摩</span><span class="w2">擦</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">記</span><span class="w2">錄</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> rosbag2<span class="w2">：</span><span class="w2">連</span><span class="w2">時</span><span class="w2">間</span><span class="w2">一</span><span class="w2">起</span><span class="w2">錄</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">要</span><span class="w2">記</span> /tf<span class="w2">、</span>/tf_static<span class="w2">、</span><span class="w2">原</span><span class="w2">始</span><span class="w2">時</span><span class="w2">間</span><span class="w2">戳</span><span class="w2">記</span><span class="w2">、</span><span class="w2">診</span><span class="w2">斷</span><span class="w2">、</span><span class="w2">設</span><span class="w2">定</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">重</span><span class="w2">播</span><span class="w2">：</span><span class="w2">用</span> /clock<span class="w2">；</span><span class="w2">速</span><span class="w2">度</span><span class="w2">要</span><span class="w2">讓</span><span class="w2">節</span><span class="w2">點</span><span class="w2">跟</span><span class="w2">得</span><span class="w2">上</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">診</span><span class="w2">斷</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> OK<span class="w2">／</span>WARN<span class="w2">／</span>ERROR<span class="w2">／</span>STALE<span class="w2">，</span><span class="w2">彙</span><span class="w2">整</span><span class="w2">成</span><span class="w2">一</span><span class="w2">棵</span><span class="w2">樹</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">只</span><span class="w2">是</span><span class="w2">報</span><span class="w2">告</span><span class="w2">，</span><span class="w2">要</span><span class="w2">接</span><span class="w2">到</span><span class="w2">安</span><span class="w2">全</span><span class="w2">監</span><span class="w2">督</span><span class="w2">；</span><span class="w2">不</span><span class="w2">知</span><span class="w2">道</span><span class="w2">就</span><span class="w2">當</span><span class="w2">作</span><span class="w2">壞</span><span class="w2">了</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">先</span><span class="w2">看</span><span class="w2">資</span><span class="w2">料</span><span class="w2">，</span><span class="w2">最</span><span class="w2">後</span><span class="w2">才</span><span class="w2">看</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">部</span><span class="w2">署</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">長</span><span class="w2">期</span><span class="w2">支</span><span class="w2">援</span><span class="w2">版</span><span class="w2">、</span><span class="w2">同</span><span class="w2">一</span><span class="w2">版</span><span class="w2">本</span><span class="w2">、</span><span class="w2">記</span><span class="w2">下</span><span class="w2">套</span><span class="w2">件</span><span class="w2">版</span><span class="w2">本</span>
+             <span class="w2">容</span><span class="w2">器</span><span class="w2">：</span><span class="w2">網</span><span class="w2">路</span><span class="w2">、</span><span class="w2">共</span><span class="w2">享</span><span class="w2">記</span><span class="w2">憶</span><span class="w2">體</span><span class="w2">、</span><span class="w2">即</span><span class="w2">時</span><span class="w2">權</span><span class="w2">限</span><span class="w2">、</span><span class="w2">裝</span><span class="w2">置</span>
+             <span class="w2">自</span><span class="w2">動</span><span class="w2">測</span><span class="w2">試</span><span class="w2">：</span><span class="w2">單</span><span class="w2">元</span><span class="w2">、</span><span class="w2">啟</span><span class="w2">動</span><span class="w2">、</span><span class="w2">重</span><span class="w2">播</span><span class="w2">、</span><span class="w2">模</span><span class="w2">擬</span>
 </code></pre>
 <hr>
 <h1 id="sR6-16">R6.16 本章觀念複習</h1>

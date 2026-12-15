@@ -73,89 +73,89 @@
 </ul>
 <p>這些問題都屬於狀態估測。</p>
 <p>狀態估測的核心，是利用有限且可能存在誤差的量測資訊，結合系統模型，建立對真實物理狀態的合理推測。</p>
-<pre><code class="language-text">真實物理系統
-      ↓
-感測器量測
-      ↓
-訊號處理與標定
-      ↓
-狀態估測與感測器融合
-      ↓
-估測位置、速度、姿態、力量
-      ↓
-控制器
-      ↓
-致動器
-      ↓
-真實物理系統
+<pre class="grid"><code class="language-text"><span class="w2">真</span><span class="w2">實</span><span class="w2">物</span><span class="w2">理</span><span class="w2">系</span><span class="w2">統</span>
+      <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+      <span class="w1">↓</span>
+<span class="w2">訊</span><span class="w2">號</span><span class="w2">處</span><span class="w2">理</span><span class="w2">與</span><span class="w2">標</span><span class="w2">定</span>
+      <span class="w1">↓</span>
+<span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">與</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">融</span><span class="w2">合</span>
+      <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">、</span><span class="w2">力</span><span class="w2">量</span>
+      <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+      <span class="w1">↓</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span>
+      <span class="w1">↓</span>
+<span class="w2">真</span><span class="w2">實</span><span class="w2">物</span><span class="w2">理</span><span class="w2">系</span><span class="w2">統</span>
 </code></pre>
 <p>如果狀態估測發生錯誤，即使控制器本身具有良好的穩定性，也可能根據錯誤的資訊產生錯誤的控制行為。</p>
 <p>因此，狀態估測是連接機器人物理世界與數位控制系統的重要技術。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">狀態估測與感測器融合
-│
-├── 狀態估測基礎
-│   ├── State
-│   ├── Measurement
-│   ├── State-space Model
-│   ├── Observability
-│   └── Identifiability
-│
-├── 感測器技術
-│   ├── Encoder
-│   ├── IMU
-│   ├── Magnetometer
-│   ├── GNSS
-│   ├── Camera / LiDAR
-│   ├── Force / Torque Sensor
-│   └── Contact Sensor
-│
-├── 誤差與不確定性
-│   ├── Noise
-│   ├── Bias
-│   ├── Drift
-│   ├── Probability
-│   ├── Covariance
-│   └── Random Walk
-│
-├── 訊號處理
-│   ├── Sampling
-│   ├── Low-pass Filter
-│   ├── Notch Filter
-│   ├── Numerical Differentiation
-│   ├── Integration
-│   └── Complementary Filter
-│
-├── 狀態估測演算法
-│   ├── Luenberger Observer
-│   ├── Bayesian Estimation
-│   ├── Kalman Filter
-│   ├── EKF
-│   ├── UKF
-│   ├── ESKF
-│   ├── Invariant EKF
-│   ├── Particle Filter
-│   └── Factor Graph
-│
-├── 機器人狀態估測
-│   ├── Attitude Estimation
-│   ├── Velocity Estimation
-│   ├── Inertial Navigation
-│   ├── Visual Odometry
-│   ├── Visual-inertial Odometry
-│   ├── Contact Estimation
-│   ├── Force Estimation
-│   └── Floating-base Estimation
-│
-└── 工程實現與驗證
-    ├── Sensor Calibration
-    ├── Time Synchronization
-    ├── Delay Compensation
-    ├── Innovation
-    ├── Fault Detection
-    ├── Estimator Consistency
-    ├── PX4 EKF2
-    └── State Estimation Verification
+<pre class="grid"><code class="language-text"><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">與</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">融</span><span class="w2">合</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">基</span><span class="w2">礎</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Measurement
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State-space Model
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Observability
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Identifiability
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">技</span><span class="w2">術</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Encoder
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> IMU
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Magnetometer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> GNSS
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Camera / LiDAR
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Force / Torque Sensor
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Sensor
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">誤</span><span class="w2">差</span><span class="w2">與</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Noise
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bias
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Drift
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Probability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Covariance
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Random Walk
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">訊</span><span class="w2">號</span><span class="w2">處</span><span class="w2">理</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sampling
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Low-pass Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Notch Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Numerical Differentiation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Integration
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Complementary Filter
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Luenberger Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bayesian Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Kalman Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> EKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> UKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Invariant EKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Particle Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Factor Graph
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Attitude Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Velocity Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inertial Navigation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Visual Odometry
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Visual-inertial Odometry
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Force Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Floating-base Estimation
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">實</span><span class="w2">現</span><span class="w2">與</span><span class="w2">驗</span><span class="w2">證</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensor Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Time Synchronization
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Delay Compensation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Innovation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault Detection
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Estimator Consistency
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PX4 EKF2
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Estimation Verification
 </code></pre>
 <hr>
 <h1 id="s5-1">5.1 什麼是狀態估測？</h1>
@@ -660,9 +660,9 @@ x+v_{noise}</annotation></semantics></math></span><span class="katex-html" aria-
 \frac{\theta_k-\theta_{k-1}}{\Delta t}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>但如果馬達速度很低，兩個取樣時刻之間可能沒有編碼器計數變化。</p>
 <p>此時估測速度可能呈現：</p>
-<pre><code class="language-text">真實速度：──────────────
+<pre class="grid"><code class="language-text"><span class="w2">真</span><span class="w2">實</span><span class="w2">速</span><span class="w2">度</span><span class="w2">：</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
-估測速度：＿│￣│＿＿│￣│＿
+<span class="w2">估</span><span class="w2">測</span><span class="w2">速</span><span class="w2">度</span><span class="w2">：</span><span class="w2">＿</span><span class="w1 k k2502">│</span><span class="w2">￣</span><span class="w1 k k2502">│</span><span class="w2">＿</span><span class="w2">＿</span><span class="w1 k k2502">│</span><span class="w2">￣</span><span class="w1 k k2502">│</span><span class="w2">＿</span>
 </code></pre>
 <p>這是量化誤差與數值微分共同造成的問題。</p>
 <h2 id="h23">5.5.3 速度估測改善方法</h2>
@@ -706,15 +706,15 @@ x+v_{noise}</annotation></semantics></math></span><span class="katex-html" aria-
 <p>假設馬達位置控制非常準確，但速度控制在低速時出現抖動。</p>
 <p>可能不是馬達本身真的具有大幅速度變化，而是速度估測器將編碼器量化誤差放大。</p>
 <p>速度 PI 控制器接收到不平滑的速度資訊後，可能產生反覆變動的力矩命令，進而真的造成馬達振動。</p>
-<pre><code class="language-text">編碼器量化誤差
-       ↓
-速度微分雜訊
-       ↓
-速度控制器反覆修正
-       ↓
-力矩波動
-       ↓
-實際機械振動
+<pre class="grid"><code class="language-text"><span class="w2">編</span><span class="w2">碼</span><span class="w2">器</span><span class="w2">量</span><span class="w2">化</span><span class="w2">誤</span><span class="w2">差</span>
+       <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">微</span><span class="w2">分</span><span class="w2">雜</span><span class="w2">訊</span>
+       <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">反</span><span class="w2">覆</span><span class="w2">修</span><span class="w2">正</span>
+       <span class="w1">↓</span>
+<span class="w2">力</span><span class="w2">矩</span><span class="w2">波</span><span class="w2">動</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">機</span><span class="w2">械</span><span class="w2">振</span><span class="w2">動</span>
 </code></pre>
 <p>因此感測器解析度與速度估測方法，會直接影響底層伺服控制品質。</p>
 <hr>
@@ -808,16 +808,16 @@ R^T(\mathbf a_W-\mathbf g_W)
 </table></div><p>理解這個物理關係，是進行 IMU 姿態估測與慣性導航的重要前提。</p>
 <h2 id="h29">5.6.4 IMU 無法直接取得的狀態</h2>
 <p>IMU 不會直接提供可靠的絕對位置。</p>
-<pre><code class="language-text">Gyroscope
-    ↓ 積分
+<pre class="grid"><code class="language-text">Gyroscope
+    <span class="w1">↓</span> <span class="w2">積</span><span class="w2">分</span>
 Orientation
 
 Accelerometer
-    ↓ 座標轉換與重力補償
+    <span class="w1">↓</span> <span class="w2">座</span><span class="w2">標</span><span class="w2">轉</span><span class="w2">換</span><span class="w2">與</span><span class="w2">重</span><span class="w2">力</span><span class="w2">補</span><span class="w2">償</span>
 Linear Acceleration
-    ↓ 積分
+    <span class="w1">↓</span> <span class="w2">積</span><span class="w2">分</span>
 Velocity
-    ↓ 積分
+    <span class="w1">↓</span> <span class="w2">積</span><span class="w2">分</span>
 Position
 </code></pre>
 <p>這些積分過程會累積感測器誤差，因此長時間運動通常需要其他感測器提供修正資訊。</p>
@@ -866,23 +866,23 @@ R^T\mathbf m_W+\mathbf b_m+\mathbf n_m</annotation></semantics></math></span><sp
 </tbody>
 </table></div><h2 id="h33">5.7.3 Hard Iron 與 Soft Iron</h2>
 <p>未受干擾的理想磁場量測，在不同姿態下可能形成近似球形分布。</p>
-<pre><code class="language-text">理想量測：
+<pre class="grid"><code class="language-text"><span class="w2">理</span><span class="w2">想</span><span class="w2">量</span><span class="w2">測</span><span class="w2">：</span>
 
-      ╭─────╮
-     │   ●   │
-      ╰─────╯
+      <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+      <span class="w1 k k2502">│</span>  <span class="w1">●</span>  <span class="w1 k k2502">│</span>
+      <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 
-Hard Iron：
+Hard Iron<span class="w2">：</span>
 
-           ╭─────╮
-          │   ●   │
-           ╰─────╯
+           <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+           <span class="w1 k k2502">│</span>  <span class="w1">●</span>  <span class="w1 k k2502">│</span>
+           <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 
-Soft Iron：
+Soft Iron<span class="w2">：</span>
 
-      ╭──────────╮
-     │      ●      │
-      ╰──────────╯
+      <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+      <span class="w1 k k2502">│</span>    <span class="w1">●</span>     <span class="w1 k k2502">│</span>
+      <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 </code></pre>
 <p>Hard Iron 主要造成量測中心偏移。</p>
 <p>Soft Iron 則可能使磁場量測分布產生尺度、方向及形狀變化。</p>
@@ -973,13 +973,13 @@ Soft Iron：
 </tr>
 </tbody>
 </table></div><p>典型融合架構：</p>
-<pre><code class="language-text">IMU
- ↓
-高頻運動預測
- ↓
-狀態估測器 ← GNSS 位置與速度
- ↓
-連續且經過修正的導航狀態
+<pre class="grid"><code class="language-text">IMU
+ <span class="w1">↓</span>
+<span class="w2">高</span><span class="w2">頻</span><span class="w2">運</span><span class="w2">動</span><span class="w2">預</span><span class="w2">測</span>
+ <span class="w1">↓</span>
+<span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">器</span> <span class="w1">←</span> GNSS <span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span>
+ <span class="w1">↓</span>
+<span class="w2">連</span><span class="w2">續</span><span class="w2">且</span><span class="w2">經</span><span class="w2">過</span><span class="w2">修</span><span class="w2">正</span><span class="w2">的</span><span class="w2">導</span><span class="w2">航</span><span class="w2">狀</span><span class="w2">態</span>
 </code></pre>
 <h2 id="h38">5.8.3 RTK</h2>
 <p>RTK（Real-Time Kinematic）利用載波相位觀測與參考站等修正資訊，提高 GNSS 定位精度。</p>
@@ -1038,11 +1038,11 @@ Soft Iron：
 </tbody>
 </table></div><h2 id="h43">5.9.3 地面距離與世界高度</h2>
 <p>假設無人機飛越一張桌子。</p>
-<pre><code class="language-text">          無人機
-             ● ───────── 世界高度不變
-             │
-地面 ________│____┌──────┐______
-                  │ 桌子 │
+<pre class="grid"><code class="language-text">          <span class="w2">無</span><span class="w2">人</span><span class="w2">機</span>
+             <span class="w1">●</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">世</span><span class="w2">界</span><span class="w2">高</span><span class="w2">度</span><span class="w2">不</span><span class="w2">變</span>
+             <span class="w1 k k2502">│</span>
+<span class="w2">地</span><span class="w2">面</span> ________<span class="w1 k k2502">│</span>____<span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>______
+                  <span class="w1 k k2502">│</span> <span class="w2">桌</span><span class="w2">子</span> <span class="w1 k k2502">│</span>
 </code></pre>
 <p>當無人機飛到桌子上方，向下測距器的讀值可能突然減少。</p>
 <p>但無人機本身並沒有下降。</p>
@@ -1285,9 +1285,9 @@ M347 1759 V0 H263 V1759 v3600 v1759 h84z"/></svg></span></span></span><span clas
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> 為偏差，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 為雜訊。</p>
 <h2 id="h55">5.12.1 Noise（雜訊）</h2>
 <p>雜訊表示量測值中不希望出現的隨機或週期性變化。</p>
-<pre><code class="language-text">真實訊號：────────────────
+<pre class="grid"><code class="language-text"><span class="w2">真</span><span class="w2">實</span><span class="w2">訊</span><span class="w2">號</span><span class="w2">：</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
-量測訊號：∿╱╲∿╲╱∿╱╲∿╲╱∿
+<span class="w2">量</span><span class="w2">測</span><span class="w2">訊</span><span class="w2">號</span><span class="w2">：</span><span class="w1">∿</span><span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span><span class="w1">∿</span><span class="w1 k k2572">╲</span><span class="w1 k k2571">╱</span><span class="w1">∿</span><span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span><span class="w1">∿</span><span class="w1 k k2572">╲</span><span class="w1 k k2571">╱</span><span class="w1">∿</span>
 </code></pre>
 <p>來源可能包括電子電路、電磁干擾、機械振動及感測器內部物理限制。</p>
 <h2 id="h56">5.12.2 Bias（偏差）</h2>
@@ -1297,13 +1297,13 @@ M347 1759 V0 H263 V1759 v3600 v1759 h84z"/></svg></span></span></span><span clas
 <p>這個非零值可能來自陀螺儀偏差。</p>
 <h2 id="h57">5.12.3 Drift（漂移）</h2>
 <p>Drift 表示量測偏差或估測結果隨時間逐漸改變。</p>
-<pre><code class="language-text">估測誤差
- ↑
- │               ╱
- │            ╱
- │        ╱
- │    ╱
- └──────────────────→ 時間
+<pre class="grid"><code class="language-text"><span class="w2">估</span><span class="w2">測</span><span class="w2">誤</span><span class="w2">差</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>               <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>        <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>    <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <p>漂移可能來自感測器偏差積分、溫度變化、模型不準確或缺少外部參考。</p>
 <h2 id="h58">5.12.4 Scale Factor Error</h2>
@@ -1383,13 +1383,13 @@ M347 1759 V0 H263 V1759 v3600 v1759 h84z"/></svg></span></span></span><span clas
 <p>因此除了估測狀態數值，也需要描述對該數值的信任程度。</p>
 <h2 id="h63">5.13.1 機率分布</h2>
 <p>假設機器人目前的位置可能位於 10 公尺附近。</p>
-<pre><code class="language-text">機率密度
- ↑
- │           ╭─╮
- │         ╱     ╲
- │       ╱         ╲
- │─────╯             ╰─────
- └───────────┬────────────→ 位置
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">率</span><span class="w2">密</span><span class="w2">度</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>           <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span>         <span class="w1 k k2571">╱</span>     <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>       <span class="w1 k k2571">╱</span>         <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>             <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">位</span><span class="w2">置</span>
             10 m
 </code></pre>
 <p>分布較集中，代表位置可能位於較小範圍。</p>
@@ -1484,18 +1484,18 @@ p_x\\p_y
 </tbody>
 </table></div><h2 id="h68">5.14.2 不確定性橢圓</h2>
 <p>二維位置的不確定性可以使用橢圓表示。</p>
-<pre><code class="language-text">較均勻的不確定性
+<pre class="grid"><code class="language-text"><span class="w2">較</span><span class="w2">均</span><span class="w2">勻</span><span class="w2">的</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
 
-       ╭─────╮
-      │   ●   │
-       ╰─────╯
+       <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+       <span class="w1 k k2502">│</span>  <span class="w1">●</span>  <span class="w1 k k2502">│</span>
+       <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 
 
-X 方向不確定性較大
+X <span class="w2">方</span><span class="w2">向</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span><span class="w2">較</span><span class="w2">大</span>
 
-   ╭───────────────╮
-  │        ●        │
-   ╰───────────────╯
+   <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+   <span class="w1 k k2502">│</span>       <span class="w1">●</span>       <span class="w1 k k2502">│</span>
+   <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 </code></pre>
 <p>例如 AMR 位於一條很長且兩側牆面相似的走廊中。</p>
 <p>LiDAR 可能容易判斷機器人距離左右牆面的位置，但較難判斷沿走廊方向到底移動了多少。</p>
@@ -1576,14 +1576,14 @@ X 方向不確定性較大
 <li>不同時間尺度下的感測器雜訊。</li>
 </ul>
 <p>Allan Deviation 通常會將不同平均時間下的統計變化，整理為對數尺度曲線。</p>
-<pre><code class="language-text">Allan Deviation
- ↑
- │╲
- │ ╲
- │  ╲____
- │       ╲＿╱
- │           ╱
- └────────────────→ 平均時間
+<pre class="grid"><code class="language-text">Allan Deviation
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span> <span class="w1 k k2572">╲</span>
+ <span class="w1 k k2502">│</span>  <span class="w1 k k2572">╲</span>____
+ <span class="w1 k k2502">│</span>       <span class="w1 k k2572">╲</span><span class="w2">＿</span><span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>           <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">平</span><span class="w2">均</span><span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <p>不同區域的曲線斜率，可以反映不同種類的雜訊過程。</p>
 <p>這類分析有助於建立 IMU 噪聲模型，而不只是任意調整 Kalman Filter 的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> 與 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span>。</p>
@@ -1620,9 +1620,9 @@ M347 1759 V0 H263 V1759 v3000 v1759 h84z"/></svg></span></span></span><span clas
 <h2 id="h76">5.16.3 IMU 航向案例</h2>
 <p>加速度計在靜止或低動態條件下，可以提供重力方向。</p>
 <p>但假設機器人繞垂直重力軸旋轉：</p>
-<pre><code class="language-text">       ↑ 重力參考方向
-       │
-       ● ↻ Yaw Rotation
+<pre class="grid"><code class="language-text">       <span class="w1">↑</span> <span class="w2">重</span><span class="w2">力</span><span class="w2">參</span><span class="w2">考</span><span class="w2">方</span><span class="w2">向</span>
+       <span class="w1 k k2502">│</span>
+       <span class="w1">●</span> <span class="w1">↻</span> Yaw Rotation
 </code></pre>
 <p>重力方向在機體中的相關資訊，可能不足以判斷絕對航向。</p>
 <p>因此單純使用重力參考，通常無法確定絕對 Yaw。</p>
@@ -1630,13 +1630,13 @@ M347 1759 V0 H263 V1759 v3000 v1759 h84z"/></svg></span></span></span><span clas
 <h2 id="h77">5.16.4 位置與速度案例</h2>
 <p>對理想移動機器人而言，連續的位置量測可能提供速度資訊。</p>
 <p>但如果只有速度量測，而且不知道初始位置，則可能無法取得絕對位置。</p>
-<pre><code class="language-text">已知速度
-    ↓
-可以估測相對位移
+<pre class="grid"><code class="language-text"><span class="w2">已</span><span class="w2">知</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">可</span><span class="w2">以</span><span class="w2">估</span><span class="w2">測</span><span class="w2">相</span><span class="w2">對</span><span class="w2">位</span><span class="w2">移</span>
 
-未知初始位置
-    ↓
-無法直接確定絕對位置
+<span class="w2">未</span><span class="w2">知</span><span class="w2">初</span><span class="w2">始</span><span class="w2">位</span><span class="w2">置</span>
+    <span class="w1">↓</span>
+<span class="w2">無</span><span class="w2">法</span><span class="w2">直</span><span class="w2">接</span><span class="w2">確</span><span class="w2">定</span><span class="w2">絕</span><span class="w2">對</span><span class="w2">位</span><span class="w2">置</span>
 </code></pre>
 <h2 id="h78">5.16.5 可觀測性退化</h2>
 <div class="tbl"><table><thead>
@@ -1801,15 +1801,15 @@ M347 1759 V0 H263 V1759 v3000 v1759 h84z"/></svg></span></span></span><span clas
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq\alpha&lt;1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。</p>
 <p>較大的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> 通常代表較強的平滑效果，但也代表較慢的訊號反應。</p>
 <h2 id="h87">5.19.2 濾波效果</h2>
-<pre><code class="language-text">原始訊號
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">始</span><span class="w2">訊</span><span class="w2">號</span>
 
-   ╱╲╱╲╱╲___╱╲╱╲
-──╯               ╲──
+   <span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span><span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span><span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span>___<span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span><span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>               <span class="w1 k k2572">╲</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
-濾波訊號
+<span class="w2">濾</span><span class="w2">波</span><span class="w2">訊</span><span class="w2">號</span>
 
-       ╭────────╮
-──────╯          ╰───
+       <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>        <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 </code></pre>
 <h2 id="h88">5.19.3 低通濾波的代價</h2>
 <div class="tbl"><table><thead>
@@ -1840,15 +1840,15 @@ M347 1759 V0 H263 V1759 v3000 v1759 h84z"/></svg></span></span></span><span clas
 <h2 id="h89">5.19.4 工程案例</h2>
 <p>假設無人機的陀螺儀量測存在馬達振動。</p>
 <p>使用過低截止頻率的低通濾波器，雖然可能讓陀螺儀訊號看起來非常平滑，但也可能使角速度控制器收到延遲的運動資訊。</p>
-<pre><code class="language-text">濾波過強
-    ↓
-角速度回授延遲
-    ↓
-控制修正落後
-    ↓
-穩定裕度下降
-    ↓
-可能出現振盪
+<pre class="grid"><code class="language-text"><span class="w2">濾</span><span class="w2">波</span><span class="w2">過</span><span class="w2">強</span>
+    <span class="w1">↓</span>
+<span class="w2">角</span><span class="w2">速</span><span class="w2">度</span><span class="w2">回</span><span class="w2">授</span><span class="w2">延</span><span class="w2">遲</span>
+    <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">修</span><span class="w2">正</span><span class="w2">落</span><span class="w2">後</span>
+    <span class="w1">↓</span>
+<span class="w2">穩</span><span class="w2">定</span><span class="w2">裕</span><span class="w2">度</span><span class="w2">下</span><span class="w2">降</span>
+    <span class="w1">↓</span>
+<span class="w2">可</span><span class="w2">能</span><span class="w2">出</span><span class="w2">現</span><span class="w2">振</span><span class="w2">盪</span>
 </code></pre>
 <p>相同問題也會出現在馬達速度控制、機械手臂力控制及足式機器人關節控制。</p>
 <section class="demo" data-demo="5.19"></section>
@@ -1874,13 +1874,13 @@ M347 1759 V0 H263 V1759 v3000 v1759 h84z"/></svg></span></span></span><span clas
 </ul>
 <h2 id="h94">5.20.4 Notch Filter</h2>
 <p>陷波濾波器主要衰減指定頻率附近的訊號成分。</p>
-<pre><code class="language-text">增益
- ↑
- │──────────╮       ╭────────
- │           ╲     ╱
- │            ╲___╱
- └────────────────────────→ 頻率
-               f₀
+<pre class="grid"><code class="language-text"><span class="w2">增</span><span class="w2">益</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>       <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>           <span class="w1 k k2572">╲</span>     <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2572">╲</span>___<span class="w1 k k2571">╱</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">頻</span><span class="w2">率</span>
+               f<span class="w1">₀</span>
 </code></pre>
 <p>典型二階連續陷波模型：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msub><mi>ζ</mi><mi>z</mi></msub><msub><mi>ω</mi><mn>0</mn></msub><mi>s</mi><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msub><mi>ζ</mi><mi>p</mi></msub><msub><mi>ω</mi><mn>0</mn></msub><mi>s</mi><mo>+</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">G(s)=
@@ -2041,13 +2041,13 @@ M347 1759 V0 H263 V1759 v3000 v1759 h84z"/></svg></span></span></span><span clas
 +
 (1-\alpha)\theta_{acc,k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1079em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2079em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">cc</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>其結構可以理解為：</p>
-<pre><code class="language-text">Gyroscope
-    ↓
-短時間姿態預測 ─────┐
-                     ├── 融合 → 姿態估測
-Accelerometer        │
-    ↓                │
-長時間姿態修正 ─────┘
+<pre class="grid"><code class="language-text">Gyroscope
+    <span class="w1">↓</span>
+<span class="w2">短</span><span class="w2">時</span><span class="w2">間</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">預</span><span class="w2">測</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+                     <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">融</span><span class="w2">合</span> <span class="w1">→</span> <span class="w2">姿</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+Accelerometer        <span class="w1 k k2502">│</span>
+    <span class="w1">↓</span>                <span class="w1 k k2502">│</span>
+<span class="w2">長</span><span class="w2">時</span><span class="w2">間</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">修</span><span class="w2">正</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <h2 id="h105">5.22.3 高頻與低頻互補</h2>
 <p>在一種常見設計中：</p>
@@ -2087,17 +2087,17 @@ A\hat x+Bu+
 L(y-C\hat x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9313em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> 為 Observer Gain（觀測器增益）。</p>
 <h2 id="h111">5.23.2 演算法架構</h2>
-<pre><code class="language-text">已知控制輸入 u
-        ↓
-系統模型預測狀態
-        ↓
-預測感測器輸出
-        ↓
-與實際量測比較
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">已</span><span class="w2">知</span><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">入</span> u
+        <span class="w1">↓</span>
+<span class="w2">系</span><span class="w2">統</span><span class="w2">模</span><span class="w2">型</span><span class="w2">預</span><span class="w2">測</span><span class="w2">狀</span><span class="w2">態</span>
+        <span class="w1">↓</span>
+<span class="w2">預</span><span class="w2">測</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">輸</span><span class="w2">出</span>
+        <span class="w1">↓</span>
+<span class="w2">與</span><span class="w2">實</span><span class="w2">際</span><span class="w2">量</span><span class="w2">測</span><span class="w2">比</span><span class="w2">較</span>
+        <span class="w1">↓</span>
 Observer Gain
-        ↓
-修正狀態估測
+        <span class="w1">↓</span>
+<span class="w2">修</span><span class="w2">正</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
 </code></pre>
 <h2 id="h112">5.23.3 觀測器增益</h2>
 <p>較大的觀測器增益可能使估測結果更快速地修正誤差，但也可能使感測器雜訊更容易進入估測狀態。</p>
@@ -2140,14 +2140,14 @@ Observer Gain
 <p>假設 AMR 根據車輪里程計，認為自己目前位於距離起點 10 m 的位置。</p>
 <p>但環境定位系統量測為 11 m。</p>
 <p>估測器不一定需要完全相信其中一個來源，而是可以根據兩者的不確定性，建立新的位置判斷。</p>
-<pre><code class="language-text">運動模型預測
-     ↓
+<pre class="grid"><code class="language-text"><span class="w2">運</span><span class="w2">動</span><span class="w2">模</span><span class="w2">型</span><span class="w2">預</span><span class="w2">測</span>
+     <span class="w1">↓</span>
 Prior
      +
-感測器量測
-     ↓
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+     <span class="w1">↓</span>
 Likelihood
-     ↓
+     <span class="w1">↓</span>
 Posterior
 </code></pre>
 <h2 id="h117">5.24.3 Bayesian Filter</h2>
@@ -2172,17 +2172,17 @@ Posterior
 <li>量測的不確定性。</li>
 <li>模型與量測之間的差異。</li>
 </ul>
-<pre><code class="language-text">上一時刻狀態與不確定性
-             ↓
+<pre class="grid"><code class="language-text"><span class="w2">上</span><span class="w2">一</span><span class="w2">時</span><span class="w2">刻</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">與</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
+             <span class="w1">↓</span>
           Prediction
-             ↓
-      預測狀態與不確定性
-             ↓
-感測器量測 → Measurement Update
-             ↓
-      修正後狀態與不確定性
-             ↓
-          下一週期
+             <span class="w1">↓</span>
+      <span class="w2">預</span><span class="w2">測</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">與</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
+             <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span> <span class="w1">→</span> Measurement Update
+             <span class="w1">↓</span>
+      <span class="w2">修</span><span class="w2">正</span><span class="w2">後</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">與</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
+             <span class="w1">↓</span>
+          <span class="w2">下</span><span class="w2">一</span><span class="w2">週</span><span class="w2">期</span>
 </code></pre>
 <h2 id="h122">5.25.2 Prediction：狀態預測</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>k</mi><mo>−</mo></msubsup><mo>=</mo><mi>A</mi><msubsup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mo>+</mo></msubsup><mo>+</mo><mi>B</mi><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\hat x_k^-=A\hat x_{k-1}^++Bu_{k-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1128em;vertical-align:-0.2914em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4086em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2914em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1711em;vertical-align:-0.3498em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4086em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3498em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -2361,15 +2361,15 @@ K_kRK_k^T</annotation></semantics></math></span><span class="katex-html" aria-hi
 <h2 id="h133">5.27.3 P 矩陣</h2>
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> 是估測器目前所計算的狀態誤差共變異數。</p>
 <p>它通常會在預測與量測更新過程中持續變化。</p>
-<pre><code class="language-text">沒有有效量測
-       ↓
-持續進行模型預測
-       ↓
-部分狀態不確定性增加
-       ↓
-取得有效量測
-       ↓
-相關狀態不確定性下降
+<pre class="grid"><code class="language-text"><span class="w2">沒</span><span class="w2">有</span><span class="w2">有</span><span class="w2">效</span><span class="w2">量</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">持</span><span class="w2">續</span><span class="w2">進</span><span class="w2">行</span><span class="w2">模</span><span class="w2">型</span><span class="w2">預</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">部</span><span class="w2">分</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span><span class="w2">增</span><span class="w2">加</span>
+       <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span><span class="w2">有</span><span class="w2">效</span><span class="w2">量</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">相</span><span class="w2">關</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span><span class="w2">下</span><span class="w2">降</span>
 </code></pre>
 <p>實際變化取決於系統模型、量測模型及各狀態之間的關聯。</p>
 <h2 id="h134">5.27.4 常見調校問題</h2>
@@ -2431,22 +2431,22 @@ K_kRK_k^T</annotation></semantics></math></span><span class="katex-html" aria-hi
 <p>第二章介紹的 Jacobian 主要建立機器人運動的局部映射。</p>
 <p>此處的 Jacobian 則用於描述狀態及量測模型在目前估測附近的局部變化關係。</p>
 <h2 id="h138">5.28.3 EKF 演算法架構</h2>
-<pre><code class="language-text">上一時刻狀態
-       ↓
-非線性運動模型 f
-       ↓
-預測狀態
-       ↓
-計算狀態 Jacobian F
-       ↓
-預測不確定性
-       ↓
-感測器量測
-       ↓
-非線性量測模型 h
-       ↓
-計算量測 Jacobian H
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">上</span><span class="w2">一</span><span class="w2">時</span><span class="w2">刻</span><span class="w2">狀</span><span class="w2">態</span>
+       <span class="w1">↓</span>
+<span class="w2">非</span><span class="w2">線</span><span class="w2">性</span><span class="w2">運</span><span class="w2">動</span><span class="w2">模</span><span class="w2">型</span> f
+       <span class="w1">↓</span>
+<span class="w2">預</span><span class="w2">測</span><span class="w2">狀</span><span class="w2">態</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">狀</span><span class="w2">態</span> Jacobian F
+       <span class="w1">↓</span>
+<span class="w2">預</span><span class="w2">測</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
+       <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">非</span><span class="w2">線</span><span class="w2">性</span><span class="w2">量</span><span class="w2">測</span><span class="w2">模</span><span class="w2">型</span> h
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">量</span><span class="w2">測</span> Jacobian H
+       <span class="w1">↓</span>
 Kalman Update
 </code></pre>
 <h2 id="h139">5.28.4 EKF 的優點</h2>
@@ -2499,35 +2499,35 @@ Kalman Update
 <p>UKF 是另一種處理非線性狀態估測的方法。</p>
 <p>相比 EKF 使用 Jacobian 進行局部線性化，UKF 利用一組具有代表性的 Sigma Points，描述機率分布經過非線性模型後的變化。</p>
 <h2 id="h143">5.29.1 Sigma Points</h2>
-<pre><code class="language-text">原始狀態分布
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">始</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">分</span><span class="w2">布</span>
 
-          ●
-      ●   ◎   ●
-          ●
+          <span class="w1">●</span>
+      <span class="w1">●</span>   <span class="w1">◎</span>   <span class="w1">●</span>
+          <span class="w1">●</span>
 
-           ↓ 非線性模型
+           <span class="w1">↓</span> <span class="w2">非</span><span class="w2">線</span><span class="w2">性</span><span class="w2">模</span><span class="w2">型</span>
 
-變換後的分布
+<span class="w2">變</span><span class="w2">換</span><span class="w2">後</span><span class="w2">的</span><span class="w2">分</span><span class="w2">布</span>
 
-       ●
-           ◎
-              ●
-          ●
-                ●
+       <span class="w1">●</span>
+           <span class="w1">◎</span>
+              <span class="w1">●</span>
+          <span class="w1">●</span>
+                <span class="w1">●</span>
 </code></pre>
 <p>這些 Sigma Points 不是隨機抽樣的粒子，而是根據目前平均值與共變異數，以特定方式選取的代表點。</p>
 <h2 id="h144">5.29.2 UKF 運作流程</h2>
-<pre><code class="language-text">目前平均狀態與共變異數
-           ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">平</span><span class="w2">均</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">與</span><span class="w2">共</span><span class="w2">變</span><span class="w2">異</span><span class="w2">數</span>
+           <span class="w1">↓</span>
        Sigma Points
-           ↓
-各點經過非線性運動模型
-           ↓
-重新計算平均值與共變異數
-           ↓
-預測量測
-           ↓
-利用實際量測修正
+           <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">點</span><span class="w2">經</span><span class="w2">過</span><span class="w2">非</span><span class="w2">線</span><span class="w2">性</span><span class="w2">運</span><span class="w2">動</span><span class="w2">模</span><span class="w2">型</span>
+           <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">新</span><span class="w2">計</span><span class="w2">算</span><span class="w2">平</span><span class="w2">均</span><span class="w2">值</span><span class="w2">與</span><span class="w2">共</span><span class="w2">變</span><span class="w2">異</span><span class="w2">數</span>
+           <span class="w1">↓</span>
+<span class="w2">預</span><span class="w2">測</span><span class="w2">量</span><span class="w2">測</span>
+           <span class="w1">↓</span>
+<span class="w2">利</span><span class="w2">用</span><span class="w2">實</span><span class="w2">際</span><span class="w2">量</span><span class="w2">測</span><span class="w2">修</span><span class="w2">正</span>
 </code></pre>
 <h2 id="h145">5.29.3 EKF 與 UKF 比較</h2>
 <div class="tbl"><table><thead>
@@ -2606,22 +2606,22 @@ M347 1759 V0 H263 V1759 v2400 v1759 h84z"/></svg></span></span></span><span clas
 <p>其中姿態誤差使用三維局部旋轉向量，而非四個獨立四元數分量。</p>
 <p>因此對上述基本模型而言，誤差狀態具有 15 個維度。</p>
 <h2 id="h150">5.30.4 ESKF 的運作方式</h2>
-<pre><code class="language-text">IMU
- ↓
+<pre class="grid"><code class="language-text">IMU
+ <span class="w1">↓</span>
 Nominal State Propagation
- ↓
-高頻位置、速度、姿態預測
- ↓
+ <span class="w1">↓</span>
+<span class="w2">高</span><span class="w2">頻</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">預</span><span class="w2">測</span>
+ <span class="w1">↓</span>
 Error-state Covariance Propagation
- ↓
-取得其他感測器量測
- ↓
-估測局部狀態誤差
- ↓
+ <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span><span class="w2">其</span><span class="w2">他</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+ <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">局</span><span class="w2">部</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">誤</span><span class="w2">差</span>
+ <span class="w1">↓</span>
 Error Injection
- ↓
-修正名義狀態
- ↓
+ <span class="w1">↓</span>
+<span class="w2">修</span><span class="w2">正</span><span class="w2">名</span><span class="w2">義</span><span class="w2">狀</span><span class="w2">態</span>
+ <span class="w1">↓</span>
 Reset Error State
 </code></pre>
 <h2 id="h151">5.30.5 姿態誤差修正</h2>
@@ -2700,12 +2700,12 @@ R_{nominal}\operatorname{Exp}(\delta\theta)</annotation></semantics></math></spa
 <p>但某些機器人定位問題可能具有多組合理答案，而無法用單一近似高斯分布充分表示。</p>
 <h2 id="h158">5.32.1 多峰分布</h2>
 <p>假設 AMR 位於兩個外觀相同的走廊之一。</p>
-<pre><code class="language-text">位置可能性
+<pre class="grid"><code class="language-text"><span class="w2">位</span><span class="w2">置</span><span class="w2">可</span><span class="w2">能</span><span class="w2">性</span>
 
-       ╭╮              ╭╮
-      ╱  ╲            ╱  ╲
-─────╯    ╰──────────╯    ╰────
-    位置 A           位置 B
+       <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>              <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>
+      <span class="w1 k k2571">╱</span>  <span class="w1 k k2572">╲</span>            <span class="w1 k k2571">╱</span>  <span class="w1 k k2572">╲</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>    <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>    <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+    <span class="w2">位</span><span class="w2">置</span> A           <span class="w2">位</span><span class="w2">置</span> B
 </code></pre>
 <p>此時機器人可能位於 A，也可能位於 B。</p>
 <p>若直接使用單一平均位置，結果甚至可能位於兩個走廊之間的牆壁中。</p>
@@ -2736,17 +2736,17 @@ w_i\delta(x-x_i)</annotation></semantics></math></span><span class="katex-html" 
 </tr>
 </tbody>
 </table></div><h2 id="h160">5.32.3 運作流程</h2>
-<pre><code class="language-text">建立多個可能狀態
-        ↓
-根據運動模型移動粒子
-        ↓
-根據感測器量測更新權重
-        ↓
-保留較合理的狀態假設
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">建</span><span class="w2">立</span><span class="w2">多</span><span class="w2">個</span><span class="w2">可</span><span class="w2">能</span><span class="w2">狀</span><span class="w2">態</span>
+        <span class="w1">↓</span>
+<span class="w2">根</span><span class="w2">據</span><span class="w2">運</span><span class="w2">動</span><span class="w2">模</span><span class="w2">型</span><span class="w2">移</span><span class="w2">動</span><span class="w2">粒</span><span class="w2">子</span>
+        <span class="w1">↓</span>
+<span class="w2">根</span><span class="w2">據</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span><span class="w2">更</span><span class="w2">新</span><span class="w2">權</span><span class="w2">重</span>
+        <span class="w1">↓</span>
+<span class="w2">保</span><span class="w2">留</span><span class="w2">較</span><span class="w2">合</span><span class="w2">理</span><span class="w2">的</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">假</span><span class="w2">設</span>
+        <span class="w1">↓</span>
 Resampling
-        ↓
-持續更新機率分布
+        <span class="w1">↓</span>
+<span class="w2">持</span><span class="w2">續</span><span class="w2">更</span><span class="w2">新</span><span class="w2">機</span><span class="w2">率</span><span class="w2">分</span><span class="w2">布</span>
 </code></pre>
 <h2 id="h161">5.32.4 優點與限制</h2>
 <div class="tbl"><table><thead>
@@ -2795,10 +2795,10 @@ Resampling
 <p>例如機器人取得新的地圖定位資訊後，可以回頭修正先前的運動軌跡。</p>
 <h2 id="h167">5.33.4 Fixed-lag Smoothing</h2>
 <p>固定時間窗平滑只保留最近一段時間的狀態，並在該時間窗內進行修正。</p>
-<pre><code class="language-text">過去                         現在
-  ○──○──○──●──●──●──●──●
-           └──────────┘
-             最佳化視窗
+<pre class="grid"><code class="language-text"><span class="w2">過</span><span class="w2">去</span>                         <span class="w2">現</span><span class="w2">在</span>
+  <span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
+           <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+             <span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span><span class="w2">視</span><span class="w2">窗</span>
 </code></pre>
 <p>它能在運算成本與歷史資訊利用之間取得折衷。</p>
 <div class="tbl"><table><thead>
@@ -2831,11 +2831,11 @@ Resampling
 <p>因子圖是現代機器人定位、SLAM、視覺慣性導航及多感測器估測的重要數學架構。</p>
 <h2 id="h169">5.34.1 基本概念</h2>
 <p>因子圖將未知狀態與相關量測約束，表示為圖形化的數學關係。</p>
-<pre><code class="language-text">狀態 x₀ ── IMU ── 狀態 x₁ ── IMU ── 狀態 x₂
-                      │                    │
+<pre class="grid"><code class="language-text"><span class="w2">狀</span><span class="w2">態</span> x<span class="w1">₀</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> IMU <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span> x<span class="w1">₁</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> IMU <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span> x<span class="w1">₂</span>
+                      <span class="w1 k k2502">│</span>                    <span class="w1 k k2502">│</span>
                     GNSS                 Vision
-                      │                    │
-                  位置量測              影像量測
+                      <span class="w1 k k2502">│</span>                    <span class="w1 k k2502">│</span>
+                  <span class="w2">位</span><span class="w2">置</span><span class="w2">量</span><span class="w2">測</span>              <span class="w2">影</span><span class="w2">像</span><span class="w2">量</span><span class="w2">測</span>
 </code></pre>
 <p>其中：</p>
 <ul>
@@ -2874,17 +2874,17 @@ Resampling
 <p>假設機器人繞了一大圈後，重新回到曾經經過的位置。</p>
 <p>原本的里程計可能因為累積誤差，認為起點與終點是不同位置。</p>
 <p>Loop Closure 可以建立兩個時刻實際位於相同或相關位置的約束。</p>
-<pre><code class="language-text">原本軌跡：
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">本</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">：</span>
 
-起點 ●──────╮
-            │
-終點 ●──────╯
+<span class="w2">起</span><span class="w2">點</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+            <span class="w1 k k2502">│</span>
+<span class="w2">終</span><span class="w2">點</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 
-加入閉環約束後：
+<span class="w2">加</span><span class="w2">入</span><span class="w2">閉</span><span class="w2">環</span><span class="w2">約</span><span class="w2">束</span><span class="w2">後</span><span class="w2">：</span>
 
-起點／終點 ●────╮
-          │     │
-          ╰─────╯
+<span class="w2">起</span><span class="w2">點</span><span class="w2">／</span><span class="w2">終</span><span class="w2">點</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+          <span class="w1 k k2502">│</span>     <span class="w1 k k2502">│</span>
+          <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 </code></pre>
 <p>最佳化器可以利用這項約束，重新分配整段歷史軌跡的誤差。</p>
 <h2 id="h172">5.34.4 常見最佳化方法</h2>
@@ -2981,20 +2981,20 @@ Resampling
 \frac12\hat a_W\Delta t^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">p</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">p</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></p>
 <p>這是忽略地球自轉等高階導航效應的局部運動示意。</p>
 <h2 id="h178">5.35.4 INS 架構</h2>
-<pre><code class="language-text">Gyroscope → Bias Compensation
-                    ↓
+<pre class="grid"><code class="language-text">Gyroscope <span class="w1">→</span> Bias Compensation
+                    <span class="w1">↓</span>
               Orientation
-                    ↓
-Accelerometer → Bias Compensation
-                    ↓
-              Body → World
-                    ↓
+                    <span class="w1">↓</span>
+Accelerometer <span class="w1">→</span> Bias Compensation
+                    <span class="w1">↓</span>
+              Body <span class="w1">→</span> World
+                    <span class="w1">↓</span>
             Gravity Compensation
-                    ↓
+                    <span class="w1">↓</span>
               Acceleration
-                    ↓
+                    <span class="w1">↓</span>
                 Velocity
-                    ↓
+                    <span class="w1">↓</span>
                 Position
 </code></pre>
 <h2 id="h179">5.35.5 姿態誤差為什麼會造成位置漂移？</h2>
@@ -3128,26 +3128,26 @@ Accelerometer → Bias Compensation
 </tr>
 </tbody>
 </table></div><h2 id="h187">5.37.3 Wheel Odometry 與 IMU 融合</h2>
-<pre><code class="language-text">Wheel Encoder
-      ↓
-底盤運動學
-      ↓
-車體速度 ──────┐
-                ├── EKF／其他估測器
-IMU             │
-      ↓         │
-角速度與比力 ──┘
-                ↓
-      車體位置、速度、航向
+<pre class="grid"><code class="language-text">Wheel Encoder
+      <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">盤</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+      <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">體</span><span class="w2">速</span><span class="w2">度</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+                <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> EKF<span class="w2">／</span><span class="w2">其</span><span class="w2">他</span><span class="w2">估</span><span class="w2">測</span><span class="w2">器</span>
+IMU             <span class="w1 k k2502">│</span>
+      <span class="w1">↓</span>         <span class="w1 k k2502">│</span>
+<span class="w2">角</span><span class="w2">速</span><span class="w2">度</span><span class="w2">與</span><span class="w2">比</span><span class="w2">力</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+                <span class="w1">↓</span>
+      <span class="w2">車</span><span class="w2">體</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">航</span><span class="w2">向</span>
 </code></pre>
 <p>里程計可以提供輪式運動資訊，而陀螺儀則能提供相對獨立的角速度量測。</p>
 <p>兩者融合可以改善部分運動估測問題，但如果缺少外部絕對位置參考，長時間位置漂移仍然可能累積。</p>
 <h2 id="h188">5.37.4 Map 與 Odom</h2>
 <p>典型 AMR 架構：</p>
-<pre><code class="language-text">map
-  ↓ 全域位置修正
+<pre class="grid"><code class="language-text">map
+  <span class="w1">↓</span> <span class="w2">全</span><span class="w2">域</span><span class="w2">位</span><span class="w2">置</span><span class="w2">修</span><span class="w2">正</span>
 odom
-  ↓ 連續局部運動
+  <span class="w1">↓</span> <span class="w2">連</span><span class="w2">續</span><span class="w2">局</span><span class="w2">部</span><span class="w2">運</span><span class="w2">動</span>
 base_link
 </code></pre>
 <div class="tbl"><table><thead>
@@ -3177,17 +3177,17 @@ base_link
 <h2 id="h189">Visual Odometry, VO</h2>
 <p>Visual Odometry 透過連續影像估測攝影機的相對運動。</p>
 <h2 id="h190">5.38.1 基本架構</h2>
-<pre><code class="language-text">Camera Image
-      ↓
+<pre class="grid"><code class="language-text">Camera Image
+      <span class="w1">↓</span>
 Feature Detection
-      ↓
-Feature Tracking／Matching
-      ↓
-幾何運動估測
-      ↓
-相對位置與姿態
-      ↓
-累積攝影機軌跡
+      <span class="w1">↓</span>
+Feature Tracking<span class="w2">／</span>Matching
+      <span class="w1">↓</span>
+<span class="w2">幾</span><span class="w2">何</span><span class="w2">運</span><span class="w2">動</span><span class="w2">估</span><span class="w2">測</span>
+      <span class="w1">↓</span>
+<span class="w2">相</span><span class="w2">對</span><span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">姿</span><span class="w2">態</span>
+      <span class="w1">↓</span>
+<span class="w2">累</span><span class="w2">積</span><span class="w2">攝</span><span class="w2">影</span><span class="w2">機</span><span class="w2">軌</span><span class="w2">跡</span>
 </code></pre>
 <h2 id="h191">5.38.2 Feature-based 與 Direct Method</h2>
 <div class="tbl"><table><thead>
@@ -3295,14 +3295,14 @@ Feature Tracking／Matching
 </tr>
 </tbody>
 </table></div><h2 id="h196">5.39.2 VIO 架構</h2>
-<pre><code class="language-text">Camera
-   ↓
+<pre class="grid"><code class="language-text">Camera
+   <span class="w1">↓</span>
 Visual Feature / Motion Estimation
-   │
-   ├────── Sensor Fusion
-   │              ↓
+   <span class="w1 k k2502">│</span>
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensor Fusion
+   <span class="w1 k k2502">│</span>              <span class="w1">↓</span>
 IMU        Position / Velocity /
-   ↓       Orientation / Bias
+   <span class="w1">↓</span>       Orientation / Bias
 Inertial
 Propagation
 </code></pre>
@@ -3385,16 +3385,16 @@ Propagation
 <p>SLAM（Simultaneous Localization and Mapping）同時估測機器人的運動與環境地圖。</p>
 <p>它可能利用迴圈閉合、地圖匹配及其他約束降低累積漂移。</p>
 <h2 id="h202">5.40.4 與運動控制的關係</h2>
-<pre><code class="language-text">SLAM／Global Localization
-            ↓
-      全域位置修正
-            ↓
+<pre class="grid"><code class="language-text">SLAM<span class="w2">／</span>Global Localization
+            <span class="w1">↓</span>
+      <span class="w2">全</span><span class="w2">域</span><span class="w2">位</span><span class="w2">置</span><span class="w2">修</span><span class="w2">正</span>
+            <span class="w1">↓</span>
 Local State Estimator
-            ↓
-連續位置、速度、姿態
-            ↓
+            <span class="w1">↓</span>
+<span class="w2">連</span><span class="w2">續</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">姿</span><span class="w2">態</span>
+            <span class="w1">↓</span>
 Motion Controller
-            ↓
+            <span class="w1">↓</span>
 Robot
 </code></pre>
 <p>即使 SLAM 的全域地圖十分準確，也不代表其輸出頻率、延遲及連續性一定適合直接控制高速馬達或機體姿態。</p>
@@ -3449,22 +3449,22 @@ M347 1759 V0 H263 V1759 v6600 v1759 h84z"/></svg></span></span></span><span clas
 </table></div><h2 id="h205">5.41.2 Leg Odometry</h2>
 <p>假設某個足端正穩定支撐於地面，而且沒有滑動。</p>
 <p>即使機體向前移動，該足端在世界座標中仍然應保持固定。</p>
-<pre><code class="language-text">初始：
+<pre class="grid"><code class="language-text"><span class="w2">初</span><span class="w2">始</span><span class="w2">：</span>
 
         Body
-          ●
-         ╱
-        ╱
-Foot   ●──────────── 地面
+          <span class="w1">●</span>
+         <span class="w1 k k2571">╱</span>
+        <span class="w1 k k2571">╱</span>
+Foot   <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
 
 
-機體向前：
+<span class="w2">機</span><span class="w2">體</span><span class="w2">向</span><span class="w2">前</span><span class="w2">：</span>
 
             Body
-              ●
-             ╱
-            ╱
-Foot   ●──────────── 地面
+              <span class="w1">●</span>
+             <span class="w1 k k2571">╱</span>
+            <span class="w1 k k2571">╱</span>
+Foot   <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
 </code></pre>
 <p>此時腿部關節角度的變化，可以提供機體相對固定足端的運動資訊。</p>
 <h2 id="h206">5.41.3 足端運動學模型</h2>
@@ -3474,29 +3474,29 @@ Foot   ●──────────── 地面
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mover accent="true"><mi>p</mi><mo>˙</mo></mover><mi>f</mi><mi>W</mi></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot p_f^W=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2744em;vertical-align:-0.3831em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">p</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>這可以成為估測機體速度及位置變化的重要量測約束。</p>
 <h2 id="h207">5.41.4 IMU 與 Leg Odometry 融合</h2>
-<pre><code class="language-text">IMU
- ↓
-高頻機體運動預測
- ↓
-State Estimator ← Joint Encoder
-         ↑              ↓
-         │        Leg Kinematics
-         │              ↓
-         └──── Contact Constraint
- ↓
-機體位置、速度及姿態
+<pre class="grid"><code class="language-text">IMU
+ <span class="w1">↓</span>
+<span class="w2">高</span><span class="w2">頻</span><span class="w2">機</span><span class="w2">體</span><span class="w2">運</span><span class="w2">動</span><span class="w2">預</span><span class="w2">測</span>
+ <span class="w1">↓</span>
+State Estimator <span class="w1">←</span> Joint Encoder
+         <span class="w1">↑</span>              <span class="w1">↓</span>
+         <span class="w1 k k2502">│</span>        Leg Kinematics
+         <span class="w1 k k2502">│</span>              <span class="w1">↓</span>
+         <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Constraint
+ <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">及</span><span class="w2">姿</span><span class="w2">態</span>
 </code></pre>
 <h2 id="h208">5.41.5 接觸假設錯誤</h2>
 <p>如果估測器認為足端固定於地面，但實際上足端正在滑動，該運動學約束就會錯誤修正機體狀態。</p>
-<pre><code class="language-text">足端滑動
-    ↓
-固定接觸假設失效
-    ↓
-Leg Odometry 提供錯誤資訊
-    ↓
-機體速度估測偏差
-    ↓
-平衡控制輸出錯誤
+<pre class="grid"><code class="language-text"><span class="w2">足</span><span class="w2">端</span><span class="w2">滑</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">固</span><span class="w2">定</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">假</span><span class="w2">設</span><span class="w2">失</span><span class="w2">效</span>
+    <span class="w1">↓</span>
+Leg Odometry <span class="w2">提</span><span class="w2">供</span><span class="w2">錯</span><span class="w2">誤</span><span class="w2">資</span><span class="w2">訊</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">速</span><span class="w2">度</span><span class="w2">估</span><span class="w2">測</span><span class="w2">偏</span><span class="w2">差</span>
+    <span class="w1">↓</span>
+<span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">錯</span><span class="w2">誤</span>
 </code></pre>
 <p>因此足式機器人不只需要估測機體運動，也需要估測接觸狀態及接觸可靠性。</p>
 <h2 id="h209">5.41.6 全域位置與航向</h2>
@@ -3696,13 +3696,13 @@ M(q)\ddot q+h(q,\dot q)-\tau</annotation></semantics></math></span><span class="
 <p>感測器之間可以具有不同的資料處理層級及融合方式。</p>
 <h2 id="h226">5.45.1 Loose Coupling</h2>
 <p>鬆耦合架構通常將各感測器或子系統已經完成的估測結果，提供給另一個融合估測器。</p>
-<pre><code class="language-text">GNSS Receiver
-      ↓
-位置與速度解算
-      │
-      ├── Fusion Estimator
-      │
-IMU ──┘
+<pre class="grid"><code class="language-text">GNSS Receiver
+      <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span><span class="w2">解</span><span class="w2">算</span>
+      <span class="w1 k k2502">│</span>
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fusion Estimator
+      <span class="w1 k k2502">│</span>
+IMU <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>優點是系統介面清楚、模組化程度高。</p>
 <h2 id="h227">5.45.2 Tight Coupling</h2>
@@ -3711,18 +3711,18 @@ IMU ──┘
 <p>視覺慣性系統也可以直接融合影像特徵量測與 IMU 資料。</p>
 <h2 id="h228">5.45.3 Centralized Fusion</h2>
 <p>集中式融合將多種感測資訊送入共同估測器。</p>
-<pre><code class="language-text">IMU ───────┐
-GNSS ──────┤
-Vision ────┼── Central Estimator
-LiDAR ─────┤
-Encoder ───┘
+<pre class="grid"><code class="language-text">IMU <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+GNSS <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+Vision <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Central Estimator
+LiDAR <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+Encoder <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <h2 id="h229">5.45.4 Distributed Fusion</h2>
 <p>分散式融合可能由不同子系統先進行局部估測，再交換狀態資訊。</p>
-<pre><code class="language-text">Motor Observer ─────┐
-Body Estimator ─────┼── Global State Fusion
-Vision Estimator ───┤
-Contact Estimator ──┘
+<pre class="grid"><code class="language-text">Motor Observer <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+Body Estimator <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Global State Fusion
+Vision Estimator <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+Contact Estimator <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <h2 id="h230">5.45.5 重複融合問題</h2>
 <p>假設某個 VIO 系統已經使用 IMU 資料建立位置估測。</p>
@@ -3796,17 +3796,17 @@ Contact Estimator ──┘
 </tbody>
 </table></div><h2 id="h236">5.46.5 延遲量測融合</h2>
 <p>一種常見處理方式，是保留歷史狀態與 IMU 資料。</p>
-<pre><code class="language-text">歷史狀態 Buffer
+<pre class="grid"><code class="language-text"><span class="w2">歷</span><span class="w2">史</span><span class="w2">狀</span><span class="w2">態</span> Buffer
 
-t₀ ── t₁ ── t₂ ── t₃ ── t₄
-             ↑              ↑
-        量測取得時間       現在
+t<span class="w1">₀</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> t<span class="w1">₁</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> t<span class="w1">₂</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> t<span class="w1">₃</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> t<span class="w1">₄</span>
+             <span class="w1">↑</span>              <span class="w1">↑</span>
+        <span class="w2">量</span><span class="w2">測</span><span class="w2">取</span><span class="w2">得</span><span class="w2">時</span><span class="w2">間</span>       <span class="w2">現</span><span class="w2">在</span>
 
-收到延遲量測
-      ↓
-修正對應歷史狀態
-      ↓
-重新傳播或修正目前狀態
+<span class="w2">收</span><span class="w2">到</span><span class="w2">延</span><span class="w2">遲</span><span class="w2">量</span><span class="w2">測</span>
+      <span class="w1">↓</span>
+<span class="w2">修</span><span class="w2">正</span><span class="w2">對</span><span class="w2">應</span><span class="w2">歷</span><span class="w2">史</span><span class="w2">狀</span><span class="w2">態</span>
+      <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">新</span><span class="w2">傳</span><span class="w2">播</span><span class="w2">或</span><span class="w2">修</span><span class="w2">正</span><span class="w2">目</span><span class="w2">前</span><span class="w2">狀</span><span class="w2">態</span>
 </code></pre>
 <p>不同估測器可能採用固定延遲融合、狀態重播、固定時間窗最佳化或其他延遲補償方法。</p>
 <h2 id="h237">5.46.6 時間同步技術</h2>
@@ -3861,15 +3861,15 @@ t₀ ── t₁ ── t₂ ── t₃ ── t₄
 <li>不同量測分量之間的相關性。</li>
 </ul>
 <h2 id="h241">5.47.3 Innovation Gating</h2>
-<pre><code class="language-text">新感測器量測
-       ↓
-計算 Innovation
-       ↓
-評估統計一致性
-       │
-       ├── 合理 → 接受量測
-       │
-       └── 異常 → 拒絕或降低權重
+<pre class="grid"><code class="language-text"><span class="w2">新</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span> Innovation
+       <span class="w1">↓</span>
+<span class="w2">評</span><span class="w2">估</span><span class="w2">統</span><span class="w2">計</span><span class="w2">一</span><span class="w2">致</span><span class="w2">性</span>
+       <span class="w1 k k2502">│</span>
+       <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">合</span><span class="w2">理</span> <span class="w1">→</span> <span class="w2">接</span><span class="w2">受</span><span class="w2">量</span><span class="w2">測</span>
+       <span class="w1 k k2502">│</span>
+       <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">異</span><span class="w2">常</span> <span class="w1">→</span> <span class="w2">拒</span><span class="w2">絕</span><span class="w2">或</span><span class="w2">降</span><span class="w2">低</span><span class="w2">權</span><span class="w2">重</span>
 </code></pre>
 <h2 id="h242">5.47.4 Gating 閾值的取捨</h2>
 <div class="tbl"><table><thead>
@@ -3998,21 +3998,21 @@ t₀ ── t₁ ── t₂ ── t₃ ── t₄
 </tr>
 </tbody>
 </table></div><h2 id="h249">5.49.2 EKF2 基本架構</h2>
-<pre><code class="language-text">                 IMU
-                  ↓
-           慣性狀態預測
-                  ↓
-GNSS ──────────→ EKF2
-Magnetometer ──→ EKF2
-Barometer ─────→ EKF2
-Vision ────────→ EKF2
-Optical Flow ──→ EKF2
-Rangefinder ───→ EKF2
-Airspeed ──────→ EKF2
-                  ↓
-          完整導航狀態估測
-                  ↓
-             控制與導航
+<pre class="grid"><code class="language-text">                 IMU
+                  <span class="w1">↓</span>
+           <span class="w2">慣</span><span class="w2">性</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">預</span><span class="w2">測</span>
+                  <span class="w1">↓</span>
+GNSS <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> EKF2
+Magnetometer <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> EKF2
+Barometer <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> EKF2
+Vision <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> EKF2
+Optical Flow <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> EKF2
+Rangefinder <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> EKF2
+Airspeed <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> EKF2
+                  <span class="w1">↓</span>
+          <span class="w2">完</span><span class="w2">整</span><span class="w2">導</span><span class="w2">航</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+                  <span class="w1">↓</span>
+             <span class="w2">控</span><span class="w2">制</span><span class="w2">與</span><span class="w2">導</span><span class="w2">航</span>
 </code></pre>
 <p>實際啟用的量測來源取決於載具類型、感測器配置、韌體版本及參數設定。</p>
 <h2 id="h250">5.49.3 EKF2 的估測狀態</h2>
@@ -4060,15 +4060,15 @@ Airspeed ──────→ EKF2
 </table></div><p>實際狀態定義與內部表示方式可能隨 PX4 版本演進而改變，不應將某個歷史版本的固定狀態維度視為所有版本的通用規格。</p>
 <h2 id="h251">5.49.4 Delayed Fusion Horizon</h2>
 <p>PX4 EKF2 使用延遲融合時間基準，處理不同感測器的量測延遲。</p>
-<pre><code class="language-text">目前時間 ──────────────────●
-                           ↑
-                    即時控制需要的狀態
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">時</span><span class="w2">間</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
+                           <span class="w1">↑</span>
+                    <span class="w2">即</span><span class="w2">時</span><span class="w2">控</span><span class="w2">制</span><span class="w2">需</span><span class="w2">要</span><span class="w2">的</span><span class="w2">狀</span><span class="w2">態</span>
 
-延遲融合時間 ─────●
-                  ↑
-          EKF 感測器融合
-                  │
-                  └── IMU 資料向前傳播
+<span class="w2">延</span><span class="w2">遲</span><span class="w2">融</span><span class="w2">合</span><span class="w2">時</span><span class="w2">間</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
+                  <span class="w1">↑</span>
+          EKF <span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">融</span><span class="w2">合</span>
+                  <span class="w1 k k2502">│</span>
+                  <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> IMU <span class="w2">資</span><span class="w2">料</span><span class="w2">向</span><span class="w2">前</span><span class="w2">傳</span><span class="w2">播</span>
 </code></pre>
 <p>其主要思想是：</p>
 <p>先在適當的歷史時刻融合各項量測，再利用慣性資訊將狀態傳播至目前時間，提供給控制器。</p>
@@ -4076,14 +4076,14 @@ Airspeed ──────→ EKF2
 <h2 id="h252">5.49.5 EKF2 與角速度控制</h2>
 <p>需要注意，飛控的角速度控制並不是所有回授資訊都必須先經過完整導航 EKF。</p>
 <p>標準多旋翼角速度控制，通常主要使用經過標定及訊號處理的陀螺儀角速度資訊。</p>
-<pre><code class="language-text">Gyroscope
-    ↓
+<pre class="grid"><code class="language-text">Gyroscope
+    <span class="w1">↓</span>
 Calibration
-    ↓
+    <span class="w1">↓</span>
 Filtering
-    ↓
+    <span class="w1">↓</span>
 Angular Rate Feedback
-    ↓
+    <span class="w1">↓</span>
 Rate Controller
 </code></pre>
 <p>姿態與位置控制則使用相應的姿態及導航估測資訊。</p>
@@ -4279,13 +4279,13 @@ Rate Controller
 <h2 id="h262">5.51.4 Temporal Calibration</h2>
 <p>時間標定則負責建立不同感測器之間的時間偏移及延遲關係。</p>
 <p>完整的多感測器標定，需要同時確認：</p>
-<pre><code class="language-text">感測器內部量測正確
+<pre class="grid"><code class="language-text"><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">內</span><span class="w2">部</span><span class="w2">量</span><span class="w2">測</span><span class="w2">正</span><span class="w2">確</span>
           +
-感測器空間位置正確
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">空</span><span class="w2">間</span><span class="w2">位</span><span class="w2">置</span><span class="w2">正</span><span class="w2">確</span>
           +
-感測器量測時間正確
-          ↓
-多感測器資訊一致
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span><span class="w2">時</span><span class="w2">間</span><span class="w2">正</span><span class="w2">確</span>
+          <span class="w1">↓</span>
+<span class="w2">多</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">資</span><span class="w2">訊</span><span class="w2">一</span><span class="w2">致</span>
 </code></pre>
 <hr>
 <h1 id="s5-52">5.52 估測器初始化與狀態重設</h1>
@@ -4306,13 +4306,13 @@ Rate Controller
 <p>當估測器重新取得可靠的外部定位資訊，可能需要修正目前狀態。</p>
 <p>例如 GNSS 中斷一段時間後重新恢復，估測位置可能需要進行調整。</p>
 <p>如果修正量很大，直接將新位置提供給控制器可能造成：</p>
-<pre><code class="language-text">位置估測突然跳變
-        ↓
-控制器認為位置誤差突然增大
-        ↓
-產生大幅速度或加速度命令
-        ↓
-機器人出現不必要的運動
+<pre class="grid"><code class="language-text"><span class="w2">位</span><span class="w2">置</span><span class="w2">估</span><span class="w2">測</span><span class="w2">突</span><span class="w2">然</span><span class="w2">跳</span><span class="w2">變</span>
+        <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">認</span><span class="w2">為</span><span class="w2">位</span><span class="w2">置</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">突</span><span class="w2">然</span><span class="w2">增</span><span class="w2">大</span>
+        <span class="w1">↓</span>
+<span class="w2">產</span><span class="w2">生</span><span class="w2">大</span><span class="w2">幅</span><span class="w2">速</span><span class="w2">度</span><span class="w2">或</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span>
+        <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">出</span><span class="w2">現</span><span class="w2">不</span><span class="w2">必</span><span class="w2">要</span><span class="w2">的</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <h2 id="h266">5.52.3 控制器與估測器協調</h2>
 <p>可考慮的設計方法包括：</p>
@@ -4499,12 +4499,12 @@ Rate Controller
 </tr>
 </tbody>
 </table></div><h2 id="h276">5.54.3 冗餘感測器</h2>
-<pre><code class="language-text">IMU A ───┐
-IMU B ───┼── Health Assessment
-IMU C ───┘
-               ↓
+<pre class="grid"><code class="language-text">IMU A <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+IMU B <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Health Assessment
+IMU C <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+               <span class="w1">↓</span>
          Sensor Selection
-               ↓
+               <span class="w1">↓</span>
           State Estimator
 </code></pre>
 <p>不同系統可以使用投票、多估測器比較、加權融合或故障來源隔離等方法。</p>
@@ -4551,15 +4551,15 @@ IMU C ───┘
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mrow><mi>t</mi><mi>r</mi><mi>u</mi><mi>e</mi></mrow></msub><mo>+</mo><mover accent="true"><mi>x</mi><mo>~</mo></mover></mrow><annotation encoding="application/x-tex">e=e_{true}+\tilde x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">~</span></span></span></span></span></span></span></span></span></span></span></p>
 <p>這表示估測器誤差可能直接進入控制器所使用的誤差信號。</p>
 <h2 id="h280">5.55.2 估測延遲造成控制性能下降</h2>
-<pre><code class="language-text">真實機器人發生運動
-          ↓
-感測器量測
-          ↓
-估測及濾波延遲
-          ↓
-控制器取得過去狀態
-          ↓
-控制修正落後
+<pre class="grid"><code class="language-text"><span class="w2">真</span><span class="w2">實</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">發</span><span class="w2">生</span><span class="w2">運</span><span class="w2">動</span>
+          <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+          <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">及</span><span class="w2">濾</span><span class="w2">波</span><span class="w2">延</span><span class="w2">遲</span>
+          <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">取</span><span class="w2">得</span><span class="w2">過</span><span class="w2">去</span><span class="w2">狀</span><span class="w2">態</span>
+          <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">修</span><span class="w2">正</span><span class="w2">落</span><span class="w2">後</span>
 </code></pre>
 <p>可能造成：</p>
 <ul>
@@ -4649,13 +4649,13 @@ IMU C ───┘
 </tbody>
 </table></div><h2 id="h285">5.56.2 Hybrid Estimation</h2>
 <p>混合式估測可以將機器學習與物理模型結合。</p>
-<pre><code class="language-text">感測器資料
-      ↓
-物理模型估測 ─────────┐
-                       ├── State Estimate
-Neural Network         │
-      ↓                │
-未知動態／量測修正 ────┘
+<pre class="grid"><code class="language-text"><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">資</span><span class="w2">料</span>
+      <span class="w1">↓</span>
+<span class="w2">物</span><span class="w2">理</span><span class="w2">模</span><span class="w2">型</span><span class="w2">估</span><span class="w2">測</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+                       <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Estimate
+Neural Network         <span class="w1 k k2502">│</span>
+      <span class="w1">↓</span>                <span class="w1 k k2502">│</span>
+<span class="w2">未</span><span class="w2">知</span><span class="w2">動</span><span class="w2">態</span><span class="w2">／</span><span class="w2">量</span><span class="w2">測</span><span class="w2">修</span><span class="w2">正</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>例如四足機器人可以使用：</p>
 <ul>
@@ -4780,13 +4780,13 @@ Neural Network         │
 </tbody>
 </table></div><h2 id="h288">5.57.1 案例一：無人機靜止時航向持續漂移</h2>
 <p>可能原因：</p>
-<pre><code class="language-text">陀螺儀存在偏差
-        ↓
-角速度積分
-        ↓
-Yaw 誤差逐漸累積
-        ↓
-缺少可靠航向修正
+<pre class="grid"><code class="language-text"><span class="w2">陀</span><span class="w2">螺</span><span class="w2">儀</span><span class="w2">存</span><span class="w2">在</span><span class="w2">偏</span><span class="w2">差</span>
+        <span class="w1">↓</span>
+<span class="w2">角</span><span class="w2">速</span><span class="w2">度</span><span class="w2">積</span><span class="w2">分</span>
+        <span class="w1">↓</span>
+Yaw <span class="w2">誤</span><span class="w2">差</span><span class="w2">逐</span><span class="w2">漸</span><span class="w2">累</span><span class="w2">積</span>
+        <span class="w1">↓</span>
+<span class="w2">缺</span><span class="w2">少</span><span class="w2">可</span><span class="w2">靠</span><span class="w2">航</span><span class="w2">向</span><span class="w2">修</span><span class="w2">正</span>
 </code></pre>
 <p>適合檢查的資料：</p>
 <div class="tbl"><table><thead>
@@ -4819,26 +4819,26 @@ Yaw 誤差逐漸累積
 </tbody>
 </table></div><h2 id="h289">5.57.2 案例二：機械手臂速度估測抖動</h2>
 <p>可能的因果關係：</p>
-<pre><code class="language-text">編碼器量化
-     ↓
-位置微分
-     ↓
-速度估測尖峰
-     ↓
-速度控制器反覆修正
-     ↓
-實際力矩波動
+<pre class="grid"><code class="language-text"><span class="w2">編</span><span class="w2">碼</span><span class="w2">器</span><span class="w2">量</span><span class="w2">化</span>
+     <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">微</span><span class="w2">分</span>
+     <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">估</span><span class="w2">測</span><span class="w2">尖</span><span class="w2">峰</span>
+     <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">反</span><span class="w2">覆</span><span class="w2">修</span><span class="w2">正</span>
+     <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">波</span><span class="w2">動</span>
 </code></pre>
 <p>改善方向可能包含更好的速度估測方法、取樣設計、觀測器或感測器解析度，而不只是降低速度控制增益。</p>
 <h2 id="h290">5.57.3 案例三：AMR 在光滑地面定位錯誤</h2>
 <p>可能的因果關係：</p>
-<pre><code class="language-text">車輪發生滑動
-      ↓
-Wheel Odometry 與真實位移不一致
-      ↓
-估測器仍過度相信里程計
-      ↓
-位置及速度估測錯誤
+<pre class="grid"><code class="language-text"><span class="w2">車</span><span class="w2">輪</span><span class="w2">發</span><span class="w2">生</span><span class="w2">滑</span><span class="w2">動</span>
+      <span class="w1">↓</span>
+Wheel Odometry <span class="w2">與</span><span class="w2">真</span><span class="w2">實</span><span class="w2">位</span><span class="w2">移</span><span class="w2">不</span><span class="w2">一</span><span class="w2">致</span>
+      <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">器</span><span class="w2">仍</span><span class="w2">過</span><span class="w2">度</span><span class="w2">相</span><span class="w2">信</span><span class="w2">里</span><span class="w2">程</span><span class="w2">計</span>
+      <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">及</span><span class="w2">速</span><span class="w2">度</span><span class="w2">估</span><span class="w2">測</span><span class="w2">錯</span><span class="w2">誤</span>
 </code></pre>
 <p>適合比較：</p>
 <ul>
@@ -4853,27 +4853,27 @@ Wheel Odometry 與真實位移不一致
 <p>例如擺動腿尚未真正接觸地面，但估測器已經將其視為固定足端。</p>
 <p>這時需要檢查接觸判斷、足端力、關節力矩、步態時序與 IMU 資訊。</p>
 <h2 id="h292">5.57.5 系統化診斷流程</h2>
-<pre><code class="language-text">確認狀態定義及座標系統
-            ↓
-確認感測器單位與方向
-            ↓
-檢查感測器標定
-            ↓
-檢查原始量測品質
-            ↓
-檢查時間戳記及延遲
-            ↓
-檢查運動與量測模型
-            ↓
-檢查可觀測性
-            ↓
-檢查 Innovation 與 Covariance
-            ↓
-檢查融合來源及量測拒絕
-            ↓
-比較估測狀態與外部參考
-            ↓
-分析對控制器的實際影響
+<pre class="grid"><code class="language-text"><span class="w2">確</span><span class="w2">認</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">定</span><span class="w2">義</span><span class="w2">及</span><span class="w2">座</span><span class="w2">標</span><span class="w2">系</span><span class="w2">統</span>
+            <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">單</span><span class="w2">位</span><span class="w2">與</span><span class="w2">方</span><span class="w2">向</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">標</span><span class="w2">定</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">原</span><span class="w2">始</span><span class="w2">量</span><span class="w2">測</span><span class="w2">品</span><span class="w2">質</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">時</span><span class="w2">間</span><span class="w2">戳</span><span class="w2">記</span><span class="w2">及</span><span class="w2">延</span><span class="w2">遲</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">運</span><span class="w2">動</span><span class="w2">與</span><span class="w2">量</span><span class="w2">測</span><span class="w2">模</span><span class="w2">型</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">可</span><span class="w2">觀</span><span class="w2">測</span><span class="w2">性</span>
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span> Innovation <span class="w2">與</span> Covariance
+            <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">融</span><span class="w2">合</span><span class="w2">來</span><span class="w2">源</span><span class="w2">及</span><span class="w2">量</span><span class="w2">測</span><span class="w2">拒</span><span class="w2">絕</span>
+            <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span><span class="w2">估</span><span class="w2">測</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">與</span><span class="w2">外</span><span class="w2">部</span><span class="w2">參</span><span class="w2">考</span>
+            <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">對</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">的</span><span class="w2">實</span><span class="w2">際</span><span class="w2">影</span><span class="w2">響</span>
 </code></pre>
 <hr>
 <h1 id="s5-58">5.58 狀態估測性能評估</h1>
@@ -5108,15 +5108,15 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 </tbody>
 </table></div><h2 id="h304">5.59.5 Log Replay</h2>
 <p>紀錄資料重播允許開發者使用相同感測器資料，比較不同估測器參數或演算法。</p>
-<pre><code class="language-text">實際機器人運作
-        ↓
-紀錄原始感測器與命令
-        ↓
-離線重播
-        ↓
-不同估測演算法
-        ↓
-比較估測精度及一致性
+<pre class="grid"><code class="language-text"><span class="w2">實</span><span class="w2">際</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">作</span>
+        <span class="w1">↓</span>
+<span class="w2">紀</span><span class="w2">錄</span><span class="w2">原</span><span class="w2">始</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">命</span><span class="w2">令</span>
+        <span class="w1">↓</span>
+<span class="w2">離</span><span class="w2">線</span><span class="w2">重</span><span class="w2">播</span>
+        <span class="w1">↓</span>
+<span class="w2">不</span><span class="w2">同</span><span class="w2">估</span><span class="w2">測</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+        <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span><span class="w2">估</span><span class="w2">測</span><span class="w2">精</span><span class="w2">度</span><span class="w2">及</span><span class="w2">一</span><span class="w2">致</span><span class="w2">性</span>
 </code></pre>
 <p>這種方法有助於降低反覆實體測試的成本與風險。</p>
 <p>但離線重播無法完整重現新估測器與控制器互相作用後，可能造成的不同物理運動。因此仍然需要完整閉迴路測試。</p>
@@ -5124,25 +5124,25 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <h1 id="s5-60">5.60 狀態估測與完整運動控制架構</h1>
 <h2 id="h305">Integration with Motion Control</h2>
 <p>前五章所介紹的知識，可以整理成完整的機器人運動控制閉迴路。</p>
-<pre><code class="language-text">任務目標
-    ↓
-運動規劃
-    ↓
-目標位置、姿態、速度
-    ↓
-運動學與動力學
-    ↓
-運動控制器 ←────────── 狀態估測
-    ↓                        ↑
-致動器命令                  │
-    ↓                        │
-馬達與關節控制              │
-    ↓                        │
-物理機器人 ───────→ 感測器量測
-                             ↓
-                      訊號處理與標定
-                             ↓
-                      感測器融合
+<pre class="grid"><code class="language-text"><span class="w2">任</span><span class="w2">務</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">規</span><span class="w2">劃</span>
+    <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">與</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
+    <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span> <span class="w1">←</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+    <span class="w1">↓</span>                       <span class="w1">↑</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">命</span><span class="w2">令</span>                  <span class="w1 k k2502">│</span>
+    <span class="w1">↓</span>                       <span class="w1 k k2502">│</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">關</span><span class="w2">節</span><span class="w2">控</span><span class="w2">制</span>              <span class="w1 k k2502">│</span>
+    <span class="w1">↓</span>                       <span class="w1 k k2502">│</span>
+<span class="w2">物</span><span class="w2">理</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">量</span><span class="w2">測</span>
+                             <span class="w1">↓</span>
+                      <span class="w2">訊</span><span class="w2">號</span><span class="w2">處</span><span class="w2">理</span><span class="w2">與</span><span class="w2">標</span><span class="w2">定</span>
+                             <span class="w1">↓</span>
+                      <span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">融</span><span class="w2">合</span>
 </code></pre>
 <h2 id="h306">5.60.1 各模組的責任</h2>
 <div class="tbl"><table><thead>
@@ -5190,23 +5190,23 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 </tr>
 </tbody>
 </table></div><h2 id="h307">5.60.2 狀態估測的工程設計順序</h2>
-<pre><code class="language-text">確認控制器真正需要哪些狀態
-                ↓
-確認哪些狀態可以直接量測
-                ↓
-確認未量測狀態的可觀測性
-                ↓
-建立運動及量測模型
-                ↓
-選擇感測器與估測架構
-                ↓
-分析不確定性與延遲
-                ↓
-建立異常處理及有效性判斷
-                ↓
-驗證估測性能
-                ↓
-與控制器進行完整閉迴路驗證
+<pre class="grid"><code class="language-text"><span class="w2">確</span><span class="w2">認</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">真</span><span class="w2">正</span><span class="w2">需</span><span class="w2">要</span><span class="w2">哪</span><span class="w2">些</span><span class="w2">狀</span><span class="w2">態</span>
+                <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">哪</span><span class="w2">些</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">可</span><span class="w2">以</span><span class="w2">直</span><span class="w2">接</span><span class="w2">量</span><span class="w2">測</span>
+                <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">未</span><span class="w2">量</span><span class="w2">測</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">的</span><span class="w2">可</span><span class="w2">觀</span><span class="w2">測</span><span class="w2">性</span>
+                <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">運</span><span class="w2">動</span><span class="w2">及</span><span class="w2">量</span><span class="w2">測</span><span class="w2">模</span><span class="w2">型</span>
+                <span class="w1">↓</span>
+<span class="w2">選</span><span class="w2">擇</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">估</span><span class="w2">測</span><span class="w2">架</span><span class="w2">構</span>
+                <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span><span class="w2">與</span><span class="w2">延</span><span class="w2">遲</span>
+                <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">異</span><span class="w2">常</span><span class="w2">處</span><span class="w2">理</span><span class="w2">及</span><span class="w2">有</span><span class="w2">效</span><span class="w2">性</span><span class="w2">判</span><span class="w2">斷</span>
+                <span class="w1">↓</span>
+<span class="w2">驗</span><span class="w2">證</span><span class="w2">估</span><span class="w2">測</span><span class="w2">性</span><span class="w2">能</span>
+                <span class="w1">↓</span>
+<span class="w2">與</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">進</span><span class="w2">行</span><span class="w2">完</span><span class="w2">整</span><span class="w2">閉</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">驗</span><span class="w2">證</span>
 </code></pre>
 <p>選擇估測演算法之前，首先需要確認真正的物理問題與資訊條件。</p>
 <hr>
@@ -5469,79 +5469,79 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 </tbody>
 </table></div><hr>
 <h1 id="s5-63">5.63 本章技術知識地圖</h1>
-<pre><code class="language-text">State Estimation &amp; Sensor Fusion
-│
-├── State Modeling
-│   ├── State Vector
-│   ├── State Transition
-│   ├── Measurement Model
-│   ├── Observability
-│   └── Identifiability
-│
-├── Sensors
-│   ├── Encoder
-│   ├── IMU
-│   ├── Magnetometer
-│   ├── GNSS
-│   ├── Barometer
-│   ├── Camera
-│   ├── LiDAR
-│   ├── Rangefinder
-│   └── Force / Torque
-│
-├── Uncertainty
-│   ├── Noise
-│   ├── Bias
-│   ├── Drift
-│   ├── Covariance
-│   ├── Gaussian Distribution
-│   └── Random Walk
-│
-├── Signal Processing
-│   ├── Sampling
-│   ├── Aliasing
-│   ├── Low-pass Filter
-│   ├── Notch Filter
-│   ├── Dynamic Notch
-│   ├── Differentiation
-│   └── Integration
-│
-├── State Estimation Algorithms
-│   ├── Complementary Filter
-│   ├── Luenberger Observer
-│   ├── Bayesian Filter
-│   ├── Kalman Filter
-│   ├── EKF
-│   ├── UKF
-│   ├── ESKF
-│   ├── InEKF
-│   ├── Particle Filter
-│   └── Factor Graph
-│
-├── Robot State Estimation
-│   ├── Attitude Estimation
-│   ├── Inertial Navigation
-│   ├── Wheel Odometry
-│   ├── Visual Odometry
-│   ├── VIO
-│   ├── LiDAR Odometry
-│   ├── Localization / SLAM
-│   ├── Leg Odometry
-│   ├── Contact Estimation
-│   ├── Floating-base Estimation
-│   └── External Force Estimation
-│
-└── Engineering
-    ├── Intrinsic Calibration
-    ├── Extrinsic Calibration
-    ├── Temporal Calibration
-    ├── Time Synchronization
-    ├── Delay Compensation
-    ├── Innovation Gating
-    ├── Robust Estimation
-    ├── Fault Detection
-    ├── NIS / NEES
-    └── Ground Truth Verification
+<pre class="grid"><code class="language-text">State Estimation &amp; Sensor Fusion
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Modeling
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Vector
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Transition
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Measurement Model
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Observability
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Identifiability
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensors
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Encoder
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> IMU
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Magnetometer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> GNSS
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Barometer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Camera
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LiDAR
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rangefinder
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Force / Torque
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Uncertainty
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Noise
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bias
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Drift
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Covariance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gaussian Distribution
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Random Walk
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Signal Processing
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sampling
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Aliasing
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Low-pass Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Notch Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dynamic Notch
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Differentiation
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Integration
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Estimation Algorithms
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Complementary Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Luenberger Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bayesian Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Kalman Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> EKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> UKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> InEKF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Particle Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Factor Graph
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robot State Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Attitude Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inertial Navigation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Wheel Odometry
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Visual Odometry
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> VIO
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LiDAR Odometry
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Localization / SLAM
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Leg Odometry
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Floating-base Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> External Force Estimation
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Engineering
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Intrinsic Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Extrinsic Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Temporal Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Time Synchronization
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Delay Compensation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Innovation Gating
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Estimation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault Detection
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> NIS / NEES
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Ground Truth Verification
 </code></pre>
 <hr>
 <h1 id="s5-64">5.64 本章觀念複習</h1>
@@ -5795,17 +5795,17 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <h1 id="h317">下一章　基礎與進階控制演算法</h1>
 <h2 id="h318">Fundamental &amp; Advanced Control Algorithms</h2>
 <p>前五章已經建立機器人運動控制所需要的基本知識架構。</p>
-<pre><code class="language-text">第一章：控制系統基礎
-              ↓
-第二章：運動學與空間數學
-              ↓
-第三章：機械與飛行動力學
-              ↓
-第四章：馬達與致動器控制
-              ↓
-第五章：狀態估測與感測器融合
-              ↓
-第六章：基礎與進階控制演算法
+<pre class="grid"><code class="language-text"><span class="w2">第</span><span class="w2">一</span><span class="w2">章</span><span class="w2">：</span><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span><span class="w2">基</span><span class="w2">礎</span>
+              <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">二</span><span class="w2">章</span><span class="w2">：</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">與</span><span class="w2">空</span><span class="w2">間</span><span class="w2">數</span><span class="w2">學</span>
+              <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">三</span><span class="w2">章</span><span class="w2">：</span><span class="w2">機</span><span class="w2">械</span><span class="w2">與</span><span class="w2">飛</span><span class="w2">行</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
+              <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">四</span><span class="w2">章</span><span class="w2">：</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
+              <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">五</span><span class="w2">章</span><span class="w2">：</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">與</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">融</span><span class="w2">合</span>
+              <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">六</span><span class="w2">章</span><span class="w2">：</span><span class="w2">基</span><span class="w2">礎</span><span class="w2">與</span><span class="w2">進</span><span class="w2">階</span><span class="w2">控</span><span class="w2">制</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
 </code></pre>
 <p>第六章將進一步深入控制器本身的設計方法。</p>
 <div class="tbl"><table><thead>
@@ -6025,24 +6025,24 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 </tr>
 </tbody>
 </table></div><p>至此，整套教材已建立機器人運動控制的五大基礎。</p>
-<pre><code class="language-text">                 機器人運動控制
-                        │
-        ┌───────────────┴───────────────┐
-        │                               │
-   如何控制物理世界               如何理解物理世界
-        │                               │
-   控制系統基礎                     感測器
-   運動學                           訊號處理
-   動力學                           狀態估測
-   馬達與致動器                     感測器融合
-        │                               │
-        └───────────────┬───────────────┘
-                        ↓
-                  控制演算法
-                        ↓
-            PID、LQR、MPC、SMC、
-            ADRC、Robust Control、
-            Geometric Control 等
+<pre class="grid"><code class="language-text">                 <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+                        <span class="w1 k k2502">│</span>
+        <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+        <span class="w1 k k2502">│</span>                               <span class="w1 k k2502">│</span>
+   <span class="w2">如</span><span class="w2">何</span><span class="w2">控</span><span class="w2">制</span><span class="w2">物</span><span class="w2">理</span><span class="w2">世</span><span class="w2">界</span>               <span class="w2">如</span><span class="w2">何</span><span class="w2">理</span><span class="w2">解</span><span class="w2">物</span><span class="w2">理</span><span class="w2">世</span><span class="w2">界</span>
+        <span class="w1 k k2502">│</span>                               <span class="w1 k k2502">│</span>
+   <span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span><span class="w2">基</span><span class="w2">礎</span>                     <span class="w2">感</span><span class="w2">測</span><span class="w2">器</span>
+   <span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>                           <span class="w2">訊</span><span class="w2">號</span><span class="w2">處</span><span class="w2">理</span>
+   <span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>                           <span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+   <span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span>                     <span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">融</span><span class="w2">合</span>
+        <span class="w1 k k2502">│</span>                               <span class="w1 k k2502">│</span>
+        <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+                        <span class="w1">↓</span>
+                  <span class="w2">控</span><span class="w2">制</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+                        <span class="w1">↓</span>
+            PID<span class="w2">、</span>LQR<span class="w2">、</span>MPC<span class="w2">、</span>SMC<span class="w2">、</span>
+            ADRC<span class="w2">、</span>Robust Control<span class="w2">、</span>
+            Geometric Control <span class="w2">等</span>
 </code></pre>
 <p><strong>第六章將是整套教材真正深入各類控制演算法的核心章節。</strong> 前五章所建立的物理模型、數學表示、致動器能力及狀態資訊，都將成為理解不同控制演算法的共同基礎。</p>
 </div>

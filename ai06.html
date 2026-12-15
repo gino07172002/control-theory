@@ -54,9 +54,9 @@
 <h1 id="h3">第一部分　世界模型：先在腦中想</h1>
 <h1 id="sA6-1">A6.1 什麼是世界模型？</h1>
 <p>世界模型回答一個問題：</p>
-<pre><code class="language-text">現在的狀態 ＋ 我要做的動作
-      ↓ 世界模型
-下一刻的狀態
+<pre class="grid"><code class="language-text"><span class="w2">現</span><span class="w2">在</span><span class="w2">的</span><span class="w2">狀</span><span class="w2">態</span> <span class="w2">＋</span> <span class="w2">我</span><span class="w2">要</span><span class="w2">做</span><span class="w2">的</span><span class="w2">動</span><span class="w2">作</span>
+      <span class="w1">↓</span> <span class="w2">世</span><span class="w2">界</span><span class="w2">模</span><span class="w2">型</span>
+<span class="w2">下</span><span class="w2">一</span><span class="w2">刻</span><span class="w2">的</span><span class="w2">狀</span><span class="w2">態</span>
 </code></pre>
 <p>一步一步接下去，就能預測很久以後的事。</p>
 <p>第十一章的系統辨識，其實就是在做世界模型：用資料找出系統的公式。第十四章 14.76、14.82 介紹的神經網路模型、從畫面預測未來，也是同一件事，只是更大、更複雜。</p>
@@ -131,26 +131,26 @@
 <hr>
 <h1 id="sA6-3">A6.3 為什麼會越錯越多？</h1>
 <p>世界模型一步一步預測，<strong>每一步都拿上一步的預測當作起點</strong>：</p>
-<pre><code class="language-text">第 1 步：預測有一點點錯
-      ↓
-第 2 步：從「有一點錯的位置」再預測，又多錯一點
-      ↓
-第 3 步：錯上加錯
-      ↓
-……越來越偏
+<pre class="grid"><code class="language-text"><span class="w2">第</span> 1 <span class="w2">步</span><span class="w2">：</span><span class="w2">預</span><span class="w2">測</span><span class="w2">有</span><span class="w2">一</span><span class="w2">點</span><span class="w2">點</span><span class="w2">錯</span>
+      <span class="w1">↓</span>
+<span class="w2">第</span> 2 <span class="w2">步</span><span class="w2">：</span><span class="w2">從</span><span class="w2">「</span><span class="w2">有</span><span class="w2">一</span><span class="w2">點</span><span class="w2">錯</span><span class="w2">的</span><span class="w2">位</span><span class="w2">置</span><span class="w2">」</span><span class="w2">再</span><span class="w2">預</span><span class="w2">測</span><span class="w2">，</span><span class="w2">又</span><span class="w2">多</span><span class="w2">錯</span><span class="w2">一</span><span class="w2">點</span>
+      <span class="w1">↓</span>
+<span class="w2">第</span> 3 <span class="w2">步</span><span class="w2">：</span><span class="w2">錯</span><span class="w2">上</span><span class="w2">加</span><span class="w2">錯</span>
+      <span class="w1">↓</span>
+<span class="w1">…</span><span class="w1">…</span><span class="w2">越</span><span class="w2">來</span><span class="w2">越</span><span class="w2">偏</span>
 </code></pre>
 <p>這和 AI 篇第三章的「小錯變大錯」是同一個道理：一旦走到沒看過的地方，就只能亂猜。</p>
 <p>所以用世界模型時，通常只預測一小段時間，而且常常用新的感測資料重新開始。</p>
 <hr>
 <h1 id="sA6-4">A6.4 先在腦中試，再動手</h1>
 <p>有了世界模型，機器人就可以「先想再做」：</p>
-<pre><code class="language-text">隨便想出很多種出力方式（示範中是 200 種，每種 1 秒）
-      ↓
-每一種都用世界模型預測：這樣做會怎樣
-      ↓
-挑預測結果最接近目標的那一種
-      ↓
-照著做一小段，然後再想一次
+<pre class="grid"><code class="language-text"><span class="w2">隨</span><span class="w2">便</span><span class="w2">想</span><span class="w2">出</span><span class="w2">很</span><span class="w2">多</span><span class="w2">種</span><span class="w2">出</span><span class="w2">力</span><span class="w2">方</span><span class="w2">式</span><span class="w2">（</span><span class="w2">示</span><span class="w2">範</span><span class="w2">中</span><span class="w2">是</span> 200 <span class="w2">種</span><span class="w2">，</span><span class="w2">每</span><span class="w2">種</span> 1 <span class="w2">秒</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">每</span><span class="w2">一</span><span class="w2">種</span><span class="w2">都</span><span class="w2">用</span><span class="w2">世</span><span class="w2">界</span><span class="w2">模</span><span class="w2">型</span><span class="w2">預</span><span class="w2">測</span><span class="w2">：</span><span class="w2">這</span><span class="w2">樣</span><span class="w2">做</span><span class="w2">會</span><span class="w2">怎</span><span class="w2">樣</span>
+      <span class="w1">↓</span>
+<span class="w2">挑</span><span class="w2">預</span><span class="w2">測</span><span class="w2">結</span><span class="w2">果</span><span class="w2">最</span><span class="w2">接</span><span class="w2">近</span><span class="w2">目</span><span class="w2">標</span><span class="w2">的</span><span class="w2">那</span><span class="w2">一</span><span class="w2">種</span>
+      <span class="w1">↓</span>
+<span class="w2">照</span><span class="w2">著</span><span class="w2">做</span><span class="w2">一</span><span class="w2">小</span><span class="w2">段</span><span class="w2">，</span><span class="w2">然</span><span class="w2">後</span><span class="w2">再</span><span class="w2">想</span><span class="w2">一</span><span class="w2">次</span>
 </code></pre>
 <p>這就是第六章 MPC 的想法，只是預測用的模型是從資料學來的。</p>
 <p>示範的目標：把擺錘抬到 1.2 弧度並停住。1.2 弧度超出了模型看過的範圍。</p>
@@ -250,11 +250,11 @@
 <p>測試再多次（AI 篇第四章），也只能說「測過的情況沒出事」。</p>
 <p>有些地方需要更強的說法：<strong>只要從這個範圍出發，一定會回到目標。</strong> 這就是數學保證。</p>
 <p>第六章 6.35 介紹過 Lyapunov 的想法，用白話說：</p>
-<pre><code class="language-text">找一個「能量」V：離目標越遠，V 越大；在目標時 V = 0
-      ↓
-如果在某個範圍裡，不管在哪一點，V 都在下降
-      ↓
-從這個範圍裡出發，能量只會越來越小，最後一定回到目標
+<pre class="grid"><code class="language-text"><span class="w2">找</span><span class="w2">一</span><span class="w2">個</span><span class="w2">「</span><span class="w2">能</span><span class="w2">量</span><span class="w2">」</span>V<span class="w2">：</span><span class="w2">離</span><span class="w2">目</span><span class="w2">標</span><span class="w2">越</span><span class="w2">遠</span><span class="w2">，</span>V <span class="w2">越</span><span class="w2">大</span><span class="w2">；</span><span class="w2">在</span><span class="w2">目</span><span class="w2">標</span><span class="w2">時</span> V = 0
+      <span class="w1">↓</span>
+<span class="w2">如</span><span class="w2">果</span><span class="w2">在</span><span class="w2">某</span><span class="w2">個</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">裡</span><span class="w2">，</span><span class="w2">不</span><span class="w2">管</span><span class="w2">在</span><span class="w2">哪</span><span class="w2">一</span><span class="w2">點</span><span class="w2">，</span>V <span class="w2">都</span><span class="w2">在</span><span class="w2">下</span><span class="w2">降</span>
+      <span class="w1">↓</span>
+<span class="w2">從</span><span class="w2">這</span><span class="w2">個</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">裡</span><span class="w2">出</span><span class="w2">發</span><span class="w2">，</span><span class="w2">能</span><span class="w2">量</span><span class="w2">只</span><span class="w2">會</span><span class="w2">越</span><span class="w2">來</span><span class="w2">越</span><span class="w2">小</span><span class="w2">，</span><span class="w2">最</span><span class="w2">後</span><span class="w2">一</span><span class="w2">定</span><span class="w2">回</span><span class="w2">到</span><span class="w2">目</span><span class="w2">標</span>
 </code></pre>
 <p>就像一顆球在碗裡，只要它一直往下滾，最後一定停在碗底。</p>
 <hr>
@@ -307,13 +307,13 @@
 <h1 id="sA6-10">A6.10 讓神經網路來找「能量」</h1>
 <p>A6.9 的能量是用公式算出來的，形狀只能是橢圓，所以保證的範圍很小。</p>
 <p>Chang、Roohi、Gao 在 2019 年提出 <strong>Neural Lyapunov Control</strong>：</p>
-<pre><code class="language-text">用神經網路當作「能量」，同時訓練控制器
-      ↓
-用專門的數學工具，找找看有沒有「能量沒有下降」的點
-      ↓
-找到了：把這個點加進訓練，再學一次
-      ↓
-找不到：在這個範圍內證明成立
+<pre class="grid"><code class="language-text"><span class="w2">用</span><span class="w2">神</span><span class="w2">經</span><span class="w2">網</span><span class="w2">路</span><span class="w2">當</span><span class="w2">作</span><span class="w2">「</span><span class="w2">能</span><span class="w2">量</span><span class="w2">」</span><span class="w2">，</span><span class="w2">同</span><span class="w2">時</span><span class="w2">訓</span><span class="w2">練</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+      <span class="w1">↓</span>
+<span class="w2">用</span><span class="w2">專</span><span class="w2">門</span><span class="w2">的</span><span class="w2">數</span><span class="w2">學</span><span class="w2">工</span><span class="w2">具</span><span class="w2">，</span><span class="w2">找</span><span class="w2">找</span><span class="w2">看</span><span class="w2">有</span><span class="w2">沒</span><span class="w2">有</span><span class="w2">「</span><span class="w2">能</span><span class="w2">量</span><span class="w2">沒</span><span class="w2">有</span><span class="w2">下</span><span class="w2">降</span><span class="w2">」</span><span class="w2">的</span><span class="w2">點</span>
+      <span class="w1">↓</span>
+<span class="w2">找</span><span class="w2">到</span><span class="w2">了</span><span class="w2">：</span><span class="w2">把</span><span class="w2">這</span><span class="w2">個</span><span class="w2">點</span><span class="w2">加</span><span class="w2">進</span><span class="w2">訓</span><span class="w2">練</span><span class="w2">，</span><span class="w2">再</span><span class="w2">學</span><span class="w2">一</span><span class="w2">次</span>
+      <span class="w1">↓</span>
+<span class="w2">找</span><span class="w2">不</span><span class="w2">到</span><span class="w2">：</span><span class="w2">在</span><span class="w2">這</span><span class="w2">個</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">內</span><span class="w2">證</span><span class="w2">明</span><span class="w2">成</span><span class="w2">立</span>
 </code></pre>
 <p>他們的結果，保證的範圍比傳統方法（例如 LQR）大很多。</p>
 <p>另一種做法是第十三章 13.134～13.138 的<strong>安全過濾器</strong>（CBF）：不管 AI 控制器輸出什麼，都先經過一個數學檢查；會離開安全範圍的命令，就被修改。</p>

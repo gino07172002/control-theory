@@ -110,14 +110,14 @@
 <hr>
 <h1 id="s13-0">13.0 本章導論</h1>
 <p>假設我們已經完成一台人形機器人的主要控制演算法。</p>
-<pre><code class="language-text">Motion Planner
-      ↓
+<pre class="grid"><code class="language-text">Motion Planner
+      <span class="w1">↓</span>
 Model Predictive Control
-      ↓
+      <span class="w1">↓</span>
 Whole-Body Control
-      ↓
+      <span class="w1">↓</span>
 Joint Impedance Control
-      ↓
+      <span class="w1">↓</span>
 Motor Current Control
 </code></pre>
 <p>這些控制器在模擬器中都能正常運作。</p>
@@ -135,113 +135,113 @@ Motor Current Control
 </ul>
 <p>這些都是完整機器人控制系統必須處理的問題。</p>
 <h2 id="h3">完整機器人控制系統</h2>
-<pre><code class="language-text">                 任務與智慧決策
-                        ↓
-                 運動規劃與導航
-                        ↓
-                高階運動控制器
-                        ↓
-                即時運動控制器
-                        ↓
-                致動器控制系統
-                        ↓
-                  實體機器人
-                        ↑
-                 感測與狀態估測
+<pre class="grid"><code class="language-text">                 <span class="w2">任</span><span class="w2">務</span><span class="w2">與</span><span class="w2">智</span><span class="w2">慧</span><span class="w2">決</span><span class="w2">策</span>
+                        <span class="w1">↓</span>
+                 <span class="w2">運</span><span class="w2">動</span><span class="w2">規</span><span class="w2">劃</span><span class="w2">與</span><span class="w2">導</span><span class="w2">航</span>
+                        <span class="w1">↓</span>
+                <span class="w2">高</span><span class="w2">階</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+                        <span class="w1">↓</span>
+                <span class="w2">即</span><span class="w2">時</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+                        <span class="w1">↓</span>
+                <span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span>
+                        <span class="w1">↓</span>
+                  <span class="w2">實</span><span class="w2">體</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span>
+                        <span class="w1">↑</span>
+                 <span class="w2">感</span><span class="w2">測</span><span class="w2">與</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
 
-──────────────────────────────
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
-橫跨各控制層級：
+<span class="w2">橫</span><span class="w2">跨</span><span class="w2">各</span><span class="w2">控</span><span class="w2">制</span><span class="w2">層</span><span class="w2">級</span><span class="w2">：</span>
 
-• Real-time Scheduling
-• Communication
-• Time Synchronization
-• Hardware Monitoring
-• Fault Detection
-• Safety Management
-• Data Logging
+<span class="w1">•</span> Real-time Scheduling
+<span class="w1">•</span> Communication
+<span class="w1">•</span> Time Synchronization
+<span class="w1">•</span> Hardware Monitoring
+<span class="w1">•</span> Fault Detection
+<span class="w1">•</span> Safety Management
+<span class="w1">•</span> Data Logging
 </code></pre>
 <p>這些橫跨控制層級的技術，共同決定機器人能否從實驗室中的控制演算法，發展成真正可靠的工程系統。</p>
 <h2 id="h4">本章知識架構</h2>
-<pre><code class="language-text">Real-time Control &amp; Robot Safety
-│
-├── 即時控制
-│   ├── Real-time System
-│   ├── Hard / Firm / Soft Real-time
-│   ├── Deadline
-│   ├── Latency
-│   ├── Jitter
-│   ├── WCET
-│   ├── Response Time
-│   └── Age of Information
-│
-├── 嵌入式系統
-│   ├── MCU / MPU / SoC
-│   ├── DSP / GPU / FPGA
-│   ├── Bare-metal
-│   ├── RTOS
-│   ├── Real-time Linux
-│   ├── Interrupt
-│   ├── DMA
-│   └── Hardware Timer
-│
-├── 即時排程
-│   ├── Periodic Task
-│   ├── Event-driven Task
-│   ├── Priority Scheduling
-│   ├── Rate Monotonic
-│   ├── EDF
-│   ├── Priority Inversion
-│   ├── Multi-rate Control
-│   └── Multi-core Scheduling
-│
-├── 機器人通訊
-│   ├── SPI / I2C / UART
-│   ├── RS-485
-│   ├── CAN / CAN FD
-│   ├── CANopen
-│   ├── EtherCAT
-│   ├── DShot / DroneCAN
-│   ├── MAVLink
-│   ├── ROS 2 / DDS
-│   └── PX4 uORB
-│
-├── 資料與時間管理
-│   ├── Timestamp
-│   ├── Clock Synchronization
-│   ├── Data Freshness
-│   ├── Ring Buffer
-│   ├── Shared Memory
-│   ├── QoS
-│   └── Command Arbitration
-│
-├── 故障偵測與容錯
-│   ├── Watchdog
-│   ├── Heartbeat
-│   ├── Timeout
-│   ├── FDI / FDIR
-│   ├── Analytical Redundancy
-│   ├── Hardware Redundancy
-│   └── Fault-tolerant Control
-│
-├── 安全控制
-│   ├── Safety Supervisor
-│   ├── Failsafe
-│   ├── Emergency Stop
-│   ├── Safe Torque Off
-│   ├── Functional Safety
-│   ├── Safety State Machine
-│   ├── Control Barrier Function
-│   └── Runtime Assurance
-│
-└── 工程驗證
-    ├── MIL / SIL / PIL
-    ├── SITL / HIL
-    ├── Fault Injection
-    ├── Stress Testing
-    ├── Worst-case Testing
-    ├── System Logging
-    └── Regression Testing
+<pre class="grid"><code class="language-text">Real-time Control &amp; Robot Safety
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">即</span><span class="w2">時</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time System
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hard / Firm / Soft Real-time
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Deadline
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Latency
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Jitter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> WCET
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Response Time
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Age of Information
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">嵌</span><span class="w2">入</span><span class="w2">式</span><span class="w2">系</span><span class="w2">統</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MCU / MPU / SoC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DSP / GPU / FPGA
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bare-metal
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RTOS
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Linux
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Interrupt
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DMA
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hardware Timer
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">即</span><span class="w2">時</span><span class="w2">排</span><span class="w2">程</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Periodic Task
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Event-driven Task
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Priority Scheduling
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rate Monotonic
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> EDF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Priority Inversion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Multi-rate Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Multi-core Scheduling
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">通</span><span class="w2">訊</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SPI / I2C / UART
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RS-485
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CAN / CAN FD
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CANopen
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> EtherCAT
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DShot / DroneCAN
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MAVLink
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ROS 2 / DDS
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PX4 uORB
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">資</span><span class="w2">料</span><span class="w2">與</span><span class="w2">時</span><span class="w2">間</span><span class="w2">管</span><span class="w2">理</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timestamp
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Clock Synchronization
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Data Freshness
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Ring Buffer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Shared Memory
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> QoS
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Command Arbitration
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">故</span><span class="w2">障</span><span class="w2">偵</span><span class="w2">測</span><span class="w2">與</span><span class="w2">容</span><span class="w2">錯</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Watchdog
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Heartbeat
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timeout
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FDI / FDIR
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Analytical Redundancy
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hardware Redundancy
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault-tolerant Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">安</span><span class="w2">全</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety Supervisor
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Failsafe
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Emergency Stop
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safe Torque Off
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Functional Safety
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety State Machine
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Barrier Function
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Runtime Assurance
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">驗</span><span class="w2">證</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MIL / SIL / PIL
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SITL / HIL
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault Injection
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stress Testing
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Worst-case Testing
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> System Logging
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Regression Testing
 </code></pre>
 <hr>
 <h1 id="h5">第一部分　即時控制的基本觀念</h1>
@@ -251,13 +251,13 @@ Motor Current Control
 <p>例如四足機器人的關節控制器需要每隔 1 ms 更新一次力矩命令。</p>
 <p>假設控制器最後計算出完全正確的力矩，但花費了 20 ms。</p>
 <p>在這段時間內，機器人的姿態、足端接觸及關節狀態可能已經改變，因此原本正確的控制命令已經不適合目前狀態。</p>
-<pre><code class="language-text">量測機器人狀態
-       ↓
-計算控制命令
-       ↓
-必須在 Deadline 前完成
-       ↓
-致動器執行
+<pre class="grid"><code class="language-text"><span class="w2">量</span><span class="w2">測</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">狀</span><span class="w2">態</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">控</span><span class="w2">制</span><span class="w2">命</span><span class="w2">令</span>
+       <span class="w1">↓</span>
+<span class="w2">必</span><span class="w2">須</span><span class="w2">在</span> Deadline <span class="w2">前</span><span class="w2">完</span><span class="w2">成</span>
+       <span class="w1">↓</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">執</span><span class="w2">行</span>
 </code></pre>
 <p>即時控制的核心要求可以理解為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Correctness</mtext><mo>=</mo><mtext>Logical Correctness</mtext><mo>+</mo><mtext>Timing Correctness</mtext></mrow><annotation encoding="application/x-tex">\text{Correctness}
@@ -403,14 +403,14 @@ Motor Current Control
 <h2 id="h12">截止時間</h2>
 <p>Deadline 是某個工作最晚必須完成的時間。</p>
 <p>假設一個控制器每隔 1 ms 執行一次：</p>
-<pre><code class="language-text">週期開始                                  下一週期
-    │                                         │
-    ├── Sensor Read
-    ├──── State Update
-    ├──────── Controller
-    ├──────────── Actuator Write
-    │                                         │
-    └──────────── Deadline ───────────────────┘
+<pre class="grid"><code class="language-text"><span class="w2">週</span><span class="w2">期</span><span class="w2">開</span><span class="w2">始</span>                                  <span class="w2">下</span><span class="w2">一</span><span class="w2">週</span><span class="w2">期</span>
+    <span class="w1 k k2502">│</span>                                         <span class="w1 k k2502">│</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensor Read
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Update
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Controller
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Actuator Write
+    <span class="w1 k k2502">│</span>                                         <span class="w1 k k2502">│</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Deadline <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>控制器可能需要在 1 ms 週期內的前 0.8 ms 完成工作，保留剩餘時間給通訊及其他任務。</p>
 <p>因此：</p>
@@ -425,17 +425,17 @@ Motor Current Control
 <h2 id="h13">截止時間違反</h2>
 <p>當控制器未能在指定時間內完成，就可能發生 Deadline Miss。</p>
 <p>例如：</p>
-<pre><code class="language-text">正常情況：
+<pre class="grid"><code class="language-text"><span class="w2">正</span><span class="w2">常</span><span class="w2">情</span><span class="w2">況</span><span class="w2">：</span>
 
-第 1 次控制 ──完成
-第 2 次控制 ──完成
-第 3 次控制 ──完成
+<span class="w2">第</span> 1 <span class="w2">次</span><span class="w2">控</span><span class="w2">制</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">完</span><span class="w2">成</span>
+<span class="w2">第</span> 2 <span class="w2">次</span><span class="w2">控</span><span class="w2">制</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">完</span><span class="w2">成</span>
+<span class="w2">第</span> 3 <span class="w2">次</span><span class="w2">控</span><span class="w2">制</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">完</span><span class="w2">成</span>
 
-異常情況：
+<span class="w2">異</span><span class="w2">常</span><span class="w2">情</span><span class="w2">況</span><span class="w2">：</span>
 
-第 1 次控制 ──完成
-第 2 次控制 ──────────超時
-第 3 次控制         ──延遲
+<span class="w2">第</span> 1 <span class="w2">次</span><span class="w2">控</span><span class="w2">制</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">完</span><span class="w2">成</span>
+<span class="w2">第</span> 2 <span class="w2">次</span><span class="w2">控</span><span class="w2">制</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">超</span><span class="w2">時</span>
+<span class="w2">第</span> 3 <span class="w2">次</span><span class="w2">控</span><span class="w2">制</span>         <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">延</span><span class="w2">遲</span>
 </code></pre>
 <p>可能的處理方式：</p>
 <div class="tbl"><table><thead>
@@ -478,14 +478,14 @@ Motor Current Control
 <h2 id="h14">時間確定性</h2>
 <p>Determinism 在即時控制中，主要描述系統執行時間是否具有足夠的可預測性。</p>
 <p>例如：</p>
-<pre><code class="language-text">控制器 A：
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span> A<span class="w2">：</span>
 
 0.45 ms
 0.46 ms
 0.44 ms
 0.47 ms
 
-控制器 B：
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span> B<span class="w2">：</span>
 
 0.10 ms
 0.15 ms
@@ -510,23 +510,23 @@ Motor Current Control
 <h2 id="h16">延遲</h2>
 <p>Latency 描述事件發生至對應處理或作用完成所經過的時間。</p>
 <p>例如無人機受到外部干擾：</p>
-<pre><code class="language-text">機體開始旋轉
-      ↓
-陀螺儀量測
-      ↓
-感測器資料處理
-      ↓
-姿態／角速度控制
-      ↓
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">體</span><span class="w2">開</span><span class="w2">始</span><span class="w2">旋</span><span class="w2">轉</span>
+      <span class="w1">↓</span>
+<span class="w2">陀</span><span class="w2">螺</span><span class="w2">儀</span><span class="w2">量</span><span class="w2">測</span>
+      <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">資</span><span class="w2">料</span><span class="w2">處</span><span class="w2">理</span>
+      <span class="w1">↓</span>
+<span class="w2">姿</span><span class="w2">態</span><span class="w2">／</span><span class="w2">角</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span>
+      <span class="w1">↓</span>
 Control Allocation
-      ↓
-ESC 接收命令
-      ↓
-馬達產生電磁力矩
-      ↓
-螺旋槳推力改變
-      ↓
-機體產生修正運動
+      <span class="w1">↓</span>
+ESC <span class="w2">接</span><span class="w2">收</span><span class="w2">命</span><span class="w2">令</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">產</span><span class="w2">生</span><span class="w2">電</span><span class="w2">磁</span><span class="w2">力</span><span class="w2">矩</span>
+      <span class="w1">↓</span>
+<span class="w2">螺</span><span class="w2">旋</span><span class="w2">槳</span><span class="w2">推</span><span class="w2">力</span><span class="w2">改</span><span class="w2">變</span>
+      <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">產</span><span class="w2">生</span><span class="w2">修</span><span class="w2">正</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>完整控制鏈的延遲，遠大於單純執行 PID 公式的時間。</p>
 <hr>
@@ -816,14 +816,14 @@ T_{actuator}</annotation></semantics></math></span><span class="katex-html" aria
 <h1 id="s13-16">13.16 Embedded System</h1>
 <h2 id="h25">嵌入式系統</h2>
 <p>機器人的控制器通常不是單一通用電腦，而是由不同功能的運算設備組成。</p>
-<pre><code class="language-text">High-level Computer
-        ↓
+<pre class="grid"><code class="language-text">High-level Computer
+        <span class="w1">↓</span>
 Real-time Motion Controller
-        ↓
+        <span class="w1">↓</span>
 Motor Drive MCU
-        ↓
+        <span class="w1">↓</span>
 Power Electronics
-        ↓
+        <span class="w1">↓</span>
 Motor
 </code></pre>
 <p>每一層具有不同的時間尺度、運算需求與硬體介面。</p>
@@ -925,17 +925,17 @@ Motor
 <li>複雜感知。</li>
 </ul>
 <p>但 GPU 工作通常還涉及：</p>
-<pre><code class="language-text">CPU 準備資料
-      ↓
-資料傳輸
-      ↓
+<pre class="grid"><code class="language-text">CPU <span class="w2">準</span><span class="w2">備</span><span class="w2">資</span><span class="w2">料</span>
+      <span class="w1">↓</span>
+<span class="w2">資</span><span class="w2">料</span><span class="w2">傳</span><span class="w2">輸</span>
+      <span class="w1">↓</span>
 GPU Queue
-      ↓
+      <span class="w1">↓</span>
 Kernel Execution
-      ↓
+      <span class="w1">↓</span>
 Synchronization
-      ↓
-結果返回 CPU
+      <span class="w1">↓</span>
+<span class="w2">結</span><span class="w2">果</span><span class="w2">返</span><span class="w2">回</span> CPU
 </code></pre>
 <p>即使 GPU 的平均運算速度很高，也需要考慮資料搬移、排程及同步所造成的延遲。</p>
 <p>因此不應只依照 GPU 的算力數字，判斷它是否適合高頻即時控制。</p>
@@ -1001,9 +1001,9 @@ Synchronization
 <h1 id="s13-23">13.23 Centralized Control</h1>
 <h2 id="h31">集中式控制</h2>
 <p>由中央控制器負責大部分控制工作。</p>
-<pre><code class="language-text">              Central Controller
-                │    │    │
-                ↓    ↓    ↓
+<pre class="grid"><code class="language-text">              Central Controller
+                <span class="w1 k k2502">│</span>    <span class="w1 k k2502">│</span>    <span class="w1 k k2502">│</span>
+                <span class="w1">↓</span>    <span class="w1">↓</span>    <span class="w1">↓</span>
               Motor Motor Motor
 </code></pre>
 <p>優點：</p>
@@ -1023,15 +1023,15 @@ Synchronization
 <h1 id="s13-24">13.24 Distributed Control</h1>
 <h2 id="h32">分散式控制</h2>
 <p>將控制責任分配給不同局部控制器。</p>
-<pre><code class="language-text">              Central Motion Controller
-                         │
+<pre class="grid"><code class="language-text">              Central Motion Controller
+                         <span class="w1 k k2502">│</span>
                    Robot Network
-          ┌──────────────┼──────────────┐
-          ↓              ↓              ↓
+          <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+          <span class="w1">↓</span>              <span class="w1">↓</span>              <span class="w1">↓</span>
       Joint Drive    Joint Drive    Joint Drive
-          ↓              ↓              ↓
+          <span class="w1">↓</span>              <span class="w1">↓</span>              <span class="w1">↓</span>
          FOC            FOC            FOC
-          ↓              ↓              ↓
+          <span class="w1">↓</span>              <span class="w1">↓</span>              <span class="w1">↓</span>
         Motor          Motor          Motor
 </code></pre>
 <p>例如人形機器人的每個關節都可以具有自己的 MCU，負責電流、力矩及局部保護。</p>
@@ -1077,13 +1077,13 @@ Synchronization
 <h1 id="s13-25">13.25 Bare-metal</h1>
 <h2 id="h35">裸機系統</h2>
 <p>Bare-metal 不使用完整作業系統，而是直接由韌體管理硬體及控制流程。</p>
-<pre><code class="language-text">Initialization
-      ↓
+<pre class="grid"><code class="language-text">Initialization
+      <span class="w1">↓</span>
 Main Loop
-      ├── Read Sensor
-      ├── Process Data
-      ├── Update Controller
-      └── Write Output
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Read Sensor
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Process Data
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Update Controller
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Write Output
 </code></pre>
 <p>也可以搭配硬體中斷執行高頻控制。</p>
 <p>適合：</p>
@@ -1158,14 +1158,14 @@ Main Loop
 <h1 id="s13-27">13.27 NuttX 與 PX4</h1>
 <p>PX4 在許多嵌入式飛控硬體上使用 NuttX。</p>
 <p>概念性架構：</p>
-<pre><code class="language-text">PX4 Flight Control Modules
-             ↓
+<pre class="grid"><code class="language-text">PX4 Flight Control Modules
+             <span class="w1">↓</span>
          PX4 Middleware
-             ↓
+             <span class="w1">↓</span>
         NuttX RTOS
-             ↓
+             <span class="w1">↓</span>
        Hardware Drivers
-             ↓
+             <span class="w1">↓</span>
       MCU / Sensors / I/O
 </code></pre>
 <p>NuttX 負責底層任務、系統資源及硬體相關管理。</p>
@@ -1186,12 +1186,12 @@ Main Loop
 <p>一般 Linux 具有完整網路、檔案系統、驅動器及高階軟體生態。</p>
 <p>但普通 Linux 不一定能提供運動控制所需的最壞時間保證。</p>
 <p>PREEMPT_RT 等即時核心機制，可以改善核心可搶占性、排程延遲及部分即時執行特性。</p>
-<pre><code class="language-text">Linux Application
-       ↓
+<pre class="grid"><code class="language-text">Linux Application
+       <span class="w1">↓</span>
 Real-time Scheduling Policy
-       ↓
+       <span class="w1">↓</span>
 PREEMPT_RT Kernel
-       ↓
+       <span class="w1">↓</span>
 Hardware
 </code></pre>
 <p>常見應用：</p>
@@ -1245,21 +1245,21 @@ Hardware
 </tr>
 </tbody>
 </table></div><p>例如：</p>
-<pre><code class="language-text">Linux Computer
-    ├── SLAM
-    ├── MPC
-    ├── Neural Network
-    └── Task Planning
-             ↓
+<pre class="grid"><code class="language-text">Linux Computer
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SLAM
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MPC
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Neural Network
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Task Planning
+             <span class="w1">↓</span>
 RTOS Controller
-    ├── State Processing
-    ├── Real-time Control
-    └── Hardware Monitoring
-             ↓
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Processing
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Control
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hardware Monitoring
+             <span class="w1">↓</span>
 Motor MCU
-    ├── FOC
-    ├── PWM
-    └── Electrical Protection
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FOC
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PWM
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Electrical Protection
 </code></pre>
 <hr>
 <h1 id="s13-30">13.30 Interrupt</h1>
@@ -1274,15 +1274,15 @@ Motor MCU
 <li>編碼器事件。</li>
 <li>過電流保護。</li>
 </ul>
-<pre><code class="language-text">CPU 正在執行一般任務
-             ↓
-硬體事件發生
-             ↓
+<pre class="grid"><code class="language-text">CPU <span class="w2">正</span><span class="w2">在</span><span class="w2">執</span><span class="w2">行</span><span class="w2">一</span><span class="w2">般</span><span class="w2">任</span><span class="w2">務</span>
+             <span class="w1">↓</span>
+<span class="w2">硬</span><span class="w2">體</span><span class="w2">事</span><span class="w2">件</span><span class="w2">發</span><span class="w2">生</span>
+             <span class="w1">↓</span>
 Interrupt Service Routine
-             ↓
-處理或通知相關任務
-             ↓
-返回原本工作
+             <span class="w1">↓</span>
+<span class="w2">處</span><span class="w2">理</span><span class="w2">或</span><span class="w2">通</span><span class="w2">知</span><span class="w2">相</span><span class="w2">關</span><span class="w2">任</span><span class="w2">務</span>
+             <span class="w1">↓</span>
+<span class="w2">返</span><span class="w2">回</span><span class="w2">原</span><span class="w2">本</span><span class="w2">工</span><span class="w2">作</span>
 </code></pre>
 <p>中斷服務程式 ISR 通常應保持簡短，避免長時間阻塞其他即時工作。</p>
 <hr>
@@ -1290,12 +1290,12 @@ Interrupt Service Routine
 <h2 id="h40">硬體定時器</h2>
 <p>Hardware Timer 可以根據硬體時鐘，產生相對精確的週期事件。</p>
 <p>例如：</p>
-<pre><code class="language-text">Timer Event
-      ↓
+<pre class="grid"><code class="language-text">Timer Event
+      <span class="w1">↓</span>
 ADC Sampling
-      ↓
+      <span class="w1">↓</span>
 Current Controller
-      ↓
+      <span class="w1">↓</span>
 PWM Update
 </code></pre>
 <p>馬達 FOC 經常使用 PWM Timer 與 ADC 觸發機制，管理電流量測及控制更新時間。</p>
@@ -1304,15 +1304,15 @@ PWM Update
 <h1 id="s13-32">13.32 DMA</h1>
 <h2 id="h41">Direct Memory Access</h2>
 <p>DMA 可以在不需要 CPU 逐筆搬移資料的情況下，於硬體周邊與記憶體之間傳輸資料。</p>
-<pre><code class="language-text">沒有 DMA：
+<pre class="grid"><code class="language-text"><span class="w2">沒</span><span class="w2">有</span> DMA<span class="w2">：</span>
 
-Sensor → CPU → Memory
+Sensor <span class="w1">→</span> CPU <span class="w1">→</span> Memory
 
 
-使用 DMA：
+<span class="w2">使</span><span class="w2">用</span> DMA<span class="w2">：</span>
 
-Sensor ──DMA──→ Memory
-                  ↓
+Sensor <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>DMA<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Memory
+                  <span class="w1">↓</span>
               CPU Processing
 </code></pre>
 <p>應用：</p>
@@ -1381,12 +1381,12 @@ Sensor ──DMA──→ Memory
 <li>緊急停止。</li>
 <li>新軌跡接收。</li>
 </ul>
-<pre><code class="language-text">Event Occurs
-      ↓
+<pre class="grid"><code class="language-text">Event Occurs
+      <span class="w1">↓</span>
 Task Trigger
-      ↓
+      <span class="w1">↓</span>
 Process Data
-      ↓
+      <span class="w1">↓</span>
 Publish Result
 </code></pre>
 <h2 id="h45">與 Periodic Task 比較</h2>
@@ -1416,19 +1416,19 @@ Publish Result
 <h2 id="h46">優先權排程</h2>
 <p>當多個任務同時需要 CPU 時，作業系統需要決定哪個任務先執行。</p>
 <p>一種概念性優先權安排：</p>
-<pre><code class="language-text">高優先權
-│
-├── Safety-related Monitoring
-├── Motor Current Control
-├── IMU Processing
-├── Angular Rate Control
-├── State Estimation
-├── Motion Control
-├── Navigation
-├── Communication
-└── Logging
-│
-低優先權
+<pre class="grid"><code class="language-text"><span class="w2">高</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety-related Monitoring
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Current Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> IMU Processing
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Angular Rate Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Estimation
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motion Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Navigation
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Communication
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Logging
+<span class="w1 k k2502">│</span>
+<span class="w2">低</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span>
 </code></pre>
 <p>實際優先權需要根據任務 Deadline、執行時間、資料依賴與安全要求決定。</p>
 <p>不是所有安全相關功能都應放在同一 CPU 的最高優先權任務中；關鍵保護功能也可能由獨立硬體負責。</p>
@@ -1436,13 +1436,13 @@ Publish Result
 <h1 id="s13-36">13.36 Preemptive Scheduling</h1>
 <h2 id="h47">可搶占式排程</h2>
 <p>當高優先權任務準備執行時，可以暫停較低優先權任務。</p>
-<pre><code class="language-text">低優先權任務：
+<pre class="grid"><code class="language-text"><span class="w2">低</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span><span class="w2">任</span><span class="w2">務</span><span class="w2">：</span>
 
-───────執行───────暫停────────繼續──────
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">執</span><span class="w2">行</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">暫</span><span class="w2">停</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">繼</span><span class="w2">續</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
-高優先權任務：
+<span class="w2">高</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span><span class="w2">任</span><span class="w2">務</span><span class="w2">：</span>
 
-                  ├──執行──┤
+                  <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">執</span><span class="w2">行</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
 </code></pre>
 <p>例如記錄資料的背景任務，不能長時間阻止角速度控制器執行。</p>
 <p>這是即時控制系統維持時間要求的重要機制。</p>
@@ -1497,13 +1497,13 @@ Publish Result
 <h2 id="h50">最早截止時間優先，EDF</h2>
 <p>EDF 根據任務目前的絕對 Deadline 決定執行優先順序。</p>
 <p>哪個任務最接近截止時間，就優先處理。</p>
-<pre><code class="language-text">Task A Deadline：20 ms
-Task B Deadline：10 ms
-Task C Deadline：15 ms
+<pre class="grid"><code class="language-text">Task A Deadline<span class="w2">：</span>20 ms
+Task B Deadline<span class="w2">：</span>10 ms
+Task C Deadline<span class="w2">：</span>15 ms
 
-執行優先順序：
+<span class="w2">執</span><span class="w2">行</span><span class="w2">優</span><span class="w2">先</span><span class="w2">順</span><span class="w2">序</span><span class="w2">：</span>
 
-B → C → A
+B <span class="w1">→</span> C <span class="w1">→</span> A
 </code></pre>
 <p>在理想單核心、可搶占、獨立任務且 Deadline 等於週期等條件下，EDF 可以達到：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">U\leq1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></p>
@@ -1522,11 +1522,11 @@ B → C → A
 <p>H 開始執行後也需要該 Mutex，因此必須等待 L。</p>
 <p>此時 M 不斷搶占 L，使 L 無法完成工作並釋放資源。</p>
 <p>結果：</p>
-<pre><code class="language-text">高優先權 H
-      ↓ 等待
-低優先權 L 持有資源
-      ↑ 被搶占
-中優先權 M
+<pre class="grid"><code class="language-text"><span class="w2">高</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span> H
+      <span class="w1">↓</span> <span class="w2">等</span><span class="w2">待</span>
+<span class="w2">低</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span> L <span class="w2">持</span><span class="w2">有</span><span class="w2">資</span><span class="w2">源</span>
+      <span class="w1">↑</span> <span class="w2">被</span><span class="w2">搶</span><span class="w2">占</span>
+<span class="w2">中</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span> M
 </code></pre>
 <p>高優先權任務間接被中、低優先權任務阻塞。</p>
 <p>常見改善方式：</p>
@@ -1597,14 +1597,14 @@ B → C → A
 <h1 id="s13-41">13.41 Multi-rate Control</h1>
 <h2 id="h52">多速率控制</h2>
 <p>機器人通常包含多個具有不同更新頻率的控制環。</p>
-<pre><code class="language-text">Trajectory Planner       20 Hz
-          ↓
+<pre class="grid"><code class="language-text">Trajectory Planner       20 Hz
+          <span class="w1">↓</span>
 Position Controller     100 Hz
-          ↓
+          <span class="w1">↓</span>
 Velocity Controller     250 Hz
-          ↓
+          <span class="w1">↓</span>
 Joint Controller       1000 Hz
-          ↓
+          <span class="w1">↓</span>
 Current Controller    20000 Hz
 </code></pre>
 <p>不同層級的控制器，需要管理彼此之間的資料更新。</p>
@@ -1622,15 +1622,15 @@ Current Controller    20000 Hz
 <h1 id="s13-42">13.42 Zero-order Hold</h1>
 <h2 id="h53">零階保持</h2>
 <p>當較高層控制器尚未提供下一筆命令時，底層可以暫時保持上一筆有效命令。</p>
-<pre><code class="language-text">高階命令：
+<pre class="grid"><code class="language-text"><span class="w2">高</span><span class="w2">階</span><span class="w2">命</span><span class="w2">令</span><span class="w2">：</span>
 
-●──────●──────●──────●
+<span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
 
-底層實際參考：
+<span class="w2">底</span><span class="w2">層</span><span class="w2">實</span><span class="w2">際</span><span class="w2">參</span><span class="w2">考</span><span class="w2">：</span>
 
-┌──────┐
-│      └──────┐
-│             └──────┐
+<span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2502">│</span>      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2502">│</span>             <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
 </code></pre>
 <p>Zero-order Hold 容易實現，但較低頻的參考更新可能造成階梯狀命令及額外頻率特性。</p>
 <p>若應用需要連續速度、加速度或 Jerk，可以使用插值或軌跡生成器。</p>
@@ -1639,22 +1639,22 @@ Current Controller    20000 Hz
 <h2 id="h54">多核心架構</h2>
 <p>多核心處理器可以讓不同任務同時執行。</p>
 <p>例如：</p>
-<pre><code class="language-text">CPU Core 0
-├── Operating System
-├── Communication
-└── Logging
+<pre class="grid"><code class="language-text">CPU Core 0
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Operating System
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Communication
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Logging
 
 CPU Core 1
-├── Real-time State Estimation
-└── Motion Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time State Estimation
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motion Control
 
 CPU Core 2
-├── MPC
-└── Planning
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MPC
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Planning
 
 CPU Core 3
-├── Vision
-└── AI Inference Management
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Vision
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> AI Inference Management
 </code></pre>
 <p>這只是概念配置。</p>
 <p>多核心並不代表各核心完全互不干擾，仍可能共享：</p>
@@ -1720,29 +1720,29 @@ CPU Core 3
 <h1 id="h56">第六部分　機器人硬體通訊介面</h1>
 <h1 id="s13-46">13.46 Robot Communication Architecture</h1>
 <p>機器人通訊可以分成不同層級：</p>
-<pre><code class="language-text">Sensor-level Communication
-    ├── SPI
-    ├── I2C
-    └── UART
+<pre class="grid"><code class="language-text">Sensor-level Communication
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SPI
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> I2C
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> UART
 
 Actuator-level Communication
-    ├── PWM
-    ├── DShot
-    ├── CAN
-    ├── CAN FD
-    └── EtherCAT
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PWM
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DShot
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CAN
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CAN FD
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> EtherCAT
 
 System-level Communication
-    ├── Ethernet
-    ├── DDS
-    ├── ROS 2
-    └── MAVLink
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Ethernet
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DDS
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ROS 2
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MAVLink
 
 Internal Software Communication
-    ├── Shared Memory
-    ├── Message Queue
-    ├── Publish / Subscribe
-    └── PX4 uORB
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Shared Memory
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Message Queue
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Publish / Subscribe
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PX4 uORB
 </code></pre>
 <p>這些技術位於不同通訊層級，不能直接視為完全互相替代的協定。</p>
 <hr>
@@ -1750,8 +1750,8 @@ Internal Software Communication
 <h2 id="h57">Serial Peripheral Interface</h2>
 <p>SPI 常用於 MCU 與高速感測器、編碼器或其他周邊晶片之間的短距離通訊。</p>
 <p>例如：</p>
-<pre><code class="language-text">Flight Controller MCU
-          ↓ SPI
+<pre class="grid"><code class="language-text">Flight Controller MCU
+          <span class="w1">↓</span> SPI
          IMU
 </code></pre>
 <p>特性：</p>
@@ -1813,11 +1813,11 @@ Internal Software Communication
 <h1 id="s13-51">13.51 CAN Bus</h1>
 <h2 id="h60">Controller Area Network</h2>
 <p>CAN 是機器人及車輛中常見的共享式通訊網路。</p>
-<pre><code class="language-text">          CAN Bus
-────────────┬─────────────┬────────────
-            │             │
+<pre class="grid"><code class="language-text">          CAN Bus
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+            <span class="w1 k k2502">│</span>             <span class="w1 k k2502">│</span>
         Motor Drive   Battery Module
-            │
+            <span class="w1 k k2502">│</span>
        Motion Controller
 </code></pre>
 <p>主要特性：</p>
@@ -1939,16 +1939,16 @@ Internal Software Communication
 <h1 id="s13-56">13.56 EtherCAT</h1>
 <h2 id="h65">Ethernet for Control Automation Technology</h2>
 <p>EtherCAT 是高性能工業乙太網路技術，適合多軸同步控制。</p>
-<pre><code class="language-text">Real-time Master
-        ↓
+<pre class="grid"><code class="language-text">Real-time Master
+        <span class="w1">↓</span>
 Servo Drive 1
-        ↓
+        <span class="w1">↓</span>
 Servo Drive 2
-        ↓
+        <span class="w1">↓</span>
 Servo Drive 3
-        ↓
+        <span class="w1">↓</span>
 I/O Module
-        ↓
+        <span class="w1">↓</span>
 Return Path
 </code></pre>
 <p>EtherCAT 的重要特性之一，是從屬設備可以在訊框通過時處理相關資料，而不需要每個節點都以普通網路設備方式完整接收再轉送。</p>
@@ -1970,12 +1970,12 @@ Return Path
 <h2 id="h67">分散式時鐘，DC</h2>
 <p>多軸控制除了需要高速傳輸，也需要各軸在相應時間同步量測與更新。</p>
 <p>Distributed Clocks 可以協調支援該功能的設備時鐘。</p>
-<pre><code class="language-text">共同時間基準
-      │
-      ├── Drive 1：同步取樣
-      ├── Drive 2：同步取樣
-      ├── Drive 3：同步取樣
-      └── Drive 4：同步取樣
+<pre class="grid"><code class="language-text"><span class="w2">共</span><span class="w2">同</span><span class="w2">時</span><span class="w2">間</span><span class="w2">基</span><span class="w2">準</span>
+      <span class="w1 k k2502">│</span>
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Drive 1<span class="w2">：</span><span class="w2">同</span><span class="w2">步</span><span class="w2">取</span><span class="w2">樣</span>
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Drive 2<span class="w2">：</span><span class="w2">同</span><span class="w2">步</span><span class="w2">取</span><span class="w2">樣</span>
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Drive 3<span class="w2">：</span><span class="w2">同</span><span class="w2">步</span><span class="w2">取</span><span class="w2">樣</span>
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Drive 4<span class="w2">：</span><span class="w2">同</span><span class="w2">步</span><span class="w2">取</span><span class="w2">樣</span>
 </code></pre>
 <p>例如六軸機械手臂若希望在同一時刻更新所有關節參考，就可以利用適當同步機制降低軸間時間誤差。</p>
 <p>同步精度與實際控制延遲是不同指標。</p>
@@ -2028,31 +2028,31 @@ Return Path
 <h1 id="s13-59">13.59 PWM Actuator Command</h1>
 <p>PWM 可以用不同脈波寬度表示致動器命令。</p>
 <p>例如：</p>
-<pre><code class="language-text">較小命令：
+<pre class="grid"><code class="language-text"><span class="w2">較</span><span class="w2">小</span><span class="w2">命</span><span class="w2">令</span><span class="w2">：</span>
 
-┌──┐
-│  │
-┘  └────────
+<span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2502">│</span>  <span class="w1 k k2502">│</span>
+<span class="w1 k k2518">┘</span>  <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
-較大命令：
+<span class="w2">較</span><span class="w2">大</span><span class="w2">命</span><span class="w2">令</span><span class="w2">：</span>
 
-┌─────┐
-│     │
-┘     └─────
+<span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2502">│</span>     <span class="w1 k k2502">│</span>
+<span class="w1 k k2518">┘</span>     <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 </code></pre>
 <p>在無人機中，飛控至 ESC 的 PWM 命令與 ESC 內部用於驅動三相馬達的功率 PWM，是不同層級的訊號。</p>
 <p>前者主要傳送控制需求，後者實際控制電力電子開關。</p>
 <hr>
 <h1 id="s13-60">13.60 DShot</h1>
 <p>DShot 是無人機常用的數位 ESC 命令協定。</p>
-<pre><code class="language-text">PX4 Flight Controller
-          ↓
+<pre class="grid"><code class="language-text">PX4 Flight Controller
+          <span class="w1">↓</span>
 Digital DShot Frame
-          ↓
+          <span class="w1">↓</span>
 ESC
-          ↓
+          <span class="w1">↓</span>
 Motor Electrical Control
-          ↓
+          <span class="w1">↓</span>
 Motor
 </code></pre>
 <p>DShot 可以降低部分傳統類比脈波命令的校正問題，並包含數位資料及錯誤檢查資訊。</p>
@@ -2067,11 +2067,11 @@ Motor
 <h1 id="s13-61">13.61 Bidirectional DShot</h1>
 <h2 id="h69">雙向 DShot</h2>
 <p>雙向 DShot 可以在支援的 ESC 與飛控配置下，讓飛控取得馬達轉速相關資訊。</p>
-<pre><code class="language-text">Flight Controller
-       │
-       ├── Motor Command ──→ ESC
-       │
-       └── RPM Telemetry ←── ESC
+<pre class="grid"><code class="language-text">Flight Controller
+       <span class="w1 k k2502">│</span>
+       <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Command <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> ESC
+       <span class="w1 k k2502">│</span>
+       <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RPM Telemetry <span class="w1">←</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESC
 </code></pre>
 <p>可能用途：</p>
 <ul>
@@ -2093,13 +2093,13 @@ Motor
 <li>Sensor Node（感測器節點）。</li>
 <li>其他嵌入式設備。</li>
 </ul>
-<pre><code class="language-text">Flight Controller
-        ↓
+<pre class="grid"><code class="language-text">Flight Controller
+        <span class="w1">↓</span>
 DroneCAN Network
-   ├── ESC 1
-   ├── ESC 2
-   ├── GPS
-   └── Battery
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESC 1
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESC 2
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> GPS
+   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Battery
 </code></pre>
 <p>需要區分：</p>
 <div class="tbl"><table><thead>
@@ -2139,10 +2139,10 @@ DroneCAN Network
 <li>地面站通訊。</li>
 <li>Companion Computer 整合。</li>
 </ul>
-<pre><code class="language-text">Ground Control Station
-          ↕ MAVLink
+<pre class="grid"><code class="language-text">Ground Control Station
+          <span class="w1">↕</span> MAVLink
 Flight Controller
-          ↕ MAVLink
+          <span class="w1">↕</span> MAVLink
 Companion Computer
 </code></pre>
 <p>MAVLink 可以承載部分即時控制目標，但不能單靠協定名稱，認為通訊鏈具有 Hard Real-time 保證。</p>
@@ -2152,14 +2152,14 @@ Companion Computer
 <h1 id="s13-64">13.64 Middleware</h1>
 <h2 id="h71">中介軟體</h2>
 <p>Middleware 位於應用程式與底層通訊或作業系統之間，負責模組資料交換及相關系統服務。</p>
-<pre><code class="language-text">Motion Planner
+<pre class="grid"><code class="language-text">Motion Planner
 State Estimator
 Controller
 Safety Manager
 Logger
-       ↓
+       <span class="w1">↓</span>
 Middleware
-       ↓
+       <span class="w1">↓</span>
 Operating System / Network
 </code></pre>
 <p>中介軟體使各控制模組不必完全依賴彼此的內部程式結構。</p>
@@ -2167,11 +2167,11 @@ Operating System / Network
 <h1 id="s13-65">13.65 Publish–Subscribe</h1>
 <h2 id="h72">發布訂閱架構</h2>
 <p>發布者產生資料，訂閱者接收所需要的資料。</p>
-<pre><code class="language-text">                IMU Driver
-                    ↓ Publish
+<pre class="grid"><code class="language-text">                IMU Driver
+                    <span class="w1">↓</span> Publish
               /imu_measurement
-              ┌─────┼─────┐
-              ↓     ↓     ↓
+              <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+              <span class="w1">↓</span>     <span class="w1">↓</span>     <span class="w1">↓</span>
              EKF  Filter Logger
 </code></pre>
 <p>此架構可以降低模組之間的直接耦合。</p>
@@ -2188,12 +2188,12 @@ Operating System / Network
 <h1 id="s13-66">13.66 Message Queue</h1>
 <h2 id="h73">訊息佇列</h2>
 <p>當資料產生速度與處理速度不同時，可以使用 Message Queue。</p>
-<pre><code class="language-text">Producer
-   ↓
+<pre class="grid"><code class="language-text">Producer
+   <span class="w1">↓</span>
 [ Message 1 ]
 [ Message 2 ]
 [ Message 3 ]
-   ↓
+   <span class="w1">↓</span>
 Consumer
 </code></pre>
 <p>但對即時控制，保留所有舊訊息不一定是好的做法。</p>
@@ -2204,8 +2204,8 @@ Consumer
 <h1 id="s13-67">13.67 Ring Buffer</h1>
 <h2 id="h74">環形緩衝區</h2>
 <p>Ring Buffer 使用固定大小的循環記憶體保存資料。</p>
-<pre><code class="language-text">[ 0 ][ 1 ][ 2 ][ 3 ][ 4 ][ 5 ]
-  ↑                         ↑
+<pre class="grid"><code class="language-text">[ 0 ][ 1 ][ 2 ][ 3 ][ 4 ][ 5 ]
+  <span class="w1">↑</span>                         <span class="w1">↑</span>
  Read                     Write
 </code></pre>
 <p>當寫入到末端時，再回到起始位置。</p>
@@ -2224,10 +2224,10 @@ Consumer
 <h1 id="s13-68">13.68 Shared Memory</h1>
 <h2 id="h75">共享記憶體</h2>
 <p>不同執行緒或程序可以透過共同記憶體交換資料。</p>
-<pre><code class="language-text">State Estimator
-       ↓
+<pre class="grid"><code class="language-text">State Estimator
+       <span class="w1">↓</span>
 Shared Robot State
-       ↓
+       <span class="w1">↓</span>
 Motion Controller
 </code></pre>
 <p>其主要優勢是可以降低部分資料複製及通訊負擔。</p>
@@ -2269,14 +2269,14 @@ Motion Controller
 <li>Software Ecosystem（大量現成的工具與套件）。</li>
 </ul>
 <p>例如：</p>
-<pre><code class="language-text">Camera Node
-      ↓
+<pre class="grid"><code class="language-text">Camera Node
+      <span class="w1">↓</span>
 Perception Node
-      ↓
+      <span class="w1">↓</span>
 SLAM Node
-      ↓
+      <span class="w1">↓</span>
 Planning Node
-      ↓
+      <span class="w1">↓</span>
 Motion Controller
 </code></pre>
 <p>ROS 2 並不是專門取代馬達 MCU 的即時作業系統。</p>
@@ -2286,14 +2286,14 @@ Motion Controller
 <h1 id="s13-71">13.71 DDS</h1>
 <h2 id="h78">Data Distribution Service</h2>
 <p>DDS 是 ROS 2 常見的底層資料交換技術之一。</p>
-<pre><code class="language-text">ROS 2 Publisher
-        ↓
+<pre class="grid"><code class="language-text">ROS 2 Publisher
+        <span class="w1">↓</span>
 Middleware / DDS
-        ↓
+        <span class="w1">↓</span>
 Network
-        ↓
+        <span class="w1">↓</span>
 DDS / Middleware
-        ↓
+        <span class="w1">↓</span>
 ROS 2 Subscriber
 </code></pre>
 <p>DDS 主要提供資料發布、訂閱、傳輸及 QoS 等功能。</p>
@@ -2379,12 +2379,12 @@ ROS 2 Subscriber
 <h2 id="h81">執行器</h2>
 <p>ROS 2 Executor 負責安排訂閱回呼、Timer、Service 等相關工作執行。</p>
 <p>例如：</p>
-<pre><code class="language-text">Incoming Sensor Data
+<pre class="grid"><code class="language-text">Incoming Sensor Data
 Timer Event
 Service Request
-        ↓
+        <span class="w1">↓</span>
 ROS 2 Executor
-        ↓
+        <span class="w1">↓</span>
 Callback Execution
 </code></pre>
 <p>如果一個長時間執行的影像 Callback 阻塞控制 Callback，就可能影響控制即時性。</p>
@@ -2402,12 +2402,12 @@ Callback Execution
 <h1 id="s13-74">13.74 ros2_control</h1>
 <p>ros2_control 提供機器人控制器、硬體介面及控制管理架構。</p>
 <p>典型流程：</p>
-<pre><code class="language-text">Hardware Interface
-        ↓ read()
+<pre class="grid"><code class="language-text">Hardware Interface
+        <span class="w1">↓</span> read()
 Robot State
-        ↓ update()
+        <span class="w1">↓</span> update()
 Controller Manager / Controllers
-        ↓ write()
+        <span class="w1">↓</span> write()
 Actuator Command
 </code></pre>
 <p>主要責任：</p>
@@ -2446,16 +2446,16 @@ Actuator Command
 <h2 id="h83">時間戳記</h2>
 <p>時間戳記用於描述資料對應的時間。</p>
 <p>但資料可能具有多個不同時間：</p>
-<pre><code class="language-text">Physical Event
-      ↓ t₀
+<pre class="grid"><code class="language-text">Physical Event
+      <span class="w1">↓</span> t<span class="w1">₀</span>
 Sensor Sampling
-      ↓ t₁
+      <span class="w1">↓</span> t<span class="w1">₁</span>
 Sensor Processing
-      ↓ t₂
+      <span class="w1">↓</span> t<span class="w1">₂</span>
 Data Transmission
-      ↓ t₃
+      <span class="w1">↓</span> t<span class="w1">₃</span>
 Controller Receive
-      ↓ t₄
+      <span class="w1">↓</span> t<span class="w1">₄</span>
 Controller Execution
 </code></pre>
 <p>若只記錄接收時間 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">t_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，不一定能知道真實量測時間 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">t_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
@@ -2538,12 +2538,12 @@ Controller Execution
 <li>Force Sensor（力量感測器）。</li>
 </ul>
 <p>如果 Camera 資料對應 100 ms 的機構狀態，但關節編碼器使用 120 ms 的狀態，就可能建立錯誤的空間轉換。</p>
-<pre><code class="language-text">Camera Image at t₁
+<pre class="grid"><code class="language-text">Camera Image at t<span class="w1">₁</span>
         +
-Joint Pose at t₂
-        ↓
-若 t₁ ≠ t₂
-        ↓
+Joint Pose at t<span class="w1">₂</span>
+        <span class="w1">↓</span>
+<span class="w2">若</span> t<span class="w1">₁</span> <span class="w1">≠</span> t<span class="w1">₂</span>
+        <span class="w1">↓</span>
 Spatial Transformation Error
 </code></pre>
 <p>因此第二章的座標轉換，不只需要正確幾何關係，也需要正確時間。</p>
@@ -2560,13 +2560,13 @@ Spatial Transformation Error
 <li>Out-of-sequence Measurement Handling（處理順序錯亂、晚到的量測）。</li>
 </ul>
 <p>概念：</p>
-<pre><code class="language-text">歷史狀態 x(t₁)
-      ↓
-使用屬於 t₁ 的延遲量測更新
-      ↓
-利用後續輸入重新推進
-      ↓
-取得目前狀態 x(t₂)
+<pre class="grid"><code class="language-text"><span class="w2">歷</span><span class="w2">史</span><span class="w2">狀</span><span class="w2">態</span> x(t<span class="w1">₁</span>)
+      <span class="w1">↓</span>
+<span class="w2">使</span><span class="w2">用</span><span class="w2">屬</span><span class="w2">於</span> t<span class="w1">₁</span> <span class="w2">的</span><span class="w2">延</span><span class="w2">遲</span><span class="w2">量</span><span class="w2">測</span><span class="w2">更</span><span class="w2">新</span>
+      <span class="w1">↓</span>
+<span class="w2">利</span><span class="w2">用</span><span class="w2">後</span><span class="w2">續</span><span class="w2">輸</span><span class="w2">入</span><span class="w2">重</span><span class="w2">新</span><span class="w2">推</span><span class="w2">進</span>
+      <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span><span class="w2">目</span><span class="w2">前</span><span class="w2">狀</span><span class="w2">態</span> x(t<span class="w1">₂</span>)
 </code></pre>
 <p>這與直接將舊量測當作目前狀態使用不同。</p>
 <hr>
@@ -2614,7 +2614,7 @@ Spatial Transformation Error
 <h2 id="h90">序列編號</h2>
 <p>資料封包可以包含遞增序列編號。</p>
 <p>例如：</p>
-<pre><code class="language-text">101
+<pre class="grid"><code class="language-text">101
 102
 103
 105
@@ -2694,19 +2694,19 @@ Spatial Transformation Error
 <h1 id="h92">第十部分　PX4 飛控即時軟體架構</h1>
 <h1 id="s13-83">13.83 PX4 Architecture</h1>
 <p>PX4 可以概念性分成以下層級：</p>
-<pre><code class="language-text">Mission / Navigation / Flight Modes
-                 ↓
+<pre class="grid"><code class="language-text">Mission / Navigation / Flight Modes
+                 <span class="w1">↓</span>
          Flight Control Modules
-                 ↓
+                 <span class="w1">↓</span>
           Control Allocation
-                 ↓
+                 <span class="w1">↓</span>
             Output Drivers
 
-────────────────────────────────
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
              uORB Middleware
 
-────────────────────────────────
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
 Sensor Drivers
 State Estimation
@@ -2715,7 +2715,7 @@ Communication
 Logging
 Parameters
 
-────────────────────────────────
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
           RTOS / Hardware
 </code></pre>
@@ -2726,20 +2726,20 @@ Parameters
 <h2 id="h93">PX4 內部發布訂閱機制</h2>
 <p>uORB 是 PX4 內部模組交換資料的重要機制。</p>
 <p>例如：</p>
-<pre><code class="language-text">Gyroscope Driver
-       ↓
+<pre class="grid"><code class="language-text">Gyroscope Driver
+       <span class="w1">↓</span>
 Sensor Topics
-       ↓
+       <span class="w1">↓</span>
 Angular Velocity Processing
-       ↓
+       <span class="w1">↓</span>
 vehicle_angular_velocity
-       ↓
+       <span class="w1">↓</span>
 mc_rate_control
-       ↓
+       <span class="w1">↓</span>
 vehicle_torque_setpoint
-       ↓
+       <span class="w1">↓</span>
 control_allocator
-       ↓
+       <span class="w1">↓</span>
 actuator_motors
 </code></pre>
 <p>其他模組也可以訂閱相關資料：</p>
@@ -2754,10 +2754,10 @@ actuator_motors
 <hr>
 <h1 id="s13-85">13.85 PX4 Work Queue</h1>
 <p>PX4 的部分模組使用 Work Queue 架構執行。</p>
-<pre><code class="language-text">Work Queue
-   ├── Work Item A
-   ├── Work Item B
-   └── Work Item C
+<pre class="grid"><code class="language-text">Work Queue
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Work Item A
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Work Item B
+   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Work Item C
 </code></pre>
 <p>工作可以根據：</p>
 <ul>
@@ -2829,26 +2829,26 @@ actuator_motors
 <h1 id="s13-87">13.87 Flight Controller 與 Companion Computer</h1>
 <h2 id="h94">飛控板與伴隨電腦</h2>
 <p>典型無人機架構：</p>
-<pre><code class="language-text">Companion Computer
-├── Vision
-├── SLAM
-├── AI Inference
-├── Path Planning
-└── Mission Logic
-          ↓
+<pre class="grid"><code class="language-text">Companion Computer
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Vision
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SLAM
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> AI Inference
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Path Planning
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mission Logic
+          <span class="w1">↓</span>
     Offboard Interface
-          ↓
+          <span class="w1">↓</span>
 Flight Controller
-├── IMU Processing
-├── State Estimation
-├── Position Control
-├── Attitude Control
-├── Rate Control
-├── Control Allocation
-└── Failsafe
-          ↓
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> IMU Processing
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Estimation
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Position Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Attitude Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rate Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Allocation
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Failsafe
+          <span class="w1">↓</span>
         ESC
-          ↓
+          <span class="w1">↓</span>
         Motor
 </code></pre>
 <p>兩者的重要分工是：</p>
@@ -2916,18 +2916,18 @@ Flight Controller
 <h1 id="s13-90">13.90 PX4 與 ROS 2</h1>
 <p>PX4 可以透過支援的中介軟體橋接，讓外部 ROS 2 系統與部分 uORB 資料介面交換資訊。</p>
 <p>以 uXRCE-DDS 架構為例：</p>
-<pre><code class="language-text">PX4 Flight Controller
-       ↓
+<pre class="grid"><code class="language-text">PX4 Flight Controller
+       <span class="w1">↓</span>
 uORB Topics
-       ↓
+       <span class="w1">↓</span>
 uXRCE-DDS Client
-       ↓
+       <span class="w1">↓</span>
 Serial / Ethernet
-       ↓
+       <span class="w1">↓</span>
 Micro XRCE-DDS Agent
-       ↓
+       <span class="w1">↓</span>
 ROS 2 Middleware
-       ↓
+       <span class="w1">↓</span>
 ROS 2 Nodes
 </code></pre>
 <p>部分較新的 PX4 開發版本也提供其他中介軟體選項。</p>
@@ -3016,14 +3016,14 @@ ROS 2 Nodes
 <li>Timeout（逾時）。</li>
 </ul>
 <p>可能的備援策略：</p>
-<pre><code class="language-text">MPC Solve
-   │
-   ├── Success
-   │      ↓
-   │   Apply Valid Solution
-   │
-   └── Failure / Timeout
-          ↓
+<pre class="grid"><code class="language-text">MPC Solve
+   <span class="w1 k k2502">│</span>
+   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Success
+   <span class="w1 k k2502">│</span>      <span class="w1">↓</span>
+   <span class="w1 k k2502">│</span>   Apply Valid Solution
+   <span class="w1 k k2502">│</span>
+   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Failure / Timeout
+          <span class="w1">↓</span>
       Backup Strategy
 </code></pre>
 <p>備援策略可能包含：</p>
@@ -3040,12 +3040,12 @@ ROS 2 Nodes
 <h2 id="h97">暖啟動</h2>
 <p>MPC 通常在相鄰控制週期求解相似問題。</p>
 <p>因此可以利用上一個解作為下一次求解的初始值。</p>
-<pre><code class="language-text">Previous MPC Solution
-           ↓
+<pre class="grid"><code class="language-text">Previous MPC Solution
+           <span class="w1">↓</span>
 Shift Prediction Sequence
-           ↓
+           <span class="w1">↓</span>
 Initialize New Optimization
-           ↓
+           <span class="w1">↓</span>
 New Solution
 </code></pre>
 <p>Warm Start 可以改善部分最佳化器的平均求解時間，但不保證所有情況下都有較短最壞執行時間。</p>
@@ -3062,18 +3062,18 @@ New Solution
 <p>神經網路控制器通常具有：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>o</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a_k=\pi_\theta(o_k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <p>但實際部署包含：</p>
-<pre><code class="language-text">Sensor / State Estimation
-          ↓
+<pre class="grid"><code class="language-text">Sensor / State Estimation
+          <span class="w1">↓</span>
 Observation Construction
-          ↓
+          <span class="w1">↓</span>
 Normalization
-          ↓
+          <span class="w1">↓</span>
 Neural Network Inference
-          ↓
+          <span class="w1">↓</span>
 Action Scaling
-          ↓
+          <span class="w1">↓</span>
 Output Validation
-          ↓
+          <span class="w1">↓</span>
 Joint / Motion Controller
 </code></pre>
 <p>神經網路推論只是整條控制鏈的一部分。</p>
@@ -3146,12 +3146,12 @@ Joint / Motion Controller
 <h1 id="s13-99">13.99 Asynchronous Control</h1>
 <h2 id="h99">非同步控制</h2>
 <p>高階規劃器或 AI 可以與底層控制器非同步執行。</p>
-<pre><code class="language-text">AI / MPC Thread
-       ↓
+<pre class="grid"><code class="language-text">AI / MPC Thread
+       <span class="w1">↓</span>
 Validated Reference Buffer
-       ↓
+       <span class="w1">↓</span>
 Real-time Controller
-       ↓
+       <span class="w1">↓</span>
 Actuator
 </code></pre>
 <p>這使高階運算偶爾變慢時，不一定立即阻塞底層控制。</p>
@@ -3189,12 +3189,12 @@ Actuator
 </tr>
 </tbody>
 </table></div><p>例如：</p>
-<pre><code class="language-text">Encoder 電氣故障
-        ↓ Fault
-關節速度估測錯誤
-        ↓ Error
-關節無法正常追蹤
-        ↓ Failure
+<pre class="grid"><code class="language-text">Encoder <span class="w2">電</span><span class="w2">氣</span><span class="w2">故</span><span class="w2">障</span>
+        <span class="w1">↓</span> Fault
+<span class="w2">關</span><span class="w2">節</span><span class="w2">速</span><span class="w2">度</span><span class="w2">估</span><span class="w2">測</span><span class="w2">錯</span><span class="w2">誤</span>
+        <span class="w1">↓</span> Error
+<span class="w2">關</span><span class="w2">節</span><span class="w2">無</span><span class="w2">法</span><span class="w2">正</span><span class="w2">常</span><span class="w2">追</span><span class="w2">蹤</span>
+        <span class="w1">↓</span> Failure
 </code></pre>
 <p>系統設計應盡可能在 Fault 或 Error 階段進行偵測，避免發展為危險的功能失效。</p>
 <hr>
@@ -3248,15 +3248,15 @@ Actuator
 <h1 id="s13-102">13.102 Watchdog</h1>
 <h2 id="h101">看門狗</h2>
 <p>Watchdog 用於偵測系統或任務是否停止正常執行。</p>
-<pre><code class="language-text">正常系統
-   ↓
-定期提供健康訊號
-   ↓
+<pre class="grid"><code class="language-text"><span class="w2">正</span><span class="w2">常</span><span class="w2">系</span><span class="w2">統</span>
+   <span class="w1">↓</span>
+<span class="w2">定</span><span class="w2">期</span><span class="w2">提</span><span class="w2">供</span><span class="w2">健</span><span class="w2">康</span><span class="w2">訊</span><span class="w2">號</span>
+   <span class="w1">↓</span>
 Watchdog Timer Reset
 </code></pre>
 <p>如果長時間未收到有效健康訊號：</p>
-<pre><code class="language-text">Watchdog Timeout
-        ↓
+<pre class="grid"><code class="language-text">Watchdog Timeout
+        <span class="w1">↓</span>
 Reset / Fault Response
 </code></pre>
 <p>Watchdog 可以由軟體或獨立硬體實現。</p>
@@ -3266,9 +3266,9 @@ Reset / Fault Response
 <h1 id="s13-103">13.103 Heartbeat</h1>
 <h2 id="h102">心跳訊號</h2>
 <p>Heartbeat 用於確認其他模組仍然存在或持續提供服務。</p>
-<pre><code class="language-text">Joint Controller 1 ──Heartbeat──→ Supervisor
-Joint Controller 2 ──Heartbeat──→ Supervisor
-Joint Controller 3 ──Heartbeat──→ Supervisor
+<pre class="grid"><code class="language-text">Joint Controller 1 <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>Heartbeat<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Supervisor
+Joint Controller 2 <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>Heartbeat<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Supervisor
+Joint Controller 3 <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>Heartbeat<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Supervisor
 </code></pre>
 <p>應區分：</p>
 <ul>
@@ -3405,14 +3405,14 @@ Joint Controller 3 ──Heartbeat──→ Supervisor
 <h1 id="s13-109">13.109 FDIR</h1>
 <h2 id="h106">Fault Detection, Isolation and Recovery</h2>
 <p>FDIR 在 FDI 之上加入恢復或故障處理。</p>
-<pre><code class="language-text">Fault Detection
-       ↓
+<pre class="grid"><code class="language-text">Fault Detection
+       <span class="w1">↓</span>
 Fault Isolation
-       ↓
+       <span class="w1">↓</span>
 Fault Severity Evaluation
-       ↓
+       <span class="w1">↓</span>
 Recovery / Reconfiguration
-       ↓
+       <span class="w1">↓</span>
 Normal / Degraded / Safe Mode
 </code></pre>
 <p>例如多足機器人的單一關節出現故障：</p>
@@ -3445,15 +3445,15 @@ Normal / Degraded / Safe Mode
 <h2 id="h108">分析式備援</h2>
 <p>即使沒有第二個完全相同的感測器，也可以利用其他感測資訊與數學模型交叉驗證。</p>
 <p>例如：</p>
-<pre><code class="language-text">Motor Current
+<pre class="grid"><code class="language-text">Motor Current
      +
 Joint Encoder
      +
 Robot Dynamics
-     ↓
+     <span class="w1">↓</span>
 Estimated Joint Torque
-     ↓
-與 Torque Sensor 比較
+     <span class="w1">↓</span>
+<span class="w2">與</span> Torque Sensor <span class="w2">比</span><span class="w2">較</span>
 </code></pre>
 <p>或者利用：</p>
 <ul>
@@ -3467,14 +3467,14 @@ Estimated Joint Torque
 <h1 id="s13-112">13.112 Fault-tolerant Control</h1>
 <h2 id="h110">容錯控制，FTC</h2>
 <p>容錯控制希望在部分感測器或致動器故障後，仍然維持可接受控制能力。</p>
-<pre><code class="language-text">Normal Controller
-       ↓
+<pre class="grid"><code class="language-text">Normal Controller
+       <span class="w1">↓</span>
 Fault Detected
-       ↓
+       <span class="w1">↓</span>
 Updated Model / Constraints
-       ↓
+       <span class="w1">↓</span>
 Reconfigured Controller
-       ↓
+       <span class="w1">↓</span>
 Degraded but Controlled Operation
 </code></pre>
 <p>它不一定要求故障後仍能完整追蹤原本全部控制目標。</p>
@@ -3495,12 +3495,12 @@ Degraded but Controlled Operation
 <hr>
 <h1 id="s13-114">13.114 Active Fault-tolerant Control</h1>
 <p>Active FTC 在偵測故障之後，主動改變控制架構或控制分配。</p>
-<pre><code class="language-text">Fault Detection
-       ↓
+<pre class="grid"><code class="language-text">Fault Detection
+       <span class="w1">↓</span>
 Identify Failed Actuator
-       ↓
+       <span class="w1">↓</span>
 Update Control Effectiveness
-       ↓
+       <span class="w1">↓</span>
 Reallocate Control Action
 </code></pre>
 <p>例如六旋翼無人機的一顆馬達失去作用，可以研究是否利用剩餘馬達維持必要控制。</p>
@@ -3647,16 +3647,16 @@ Reallocate Control Action
 </ul>
 <p>Risk 則需要考慮危害可能造成的傷害程度與發生可能性等因素。</p>
 <p>安全工程的基本流程：</p>
-<pre><code class="language-text">Hazard Identification
-        ↓
+<pre class="grid"><code class="language-text">Hazard Identification
+        <span class="w1">↓</span>
 Risk Assessment
-        ↓
+        <span class="w1">↓</span>
 Risk Reduction
-        ↓
+        <span class="w1">↓</span>
 Safety Requirements
-        ↓
+        <span class="w1">↓</span>
 Safety-related Design
-        ↓
+        <span class="w1">↓</span>
 Verification and Validation
 </code></pre>
 <p>安全設計不只是加入一個停止按鈕，而是從機械、電氣、軟體、操作環境及使用方式共同降低風險。</p>
@@ -3664,19 +3664,19 @@ Verification and Validation
 <h1 id="s13-120">13.120 Safety Supervisor</h1>
 <h2 id="h116">安全監督器</h2>
 <p>Safety Supervisor 負責監控正常控制器、機器人狀態及安全條件。</p>
-<pre><code class="language-text">             Motion Controller
-                    ↓
+<pre class="grid"><code class="language-text">             Motion Controller
+                    <span class="w1">↓</span>
                Command
-                    ↓
+                    <span class="w1">↓</span>
              Safety Supervisor
-                ├── Limits
-                ├── Health
-                ├── Mode
-                ├── Timeout
-                └── Safety Conditions
-                    ↓
+                <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Limits
+                <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Health
+                <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mode
+                <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timeout
+                <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety Conditions
+                    <span class="w1">↓</span>
                Safe Command
-                    ↓
+                    <span class="w1">↓</span>
                  Actuator
 </code></pre>
 <p>安全監督器可以：</p>
@@ -3756,10 +3756,10 @@ Verification and Validation
 </tr>
 </tbody>
 </table></div><p>例如機械手臂關節：</p>
-<pre><code class="language-text">物理行程
-│──────────────────────────│
-       │────────────│
-        正常控制範圍
+<pre class="grid"><code class="language-text"><span class="w2">物</span><span class="w2">理</span><span class="w2">行</span><span class="w2">程</span>
+<span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2502">│</span>
+       <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2502">│</span>
+        <span class="w2">正</span><span class="w2">常</span><span class="w2">控</span><span class="w2">制</span><span class="w2">範</span><span class="w2">圍</span>
 </code></pre>
 <p>Soft Limit 可以在接近邊界時逐漸降低運動速度。</p>
 <p>Hard Limit 則可能使用獨立限位開關、驅動器限制或機械保護。</p>
@@ -3807,25 +3807,25 @@ Verification and Validation
 <h1 id="s13-124">13.124 Safety State Machine</h1>
 <h2 id="h119">安全狀態機</h2>
 <p>完整機器人可以建立明確的操作與故障狀態。</p>
-<pre><code class="language-text">Power Off
-    ↓
+<pre class="grid"><code class="language-text">Power Off
+    <span class="w1">↓</span>
 Initialization
-    ↓
+    <span class="w1">↓</span>
 Self-test
-    ↓
+    <span class="w1">↓</span>
 Standby
-    ↓
+    <span class="w1">↓</span>
 Ready
-    ↓
+    <span class="w1">↓</span>
 Active Control
-    │
-    ├── Warning
-    ├── Degraded Operation
-    ├── Controlled Stop
-    └── Fault / Emergency State
-              ↓
+    <span class="w1 k k2502">│</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Warning
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Degraded Operation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Controlled Stop
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault / Emergency State
+              <span class="w1">↓</span>
         Recovery Conditions
-              ↓
+              <span class="w1">↓</span>
             Standby
 </code></pre>
 <p>狀態轉換需要確認：</p>
@@ -3842,12 +3842,12 @@ Active Control
 <hr>
 <h1 id="s13-125">13.125 Arming 與 Disarming</h1>
 <p>在無人機系統中，Arming 描述飛行器進入允許相關推進系統運作的狀態。</p>
-<pre><code class="language-text">Disarmed
-    ↓
+<pre class="grid"><code class="language-text">Disarmed
+    <span class="w1">↓</span>
 Pre-arm Checks
-    ↓
+    <span class="w1">↓</span>
 Armed
-    ↓
+    <span class="w1">↓</span>
 Flight Control
 </code></pre>
 <p>其他機器人也存在相似概念：</p>
@@ -3913,10 +3913,10 @@ Flight Control
 <h1 id="s13-127">13.127 Safe Torque Off</h1>
 <h2 id="h122">安全力矩切斷，STO</h2>
 <p>STO 是安全相關驅動器功能之一，其目的在於防止驅動器產生造成馬達旋轉的力矩作用。</p>
-<pre><code class="language-text">Safety Input
-      ↓
+<pre class="grid"><code class="language-text">Safety Input
+      <span class="w1">↓</span>
 STO Function
-      ↓
+      <span class="w1">↓</span>
 Prevent Drive-generated Torque
 </code></pre>
 <p>但 STO 不代表：</p>
@@ -4115,14 +4115,14 @@ Prevent Drive-generated Torque
 <p>且在指定模型及控制條件下，未來始終滿足：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>∈</mo><mi mathvariant="script">C</mi></mrow><annotation encoding="application/x-tex">x(t)\in\mathcal C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0583em;">C</span></span></span></span></span></p>
 <p>則該集合具有相應正向不變性。</p>
-<pre><code class="language-text">安全集合 C
+<pre class="grid"><code class="language-text"><span class="w2">安</span><span class="w2">全</span><span class="w2">集</span><span class="w2">合</span> C
 
-┌──────────────────────┐
-│  ● 起始狀態          │
-│   ╲                  │
-│    ╲───→───→         │
-│                      │
-└──────────────────────┘
+<span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2502">│</span>  <span class="w1">●</span> <span class="w2">起</span><span class="w2">始</span><span class="w2">狀</span><span class="w2">態</span>          <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2572">╲</span>                  <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>    <span class="w1 k k2572">╲</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span>         <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>                      <span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>這是數學式安全控制的重要基礎。</p>
 <hr>
@@ -4165,14 +4165,14 @@ Prevent Drive-generated Torque
 <hr>
 <h1 id="s13-135">13.135 CBF Safety Filter</h1>
 <p>CBF 可以作為名義控制器與致動器之間的數學安全濾波器。</p>
-<pre><code class="language-text">PID / MPC / AI Controller
-             ↓
+<pre class="grid"><code class="language-text">PID / MPC / AI Controller
+             <span class="w1">↓</span>
        Nominal Command
-             ↓
+             <span class="w1">↓</span>
         CBF Safety QP
-             ↓
+             <span class="w1">↓</span>
        Modified Command
-             ↓
+             <span class="w1">↓</span>
             Robot
 </code></pre>
 <p>典型最佳化：</p>
@@ -4263,14 +4263,14 @@ vT_r+\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-h
 <h1 id="s13-140">13.140 Runtime Assurance</h1>
 <h2 id="h132">執行期保障，RTA</h2>
 <p>Runtime Assurance 主要思想，是允許高性能控制器運作，同時利用獨立或具適當隔離的監督機制判斷其行為是否仍可接受。</p>
-<pre><code class="language-text">Advanced Controller
-         │
-         ├──→ Runtime Monitor
-         │          ↓
-         │    Decision Logic
-         │          ↓
-         └────→ Command Selector ←── Backup Controller
-                       ↓
+<pre class="grid"><code class="language-text">Advanced Controller
+         <span class="w1 k k2502">│</span>
+         <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Runtime Monitor
+         <span class="w1 k k2502">│</span>          <span class="w1">↓</span>
+         <span class="w1 k k2502">│</span>    Decision Logic
+         <span class="w1 k k2502">│</span>          <span class="w1">↓</span>
+         <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Command Selector <span class="w1">←</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Backup Controller
+                       <span class="w1">↓</span>
                      Robot
 </code></pre>
 <p>Advanced Controller 可以是：</p>
@@ -4286,12 +4286,12 @@ vT_r+\frac{v^2}{2a_b}</annotation></semantics></math></span><span class="katex-h
 <hr>
 <h1 id="s13-141">13.141 Simplex Architecture</h1>
 <p>Simplex Architecture 是 Runtime Assurance 中具有代表性的架構思想。</p>
-<pre><code class="language-text">High-performance Controller
-             ↓
+<pre class="grid"><code class="language-text">High-performance Controller
+             <span class="w1">↓</span>
        Decision Module
-             ↑
+             <span class="w1">↑</span>
 High-assurance Baseline Controller
-             ↓
+             <span class="w1">↓</span>
            Plant
 </code></pre>
 <p>主要目的：</p>
@@ -4312,11 +4312,11 @@ High-assurance Baseline Controller
 <li>Recovery Controller（恢復控制器）。</li>
 </ul>
 <p>因此需要明確管理哪個來源具有控制權。</p>
-<pre><code class="language-text">Manual Control ──────┐
-Autonomous Control ──┤
-AI Policy ───────────┼── Command Arbiter
-Recovery Control ────┤          ↓
-Safety Control ──────┘    Active Command
+<pre class="grid"><code class="language-text">Manual Control <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+Autonomous Control <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+AI Policy <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Command Arbiter
+Recovery Control <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>          <span class="w1">↓</span>
+Safety Control <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>    Active Command
 </code></pre>
 <p>若沒有仲裁機制，不同控制器可能同時修改相同控制命令，造成難以預測的運動。</p>
 <hr>
@@ -4324,12 +4324,12 @@ Safety Control ──────┘    Active Command
 <h2 id="h134">無突變控制器切換</h2>
 <p>切換控制器時，即使兩個控制器各自穩定，也可能因為內部狀態及輸出不同而造成命令跳變。</p>
 <p>例如：</p>
-<pre><code class="language-text">Controller A Output = 2 N·m
-Controller B Output = 8 N·m
+<pre class="grid"><code class="language-text">Controller A Output = 2 N<span class="w1">·</span>m
+Controller B Output = 8 N<span class="w1">·</span>m
 
-直接切換
-    ↓
-力矩突然增加
+<span class="w2">直</span><span class="w2">接</span><span class="w2">切</span><span class="w2">換</span>
+    <span class="w1">↓</span>
+<span class="w2">力</span><span class="w2">矩</span><span class="w2">突</span><span class="w2">然</span><span class="w2">增</span><span class="w2">加</span>
 </code></pre>
 <p>Bumpless Transfer 可以利用：</p>
 <ul>
@@ -4389,17 +4389,17 @@ Controller B Output = 8 N·m
 <p>當馬達或驅動器溫度增加時，系統可以降低允許的最大輸出。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>τ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau_{max}=\tau_{max}(T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> 為溫度。</p>
-<pre><code class="language-text">正常溫度
-    ↓
-完整允許力矩
+<pre class="grid"><code class="language-text"><span class="w2">正</span><span class="w2">常</span><span class="w2">溫</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">整</span><span class="w2">允</span><span class="w2">許</span><span class="w2">力</span><span class="w2">矩</span>
 
-溫度升高
-    ↓
-降低力矩上限
+<span class="w2">溫</span><span class="w2">度</span><span class="w2">升</span><span class="w2">高</span>
+    <span class="w1">↓</span>
+<span class="w2">降</span><span class="w2">低</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">上</span><span class="w2">限</span>
 
-達到指定保護條件
-    ↓
-進入適當保護狀態
+<span class="w2">達</span><span class="w2">到</span><span class="w2">指</span><span class="w2">定</span><span class="w2">保</span><span class="w2">護</span><span class="w2">條</span><span class="w2">件</span>
+    <span class="w1">↓</span>
+<span class="w2">進</span><span class="w2">入</span><span class="w2">適</span><span class="w2">當</span><span class="w2">保</span><span class="w2">護</span><span class="w2">狀</span><span class="w2">態</span>
 </code></pre>
 <p>若上層 MPC 或 WBC 不知道致動器已降額，仍然要求原本最大力矩，就可能持續產生不可行命令。</p>
 <p>因此熱管理應與控制限制及系統健康資訊共同整合。</p>
@@ -4444,48 +4444,48 @@ Controller B Output = 8 N·m
 <hr>
 <h1 id="h139">第十七部分　不同機器人的完整控制架構</h1>
 <h1 id="s13-149">13.149 工業機械手臂</h1>
-<pre><code class="language-text">Task Planning
-      ↓
+<pre class="grid"><code class="language-text">Task Planning
+      <span class="w1">↓</span>
 Trajectory Generation
-      ↓
+      <span class="w1">↓</span>
 Inverse Kinematics / Dynamics
-      ↓
+      <span class="w1">↓</span>
 Real-time Motion Controller
-      ↓
+      <span class="w1">↓</span>
 EtherCAT / Industrial Network
-      ↓
+      <span class="w1">↓</span>
 Servo Drive
-      ├── Position / Velocity Control
-      ├── Current Control
-      └── Drive Safety Functions
-      ↓
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Position / Velocity Control
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Current Control
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Drive Safety Functions
+      <span class="w1">↓</span>
 Motor / Gearbox / Joint
 </code></pre>
 <p>安全架構可能另外包含：</p>
-<pre><code class="language-text">Safety Scanner / Safety Door / Emergency Stop
-                       ↓
+<pre class="grid"><code class="language-text">Safety Scanner / Safety Door / Emergency Stop
+                       <span class="w1">↓</span>
                 Safety Controller
-                       ↓
+                       <span class="w1">↓</span>
              Safe Drive Functions
 </code></pre>
 <p>正常運動控制與安全相關控制可能使用不同責任及可靠度設計。</p>
 <hr>
 <h1 id="s13-150">13.150 AMR</h1>
-<pre><code class="language-text">High-level Navigation Computer
-├── SLAM
-├── Localization
-├── Global Planner
-├── Local Planner
-└── Obstacle Avoidance
-           ↓
+<pre class="grid"><code class="language-text">High-level Navigation Computer
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SLAM
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Localization
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Global Planner
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Local Planner
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Obstacle Avoidance
+           <span class="w1">↓</span>
 Real-time Base Controller
-├── Velocity Control
-├── Yaw Control
-├── Traction Control
-└── Odometry
-           ↓
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Velocity Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Yaw Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Traction Control
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Odometry
+           <span class="w1">↓</span>
 CAN / EtherCAT
-           ↓
+           <span class="w1">↓</span>
 Wheel Motor Drivers
 </code></pre>
 <p>安全管理需要另外考慮：</p>
@@ -4499,22 +4499,22 @@ Wheel Motor Drivers
 </ul>
 <hr>
 <h1 id="s13-151">13.151 四足機器人</h1>
-<pre><code class="language-text">Linux High-performance Computer
-├── Vision
-├── Terrain Mapping
-├── Gait Planning
-├── MPC / RL
-└── Whole-body Control
-             ↓
+<pre class="grid"><code class="language-text">Linux High-performance Computer
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Vision
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Terrain Mapping
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gait Planning
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MPC / RL
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Whole-body Control
+             <span class="w1">↓</span>
 Real-time Communication
-             ↓
+             <span class="w1">↓</span>
 Distributed Joint Controllers
-├── Joint Position
-├── Joint Velocity
-├── Torque Control
-├── Motor Temperature
-└── FOC
-             ↓
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Position
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Velocity
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motor Temperature
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FOC
+             <span class="w1">↓</span>
 12 or More Actuators
 </code></pre>
 <p>安全監督需要考慮機體姿態、接觸狀態、致動器健康及運動模式。</p>
@@ -4522,18 +4522,18 @@ Distributed Joint Controllers
 <hr>
 <h1 id="s13-152">13.152 人形機器人</h1>
 <p>人形機器人可能具有更多控制層級：</p>
-<pre><code class="language-text">Task Intelligence
-        ↓
+<pre class="grid"><code class="language-text">Task Intelligence
+        <span class="w1">↓</span>
 Motion Planning
-        ↓
+        <span class="w1">↓</span>
 Locomotion / Manipulation Policy
-        ↓
+        <span class="w1">↓</span>
 Centroidal MPC
-        ↓
+        <span class="w1">↓</span>
 Whole-body Control
-        ↓
+        <span class="w1">↓</span>
 Real-time Joint Reference
-        ↓
+        <span class="w1">↓</span>
 Distributed Motor Drives
 </code></pre>
 <p>安全監督需要同時考慮：</p>
@@ -4550,23 +4550,23 @@ Distributed Motor Drives
 <p>高自由度機器人的安全性不能只依靠各關節的局部限制，也需要整體機器人狀態判斷。</p>
 <hr>
 <h1 id="s13-153">13.153 多旋翼無人機</h1>
-<pre><code class="language-text">Ground Control Station
-           ↕
+<pre class="grid"><code class="language-text">Ground Control Station
+           <span class="w1">↕</span>
 Companion Computer
-           ↕
+           <span class="w1">↕</span>
 PX4 Flight Controller
-├── Sensor Drivers
-├── State Estimation
-├── Flight Mode Management
-├── Position / Velocity Control
-├── Attitude / Rate Control
-├── Control Allocation
-└── Health / Failsafe
-           ↓
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensor Drivers
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> State Estimation
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Flight Mode Management
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Position / Velocity Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Attitude / Rate Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Allocation
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Health / Failsafe
+           <span class="w1">↓</span>
 ESC Communication
-           ↓
+           <span class="w1">↓</span>
 ESC MCU
-           ↓
+           <span class="w1">↓</span>
 Motor + Propeller
 </code></pre>
 <p>即使 Companion Computer 停止運作，飛控仍應根據已設計的條件處理外部控制失聯。</p>
@@ -4620,16 +4620,16 @@ Motor + Propeller
 </tr>
 </tbody>
 </table></div><p>共同架構：</p>
-<pre><code class="language-text">Intelligence
-     ↓
+<pre class="grid"><code class="language-text">Intelligence
+     <span class="w1">↓</span>
 Planning
-     ↓
+     <span class="w1">↓</span>
 Motion Control
-     ↓
+     <span class="w1">↓</span>
 Real-time Execution
-     ↓
+     <span class="w1">↓</span>
 Actuator Control
-     ↓
+     <span class="w1">↓</span>
 Physical System
 </code></pre>
 <p>但不同機器人的物理穩定條件及安全停止方式具有本質差異。</p>
@@ -4662,10 +4662,10 @@ Physical System
 <h1 id="s13-156">13.156 Model-in-the-loop</h1>
 <h2 id="h141">MIL</h2>
 <p>MIL 在數學模型及模擬環境中驗證控制架構。</p>
-<pre><code class="language-text">Controller Model
-        ↓
+<pre class="grid"><code class="language-text">Controller Model
+        <span class="w1">↓</span>
 Plant Model
-        ↓
+        <span class="w1">↓</span>
 Simulated Motion
 </code></pre>
 <p>適合：</p>
@@ -4680,8 +4680,8 @@ Simulated Motion
 <h1 id="s13-157">13.157 Software-in-the-loop</h1>
 <h2 id="h142">SIL</h2>
 <p>SIL 將實際或接近實際控制軟體放入模擬環境執行。</p>
-<pre><code class="language-text">Production-like Control Software
-              ↓
+<pre class="grid"><code class="language-text">Production-like Control Software
+              <span class="w1">↓</span>
         Simulated Plant
 </code></pre>
 <p>主要驗證：</p>
@@ -4698,10 +4698,10 @@ Simulated Motion
 <h2 id="h143">SITL</h2>
 <p>SITL 是無人機及機器人領域常見的軟體模擬形式。</p>
 <p>PX4 SITL 可以在電腦環境中執行相關飛控軟體，並與模擬器交換感測器及致動器資料。</p>
-<pre><code class="language-text">PX4 Flight Software
-          ↕
+<pre class="grid"><code class="language-text">PX4 Flight Software
+          <span class="w1">↕</span>
 Physics Simulator
-          ↕
+          <span class="w1">↕</span>
 Virtual Sensors / Actuators
 </code></pre>
 <p>可以測試：</p>
@@ -4731,16 +4731,16 @@ Virtual Sensors / Actuators
 <h1 id="s13-160">13.160 Hardware-in-the-loop</h1>
 <h2 id="h145">HIL／HITL</h2>
 <p>HIL 使用實際控制硬體，但將部分或全部物理設備以模擬方式替代。</p>
-<pre><code class="language-text">Real Flight Controller
-           ↓
+<pre class="grid"><code class="language-text">Real Flight Controller
+           <span class="w1">↓</span>
 Actuator Commands
-           ↓
+           <span class="w1">↓</span>
 Real-time Simulator
-           ↓
+           <span class="w1">↓</span>
 Virtual Aircraft Dynamics
-           ↓
+           <span class="w1">↓</span>
 Simulated Sensor Data
-           ↓
+           <span class="w1">↓</span>
 Real Flight Controller
 </code></pre>
 <p>適合驗證：</p>
@@ -4799,16 +4799,16 @@ Real Flight Controller
 <h1 id="s13-162">13.162 Fault Injection</h1>
 <h2 id="h146">故障注入</h2>
 <p>故障注入是在受控測試環境中，人為建立指定故障情況，確認系統能否正確處理。</p>
-<pre><code class="language-text">Normal System
-      ↓
+<pre class="grid"><code class="language-text">Normal System
+      <span class="w1">↓</span>
 Inject Defined Fault
-      ↓
+      <span class="w1">↓</span>
 Observe Detection
-      ↓
+      <span class="w1">↓</span>
 Observe Fault Isolation
-      ↓
+      <span class="w1">↓</span>
 Observe Recovery / Failsafe
-      ↓
+      <span class="w1">↓</span>
 Evaluate Result
 </code></pre>
 <p>典型測試：</p>
@@ -4858,7 +4858,7 @@ Evaluate Result
 <h2 id="h147">壓力測試</h2>
 <p>機器人可能在正常低負載時運作良好，但在多項功能同時執行時出現問題。</p>
 <p>例如：</p>
-<pre><code class="language-text">SLAM
+<pre class="grid"><code class="language-text">SLAM
  +
 Vision
  +
@@ -4869,9 +4869,9 @@ Neural Network
 High-rate Logging
  +
 Network Traffic
-        ↓
+        <span class="w1">↓</span>
 CPU / GPU / Memory Load Increase
-        ↓
+        <span class="w1">↓</span>
 Real-time Control Delay
 </code></pre>
 <p>Stress Testing 主要用於驗證系統在高運算、高通訊或長時間運作條件下的性能。</p>
@@ -4970,12 +4970,12 @@ Real-time Control Delay
 <li>File System Delay（檔案系統延遲）。</li>
 </ul>
 <p>因此即時資料紀錄經常使用：</p>
-<pre><code class="language-text">Real-time Controller
-       ↓
+<pre class="grid"><code class="language-text">Real-time Controller
+       <span class="w1">↓</span>
 Preallocated Log Buffer
-       ↓
+       <span class="w1">↓</span>
 Background Logging Task
-       ↓
+       <span class="w1">↓</span>
 Storage
 </code></pre>
 <p>如果資料紀錄速度不足，系統需要明確決定哪些資料可以捨棄，以及如何記錄資料遺失。</p>
@@ -4984,12 +4984,12 @@ Storage
 <h1 id="s13-167">13.167 Time Tracing</h1>
 <h2 id="h150">時間追蹤</h2>
 <p>除了運動資料，也可以記錄控制鏈各階段時間。</p>
-<pre><code class="language-text">IMU Sample            t₀
-Sensor Processed      t₁
-Controller Started    t₂
-Controller Finished   t₃
-Command Transmitted   t₄
-Actuator Updated      t₅
+<pre class="grid"><code class="language-text">IMU Sample            t<span class="w1">₀</span>
+Sensor Processed      t<span class="w1">₁</span>
+Controller Started    t<span class="w1">₂</span>
+Controller Finished   t<span class="w1">₃</span>
+Command Transmitted   t<span class="w1">₄</span>
+Actuator Updated      t<span class="w1">₅</span>
 </code></pre>
 <p>則：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>c</mi><mi>h</mi><mi>e</mi><mi>d</mi><mi>u</mi><mi>l</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>t</mi><mn>2</mn></msub><mo>−</mo><msub><mi>t</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_{schedule}=t_2-t_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">sc</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -5002,17 +5002,17 @@ Actuator Updated      t₅
 <p>假設原本多旋翼使用普通 PID，飛行控制正常。</p>
 <p>加入新的 MPC 模組後，卻開始出現姿態振盪。</p>
 <p>可能的系統性原因：</p>
-<pre><code class="language-text">MPC 求解時間增加
-        ↓
-阻塞共享 Work Queue
-        ↓
-角速度控制更新時間不規則
-        ↓
-Jitter 與延遲增加
-        ↓
-控制穩定裕度下降
-        ↓
-姿態振盪
+<pre class="grid"><code class="language-text">MPC <span class="w2">求</span><span class="w2">解</span><span class="w2">時</span><span class="w2">間</span><span class="w2">增</span><span class="w2">加</span>
+        <span class="w1">↓</span>
+<span class="w2">阻</span><span class="w2">塞</span><span class="w2">共</span><span class="w2">享</span> Work Queue
+        <span class="w1">↓</span>
+<span class="w2">角</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">更</span><span class="w2">新</span><span class="w2">時</span><span class="w2">間</span><span class="w2">不</span><span class="w2">規</span><span class="w2">則</span>
+        <span class="w1">↓</span>
+Jitter <span class="w2">與</span><span class="w2">延</span><span class="w2">遲</span><span class="w2">增</span><span class="w2">加</span>
+        <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">裕</span><span class="w2">度</span><span class="w2">下</span><span class="w2">降</span>
+        <span class="w1">↓</span>
+<span class="w2">姿</span><span class="w2">態</span><span class="w2">振</span><span class="w2">盪</span>
 </code></pre>
 <p>應檢查：</p>
 <div class="tbl"><table><thead>
@@ -5064,17 +5064,17 @@ Jitter 與延遲增加
 <hr>
 <h1 id="s13-169">13.169 案例二：四足機器人的 WBC 正常，但足端控制延遲</h1>
 <p>可能原因：</p>
-<pre><code class="language-text">WBC 正常計算力矩
-        ↓
-CAN Bus 負載過高
-        ↓
-部分關節命令排隊
-        ↓
-不同關節更新時間不一致
-        ↓
-足端實際作用力偏離預期
-        ↓
-機體晃動或失衡
+<pre class="grid"><code class="language-text">WBC <span class="w2">正</span><span class="w2">常</span><span class="w2">計</span><span class="w2">算</span><span class="w2">力</span><span class="w2">矩</span>
+        <span class="w1">↓</span>
+CAN Bus <span class="w2">負</span><span class="w2">載</span><span class="w2">過</span><span class="w2">高</span>
+        <span class="w1">↓</span>
+<span class="w2">部</span><span class="w2">分</span><span class="w2">關</span><span class="w2">節</span><span class="w2">命</span><span class="w2">令</span><span class="w2">排</span><span class="w2">隊</span>
+        <span class="w1">↓</span>
+<span class="w2">不</span><span class="w2">同</span><span class="w2">關</span><span class="w2">節</span><span class="w2">更</span><span class="w2">新</span><span class="w2">時</span><span class="w2">間</span><span class="w2">不</span><span class="w2">一</span><span class="w2">致</span>
+        <span class="w1">↓</span>
+<span class="w2">足</span><span class="w2">端</span><span class="w2">實</span><span class="w2">際</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span><span class="w2">偏</span><span class="w2">離</span><span class="w2">預</span><span class="w2">期</span>
+        <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">晃</span><span class="w2">動</span><span class="w2">或</span><span class="w2">失</span><span class="w2">衡</span>
 </code></pre>
 <p>應檢查：</p>
 <ul>
@@ -5098,17 +5098,17 @@ CAN Bus 負載過高
 <hr>
 <h1 id="s13-170">13.170 案例三：RL 人形機器人偶爾突然失去平衡</h1>
 <p>假設神經網路平均推論時間只有 2 ms，但偶爾達到 50 ms。</p>
-<pre><code class="language-text">GPU 正在執行其他任務
-          ↓
-RL Policy 推論延遲
-          ↓
-關節參考長時間未更新
-          ↓
-底層仍追蹤舊命令
-          ↓
-接觸及步態狀態已改變
-          ↓
-機器人失衡
+<pre class="grid"><code class="language-text">GPU <span class="w2">正</span><span class="w2">在</span><span class="w2">執</span><span class="w2">行</span><span class="w2">其</span><span class="w2">他</span><span class="w2">任</span><span class="w2">務</span>
+          <span class="w1">↓</span>
+RL Policy <span class="w2">推</span><span class="w2">論</span><span class="w2">延</span><span class="w2">遲</span>
+          <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">參</span><span class="w2">考</span><span class="w2">長</span><span class="w2">時</span><span class="w2">間</span><span class="w2">未</span><span class="w2">更</span><span class="w2">新</span>
+          <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">層</span><span class="w2">仍</span><span class="w2">追</span><span class="w2">蹤</span><span class="w2">舊</span><span class="w2">命</span><span class="w2">令</span>
+          <span class="w1">↓</span>
+<span class="w2">接</span><span class="w2">觸</span><span class="w2">及</span><span class="w2">步</span><span class="w2">態</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">已</span><span class="w2">改</span><span class="w2">變</span>
+          <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">失</span><span class="w2">衡</span>
 </code></pre>
 <p>適合的工程改善：</p>
 <ul>
@@ -5132,13 +5132,13 @@ RL Policy 推論延遲
 <hr>
 <h1 id="s13-171">13.171 案例四：AMR 網路失聯後仍持續前進</h1>
 <p>可能原因：</p>
-<pre><code class="language-text">導航電腦停止發送速度命令
-               ↓
-底層控制器持續保持最後速度
-               ↓
-缺少 Command Timeout
-               ↓
-車輛繼續行駛
+<pre class="grid"><code class="language-text"><span class="w2">導</span><span class="w2">航</span><span class="w2">電</span><span class="w2">腦</span><span class="w2">停</span><span class="w2">止</span><span class="w2">發</span><span class="w2">送</span><span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span>
+               <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">層</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">持</span><span class="w2">續</span><span class="w2">保</span><span class="w2">持</span><span class="w2">最</span><span class="w2">後</span><span class="w2">速</span><span class="w2">度</span>
+               <span class="w1">↓</span>
+<span class="w2">缺</span><span class="w2">少</span> Command Timeout
+               <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">輛</span><span class="w2">繼</span><span class="w2">續</span><span class="w2">行</span><span class="w2">駛</span>
 </code></pre>
 <p>這是命令有效性及故障安全架構問題。</p>
 <p>底層控制器需要根據事先設計的條件，在命令失效時執行適當受控減速或安全行為。</p>
@@ -5157,13 +5157,13 @@ RL Policy 推論延遲
 <p>假設所有關節位置控制器單獨測試都很準確。</p>
 <p>但執行多軸軌跡時，末端出現週期性抖動。</p>
 <p>可能原因：</p>
-<pre><code class="language-text">各軸關節命令到達時間不同
-             ↓
-各軸位置更新不同步
-             ↓
-Forward Kinematics 所形成的末端位姿偏離
-             ↓
-末端軌跡不平順
+<pre class="grid"><code class="language-text"><span class="w2">各</span><span class="w2">軸</span><span class="w2">關</span><span class="w2">節</span><span class="w2">命</span><span class="w2">令</span><span class="w2">到</span><span class="w2">達</span><span class="w2">時</span><span class="w2">間</span><span class="w2">不</span><span class="w2">同</span>
+             <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">軸</span><span class="w2">位</span><span class="w2">置</span><span class="w2">更</span><span class="w2">新</span><span class="w2">不</span><span class="w2">同</span><span class="w2">步</span>
+             <span class="w1">↓</span>
+Forward Kinematics <span class="w2">所</span><span class="w2">形</span><span class="w2">成</span><span class="w2">的</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span><span class="w2">偏</span><span class="w2">離</span>
+             <span class="w1">↓</span>
+<span class="w2">末</span><span class="w2">端</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">不</span><span class="w2">平</span><span class="w2">順</span>
 </code></pre>
 <p>適合研究：</p>
 <ul>
@@ -5186,17 +5186,17 @@ Forward Kinematics 所形成的末端位姿偏離
 <hr>
 <h1 id="s13-173">13.173 案例六：機器人正常工作一段時間後性能下降</h1>
 <p>可能原因：</p>
-<pre><code class="language-text">持續高力矩運動
-      ↓
-馬達溫度逐漸升高
-      ↓
-驅動器開始 Thermal Derating
-      ↓
-最大可用力矩降低
-      ↓
-高階控制器仍要求原本作用力
-      ↓
-追蹤誤差及失衡風險增加
+<pre class="grid"><code class="language-text"><span class="w2">持</span><span class="w2">續</span><span class="w2">高</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">運</span><span class="w2">動</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">溫</span><span class="w2">度</span><span class="w2">逐</span><span class="w2">漸</span><span class="w2">升</span><span class="w2">高</span>
+      <span class="w1">↓</span>
+<span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">開</span><span class="w2">始</span> Thermal Derating
+      <span class="w1">↓</span>
+<span class="w2">最</span><span class="w2">大</span><span class="w2">可</span><span class="w2">用</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">降</span><span class="w2">低</span>
+      <span class="w1">↓</span>
+<span class="w2">高</span><span class="w2">階</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">仍</span><span class="w2">要</span><span class="w2">求</span><span class="w2">原</span><span class="w2">本</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span>
+      <span class="w1">↓</span>
+<span class="w2">追</span><span class="w2">蹤</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">及</span><span class="w2">失</span><span class="w2">衡</span><span class="w2">風</span><span class="w2">險</span><span class="w2">增</span><span class="w2">加</span>
 </code></pre>
 <p>應同時分析：</p>
 <ul>
@@ -5492,35 +5492,35 @@ Forward Kinematics 所形成的末端位姿偏離
 </table></div><p>這種分工可以避免所有異常都依賴同一個高階控制器處理。</p>
 <hr>
 <h1 id="s13-179">13.179 即時控制系統開發流程</h1>
-<pre><code class="language-text">1. 定義機器人運動與安全需求
-                 ↓
-2. 建立物理模型及控制架構
-                 ↓
-3. 決定控制器部署層級
-                 ↓
-4. 建立控制頻率與時間預算
-                 ↓
-5. 選擇硬體及作業系統
-                 ↓
-6. 建立通訊及資料介面
-                 ↓
-7. 設計時間同步
-                 ↓
-8. 分析任務排程及最壞延遲
-                 ↓
-9. 建立故障偵測與備援策略
-                 ↓
-10. 建立安全操作範圍
-                 ↓
+<pre class="grid"><code class="language-text">1. <span class="w2">定</span><span class="w2">義</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">與</span><span class="w2">安</span><span class="w2">全</span><span class="w2">需</span><span class="w2">求</span>
+                 <span class="w1">↓</span>
+2. <span class="w2">建</span><span class="w2">立</span><span class="w2">物</span><span class="w2">理</span><span class="w2">模</span><span class="w2">型</span><span class="w2">及</span><span class="w2">控</span><span class="w2">制</span><span class="w2">架</span><span class="w2">構</span>
+                 <span class="w1">↓</span>
+3. <span class="w2">決</span><span class="w2">定</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">部</span><span class="w2">署</span><span class="w2">層</span><span class="w2">級</span>
+                 <span class="w1">↓</span>
+4. <span class="w2">建</span><span class="w2">立</span><span class="w2">控</span><span class="w2">制</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">與</span><span class="w2">時</span><span class="w2">間</span><span class="w2">預</span><span class="w2">算</span>
+                 <span class="w1">↓</span>
+5. <span class="w2">選</span><span class="w2">擇</span><span class="w2">硬</span><span class="w2">體</span><span class="w2">及</span><span class="w2">作</span><span class="w2">業</span><span class="w2">系</span><span class="w2">統</span>
+                 <span class="w1">↓</span>
+6. <span class="w2">建</span><span class="w2">立</span><span class="w2">通</span><span class="w2">訊</span><span class="w2">及</span><span class="w2">資</span><span class="w2">料</span><span class="w2">介</span><span class="w2">面</span>
+                 <span class="w1">↓</span>
+7. <span class="w2">設</span><span class="w2">計</span><span class="w2">時</span><span class="w2">間</span><span class="w2">同</span><span class="w2">步</span>
+                 <span class="w1">↓</span>
+8. <span class="w2">分</span><span class="w2">析</span><span class="w2">任</span><span class="w2">務</span><span class="w2">排</span><span class="w2">程</span><span class="w2">及</span><span class="w2">最</span><span class="w2">壞</span><span class="w2">延</span><span class="w2">遲</span>
+                 <span class="w1">↓</span>
+9. <span class="w2">建</span><span class="w2">立</span><span class="w2">故</span><span class="w2">障</span><span class="w2">偵</span><span class="w2">測</span><span class="w2">與</span><span class="w2">備</span><span class="w2">援</span><span class="w2">策</span><span class="w2">略</span>
+                 <span class="w1">↓</span>
+10. <span class="w2">建</span><span class="w2">立</span><span class="w2">安</span><span class="w2">全</span><span class="w2">操</span><span class="w2">作</span><span class="w2">範</span><span class="w2">圍</span>
+                 <span class="w1">↓</span>
 11. MIL / SIL / SITL / HIL
-                 ↓
+                 <span class="w1">↓</span>
 12. Fault Injection
-                 ↓
-13. 受控硬體驗證
-                 ↓
-14. 完整系統性能與安全驗證
-                 ↓
-15. 資料紀錄及持續改善
+                 <span class="w1">↓</span>
+13. <span class="w2">受</span><span class="w2">控</span><span class="w2">硬</span><span class="w2">體</span><span class="w2">驗</span><span class="w2">證</span>
+                 <span class="w1">↓</span>
+14. <span class="w2">完</span><span class="w2">整</span><span class="w2">系</span><span class="w2">統</span><span class="w2">性</span><span class="w2">能</span><span class="w2">與</span><span class="w2">安</span><span class="w2">全</span><span class="w2">驗</span><span class="w2">證</span>
+                 <span class="w1">↓</span>
+15. <span class="w2">資</span><span class="w2">料</span><span class="w2">紀</span><span class="w2">錄</span><span class="w2">及</span><span class="w2">持</span><span class="w2">續</span><span class="w2">改</span><span class="w2">善</span>
 </code></pre>
 <p>這個流程可以應用於無人機、工業機器人、AMR、四足機器人及人形機器人。</p>
 <hr>
@@ -5868,78 +5868,78 @@ Forward Kinematics 所形成的末端位姿偏離
 </tbody>
 </table></div><hr>
 <h1 id="s13-184">13.184 本章技術知識地圖</h1>
-<pre><code class="language-text">Robot Control System Implementation
-│
-├── Timing
-│   ├── Period
-│   ├── Deadline
-│   ├── Latency
-│   ├── Jitter
-│   ├── WCET
-│   └── Information Age
-│
-├── Computing Hardware
-│   ├── MCU
-│   ├── MPU
-│   ├── DSP
-│   ├── GPU
-│   └── FPGA
-│
-├── Operating System
-│   ├── Bare-metal
-│   ├── RTOS
-│   ├── NuttX
-│   └── Real-time Linux
-│
-├── Scheduling
-│   ├── Priority
-│   ├── Preemption
-│   ├── RMS / EDF
-│   ├── Priority Inversion
-│   ├── Multi-rate
-│   └── Multi-core
-│
-├── Communication
-│   ├── SPI / I2C / UART
-│   ├── CAN / CAN FD
-│   ├── CANopen
-│   ├── EtherCAT
-│   ├── DShot / DroneCAN
-│   └── MAVLink
-│
-├── Middleware
-│   ├── Publish / Subscribe
-│   ├── Message Queue
-│   ├── Shared Memory
-│   ├── ROS 2 / DDS
-│   ├── ros2_control
-│   └── PX4 uORB
-│
-├── Health Monitoring
-│   ├── Watchdog
-│   ├── Heartbeat
-│   ├── Timeout
-│   ├── Plausibility
-│   ├── FDI / FDIR
-│   └── Redundancy
-│
-├── Safety
-│   ├── Failsafe
-│   ├── Safety Supervisor
-│   ├── Safe Motion
-│   ├── Functional Safety
-│   ├── CBF
-│   ├── Runtime Assurance
-│   └── Fault-tolerant Control
-│
-└── Validation
-    ├── MIL / SIL / PIL
-    ├── SITL / HIL
-    ├── Fault Injection
-    ├── Stress Testing
-    ├── Regression Testing
-    ├── Logging
-    └── Timing Analysis
+<pre class="grid"><code class="language-text">Robot Control System Implementation
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timing
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Period
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Deadline
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Latency
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Jitter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> WCET
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Information Age
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Computing Hardware
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MCU
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MPU
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DSP
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> GPU
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FPGA
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Operating System
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Bare-metal
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RTOS
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> NuttX
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Linux
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Scheduling
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Priority
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Preemption
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RMS / EDF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Priority Inversion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Multi-rate
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Multi-core
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Communication
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SPI / I2C / UART
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CAN / CAN FD
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CANopen
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> EtherCAT
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DShot / DroneCAN
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MAVLink
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Middleware
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Publish / Subscribe
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Message Queue
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Shared Memory
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ROS 2 / DDS
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ros2_control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PX4 uORB
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Health Monitoring
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Watchdog
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Heartbeat
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timeout
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Plausibility
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FDI / FDIR
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Redundancy
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Failsafe
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety Supervisor
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safe Motion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Functional Safety
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CBF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Runtime Assurance
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault-tolerant Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Validation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MIL / SIL / PIL
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SITL / HIL
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault Injection
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stress Testing
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Regression Testing
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Logging
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timing Analysis
 </code></pre>
 <hr>
 <h1 id="s13-185">13.185 本章觀念複習</h1>
@@ -6193,19 +6193,19 @@ Forward Kinematics 所形成的末端位姿偏離
 <li>精密的馬達控制。</li>
 </ul>
 <p>仍然需要：</p>
-<pre><code class="language-text">正確的物理資訊
+<pre class="grid"><code class="language-text"><span class="w2">正</span><span class="w2">確</span><span class="w2">的</span><span class="w2">物</span><span class="w2">理</span><span class="w2">資</span><span class="w2">訊</span>
        +
-正確的控制演算法
+<span class="w2">正</span><span class="w2">確</span><span class="w2">的</span><span class="w2">控</span><span class="w2">制</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
        +
-正確的執行時間
+<span class="w2">正</span><span class="w2">確</span><span class="w2">的</span><span class="w2">執</span><span class="w2">行</span><span class="w2">時</span><span class="w2">間</span>
        +
-正確的致動器作用
+<span class="w2">正</span><span class="w2">確</span><span class="w2">的</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">作</span><span class="w2">用</span>
        +
-正確的故障處理
+<span class="w2">正</span><span class="w2">確</span><span class="w2">的</span><span class="w2">故</span><span class="w2">障</span><span class="w2">處</span><span class="w2">理</span>
        +
-適當的安全限制
-       ↓
-可靠的機器人運動控制系統
+<span class="w2">適</span><span class="w2">當</span><span class="w2">的</span><span class="w2">安</span><span class="w2">全</span><span class="w2">限</span><span class="w2">制</span>
+       <span class="w1">↓</span>
+<span class="w2">可</span><span class="w2">靠</span><span class="w2">的</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span>
 </code></pre>
 <hr>
 <h1 id="h165">延伸閱讀</h1>
@@ -6452,34 +6452,34 @@ Forward Kinematics 所形成的末端位姿偏離
 <hr>
 <h2>目前教材完整知識架構</h2>
 <p>至此，前十三章可以整理為六大技術領域。</p>
-<pre><code class="language-text">機器人運動控制
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
 Robotic Motion Control
-│
-├── 第一領域：數學與物理基礎
-│   ├── 第一章：控制系統基礎
-│   ├── 第二章：運動學與空間數學
-│   └── 第三章：機械與飛行動力學
-│
-├── 第二領域：底層控制與感知
-│   ├── 第四章：馬達與致動器控制
-│   ├── 第五章：狀態估測與感測器融合
-│   └── 第六章：基礎與進階控制演算法
-│
-├── 第三領域：完整運動能力
-│   ├── 第七章：路徑與軌跡規劃
-│   ├── 第八章：任務空間控制與多自由度協調
-│   ├── 第九章：力量控制與柔順控制
-│   └── 第十章：平衡控制與移動運動控制
-│
-├── 第四領域：高性能控制工程
-│   ├── 第十一章：系統辨識、參數估測與控制器調校
-│   └── 第十二章：干擾抑制、振動控制與強健控制
-│
-├── 第五領域：控制系統實現
-│   └── 第十三章：即時控制、嵌入式系統與安全架構
-│
-└── 第六領域：智慧運動控制
-    └── 第十四章：AI 與智慧機器人運動控制
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">一</span><span class="w2">領</span><span class="w2">域</span><span class="w2">：</span><span class="w2">數</span><span class="w2">學</span><span class="w2">與</span><span class="w2">物</span><span class="w2">理</span><span class="w2">基</span><span class="w2">礎</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">一</span><span class="w2">章</span><span class="w2">：</span><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span><span class="w2">基</span><span class="w2">礎</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">二</span><span class="w2">章</span><span class="w2">：</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">與</span><span class="w2">空</span><span class="w2">間</span><span class="w2">數</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">三</span><span class="w2">章</span><span class="w2">：</span><span class="w2">機</span><span class="w2">械</span><span class="w2">與</span><span class="w2">飛</span><span class="w2">行</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">二</span><span class="w2">領</span><span class="w2">域</span><span class="w2">：</span><span class="w2">底</span><span class="w2">層</span><span class="w2">控</span><span class="w2">制</span><span class="w2">與</span><span class="w2">感</span><span class="w2">知</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">四</span><span class="w2">章</span><span class="w2">：</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">與</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">五</span><span class="w2">章</span><span class="w2">：</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">與</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">融</span><span class="w2">合</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">六</span><span class="w2">章</span><span class="w2">：</span><span class="w2">基</span><span class="w2">礎</span><span class="w2">與</span><span class="w2">進</span><span class="w2">階</span><span class="w2">控</span><span class="w2">制</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">三</span><span class="w2">領</span><span class="w2">域</span><span class="w2">：</span><span class="w2">完</span><span class="w2">整</span><span class="w2">運</span><span class="w2">動</span><span class="w2">能</span><span class="w2">力</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">七</span><span class="w2">章</span><span class="w2">：</span><span class="w2">路</span><span class="w2">徑</span><span class="w2">與</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">規</span><span class="w2">劃</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">八</span><span class="w2">章</span><span class="w2">：</span><span class="w2">任</span><span class="w2">務</span><span class="w2">空</span><span class="w2">間</span><span class="w2">控</span><span class="w2">制</span><span class="w2">與</span><span class="w2">多</span><span class="w2">自</span><span class="w2">由</span><span class="w2">度</span><span class="w2">協</span><span class="w2">調</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">九</span><span class="w2">章</span><span class="w2">：</span><span class="w2">力</span><span class="w2">量</span><span class="w2">控</span><span class="w2">制</span><span class="w2">與</span><span class="w2">柔</span><span class="w2">順</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">十</span><span class="w2">章</span><span class="w2">：</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span><span class="w2">與</span><span class="w2">移</span><span class="w2">動</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">四</span><span class="w2">領</span><span class="w2">域</span><span class="w2">：</span><span class="w2">高</span><span class="w2">性</span><span class="w2">能</span><span class="w2">控</span><span class="w2">制</span><span class="w2">工</span><span class="w2">程</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">十</span><span class="w2">一</span><span class="w2">章</span><span class="w2">：</span><span class="w2">系</span><span class="w2">統</span><span class="w2">辨</span><span class="w2">識</span><span class="w2">、</span><span class="w2">參</span><span class="w2">數</span><span class="w2">估</span><span class="w2">測</span><span class="w2">與</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">調</span><span class="w2">校</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">十</span><span class="w2">二</span><span class="w2">章</span><span class="w2">：</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">抑</span><span class="w2">制</span><span class="w2">、</span><span class="w2">振</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">與</span><span class="w2">強</span><span class="w2">健</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">五</span><span class="w2">領</span><span class="w2">域</span><span class="w2">：</span><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span><span class="w2">實</span><span class="w2">現</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">十</span><span class="w2">三</span><span class="w2">章</span><span class="w2">：</span><span class="w2">即</span><span class="w2">時</span><span class="w2">控</span><span class="w2">制</span><span class="w2">、</span><span class="w2">嵌</span><span class="w2">入</span><span class="w2">式</span><span class="w2">系</span><span class="w2">統</span><span class="w2">與</span><span class="w2">安</span><span class="w2">全</span><span class="w2">架</span><span class="w2">構</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">六</span><span class="w2">領</span><span class="w2">域</span><span class="w2">：</span><span class="w2">智</span><span class="w2">慧</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">第</span><span class="w2">十</span><span class="w2">四</span><span class="w2">章</span><span class="w2">：</span>AI <span class="w2">與</span><span class="w2">智</span><span class="w2">慧</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p><strong>第十四章將著重於 AI 在整個機器人控制技術體系中的定位：哪些功能適合由 AI 取代，哪些功能適合由 AI 補償，以及哪些底層物理控制、即時運算與安全責任仍然需要保留。</strong></p>
 </div>

@@ -20,13 +20,13 @@
 <hr>
 <h1 id="sR3-0">R3.0 本章導論</h1>
 <p>第一章把系統拆成節點，第二章把座標接起來。這一章看資料<strong>在節點之間怎麼走</strong>，以及走的路上會被什麼耽擱。</p>
-<pre><code class="language-text">感測器節點
-   ↓ 送出（QoS：怎麼送、掉了要不要補）
-網路或同一台電腦
-   ↓ 排隊（佇列多深）
-訂閱者的 executor
-   ↓ 輪到了才執行（誰先誰後、會不會被卡住）
-控制程式
+<pre class="grid"><code class="language-text"><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">節</span><span class="w2">點</span>
+   <span class="w1">↓</span> <span class="w2">送</span><span class="w2">出</span><span class="w2">（</span>QoS<span class="w2">：</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">送</span><span class="w2">、</span><span class="w2">掉</span><span class="w2">了</span><span class="w2">要</span><span class="w2">不</span><span class="w2">要</span><span class="w2">補</span><span class="w2">）</span>
+<span class="w2">網</span><span class="w2">路</span><span class="w2">或</span><span class="w2">同</span><span class="w2">一</span><span class="w2">台</span><span class="w2">電</span><span class="w2">腦</span>
+   <span class="w1">↓</span> <span class="w2">排</span><span class="w2">隊</span><span class="w2">（</span><span class="w2">佇</span><span class="w2">列</span><span class="w2">多</span><span class="w2">深</span><span class="w2">）</span>
+<span class="w2">訂</span><span class="w2">閱</span><span class="w2">者</span><span class="w2">的</span> executor
+   <span class="w1">↓</span> <span class="w2">輪</span><span class="w2">到</span><span class="w2">了</span><span class="w2">才</span><span class="w2">執</span><span class="w2">行</span><span class="w2">（</span><span class="w2">誰</span><span class="w2">先</span><span class="w2">誰</span><span class="w2">後</span><span class="w2">、</span><span class="w2">會</span><span class="w2">不</span><span class="w2">會</span><span class="w2">被</span><span class="w2">卡</span><span class="w2">住</span><span class="w2">）</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">程</span><span class="w2">式</span>
 </code></pre>
 <p>每一段都會讓資料變舊。要回答：</p>
 <ul>
@@ -39,29 +39,29 @@
 </ul>
 <p>第十三章 13.71～13.73 已經介紹過 DDS、QoS 各項設定的名稱與 executor；本章不重講定義，用示範看<strong>這些設定選錯時，控制會發生什麼事</strong>。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">通訊、時間與即時性
-│
-├── QoS：資料要怎麼送
-│   ├── Reliability
-│   ├── History 與 Depth
-│   ├── Durability
-│   ├── Deadline、Lifespan、Liveliness
-│   ├── QoS 不相容
-│   └── 常用的設定
-│
-├── Executor：誰來執行
-│   ├── Executor 與 Callback
-│   ├── 一條執行緒被卡住
-│   ├── Callback Group 與多執行緒
-│   └── Timer 不一定準時
-│
-├── 傳得更快
-│   ├── 同一個程式內傳遞
-│   └── 中介軟體與網路
-│
-└── 即時
-    ├── 即時需要什麼
-    └── 工程案例
+<pre class="grid"><code class="language-text"><span class="w2">通</span><span class="w2">訊</span><span class="w2">、</span><span class="w2">時</span><span class="w2">間</span><span class="w2">與</span><span class="w2">即</span><span class="w2">時</span><span class="w2">性</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> QoS<span class="w2">：</span><span class="w2">資</span><span class="w2">料</span><span class="w2">要</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">送</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reliability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> History <span class="w2">與</span> Depth
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Durability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Deadline<span class="w2">、</span>Lifespan<span class="w2">、</span>Liveliness
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> QoS <span class="w2">不</span><span class="w2">相</span><span class="w2">容</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">常</span><span class="w2">用</span><span class="w2">的</span><span class="w2">設</span><span class="w2">定</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Executor<span class="w2">：</span><span class="w2">誰</span><span class="w2">來</span><span class="w2">執</span><span class="w2">行</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Executor <span class="w2">與</span> Callback
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">一</span><span class="w2">條</span><span class="w2">執</span><span class="w2">行</span><span class="w2">緒</span><span class="w2">被</span><span class="w2">卡</span><span class="w2">住</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Callback Group <span class="w2">與</span><span class="w2">多</span><span class="w2">執</span><span class="w2">行</span><span class="w2">緒</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Timer <span class="w2">不</span><span class="w2">一</span><span class="w2">定</span><span class="w2">準</span><span class="w2">時</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">傳</span><span class="w2">得</span><span class="w2">更</span><span class="w2">快</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">同</span><span class="w2">一</span><span class="w2">個</span><span class="w2">程</span><span class="w2">式</span><span class="w2">內</span><span class="w2">傳</span><span class="w2">遞</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">中</span><span class="w2">介</span><span class="w2">軟</span><span class="w2">體</span><span class="w2">與</span><span class="w2">網</span><span class="w2">路</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">即</span><span class="w2">時</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">即</span><span class="w2">時</span><span class="w2">需</span><span class="w2">要</span><span class="w2">什</span><span class="w2">麼</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">案</span><span class="w2">例</span>
 </code></pre>
 <hr>
 <h1 id="h4">第一部分　QoS：資料要怎麼送</h1>
@@ -299,9 +299,9 @@
 <h2 id="h12">輪到了才執行</h2>
 <p>資料送到了，不會馬上被處理。每個節點裡的 callback（收到資料、計時器到了、有人呼叫 Service 時要執行的程式），都由 <strong>executor</strong> 安排執行（第十三章 13.73）。</p>
 <p>最簡單的 executor 只有<strong>一條執行緒</strong>：一次只執行一個 callback，執行完才換下一個。</p>
-<pre><code class="language-text">時間 →
-[控制][影像處理………………………………][控制][控制]
-         ↑ 這段時間，控制的計時器到了也只能等
+<pre class="grid"><code class="language-text"><span class="w2">時</span><span class="w2">間</span> <span class="w1">→</span>
+[<span class="w2">控</span><span class="w2">制</span>][<span class="w2">影</span><span class="w2">像</span><span class="w2">處</span><span class="w2">理</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span><span class="w1">…</span>][<span class="w2">控</span><span class="w2">制</span>][<span class="w2">控</span><span class="w2">制</span>]
+         <span class="w1">↑</span> <span class="w2">這</span><span class="w2">段</span><span class="w2">時</span><span class="w2">間</span><span class="w2">，</span><span class="w2">控</span><span class="w2">制</span><span class="w2">的</span><span class="w2">計</span><span class="w2">時</span><span class="w2">器</span><span class="w2">到</span><span class="w2">了</span><span class="w2">也</span><span class="w2">只</span><span class="w2">能</span><span class="w2">等</span>
 </code></pre>
 <p>第一章 R1.4 提過一個更糟的情況：在 callback 裡呼叫 Service、停下來等回答。如果回答也要由<strong>同一條執行緒</strong>處理，它要等你這個 callback 結束才輪得到；而你在等它。兩邊互等，程式就永遠停在那裡。</p>
 <hr>
@@ -394,8 +394,8 @@
 <h1 id="sR3-12">R3.12 同一個程式內傳遞</h1>
 <h2 id="h17">Intra-process Communication</h2>
 <p>第一章 R1.12 說過：好幾個節點可以放進同一個程式（Composition）。這時候 ROS 2 可以<strong>直接把資料交給對方</strong>，不用先轉成網路封包、再轉回來。</p>
-<pre><code class="language-text">不同程式：相機節點 → 轉成封包 → 複製 → 轉回資料 → 偵測節點
-同一個程式：相機節點 → 直接交出資料 → 偵測節點
+<pre class="grid"><code class="language-text"><span class="w2">不</span><span class="w2">同</span><span class="w2">程</span><span class="w2">式</span><span class="w2">：</span><span class="w2">相</span><span class="w2">機</span><span class="w2">節</span><span class="w2">點</span> <span class="w1">→</span> <span class="w2">轉</span><span class="w2">成</span><span class="w2">封</span><span class="w2">包</span> <span class="w1">→</span> <span class="w2">複</span><span class="w2">製</span> <span class="w1">→</span> <span class="w2">轉</span><span class="w2">回</span><span class="w2">資</span><span class="w2">料</span> <span class="w1">→</span> <span class="w2">偵</span><span class="w2">測</span><span class="w2">節</span><span class="w2">點</span>
+<span class="w2">同</span><span class="w2">一</span><span class="w2">個</span><span class="w2">程</span><span class="w2">式</span><span class="w2">：</span><span class="w2">相</span><span class="w2">機</span><span class="w2">節</span><span class="w2">點</span> <span class="w1">→</span> <span class="w2">直</span><span class="w2">接</span><span class="w2">交</span><span class="w2">出</span><span class="w2">資</span><span class="w2">料</span> <span class="w1">→</span> <span class="w2">偵</span><span class="w2">測</span><span class="w2">節</span><span class="w2">點</span>
 </code></pre>
 <p>對一張幾 MB 的影像，少了複製和轉換，延遲和 CPU 用量都會下降。部分中介軟體也支援讓不同程式透過<strong>共享記憶體</strong>交換大資料（第十三章 13.68），效果類似。</p>
 <hr>
@@ -458,12 +458,12 @@
 <h1 id="sR3-15">R3.15 工程案例：同一台電腦上的影像與控制</h1>
 <h2 id="h21">Camera and Control on One Computer</h2>
 <p>一台手臂，相機偵測物體位置，控制器追蹤目標：</p>
-<pre><code class="language-text">相機驅動 ──影像（Best Effort、佇列 1）──→ 偵測節點（自己一組 callback group）
-                                              │ 目標位置（Reliable、佇列小）
-                                              ↓
-關節感測 ──（同一個程式內傳遞）──→ 控制器（專用執行緒、高優先權）──→ 驅動器
-                                              ↑
-                    Deadline：0.1 秒沒有新目標就通知 → 控制器停在原地
+<pre class="grid"><code class="language-text"><span class="w2">相</span><span class="w2">機</span><span class="w2">驅</span><span class="w2">動</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">影</span><span class="w2">像</span><span class="w2">（</span>Best Effort<span class="w2">、</span><span class="w2">佇</span><span class="w2">列</span> 1<span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">偵</span><span class="w2">測</span><span class="w2">節</span><span class="w2">點</span><span class="w2">（</span><span class="w2">自</span><span class="w2">己</span><span class="w2">一</span><span class="w2">組</span> callback group<span class="w2">）</span>
+                                              <span class="w1 k k2502">│</span> <span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span><span class="w2">（</span>Reliable<span class="w2">、</span><span class="w2">佇</span><span class="w2">列</span><span class="w2">小</span><span class="w2">）</span>
+                                              <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">感</span><span class="w2">測</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">（</span><span class="w2">同</span><span class="w2">一</span><span class="w2">個</span><span class="w2">程</span><span class="w2">式</span><span class="w2">內</span><span class="w2">傳</span><span class="w2">遞</span><span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">（</span><span class="w2">專</span><span class="w2">用</span><span class="w2">執</span><span class="w2">行</span><span class="w2">緒</span><span class="w2">、</span><span class="w2">高</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span><span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span>
+                                              <span class="w1">↑</span>
+                    Deadline<span class="w2">：</span>0.1 <span class="w2">秒</span><span class="w2">沒</span><span class="w2">有</span><span class="w2">新</span><span class="w2">目</span><span class="w2">標</span><span class="w2">就</span><span class="w2">通</span><span class="w2">知</span> <span class="w1">→</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">停</span><span class="w2">在</span><span class="w2">原</span><span class="w2">地</span>
 </code></pre>
 <ul>
 <li>影像用 Best Effort、佇列 1：處理不及時就丟掉舊的，一定拿最新的（R3.2、R3.3）。</li>
@@ -473,20 +473,20 @@
 </ul>
 <hr>
 <h1 id="sR3-16">R3.16 本章技術知識地圖</h1>
-<pre><code class="language-text">怎麼送 ───── Reliability：掉了補（完整）或不補（新）
-   │          Durability：晚來的拿不拿得到
-   │          Deadline／Lifespan／Liveliness：幫你發現資料舊了
-   │          不相容：連不上，只是收不到
-   │
-排多久 ───── Keep Last 深度：處理不及時，深度 × 發布間隔
-   │
-誰執行 ───── Executor：一條執行緒一次一個
-   │          Callback Group：控制和慢的工作分開
-   │          Timer：時間到了，輪到才執行
-   │
-傳多快 ───── 同一個程式內傳遞、共享記憶體、中介軟體
-   │
-準不準時 ─── 即時核心、優先權、專用執行緒、迴圈裡不做不固定的事
+<pre class="grid"><code class="language-text"><span class="w2">怎</span><span class="w2">麼</span><span class="w2">送</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reliability<span class="w2">：</span><span class="w2">掉</span><span class="w2">了</span><span class="w2">補</span><span class="w2">（</span><span class="w2">完</span><span class="w2">整</span><span class="w2">）</span><span class="w2">或</span><span class="w2">不</span><span class="w2">補</span><span class="w2">（</span><span class="w2">新</span><span class="w2">）</span>
+   <span class="w1 k k2502">│</span>          Durability<span class="w2">：</span><span class="w2">晚</span><span class="w2">來</span><span class="w2">的</span><span class="w2">拿</span><span class="w2">不</span><span class="w2">拿</span><span class="w2">得</span><span class="w2">到</span>
+   <span class="w1 k k2502">│</span>          Deadline<span class="w2">／</span>Lifespan<span class="w2">／</span>Liveliness<span class="w2">：</span><span class="w2">幫</span><span class="w2">你</span><span class="w2">發</span><span class="w2">現</span><span class="w2">資</span><span class="w2">料</span><span class="w2">舊</span><span class="w2">了</span>
+   <span class="w1 k k2502">│</span>          <span class="w2">不</span><span class="w2">相</span><span class="w2">容</span><span class="w2">：</span><span class="w2">連</span><span class="w2">不</span><span class="w2">上</span><span class="w2">，</span><span class="w2">只</span><span class="w2">是</span><span class="w2">收</span><span class="w2">不</span><span class="w2">到</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">排</span><span class="w2">多</span><span class="w2">久</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Keep Last <span class="w2">深</span><span class="w2">度</span><span class="w2">：</span><span class="w2">處</span><span class="w2">理</span><span class="w2">不</span><span class="w2">及</span><span class="w2">時</span><span class="w2">，</span><span class="w2">深</span><span class="w2">度</span> <span class="w1">×</span> <span class="w2">發</span><span class="w2">布</span><span class="w2">間</span><span class="w2">隔</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">誰</span><span class="w2">執</span><span class="w2">行</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Executor<span class="w2">：</span><span class="w2">一</span><span class="w2">條</span><span class="w2">執</span><span class="w2">行</span><span class="w2">緒</span><span class="w2">一</span><span class="w2">次</span><span class="w2">一</span><span class="w2">個</span>
+   <span class="w1 k k2502">│</span>          Callback Group<span class="w2">：</span><span class="w2">控</span><span class="w2">制</span><span class="w2">和</span><span class="w2">慢</span><span class="w2">的</span><span class="w2">工</span><span class="w2">作</span><span class="w2">分</span><span class="w2">開</span>
+   <span class="w1 k k2502">│</span>          Timer<span class="w2">：</span><span class="w2">時</span><span class="w2">間</span><span class="w2">到</span><span class="w2">了</span><span class="w2">，</span><span class="w2">輪</span><span class="w2">到</span><span class="w2">才</span><span class="w2">執</span><span class="w2">行</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">傳</span><span class="w2">多</span><span class="w2">快</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">同</span><span class="w2">一</span><span class="w2">個</span><span class="w2">程</span><span class="w2">式</span><span class="w2">內</span><span class="w2">傳</span><span class="w2">遞</span><span class="w2">、</span><span class="w2">共</span><span class="w2">享</span><span class="w2">記</span><span class="w2">憶</span><span class="w2">體</span><span class="w2">、</span><span class="w2">中</span><span class="w2">介</span><span class="w2">軟</span><span class="w2">體</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">準</span><span class="w2">不</span><span class="w2">準</span><span class="w2">時</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">即</span><span class="w2">時</span><span class="w2">核</span><span class="w2">心</span><span class="w2">、</span><span class="w2">優</span><span class="w2">先</span><span class="w2">權</span><span class="w2">、</span><span class="w2">專</span><span class="w2">用</span><span class="w2">執</span><span class="w2">行</span><span class="w2">緒</span><span class="w2">、</span><span class="w2">迴</span><span class="w2">圈</span><span class="w2">裡</span><span class="w2">不</span><span class="w2">做</span><span class="w2">不</span><span class="w2">固</span><span class="w2">定</span><span class="w2">的</span><span class="w2">事</span>
 </code></pre>
 <hr>
 <h1 id="sR3-17">R3.17 本章觀念複習</h1>

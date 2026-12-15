@@ -37,54 +37,54 @@
 <p>如果運動學模型或空間座標定義不正確，即使控制器具有良好的穩定性及追蹤能力，機器人仍然可能執行錯誤的動作。</p>
 <p>因此，運動學與空間數學是機器人控制、導航、感測器融合、運動規劃及動力學分析的共同基礎。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">運動學與空間數學
-│
-├── 運動描述基礎
-│   ├── 自由度
-│   ├── 構型與構型空間
-│   ├── 向量與矩陣
-│   └── 位置、姿態與位姿
-│
-├── 空間座標與旋轉
-│   ├── 座標系統
-│   ├── Euler Angle
-│   ├── Rotation Matrix
-│   ├── Quaternion
-│   └── Axis-Angle
-│
-├── 剛體空間數學
-│   ├── 齊次轉換矩陣
-│   ├── 座標轉換鏈
-│   ├── SO(3) / SE(3)
-│   ├── Lie Group / Lie Algebra
-│   └── Twist / Wrench
-│
-├── 機器人運動學
-│   ├── 正運動學
-│   ├── 逆運動學
-│   ├── 運動學建模
-│   └── 關節空間與任務空間
-│
-├── 微分運動學
-│   ├── Jacobian
-│   ├── 速度轉換
-│   ├── 力量轉換
-│   └── 加速度轉換
-│
-├── 運動能力與限制
-│   ├── 奇異點
-│   ├── 冗餘自由度
-│   ├── Null Space
-│   ├── 工作空間
-│   └── 運動學約束
-│
-└── 工程應用與驗證
-    ├── 機械手臂
-    ├── 移動機器人
-    ├── 飛行器
-    ├── 足式機器人
-    ├── 幾何標定
-    └── 模型驗證
+<pre class="grid"><code class="language-text"><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">與</span><span class="w2">空</span><span class="w2">間</span><span class="w2">數</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">運</span><span class="w2">動</span><span class="w2">描</span><span class="w2">述</span><span class="w2">基</span><span class="w2">礎</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">自</span><span class="w2">由</span><span class="w2">度</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">構</span><span class="w2">型</span><span class="w2">與</span><span class="w2">構</span><span class="w2">型</span><span class="w2">空</span><span class="w2">間</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">向</span><span class="w2">量</span><span class="w2">與</span><span class="w2">矩</span><span class="w2">陣</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">與</span><span class="w2">位</span><span class="w2">姿</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">空</span><span class="w2">間</span><span class="w2">座</span><span class="w2">標</span><span class="w2">與</span><span class="w2">旋</span><span class="w2">轉</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">座</span><span class="w2">標</span><span class="w2">系</span><span class="w2">統</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Euler Angle
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rotation Matrix
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Quaternion
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Axis-Angle
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">剛</span><span class="w2">體</span><span class="w2">空</span><span class="w2">間</span><span class="w2">數</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">齊</span><span class="w2">次</span><span class="w2">轉</span><span class="w2">換</span><span class="w2">矩</span><span class="w2">陣</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">座</span><span class="w2">標</span><span class="w2">轉</span><span class="w2">換</span><span class="w2">鏈</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SO(3) / SE(3)
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lie Group / Lie Algebra
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Twist / Wrench
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">正</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">逆</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">建</span><span class="w2">模</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">關</span><span class="w2">節</span><span class="w2">空</span><span class="w2">間</span><span class="w2">與</span><span class="w2">任</span><span class="w2">務</span><span class="w2">空</span><span class="w2">間</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">微</span><span class="w2">分</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Jacobian
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">速</span><span class="w2">度</span><span class="w2">轉</span><span class="w2">換</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">力</span><span class="w2">量</span><span class="w2">轉</span><span class="w2">換</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">轉</span><span class="w2">換</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">運</span><span class="w2">動</span><span class="w2">能</span><span class="w2">力</span><span class="w2">與</span><span class="w2">限</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">奇</span><span class="w2">異</span><span class="w2">點</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">冗</span><span class="w2">餘</span><span class="w2">自</span><span class="w2">由</span><span class="w2">度</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Null Space
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">作</span><span class="w2">空</span><span class="w2">間</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">約</span><span class="w2">束</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">應</span><span class="w2">用</span><span class="w2">與</span><span class="w2">驗</span><span class="w2">證</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">機</span><span class="w2">械</span><span class="w2">手</span><span class="w2">臂</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">移</span><span class="w2">動</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">飛</span><span class="w2">行</span><span class="w2">器</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">足</span><span class="w2">式</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">幾</span><span class="w2">何</span><span class="w2">標</span><span class="w2">定</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">模</span><span class="w2">型</span><span class="w2">驗</span><span class="w2">證</span>
 </code></pre>
 <hr>
 <h1 id="s2-1">2.1 什麼是運動學？</h1>
@@ -202,19 +202,19 @@
 <li>不同關節之間是否存在動態耦合？</li>
 </ul>
 <p>兩者在控制系統中的關係如下：</p>
-<pre><code class="language-text">末端運動目標
-      ↓
-運動學轉換
-      ↓
-各關節運動目標
-      ↓
-動力學與控制器
-      ↓
-各關節力矩命令
-      ↓
-馬達驅動
-      ↓
-實際運動
+<pre class="grid"><code class="language-text"><span class="w2">末</span><span class="w2">端</span><span class="w2">運</span><span class="w2">動</span><span class="w2">目</span><span class="w2">標</span>
+      <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">轉</span><span class="w2">換</span>
+      <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">運</span><span class="w2">動</span><span class="w2">目</span><span class="w2">標</span>
+      <span class="w1">↓</span>
+<span class="w2">動</span><span class="w2">力</span><span class="w2">學</span><span class="w2">與</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+      <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">驅</span><span class="w2">動</span>
+      <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <h3 id="h7">移動機器人案例</h3>
 <p>一台差速輪機器人需要向左轉彎。</p>
@@ -411,14 +411,14 @@ q_2
 \end{bmatrix}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathbf">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span></span></p>
 <p>每一組 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">q_1,q_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 都代表機械手臂的一種構型。</p>
 <p>因此，可以使用二維構型空間描述所有可能的關節組合。</p>
-<pre><code class="language-text">q₂
- ↑
- │       ● 構型 B
- │      ╱
- │     ╱ 可行關節路徑
- │    ╱
- │ ● 構型 A
- └────────────────→ q₁
+<pre class="grid"><code class="language-text">q<span class="w1">₂</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>       <span class="w1">●</span> <span class="w2">構</span><span class="w2">型</span> B
+ <span class="w1 k k2502">│</span>      <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>     <span class="w1 k k2571">╱</span> <span class="w2">可</span><span class="w2">行</span><span class="w2">關</span><span class="w2">節</span><span class="w2">路</span><span class="w2">徑</span>
+ <span class="w1 k k2502">│</span>    <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span> <span class="w1">●</span> <span class="w2">構</span><span class="w2">型</span> A
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> q<span class="w1">₁</span>
 </code></pre>
 <p>構型空間中的一個點，可能代表真實空間中整支機械手臂的完整形狀。</p>
 <p>這是機器人路徑規劃的重要思想。</p>
@@ -807,9 +807,9 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 </table></div><h2 id="h36">2.6.3 World Frame 與 Body Frame</h2>
 <p>假設一台 AMR 朝向東方。</p>
 <p>對機器人自身而言：</p>
-<pre><code class="language-text">Body X：前方
-Body Y：左方
-Body Z：上方
+<pre class="grid"><code class="language-text">Body X<span class="w2">：</span><span class="w2">前</span><span class="w2">方</span>
+Body Y<span class="w2">：</span><span class="w2">左</span><span class="w2">方</span>
+Body Z<span class="w2">：</span><span class="w2">上</span><span class="w2">方</span>
 </code></pre>
 <p>但對世界座標而言，機器人的前進方向可能是世界 Y 軸。</p>
 <p>因此：</p>
@@ -1320,15 +1320,15 @@ M347 1759 V0 H263 V1759 v1200 v1759 h84z"/></svg></span></span></span><span clas
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>e</mi></msub><mo>=</mo><msup><mi>q</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>⊗</mo><msub><mi>q</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">q_e=q^{-1}\otimes q_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">q_e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 代表從實際姿態到目標姿態的相對旋轉。</p>
 <p>它可以用來建立姿態控制器：</p>
-<pre><code class="language-text">目標姿態 q_d
-       ↓
-相對旋轉誤差 ← 實際姿態 q
-       ↓
-姿態控制器
-       ↓
-角速度或力矩命令
-       ↓
-實際旋轉
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">姿</span><span class="w2">態</span> q_d
+       <span class="w1">↓</span>
+<span class="w2">相</span><span class="w2">對</span><span class="w2">旋</span><span class="w2">轉</span><span class="w2">誤</span><span class="w2">差</span> <span class="w1">←</span> <span class="w2">實</span><span class="w2">際</span><span class="w2">姿</span><span class="w2">態</span> q
+       <span class="w1">↓</span>
+<span class="w2">姿</span><span class="w2">態</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+       <span class="w1">↓</span>
+<span class="w2">角</span><span class="w2">速</span><span class="w2">度</span><span class="w2">或</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">旋</span><span class="w2">轉</span>
 </code></pre>
 <p>在使用四元數姿態誤差時，還需要考慮最短旋轉、旋轉方向及座標表示。</p>
 <h2 id="h68">2.10.7 不同機器人的四元數應用</h2>
@@ -1481,13 +1481,13 @@ M347 1759 V0 H263 V1759 v1200 v1759 h84z"/></svg></span></span></span><span clas
 <p>但由於三維旋轉具有非交換性、角度週期性及表示奇異性，這種方法不一定會產生符合預期的旋轉路徑。</p>
 <h2 id="h76">2.12.3 SLERP</h2>
 <p>SLERP（Spherical Linear Interpolation）是一種常見的四元數插值方法。</p>
-<pre><code class="language-text">起始姿態 q₀
-      ↓
-四元數球面插值
-      ↓
-一系列中間姿態
-      ↓
-目標姿態 q₁
+<pre class="grid"><code class="language-text"><span class="w2">起</span><span class="w2">始</span><span class="w2">姿</span><span class="w2">態</span> q<span class="w1">₀</span>
+      <span class="w1">↓</span>
+<span class="w2">四</span><span class="w2">元</span><span class="w2">數</span><span class="w2">球</span><span class="w2">面</span><span class="w2">插</span><span class="w2">值</span>
+      <span class="w1">↓</span>
+<span class="w2">一</span><span class="w2">系</span><span class="w2">列</span><span class="w2">中</span><span class="w2">間</span><span class="w2">姿</span><span class="w2">態</span>
+      <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">姿</span><span class="w2">態</span> q<span class="w1">₁</span>
 </code></pre>
 <p>在適當處理四元數符號及選擇最短弧的情況下，SLERP 可以沿著對應的最短旋轉路徑進行插值。</p>
 <p>若插值參數隨時間線性變化，對應的旋轉角速度大小可以保持固定。</p>
@@ -1569,17 +1569,17 @@ M347 1759 V0 H263 V1759 v1200 v1759 h84z"/></svg></span></span></span><span clas
 <p>攝影機量測的是：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mrow></mrow><mi>C</mi></msup><msub><mi mathvariant="bold">p</mi><mrow><mi>o</mi><mi>b</mi><mi>j</mi><mi>e</mi><mi>c</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">{}^C\mathbf p_{object}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1774em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathbf">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">bj</span><span class="mord mathnormal mtight">ec</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>但機械手臂控制器需要基座座標中的目標位置。</p>
-<pre><code class="language-text">攝影機辨識物體
-       ↓
-Camera Frame 位置
-       ↓
-Camera → Tool 座標轉換
-       ↓
-Tool → Base 座標轉換
-       ↓
-Base Frame 物體位置
-       ↓
-機械手臂運動規劃
+<pre class="grid"><code class="language-text"><span class="w2">攝</span><span class="w2">影</span><span class="w2">機</span><span class="w2">辨</span><span class="w2">識</span><span class="w2">物</span><span class="w2">體</span>
+       <span class="w1">↓</span>
+Camera Frame <span class="w2">位</span><span class="w2">置</span>
+       <span class="w1">↓</span>
+Camera <span class="w1">→</span> Tool <span class="w2">座</span><span class="w2">標</span><span class="w2">轉</span><span class="w2">換</span>
+       <span class="w1">↓</span>
+Tool <span class="w1">→</span> Base <span class="w2">座</span><span class="w2">標</span><span class="w2">轉</span><span class="w2">換</span>
+       <span class="w1">↓</span>
+Base Frame <span class="w2">物</span><span class="w2">體</span><span class="w2">位</span><span class="w2">置</span>
+       <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">械</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">運</span><span class="w2">動</span><span class="w2">規</span><span class="w2">劃</span>
 </code></pre>
 <p>如果任一座標轉換錯誤，即使攝影機辨識完全正確，機械手臂也可能抓取到錯誤的位置。</p>
 <hr>
@@ -1588,18 +1588,18 @@ Base Frame 物體位置
 <h2 id="h84">2.14.1 座標轉換鏈</h2>
 <p>複雜機器人包含多個互相連接的部件。</p>
 <p>例如機械手臂：</p>
-<pre><code class="language-text">Base
-  ↓
+<pre class="grid"><code class="language-text">Base
+  <span class="w1">↓</span>
 Joint 1
-  ↓
+  <span class="w1">↓</span>
 Link 1
-  ↓
+  <span class="w1">↓</span>
 Joint 2
-  ↓
+  <span class="w1">↓</span>
 Link 2
-  ↓
+  <span class="w1">↓</span>
 Wrist
-  ↓
+  <span class="w1">↓</span>
 Tool
 </code></pre>
 <p>只要知道相鄰部件之間的空間轉換，就能透過轉換矩陣組合取得整體關係。</p>
@@ -1610,18 +1610,18 @@ Tool
 <h2 id="h85">2.14.2 Transformation Tree</h2>
 <p>機器人軟體通常需要同時管理大量座標系統。</p>
 <p>例如一台具有機械手臂的移動機器人：</p>
-<pre><code class="language-text">map
- └── odom
-      └── base_link
-           ├── imu_link
-           ├── lidar_link
-           ├── camera_link
-           ├── left_wheel
-           ├── right_wheel
-           └── arm_base
-                └── arm_link_1
-                     └── arm_link_2
-                          └── tool_link
+<pre class="grid"><code class="language-text">map
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> odom
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> base_link
+           <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> imu_link
+           <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> lidar_link
+           <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> camera_link
+           <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> left_wheel
+           <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> right_wheel
+           <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> arm_base
+                <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> arm_link_1
+                     <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> arm_link_2
+                          <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> tool_link
 </code></pre>
 <p>ROS 中常使用 TF2 管理這類座標關係。</p>
 <h2 id="h86">2.14.3 靜態與動態座標轉換</h2>
@@ -1827,13 +1827,13 @@ R\in SO(3),
 <p>加速度則是速度對時間的變化率：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mover accent="true"><mi mathvariant="bold">v</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\mathbf a=\dot{\mathbf v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6813em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6813em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathbf" style="margin-right:0.016em;">v</span></span><span style="top:-3.0134em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span></span></p>
 <p>運動軌跡中的位置、速度與加速度具有連續的微分關係。</p>
-<pre><code class="language-text">位置
- ↓ 對時間微分
-速度
- ↓ 對時間微分
-加速度
- ↓ 對時間微分
-Jerk（加加速度）
+<pre class="grid"><code class="language-text"><span class="w2">位</span><span class="w2">置</span>
+ <span class="w1">↓</span> <span class="w2">對</span><span class="w2">時</span><span class="w2">間</span><span class="w2">微</span><span class="w2">分</span>
+<span class="w2">速</span><span class="w2">度</span>
+ <span class="w1">↓</span> <span class="w2">對</span><span class="w2">時</span><span class="w2">間</span><span class="w2">微</span><span class="w2">分</span>
+<span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
+ <span class="w1">↓</span> <span class="w2">對</span><span class="w2">時</span><span class="w2">間</span><span class="w2">微</span><span class="w2">分</span>
+Jerk<span class="w2">（</span><span class="w2">加</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">）</span>
 </code></pre>
 <p>這些關係是後續軌跡規劃的重要基礎。</p>
 <h2 id="h96">2.16.2 角速度</h2>
@@ -1942,8 +1942,8 @@ E(\phi,\theta)
 \end{bmatrix}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0822em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathbf">F</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.1347em;">τ</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span></span></p>
 <p>這種表示稱為 Wrench。</p>
 <p>例如機械手臂腕部的六軸力量感測器，通常可以提供：</p>
-<pre><code class="language-text">Fx、Fy、Fz
-Mx、My、Mz
+<pre class="grid"><code class="language-text">Fx<span class="w2">、</span>Fy<span class="w2">、</span>Fz
+Mx<span class="w2">、</span>My<span class="w2">、</span>Mz
 </code></pre>
 <p>也就是三個方向的作用力及三個方向的力矩。</p>
 <h2 id="h104">2.17.3 力矩與參考點</h2>
@@ -2016,9 +2016,9 @@ Mx、My、Mz
 </table></div><p>旋轉關節通常使用角度描述；移動關節則使用直線位移描述。</p>
 <h2 id="h108">2.18.2 串聯運動鏈</h2>
 <p>串聯機構由多個關節及連桿依序連接。</p>
-<pre><code class="language-text">Base → Joint 1 → Link 1
-               → Joint 2 → Link 2
-                         → Joint 3 → Tool
+<pre class="grid"><code class="language-text">Base <span class="w1">→</span> Joint 1 <span class="w1">→</span> Link 1
+               <span class="w1">→</span> Joint 2 <span class="w1">→</span> Link 2
+                         <span class="w1">→</span> Joint 3 <span class="w1">→</span> Tool
 </code></pre>
 <p>常見於：</p>
 <ul>
@@ -2030,12 +2030,12 @@ Mx、My、Mz
 <p>前方關節運動通常會影響所有後續連桿的位置與姿態。</p>
 <h2 id="h109">2.18.3 平行運動鏈</h2>
 <p>平行機構透過多條運動鏈共同支撐或控制同一個平台。</p>
-<pre><code class="language-text">             移動平台
-          ┌─────┴─────┐
-        運動鏈 A   運動鏈 B
-          │           │
-          └─────┬─────┘
-               基座
+<pre class="grid"><code class="language-text">             <span class="w2">移</span><span class="w2">動</span><span class="w2">平</span><span class="w2">台</span>
+          <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+        <span class="w2">運</span><span class="w2">動</span><span class="w2">鏈</span> A   <span class="w2">運</span><span class="w2">動</span><span class="w2">鏈</span> B
+          <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>
+          <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+               <span class="w2">基</span><span class="w2">座</span>
 </code></pre>
 <p>代表機構包括：</p>
 <div class="tbl"><table><thead>
@@ -2112,22 +2112,22 @@ Mx、My、Mz
 <p>正運動學的功能是：</p>
 <p>已知機器人各關節的構型，計算指定部件的位置與姿態。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">x</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi mathvariant="bold">q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf x=f(\mathbf q)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathbf">q</span><span class="mclose">)</span></span></span></span></span></p>
-<pre><code class="language-text">關節位置與角度
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">角</span><span class="w2">度</span>
+       <span class="w1">↓</span>
 Forward Kinematics
-       ↓
-末端位置與姿態
+       <span class="w1">↓</span>
+<span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">姿</span><span class="w2">態</span>
 </code></pre>
 <h2 id="h113">2.19.2 二連桿機械手臂案例</h2>
 <p>假設一支平面機械手臂具有兩個旋轉關節。</p>
-<pre><code class="language-text">                  ● 末端
-                 ╱
-              L₂╱
-               ○ 關節 2
-              ╱
-           L₁╱
-            ○ 關節 1
-           基座
+<pre class="grid"><code class="language-text">                  <span class="w1">●</span> <span class="w2">末</span><span class="w2">端</span>
+                 <span class="w1 k k2571">╱</span>
+              L<span class="w1">₂</span><span class="w1 k k2571">╱</span>
+               <span class="w1">○</span> <span class="w2">關</span><span class="w2">節</span> 2
+              <span class="w1 k k2571">╱</span>
+           L<span class="w1">₁</span><span class="w1 k k2571">╱</span>
+            <span class="w1">○</span> <span class="w2">關</span><span class="w2">節</span> 1
+           <span class="w2">基</span><span class="w2">座</span>
 </code></pre>
 <p>其末端位置可以表示為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mi>cos</mi><mo>⁡</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x=L_1\cos q_1+
@@ -2238,15 +2238,15 @@ T_1(q_1)T_2(q_2)\cdots T_n(q_n)</annotation></semantics></math></span><span clas
 </tbody>
 </table></div><p>不同 DH 慣例的座標配置及矩陣順序可能不同。</p>
 <p>其基本工作流程為：</p>
-<pre><code class="language-text">機械結構
-    ↓
-關節軸與座標定義
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">械</span><span class="w2">結</span><span class="w2">構</span>
+    <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">軸</span><span class="w2">與</span><span class="w2">座</span><span class="w2">標</span><span class="w2">定</span><span class="w2">義</span>
+    <span class="w1">↓</span>
 DH Parameter Table
-    ↓
-各關節轉換矩陣
-    ↓
-完整 Forward Kinematics
+    <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">轉</span><span class="w2">換</span><span class="w2">矩</span><span class="w2">陣</span>
+    <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">整</span> Forward Kinematics
 </code></pre>
 <h2 id="h118">2.20.2 Product of Exponentials</h2>
 <p>Product of Exponentials，簡稱 PoE，是另一種描述機器人運動鏈的方法。</p>
@@ -2363,11 +2363,11 @@ e^{[S_n]q_n}M</annotation></semantics></math></span><span class="katex-html" ari
 <h2 id="h122">2.21.1 基本概念</h2>
 <p>逆運動學的功能是：</p>
 <p>已知期望末端位姿，求出符合該目標的關節構型。</p>
-<pre><code class="language-text">目標末端位姿
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
 Inverse Kinematics
-       ↓
-各關節目標位置
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span>
 </code></pre>
 <p>可以概念性地表示為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>d</mi></msub><mo>=</mo><mi>I</mi><mi>K</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>d</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_d=IK(x_d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
@@ -2456,24 +2456,24 @@ Inverse Kinematics
 </tr>
 </tbody>
 </table></div><h2 id="h126">2.21.5 數值逆運動學架構</h2>
-<pre><code class="language-text">目標末端位姿
-       ↓
-設定初始關節構型
-       ↓
-FK 計算目前末端位姿
-       ↓
-計算目前與目標的誤差
-       ↓
-Jacobian／最佳化求解
-       ↓
-取得關節修正量
-       ↓
-更新關節構型
-       ↓
-檢查誤差及限制
-       │
-       ├── 未達標 → 繼續迭代
-       └── 已達標 → 輸出結果
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
+<span class="w2">設</span><span class="w2">定</span><span class="w2">初</span><span class="w2">始</span><span class="w2">關</span><span class="w2">節</span><span class="w2">構</span><span class="w2">型</span>
+       <span class="w1">↓</span>
+FK <span class="w2">計</span><span class="w2">算</span><span class="w2">目</span><span class="w2">前</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">目</span><span class="w2">前</span><span class="w2">與</span><span class="w2">目</span><span class="w2">標</span><span class="w2">的</span><span class="w2">誤</span><span class="w2">差</span>
+       <span class="w1">↓</span>
+Jacobian<span class="w2">／</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span><span class="w2">求</span><span class="w2">解</span>
+       <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span><span class="w2">關</span><span class="w2">節</span><span class="w2">修</span><span class="w2">正</span><span class="w2">量</span>
+       <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">關</span><span class="w2">節</span><span class="w2">構</span><span class="w2">型</span>
+       <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">及</span><span class="w2">限</span><span class="w2">制</span>
+       <span class="w1 k k2502">│</span>
+       <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">未</span><span class="w2">達</span><span class="w2">標</span> <span class="w1">→</span> <span class="w2">繼</span><span class="w2">續</span><span class="w2">迭</span><span class="w2">代</span>
+       <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">已</span><span class="w2">達</span><span class="w2">標</span> <span class="w1">→</span> <span class="w2">輸</span><span class="w2">出</span><span class="w2">結</span><span class="w2">果</span>
 </code></pre>
 <p>一種典型的局部更新形式：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>q</mi><mi>k</mi></msub><mo>+</mo><mi>α</mi><msup><mi>J</mi><mo>†</mo></msup><msub><mi>e</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">q_{k+1}=q_k+\alpha J^\dagger e_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0491em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">†</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -2567,18 +2567,18 @@ M347 1759 V0 H263 V1759 v1800 v1759 h84z"/></svg></span></span></span><span clas
 <h2 id="h132">2.22.4 關節空間與任務空間的運動差異</h2>
 <p>假設機械手臂需要從 A 點移動到 B 點。</p>
 <p>如果對起點與終點的關節角度進行線性插值：</p>
-<pre><code class="language-text">關節構型 A → 關節構型 B
-              ↓
-         各關節同步移動
-              ↓
-      末端可能沿曲線移動
+<pre class="grid"><code class="language-text"><span class="w2">關</span><span class="w2">節</span><span class="w2">構</span><span class="w2">型</span> A <span class="w1">→</span> <span class="w2">關</span><span class="w2">節</span><span class="w2">構</span><span class="w2">型</span> B
+              <span class="w1">↓</span>
+         <span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">同</span><span class="w2">步</span><span class="w2">移</span><span class="w2">動</span>
+              <span class="w1">↓</span>
+      <span class="w2">末</span><span class="w2">端</span><span class="w2">可</span><span class="w2">能</span><span class="w2">沿</span><span class="w2">曲</span><span class="w2">線</span><span class="w2">移</span><span class="w2">動</span>
 </code></pre>
 <p>如果要求末端沿空間直線移動：</p>
-<pre><code class="language-text">末端位置 A → 空間直線 → 末端位置 B
-                         ↓
-                  持續運動學轉換
-                         ↓
-                  各關節協調運動
+<pre class="grid"><code class="language-text"><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span> A <span class="w1">→</span> <span class="w2">空</span><span class="w2">間</span><span class="w2">直</span><span class="w2">線</span> <span class="w1">→</span> <span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span> B
+                         <span class="w1">↓</span>
+                  <span class="w2">持</span><span class="w2">續</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">轉</span><span class="w2">換</span>
+                         <span class="w1">↓</span>
+                  <span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">協</span><span class="w2">調</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>因此關節空間的直線不一定等於任務空間的直線。</p>
 <p>工業機械手臂常區分 Joint Motion 與 Linear Motion，原因就在於兩者具有不同的運動幾何要求。</p>
@@ -2620,12 +2620,12 @@ M347 1759 V0 H263 V1759 v1800 v1759 h84z"/></svg></span></span></span><span clas
 <p>第一關節旋轉時，可能同時改變末端的位置及方向。</p>
 <p>第二關節旋轉時，也可能產生不同方向的末端運動。</p>
 <p>Jacobian 可以描述各個關節對末端瞬時運動的貢獻。</p>
-<pre><code class="language-text">Joint 1 Velocity ─┐
-Joint 2 Velocity ─┤
-Joint 3 Velocity ─┼── Jacobian ──→ 末端線速度
-Joint 4 Velocity ─┤             └→ 末端角速度
-Joint 5 Velocity ─┤
-Joint 6 Velocity ─┘
+<pre class="grid"><code class="language-text">Joint 1 Velocity <span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+Joint 2 Velocity <span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+Joint 3 Velocity <span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Jacobian <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">末</span><span class="w2">端</span><span class="w2">線</span><span class="w2">速</span><span class="w2">度</span>
+Joint 4 Velocity <span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>             <span class="w1 k k2514">└</span><span class="w1">→</span> <span class="w2">末</span><span class="w2">端</span><span class="w2">角</span><span class="w2">速</span><span class="w2">度</span>
+Joint 5 Velocity <span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+Joint 6 Velocity <span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>對常見的關節速度向量，Jacobian 的每一欄可以理解為對應關節以單位速度運動時，所產生的任務空間速度。</p>
 <h2 id="h136">2.23.3 Jacobian 隨構型改變</h2>
@@ -2720,16 +2720,16 @@ J(q)\ddot q+
 <p>其物理意義是：機器人可能失去某些方向的瞬時運動能力。</p>
 <h2 id="h147">2.25.2 二連桿機械手臂案例</h2>
 <p>一般構型：</p>
-<pre><code class="language-text">         ● 末端
-        ╱
-       ○
-      ╱
-     ○ 基座
+<pre class="grid"><code class="language-text">         <span class="w1">●</span> <span class="w2">末</span><span class="w2">端</span>
+        <span class="w1 k k2571">╱</span>
+       <span class="w1">○</span>
+      <span class="w1 k k2571">╱</span>
+     <span class="w1">○</span> <span class="w2">基</span><span class="w2">座</span>
 </code></pre>
 <p>在一般彎曲構型中，兩個關節可以共同產生平面中的不同方向速度。</p>
 <p>完全伸直構型：</p>
-<pre><code class="language-text">○────────○────────●
-基座      關節      末端
+<pre class="grid"><code class="language-text"><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
+<span class="w2">基</span><span class="w2">座</span>      <span class="w2">關</span><span class="w2">節</span>      <span class="w2">末</span><span class="w2">端</span>
 </code></pre>
 <p>當兩個連桿完全伸直時，兩個旋轉關節所產生的末端瞬時速度方向可能彼此平行。</p>
 <p>此時機械手臂無法透過瞬時關節旋轉，直接產生沿伸直方向的末端速度。</p>
@@ -2875,19 +2875,19 @@ J^T(JJ^T+\lambda^2I)^{-1}</annotation></semantics></math></span><span class="kat
 <h2 id="h155">2.26.2 Manipulability Ellipsoid</h2>
 <p>在適當的關節速度尺度及任務空間度量下，可以透過 Jacobian 將關節速度範圍映射為任務空間中的速度橢球。</p>
 <p>概念示意：</p>
-<pre><code class="language-text">運動能力均衡
+<pre class="grid"><code class="language-text"><span class="w2">運</span><span class="w2">動</span><span class="w2">能</span><span class="w2">力</span><span class="w2">均</span><span class="w2">衡</span>
 
-       ╭─────╮
-     ╱         ╲
-    │     ●     │
-     ╲         ╱
-       ╰─────╯
+       <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+     <span class="w1 k k2571">╱</span>         <span class="w1 k k2572">╲</span>
+    <span class="w1 k k2502">│</span>     <span class="w1">●</span>     <span class="w1 k k2502">│</span>
+     <span class="w1 k k2572">╲</span>         <span class="w1 k k2571">╱</span>
+       <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 </code></pre>
-<pre><code class="language-text">運動能力不均衡
+<pre class="grid"><code class="language-text"><span class="w2">運</span><span class="w2">動</span><span class="w2">能</span><span class="w2">力</span><span class="w2">不</span><span class="w2">均</span><span class="w2">衡</span>
 
-   ╭────────────────╮
-   │        ●       │
-   ╰────────────────╯
+   <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+   <span class="w1 k k2502">│</span>        <span class="w1">●</span>       <span class="w1 k k2502">│</span>
+   <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 </code></pre>
 <p>橢球較長的方向代表較大的運動能力。</p>
 <p>橢球較短的方向代表較受限制的運動能力。</p>
@@ -3004,15 +3004,15 @@ J^\dagger\dot x_d+
 <h2 id="h163">2.27.5 Task Priority</h2>
 <p>當機器人需要同時完成多項任務時，可能需要設定優先順序。</p>
 <p>例如人形機器人在進行操作時：</p>
-<pre><code class="language-text">最高優先：接觸與安全限制
-              ↓
-          維持平衡
-              ↓
-          手部操作
-              ↓
-         改善身體構型
-              ↓
-         降低運動代價
+<pre class="grid"><code class="language-text"><span class="w2">最</span><span class="w2">高</span><span class="w2">優</span><span class="w2">先</span><span class="w2">：</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">與</span><span class="w2">安</span><span class="w2">全</span><span class="w2">限</span><span class="w2">制</span>
+              <span class="w1">↓</span>
+          <span class="w2">維</span><span class="w2">持</span><span class="w2">平</span><span class="w2">衡</span>
+              <span class="w1">↓</span>
+          <span class="w2">手</span><span class="w2">部</span><span class="w2">操</span><span class="w2">作</span>
+              <span class="w1">↓</span>
+         <span class="w2">改</span><span class="w2">善</span><span class="w2">身</span><span class="w2">體</span><span class="w2">構</span><span class="w2">型</span>
+              <span class="w1">↓</span>
+         <span class="w2">降</span><span class="w2">低</span><span class="w2">運</span><span class="w2">動</span><span class="w2">代</span><span class="w2">價</span>
 </code></pre>
 <p>當所有任務無法同時滿足時，控制系統需要依照優先權或最佳化權重，調整部分次要任務。</p>
 <p>這是全身控制及階層式最佳化控制的重要基礎。</p>
@@ -3121,17 +3121,17 @@ J^\dagger\dot x_d+
 <p>因此非完整約束限制的是可執行運動方式，不一定代表某個位置永遠不可達。</p>
 <h2 id="h170">2.28.6 幾何可達與動態可行</h2>
 <p>一個目標位於幾何工作空間內，不代表機器人一定可以完成該任務。</p>
-<pre><code class="language-text">幾何上可到達
-       ↓
-存在符合關節限制的構型
-       ↓
-存在無碰撞運動路徑
-       ↓
-符合速度及加速度限制
-       ↓
-致動器具有足夠力量
-       ↓
-實際任務可執行
+<pre class="grid"><code class="language-text"><span class="w2">幾</span><span class="w2">何</span><span class="w2">上</span><span class="w2">可</span><span class="w2">到</span><span class="w2">達</span>
+       <span class="w1">↓</span>
+<span class="w2">存</span><span class="w2">在</span><span class="w2">符</span><span class="w2">合</span><span class="w2">關</span><span class="w2">節</span><span class="w2">限</span><span class="w2">制</span><span class="w2">的</span><span class="w2">構</span><span class="w2">型</span>
+       <span class="w1">↓</span>
+<span class="w2">存</span><span class="w2">在</span><span class="w2">無</span><span class="w2">碰</span><span class="w2">撞</span><span class="w2">運</span><span class="w2">動</span><span class="w2">路</span><span class="w2">徑</span>
+       <span class="w1">↓</span>
+<span class="w2">符</span><span class="w2">合</span><span class="w2">速</span><span class="w2">度</span><span class="w2">及</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">限</span><span class="w2">制</span>
+       <span class="w1">↓</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">具</span><span class="w2">有</span><span class="w2">足</span><span class="w2">夠</span><span class="w2">力</span><span class="w2">量</span>
+       <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">任</span><span class="w2">務</span><span class="w2">可</span><span class="w2">執</span><span class="w2">行</span>
 </code></pre>
 <p>運動學可行性是運動控制的重要條件，但不是完整的物理可行性。</p>
 <hr>
@@ -3139,11 +3139,11 @@ J^\dagger\dot x_d+
 <h2 id="h171">Wheeled Mobile Robot Kinematics</h2>
 <h2 id="h172">2.29.1 差速輪機器人</h2>
 <p>Differential Drive 是最常見的移動機器人機構之一。</p>
-<pre><code class="language-text">               前方
-                ↑
-       ┌────────────────┐
- 左輪  │     Robot      │  右輪
-       └────────────────┘
+<pre class="grid"><code class="language-text">               <span class="w2">前</span><span class="w2">方</span>
+                <span class="w1">↑</span>
+       <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+ <span class="w2">左</span><span class="w2">輪</span>  <span class="w1 k k2502">│</span>     Robot      <span class="w1 k k2502">│</span>  <span class="w2">右</span><span class="w2">輪</span>
+       <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
         v_L             v_R
 </code></pre>
 <p>假設左右車輪的線速度分別為 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">v_L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">v_R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，輪距為 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>。</p>
@@ -3195,15 +3195,15 @@ J^\dagger\dot x_d+
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mi>R</mi></msub><mo>=</mo><mfrac><msub><mi>v</mi><mi>R</mi></msub><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">\omega_R=\frac{v_R}{r}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mi>L</mi></msub><mo>=</mo><mfrac><msub><mi>v</mi><mi>L</mi></msub><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">\omega_L=\frac{v_L}{r}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>控制架構：</p>
-<pre><code class="language-text">底盤速度目標 v、ω
-          ↓
-差速輪逆運動學
-          ↓
-左右車輪轉速命令
-          ↓
-各車輪速度控制器
-          ↓
-馬達驅動
+<pre class="grid"><code class="language-text"><span class="w2">底</span><span class="w2">盤</span><span class="w2">速</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span> v<span class="w2">、</span><span class="w1">ω</span>
+          <span class="w1">↓</span>
+<span class="w2">差</span><span class="w2">速</span><span class="w2">輪</span><span class="w2">逆</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+          <span class="w1">↓</span>
+<span class="w2">左</span><span class="w2">右</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">轉</span><span class="w2">速</span><span class="w2">命</span><span class="w2">令</span>
+          <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+          <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">驅</span><span class="w2">動</span>
 </code></pre>
 <h2 id="h175">2.29.4 平面位姿更新</h2>
 <p>假設機器人的世界座標位姿為：</p>
@@ -3220,17 +3220,17 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <p>這些關係可以將機體運動命令轉換成世界座標中的位置與航向變化。</p>
 <h2 id="h176">2.29.5 Odometry</h2>
 <p>輪式里程計利用車輪速度與底盤運動學，持續估計車體位姿。</p>
-<pre><code class="language-text">車輪編碼器
-     ↓
-車輪旋轉量
-     ↓
-底盤運動學
-     ↓
-機體速度與旋轉
-     ↓
-時間積分
-     ↓
-位置與航向估測
+<pre class="grid"><code class="language-text"><span class="w2">車</span><span class="w2">輪</span><span class="w2">編</span><span class="w2">碼</span><span class="w2">器</span>
+     <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">輪</span><span class="w2">旋</span><span class="w2">轉</span><span class="w2">量</span>
+     <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">盤</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+     <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">速</span><span class="w2">度</span><span class="w2">與</span><span class="w2">旋</span><span class="w2">轉</span>
+     <span class="w1">↓</span>
+<span class="w2">時</span><span class="w2">間</span><span class="w2">積</span><span class="w2">分</span>
+     <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">航</span><span class="w2">向</span><span class="w2">估</span><span class="w2">測</span>
 </code></pre>
 <p>但里程計模型通常依賴車輪半徑、輪距及無滑動假設。</p>
 <p>因此車輪打滑、直徑差異或輪距誤差，都可能造成累積定位誤差。</p>
@@ -3317,23 +3317,23 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h1 id="s2-30">2.30 機械手臂的運動學架構</h1>
 <h2 id="h180">Manipulator Kinematics</h2>
 <h2 id="h181">2.30.1 典型運動控制流程</h2>
-<pre><code class="language-text">末端目標位姿
-        ↓
-路徑與軌跡規劃
-        ↓
-IK／微分運動學
-        ↓
-關節位置與速度目標
-        ↓
-關節控制器
-        ↓
-實際關節運動
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">末</span><span class="w2">端</span><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">姿</span>
+        <span class="w1">↓</span>
+<span class="w2">路</span><span class="w2">徑</span><span class="w2">與</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">規</span><span class="w2">劃</span>
+        <span class="w1">↓</span>
+IK<span class="w2">／</span><span class="w2">微</span><span class="w2">分</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+        <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span>
+        <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+        <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">關</span><span class="w2">節</span><span class="w2">運</span><span class="w2">動</span>
+        <span class="w1">↓</span>
 Encoder
-        ↓
+        <span class="w1">↓</span>
 Forward Kinematics
-        ↓
-實際末端位姿
+        <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span>
 </code></pre>
 <p>在這個架構中：</p>
 <ul>
@@ -3347,15 +3347,15 @@ Forward Kinematics
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">V</mi><mi>d</mi></msub><mo>=</mo><mi>K</mi><msub><mi>e</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal V_d=K e_x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0822em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0822em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mi>d</mi></msub><mo>=</mo><msup><mi>J</mi><mo>†</mo></msup><msub><mi mathvariant="script">V</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">\dot q_d=J^\dagger\mathcal V_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0491em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">†</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0822em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0822em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>控制器先根據末端誤差產生希望的末端速度，再透過 Jacobian 取得各關節速度命令。</p>
-<pre><code class="language-text">目標末端位姿
-       ↓
-末端位姿誤差 ← FK 實際位姿
-       ↓
-目標末端速度
-       ↓
-Jacobian 逆向轉換
-       ↓
-關節速度控制
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
+<span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span><span class="w2">誤</span><span class="w2">差</span> <span class="w1">←</span> FK <span class="w2">實</span><span class="w2">際</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">末</span><span class="w2">端</span><span class="w2">速</span><span class="w2">度</span>
+       <span class="w1">↓</span>
+Jacobian <span class="w2">逆</span><span class="w2">向</span><span class="w2">轉</span><span class="w2">換</span>
+       <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>這種方法適合持續移動目標、視覺導引及即時修正。</p>
 <p>但需要考慮奇異點、速度限制、碰撞及控制延遲。</p>
@@ -3399,15 +3399,15 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <p>這表示改變機體姿態，也會改變總推力在世界座標中的方向。</p>
 <h2 id="h186">2.31.2 水平與垂直推力分量</h2>
 <p>水平姿態：</p>
-<pre><code class="language-text">        ↑ 推力
-    ────●────
-        ↓ 重力
+<pre class="grid"><code class="language-text">        <span class="w1">↑</span> <span class="w2">推</span><span class="w2">力</span>
+    <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+        <span class="w1">↓</span> <span class="w2">重</span><span class="w2">力</span>
 </code></pre>
 <p>傾斜姿態：</p>
-<pre><code class="language-text">         ↗ 推力
-        ╱
-       ●
-       ↓ 重力
+<pre class="grid"><code class="language-text">         <span class="w1">↗</span> <span class="w2">推</span><span class="w2">力</span>
+        <span class="w1 k k2571">╱</span>
+       <span class="w1">●</span>
+       <span class="w1">↓</span> <span class="w2">重</span><span class="w2">力</span>
 </code></pre>
 <p>假設推力方向與垂直方向的夾角為 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span>：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>h</mi></msub><mo>=</mo><mi>T</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">T_h=T\sin\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span></p>
@@ -3434,19 +3434,19 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h2 id="h187">2.31.3 從加速度目標建立姿態目標</h2>
 <p>多旋翼飛行控制通常需要根據期望加速度及重力補償，建立期望推力向量。</p>
 <p>接著使用推力方向與航向要求，決定機體目標姿態。</p>
-<pre><code class="language-text">位置／速度目標
-        ↓
-期望加速度
-        ↓
-重力補償與推力需求
-        ↓
-期望推力方向
-        ↓
-目標姿態建立
-        ↓
-姿態控制器
-        ↓
-機體角速度控制
+<pre class="grid"><code class="language-text"><span class="w2">位</span><span class="w2">置</span><span class="w2">／</span><span class="w2">速</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span>
+        <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
+        <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">力</span><span class="w2">補</span><span class="w2">償</span><span class="w2">與</span><span class="w2">推</span><span class="w2">力</span><span class="w2">需</span><span class="w2">求</span>
+        <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span><span class="w2">推</span><span class="w2">力</span><span class="w2">方</span><span class="w2">向</span>
+        <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">標</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">建</span><span class="w2">立</span>
+        <span class="w1">↓</span>
+<span class="w2">姿</span><span class="w2">態</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+        <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">角</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>這個過程使用了向量運算、旋轉矩陣及四元數等空間數學工具。</p>
 <p>PX4 是這類架構的實際應用案例之一。</p>
@@ -3468,16 +3468,16 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h2 id="h189">Quadruped Robot Kinematics</h2>
 <h2 id="h190">2.32.1 腿部運動學</h2>
 <p>每條機器人腿部可以視為一條獨立的運動鏈。</p>
-<pre><code class="language-text">Body Frame
-     ↓
+<pre class="grid"><code class="language-text">Body Frame
+     <span class="w1">↓</span>
 Hip Joint
-     ↓
+     <span class="w1">↓</span>
 Thigh Link
-     ↓
+     <span class="w1">↓</span>
 Knee Joint
-     ↓
+     <span class="w1">↓</span>
 Lower Leg
-     ↓
+     <span class="w1">↓</span>
 Foot
 </code></pre>
 <p>腿部正運動學：</p>
@@ -3512,15 +3512,15 @@ Foot
 <p>擺動腿的運動學目標，則是追蹤指定足端軌跡。</p>
 <h2 id="h192">2.32.3 身體運動與足端位置</h2>
 <p>假設四足機器人希望降低身體高度，但四隻腳仍然保持在原本的地面位置。</p>
-<pre><code class="language-text">身體向下移動
-       ↓
-各腿部相對於身體的足端位置改變
-       ↓
-重新求解腿部 IK
-       ↓
-各腿部關節同步彎曲
-       ↓
-四足仍維持原有接觸點
+<pre class="grid"><code class="language-text"><span class="w2">身</span><span class="w2">體</span><span class="w2">向</span><span class="w2">下</span><span class="w2">移</span><span class="w2">動</span>
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">腿</span><span class="w2">部</span><span class="w2">相</span><span class="w2">對</span><span class="w2">於</span><span class="w2">身</span><span class="w2">體</span><span class="w2">的</span><span class="w2">足</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span><span class="w2">改</span><span class="w2">變</span>
+       <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">新</span><span class="w2">求</span><span class="w2">解</span><span class="w2">腿</span><span class="w2">部</span> IK
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">腿</span><span class="w2">部</span><span class="w2">關</span><span class="w2">節</span><span class="w2">同</span><span class="w2">步</span><span class="w2">彎</span><span class="w2">曲</span>
+       <span class="w1">↓</span>
+<span class="w2">四</span><span class="w2">足</span><span class="w2">仍</span><span class="w2">維</span><span class="w2">持</span><span class="w2">原</span><span class="w2">有</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">點</span>
 </code></pre>
 <p>這表示足端相對機體的位置與足端相對世界的位置是不同的控制變數。</p>
 <p>即使足端在世界座標中完全靜止，腿部關節仍然可能持續運動。</p>
@@ -3595,19 +3595,19 @@ H403z M403 1759 V0 H319 V1759 v0 v1759 v84 h84z"/></svg></span></span></span><sp
 M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
 <p>這表示完整機器人的運動，不只受到關節角度影響，也受到基座位姿及速度影響。</p>
 <h2 id="h197">2.33.3 人形機器人的座標架構</h2>
-<pre><code class="language-text">World
-  └── Floating Base / Pelvis
-       ├── 左腿
-       │    └── 左腳
-       ├── 右腿
-       │    └── 右腳
-       └── Torso
-            ├── 左臂
-            │    └── 左手
-            ├── 右臂
-            │    └── 右手
-            └── 頭部
-                 └── Camera
+<pre class="grid"><code class="language-text">World
+  <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Floating Base / Pelvis
+       <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">左</span><span class="w2">腿</span>
+       <span class="w1 k k2502">│</span>    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">左</span><span class="w2">腳</span>
+       <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">右</span><span class="w2">腿</span>
+       <span class="w1 k k2502">│</span>    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">右</span><span class="w2">腳</span>
+       <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torso
+            <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">左</span><span class="w2">臂</span>
+            <span class="w1 k k2502">│</span>    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">左</span><span class="w2">手</span>
+            <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">右</span><span class="w2">臂</span>
+            <span class="w1 k k2502">│</span>    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">右</span><span class="w2">手</span>
+            <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">頭</span><span class="w2">部</span>
+                 <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Camera
 </code></pre>
 <p>如果人形機器人的骨盆移動，所有與骨盆連接的四肢位置都會受到影響。</p>
 <p>因此單純控制手臂關節角度，不一定能維持手掌在世界座標中的固定位置。</p>
@@ -3789,34 +3789,34 @@ M347 1759 V0 H263 V1759 v1800 v1759 h84z"/></svg></span></span></span><span clas
 <hr>
 <h1 id="s2-35">2.35 運動學模型與控制系統整合</h1>
 <p>運動學技術在完整機器人控制系統中的位置，可以整理如下。</p>
-<pre><code class="language-text">任務目標
-    ↓
-路徑與軌跡規劃
-    ↓
-任務空間位置、姿態與速度
-    ↓
-座標轉換
-    ↓
-IK／Jacobian／運動學最佳化
-    ↓
-關節或致動器運動目標
-    ↓
-動力學與控制器
-    ↓
-力矩、電流或推力命令
-    ↓
-致動器與機械系統
-    ↓
-實際機器人運動
-    │
-    ▼
-感測器與狀態估測
-    ↓
-FK／座標轉換
-    ↓
-實際任務空間狀態
-    │
-    └────── 回授至控制系統
+<pre class="grid"><code class="language-text"><span class="w2">任</span><span class="w2">務</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
+<span class="w2">路</span><span class="w2">徑</span><span class="w2">與</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">規</span><span class="w2">劃</span>
+    <span class="w1">↓</span>
+<span class="w2">任</span><span class="w2">務</span><span class="w2">空</span><span class="w2">間</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">座</span><span class="w2">標</span><span class="w2">轉</span><span class="w2">換</span>
+    <span class="w1">↓</span>
+IK<span class="w2">／</span>Jacobian<span class="w2">／</span><span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span>
+    <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">或</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">運</span><span class="w2">動</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
+<span class="w2">動</span><span class="w2">力</span><span class="w2">學</span><span class="w2">與</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">力</span><span class="w2">矩</span><span class="w2">、</span><span class="w2">電</span><span class="w2">流</span><span class="w2">或</span><span class="w2">推</span><span class="w2">力</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
+<span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">與</span><span class="w2">機</span><span class="w2">械</span><span class="w2">系</span><span class="w2">統</span>
+    <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span>
+    <span class="w1 k k2502">│</span>
+    <span class="w1">▼</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+    <span class="w1">↓</span>
+FK<span class="w2">／</span><span class="w2">座</span><span class="w2">標</span><span class="w2">轉</span><span class="w2">換</span>
+    <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">任</span><span class="w2">務</span><span class="w2">空</span><span class="w2">間</span><span class="w2">狀</span><span class="w2">態</span>
+    <span class="w1 k k2502">│</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">回</span><span class="w2">授</span><span class="w2">至</span><span class="w2">控</span><span class="w2">制</span><span class="w2">系</span><span class="w2">統</span>
 </code></pre>
 <h2 id="h205">2.35.1 各技術的責任邊界</h2>
 <div class="tbl"><table><thead>
@@ -3990,32 +3990,32 @@ FK／座標轉換
 <h1 id="s2-37">2.37 運動學模型驗證</h1>
 <h2 id="h211">Kinematic Model Verification</h2>
 <h2 id="h212">2.37.1 FK 與 IK 交叉驗證</h2>
-<pre><code class="language-text">目標末端位姿
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
       IK
-       ↓
-取得關節構型
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span><span class="w2">關</span><span class="w2">節</span><span class="w2">構</span><span class="w2">型</span>
+       <span class="w1">↓</span>
       FK
-       ↓
-重新計算末端位姿
-       ↓
-比較與原目標的差異
+       <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">新</span><span class="w2">計</span><span class="w2">算</span><span class="w2">末</span><span class="w2">端</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span><span class="w2">與</span><span class="w2">原</span><span class="w2">目</span><span class="w2">標</span><span class="w2">的</span><span class="w2">差</span><span class="w2">異</span>
 </code></pre>
 <p>若差異過大，可能表示 IK 求解、姿態誤差定義或 FK 模型存在問題。</p>
 <p>但如果 FK 與 IK 同時使用錯誤的連桿尺寸，仍然可能得到彼此一致的結果。</p>
 <p>因此這只能驗證模型內部一致性，不能完全證明模型符合實體。</p>
 <h2 id="h213">2.37.2 Jacobian 數值驗證</h2>
 <p>可以透過小幅改變關節構型，觀察 FK 結果的變化，並與 Jacobian 預測結果比較。</p>
-<pre><code class="language-text">目前關節構型
-       ↓
-加入微小關節變化
-       ↓
-使用 FK 計算末端變化
-       ↓
-比較 Jacobian 的預測
-       ↓
-確認局部速度映射
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">關</span><span class="w2">節</span><span class="w2">構</span><span class="w2">型</span>
+       <span class="w1">↓</span>
+<span class="w2">加</span><span class="w2">入</span><span class="w2">微</span><span class="w2">小</span><span class="w2">關</span><span class="w2">節</span><span class="w2">變</span><span class="w2">化</span>
+       <span class="w1">↓</span>
+<span class="w2">使</span><span class="w2">用</span> FK <span class="w2">計</span><span class="w2">算</span><span class="w2">末</span><span class="w2">端</span><span class="w2">變</span><span class="w2">化</span>
+       <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span> Jacobian <span class="w2">的</span><span class="w2">預</span><span class="w2">測</span>
+       <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">局</span><span class="w2">部</span><span class="w2">速</span><span class="w2">度</span><span class="w2">映</span><span class="w2">射</span>
 </code></pre>
 <p>此方法需要考慮微小變化量、數值精度及旋轉誤差表示。</p>
 <h2 id="h214">2.37.3 座標轉換驗證</h2>
@@ -4197,25 +4197,25 @@ FK／座標轉換
 </ul>
 <p>前幾項主要涉及運動學與狀態估測，後兩項則可能涉及控制與動力學。</p>
 <h2 id="h221">2.38.5 系統化診斷流程</h2>
-<pre><code class="language-text">確認目標運動是否合理
-          ↓
-確認座標原點與方向
-          ↓
-確認單位及旋轉慣例
-          ↓
-確認感測器與時間同步
-          ↓
-確認機械幾何模型
-          ↓
-檢查 FK／IK 結果
-          ↓
-檢查 Jacobian 與奇異點
-          ↓
-檢查關節及碰撞限制
-          ↓
-比較命令與實際運動
-          ↓
-分析控制器與動力學
+<pre class="grid"><code class="language-text"><span class="w2">確</span><span class="w2">認</span><span class="w2">目</span><span class="w2">標</span><span class="w2">運</span><span class="w2">動</span><span class="w2">是</span><span class="w2">否</span><span class="w2">合</span><span class="w2">理</span>
+          <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">座</span><span class="w2">標</span><span class="w2">原</span><span class="w2">點</span><span class="w2">與</span><span class="w2">方</span><span class="w2">向</span>
+          <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">單</span><span class="w2">位</span><span class="w2">及</span><span class="w2">旋</span><span class="w2">轉</span><span class="w2">慣</span><span class="w2">例</span>
+          <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">時</span><span class="w2">間</span><span class="w2">同</span><span class="w2">步</span>
+          <span class="w1">↓</span>
+<span class="w2">確</span><span class="w2">認</span><span class="w2">機</span><span class="w2">械</span><span class="w2">幾</span><span class="w2">何</span><span class="w2">模</span><span class="w2">型</span>
+          <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span> FK<span class="w2">／</span>IK <span class="w2">結</span><span class="w2">果</span>
+          <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span> Jacobian <span class="w2">與</span><span class="w2">奇</span><span class="w2">異</span><span class="w2">點</span>
+          <span class="w1">↓</span>
+<span class="w2">檢</span><span class="w2">查</span><span class="w2">關</span><span class="w2">節</span><span class="w2">及</span><span class="w2">碰</span><span class="w2">撞</span><span class="w2">限</span><span class="w2">制</span>
+          <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span><span class="w2">命</span><span class="w2">令</span><span class="w2">與</span><span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span>
+          <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">與</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
 </code></pre>
 <p>如果幾何模型錯誤，調整控制增益往往只能掩蓋部分問題，而不能真正修正根本原因。</p>
 <hr>
@@ -4466,98 +4466,98 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tbody>
 </table></div><hr>
 <h1 id="s2-41">2.41 本章技術知識地圖</h1>
-<pre><code class="language-text">Kinematics &amp; Spatial Mathematics
-│
-├── Motion Representation
-│   ├── DOF
-│   ├── Configuration
-│   ├── Configuration Space
-│   ├── Position
-│   ├── Orientation
-│   └── Pose
-│
-├── Mathematical Foundations
-│   ├── Vector
-│   ├── Matrix
-│   ├── Norm
-│   ├── Dot Product
-│   └── Cross Product
-│
-├── Coordinate Systems
-│   ├── World Frame
-│   ├── Body Frame
-│   ├── Joint Frame
-│   ├── Tool Frame
-│   ├── Sensor Frame
-│   └── Coordinate Conventions
-│
-├── Rotation
-│   ├── Euler Angle
-│   ├── Rotation Matrix
-│   ├── Quaternion
-│   ├── Axis-Angle
-│   ├── Rotation Vector
-│   └── SLERP
-│
-├── Spatial Mathematics
-│   ├── Homogeneous Transform
-│   ├── Transformation Chain
-│   ├── SO(3)
-│   ├── SE(3)
-│   ├── Lie Group
-│   ├── Lie Algebra
-│   └── Adjoint
-│
-├── Spatial Motion
-│   ├── Linear Velocity
-│   ├── Angular Velocity
-│   ├── Twist
-│   └── Wrench
-│
-├── Robot Kinematics
-│   ├── Kinematic Chain
-│   ├── Forward Kinematics
-│   ├── Inverse Kinematics
-│   ├── DH Parameters
-│   ├── PoE
-│   └── Robot Description
-│
-├── Differential Kinematics
-│   ├── Jacobian
-│   ├── Velocity Mapping
-│   ├── Force Mapping
-│   ├── Acceleration Mapping
-│   └── Pseudo-inverse
-│
-├── Motion Capability
-│   ├── Singularity
-│   ├── Singular Value
-│   ├── Condition Number
-│   ├── Manipulability
-│   ├── Redundancy
-│   └── Null Space
-│
-├── Constraints
-│   ├── Workspace
-│   ├── Joint Limit
-│   ├── Collision Constraint
-│   ├── Holonomic Constraint
-│   └── Nonholonomic Constraint
-│
-├── Robot Applications
-│   ├── Manipulator
-│   ├── Mobile Robot
-│   ├── Aerial Robot
-│   ├── Quadruped
-│   ├── Humanoid
-│   └── Parallel Robot
-│
-└── Calibration &amp; Verification
-    ├── Joint Calibration
-    ├── TCP Calibration
-    ├── Hand-Eye Calibration
-    ├── FK / IK Verification
-    └── Jacobian Verification
+<pre class="grid"><code class="language-text">Kinematics &amp; Spatial Mathematics
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motion Representation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DOF
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Configuration
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Configuration Space
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Position
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Orientation
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Pose
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mathematical Foundations
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Vector
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Matrix
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Norm
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dot Product
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cross Product
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Coordinate Systems
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> World Frame
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Body Frame
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Frame
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Tool Frame
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensor Frame
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Coordinate Conventions
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rotation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Euler Angle
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rotation Matrix
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Quaternion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Axis-Angle
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rotation Vector
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SLERP
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Spatial Mathematics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Homogeneous Transform
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Transformation Chain
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SO(3)
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SE(3)
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lie Group
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lie Algebra
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Adjoint
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Spatial Motion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Linear Velocity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Angular Velocity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Twist
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Wrench
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robot Kinematics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Kinematic Chain
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Forward Kinematics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inverse Kinematics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DH Parameters
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PoE
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robot Description
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Differential Kinematics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Jacobian
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Velocity Mapping
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Force Mapping
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Acceleration Mapping
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Pseudo-inverse
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Motion Capability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Singularity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Singular Value
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Condition Number
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Manipulability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Redundancy
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Null Space
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Constraints
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Workspace
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Limit
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Collision Constraint
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Holonomic Constraint
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Nonholonomic Constraint
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robot Applications
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Manipulator
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mobile Robot
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Aerial Robot
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Quadruped
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Humanoid
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Parallel Robot
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Calibration &amp; Verification
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> TCP Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hand-Eye Calibration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FK / IK Verification
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Jacobian Verification
 </code></pre>
 <hr>
 <h1 id="s2-42">2.42 本章觀念複習</h1>

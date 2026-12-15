@@ -21,11 +21,11 @@
 <h1 id="sR4-0">R4.0 本章導論</h1>
 <p>第三章的結論是：要準時，控制要放在專用的執行緒上，固定週期地讀感測、算命令、寫出去。</p>
 <p>一台六軸手臂，要讓 MoveIt 規劃好的軌跡真的動起來：</p>
-<pre><code class="language-text">MoveIt：一條軌跡（每個關節在每個時間要到哪裡）
-      ↓
-？？？：每 1 毫秒算一次，每個關節現在該輸出多少
-      ↓
-六顆馬達驅動器（透過 EtherCAT、CAN 或 USB）
+<pre class="grid"><code class="language-text">MoveIt<span class="w2">：</span><span class="w2">一</span><span class="w2">條</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">（</span><span class="w2">每</span><span class="w2">個</span><span class="w2">關</span><span class="w2">節</span><span class="w2">在</span><span class="w2">每</span><span class="w2">個</span><span class="w2">時</span><span class="w2">間</span><span class="w2">要</span><span class="w2">到</span><span class="w2">哪</span><span class="w2">裡</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">？</span><span class="w2">？</span><span class="w2">？</span><span class="w2">：</span><span class="w2">每</span> 1 <span class="w2">毫</span><span class="w2">秒</span><span class="w2">算</span><span class="w2">一</span><span class="w2">次</span><span class="w2">，</span><span class="w2">每</span><span class="w2">個</span><span class="w2">關</span><span class="w2">節</span><span class="w2">現</span><span class="w2">在</span><span class="w2">該</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">多</span><span class="w2">少</span>
+      <span class="w1">↓</span>
+<span class="w2">六</span><span class="w2">顆</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">（</span><span class="w2">透</span><span class="w2">過</span> EtherCAT<span class="w2">、</span>CAN <span class="w2">或</span> USB<span class="w2">）</span>
 </code></pre>
 <p>中間那一層要回答：</p>
 <ul>
@@ -37,29 +37,29 @@
 </ul>
 <p>ROS 2 裡負責這一層的，就是 <strong>ros2_control</strong>。第十三章 13.74 已經畫過它的架構；本章看這個架構<strong>怎麼影響控制的結果</strong>。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">ros2_control
-│
-├── 架構
-│   ├── 為什麼需要 ros2_control
-│   ├── read → update → write
-│   ├── 硬體介面
-│   └── 狀態介面與命令介面
-│
-├── 控制器
-│   ├── 控制器管理者
-│   ├── 常用控制器
-│   ├── Broadcaster
-│   └── 控制器串接
-│
-├── 時間與切換
-│   ├── 更新頻率與命令介面
-│   ├── 一個週期做不完
-│   └── 換控制器
-│
-└── 工程
-    ├── 模擬與真機用同一套控制器
-    ├── 限制與保護
-    └── 工程案例
+<pre class="grid"><code class="language-text">ros2_control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">架</span><span class="w2">構</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">為</span><span class="w2">什</span><span class="w2">麼</span><span class="w2">需</span><span class="w2">要</span> ros2_control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> read <span class="w1">→</span> update <span class="w1">→</span> write
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span><span class="w2">介</span><span class="w2">面</span><span class="w2">與</span><span class="w2">命</span><span class="w2">令</span><span class="w2">介</span><span class="w2">面</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">管</span><span class="w2">理</span><span class="w2">者</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">常</span><span class="w2">用</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Broadcaster
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">串</span><span class="w2">接</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">時</span><span class="w2">間</span><span class="w2">與</span><span class="w2">切</span><span class="w2">換</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">更</span><span class="w2">新</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">與</span><span class="w2">命</span><span class="w2">令</span><span class="w2">介</span><span class="w2">面</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">一</span><span class="w2">個</span><span class="w2">週</span><span class="w2">期</span><span class="w2">做</span><span class="w2">不</span><span class="w2">完</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">換</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">模</span><span class="w2">擬</span><span class="w2">與</span><span class="w2">真</span><span class="w2">機</span><span class="w2">用</span><span class="w2">同</span><span class="w2">一</span><span class="w2">套</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">限</span><span class="w2">制</span><span class="w2">與</span><span class="w2">保</span><span class="w2">護</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">案</span><span class="w2">例</span>
 </code></pre>
 <hr>
 <h1 id="h4">第一部分　架構</h1>
@@ -67,9 +67,9 @@
 <h2 id="h5">Why ros2_control</h2>
 <p>沒有 ros2_control 時，每台機器人都要自己寫一套「讀馬達、算控制、寫馬達」的程式。換一台手臂，控制器就要重寫；在模擬器裡測過的控制器，搬到真機上又要改。</p>
 <p>ros2_control 把這件事切成兩半：</p>
-<pre><code class="language-text">控制器：只管「拿到關節狀態，算出命令」
-   ↕ 標準的介面（位置、速度、力矩……）
-硬體介面：只管「怎麼跟這台機器的驅動器講話」
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">：</span><span class="w2">只</span><span class="w2">管</span><span class="w2">「</span><span class="w2">拿</span><span class="w2">到</span><span class="w2">關</span><span class="w2">節</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">，</span><span class="w2">算</span><span class="w2">出</span><span class="w2">命</span><span class="w2">令</span><span class="w2">」</span>
+   <span class="w1">↕</span> <span class="w2">標</span><span class="w2">準</span><span class="w2">的</span><span class="w2">介</span><span class="w2">面</span><span class="w2">（</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">力</span><span class="w2">矩</span><span class="w1">…</span><span class="w1">…</span><span class="w2">）</span>
+<span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span><span class="w2">：</span><span class="w2">只</span><span class="w2">管</span><span class="w2">「</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">跟</span><span class="w2">這</span><span class="w2">台</span><span class="w2">機</span><span class="w2">器</span><span class="w2">的</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">講</span><span class="w2">話</span><span class="w2">」</span>
 </code></pre>
 <p>這樣：</p>
 <ul>
@@ -81,10 +81,10 @@
 <h1 id="sR4-2">R4.2 read → update → write</h1>
 <h2 id="h6">The Control Loop</h2>
 <p>ros2_control 的核心是<strong>控制器管理者</strong>（controller manager）裡的一個固定週期迴圈：</p>
-<pre><code class="language-text">每一個週期（例如每 1 毫秒）：
-  read()   ：硬體介面從驅動器讀回關節位置、速度、力矩
-  update() ：每個啟用中的控制器，用剛讀到的狀態算出命令
-  write()  ：硬體介面把命令寫給驅動器
+<pre class="grid"><code class="language-text"><span class="w2">每</span><span class="w2">一</span><span class="w2">個</span><span class="w2">週</span><span class="w2">期</span><span class="w2">（</span><span class="w2">例</span><span class="w2">如</span><span class="w2">每</span> 1 <span class="w2">毫</span><span class="w2">秒</span><span class="w2">）</span><span class="w2">：</span>
+  read()   <span class="w2">：</span><span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span><span class="w2">從</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">讀</span><span class="w2">回</span><span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">力</span><span class="w2">矩</span>
+  update() <span class="w2">：</span><span class="w2">每</span><span class="w2">個</span><span class="w2">啟</span><span class="w2">用</span><span class="w2">中</span><span class="w2">的</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">，</span><span class="w2">用</span><span class="w2">剛</span><span class="w2">讀</span><span class="w2">到</span><span class="w2">的</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">算</span><span class="w2">出</span><span class="w2">命</span><span class="w2">令</span>
+  write()  <span class="w2">：</span><span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span><span class="w2">把</span><span class="w2">命</span><span class="w2">令</span><span class="w2">寫</span><span class="w2">給</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span>
 </code></pre>
 <p>這個迴圈的頻率由控制器管理者的 <code>update_rate</code> 參數設定。較新的版本裡，個別控制器也可以用比較低的頻率執行（例如每 10 個週期執行一次）。</p>
 <p>這就是第一章 1.20 的數位控制：取樣、計算、輸出，一個週期一次。差別在於，ros2_control 讓好幾個控制器共用同一個迴圈和同一份硬體資料。</p>
@@ -189,22 +189,22 @@
 <h2 id="h12">把狀態發出去</h2>
 <p>控制器在即時迴圈裡跑，其他節點（RViz、MoveIt、導航）要怎麼知道關節現在的角度？</p>
 <p><strong>Broadcaster</strong> 是一種只讀不寫的控制器：在迴圈裡讀狀態介面，然後發成一般的 Topic。</p>
-<pre><code class="language-text">硬體介面 → 狀態介面 → joint_state_broadcaster → /joint_states
-                                                    ↓
-                                         robot_state_publisher（R2.6）
-                                                    ↓
-                                                 TF 座標
+<pre class="grid"><code class="language-text"><span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span> <span class="w1">→</span> <span class="w2">狀</span><span class="w2">態</span><span class="w2">介</span><span class="w2">面</span> <span class="w1">→</span> joint_state_broadcaster <span class="w1">→</span> /joint_states
+                                                    <span class="w1">↓</span>
+                                         robot_state_publisher<span class="w2">（</span>R2.6<span class="w2">）</span>
+                                                    <span class="w1">↓</span>
+                                                 TF <span class="w2">座</span><span class="w2">標</span>
 </code></pre>
 <p>從即時迴圈把資料發到一般 Topic，不能讓迴圈等待發送完成。ros2_control 的控制器會用專門的「即時安全」工具：迴圈裡只把資料放進緩衝區，由另一條執行緒負責送出。反過來，從 Topic 收到的命令，也是先放進緩衝區，迴圈裡只拿最新的一筆。這就是第三章 R3.14「迴圈裡不等網路」的實際做法。</p>
 <hr>
 <h1 id="sR4-8">R4.8 控制器串接</h1>
 <h2 id="h13">Chaining Controllers</h2>
 <p>第六章 6.12 的串級控制，在 ros2_control 裡可以用<strong>控制器串接</strong>做出來：前一個控制器的輸出，直接當作後一個控制器的輸入，在<strong>同一個週期</strong>裡依序執行。</p>
-<pre><code class="language-text">diff_drive_controller（速度命令 → 左右輪目標速度）
-      ↓ 同一個週期內交給
-pid_controller × 2（輪子目標速度 → 馬達力矩）
-      ↓
-硬體介面
+<pre class="grid"><code class="language-text">diff_drive_controller<span class="w2">（</span><span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span> <span class="w1">→</span> <span class="w2">左</span><span class="w2">右</span><span class="w2">輪</span><span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span><span class="w2">）</span>
+      <span class="w1">↓</span> <span class="w2">同</span><span class="w2">一</span><span class="w2">個</span><span class="w2">週</span><span class="w2">期</span><span class="w2">內</span><span class="w2">交</span><span class="w2">給</span>
+pid_controller <span class="w1">×</span> 2<span class="w2">（</span><span class="w2">輪</span><span class="w2">子</span><span class="w2">目</span><span class="w2">標</span><span class="w2">速</span><span class="w2">度</span> <span class="w1">→</span> <span class="w2">馬</span><span class="w2">達</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span>
 </code></pre>
 <p>另一個例子是第九章 9.79.1 的導納控制：admittance_controller 用力感測修正軌跡，再交給下一個控制器。</p>
 <p>為什麼不用 Topic 串？因為 Topic 會排隊、會變舊（R3.3），而且不保證在同一個週期內送到。串接讓整條控制鏈<strong>在同一個週期內算完</strong>。</p>
@@ -213,11 +213,11 @@ pid_controller × 2（輪子目標速度 → 馬達力矩）
 <h1 id="sR4-9">R4.9 更新頻率與命令介面</h1>
 <h2 id="h15">Update Rate and Command Interface</h2>
 <p>送給驅動器的是<strong>力矩</strong>還是<strong>位置</strong>，決定了控制迴路在哪裡關起來：</p>
-<pre><code class="language-text">力矩命令：ros2_control 算 PD → 力矩 → 驅動器 → 馬達
-          （位置迴路在 ros2_control 裡，頻率 = update_rate）
+<pre class="grid"><code class="language-text"><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span><span class="w2">：</span>ros2_control <span class="w2">算</span> PD <span class="w1">→</span> <span class="w2">力</span><span class="w2">矩</span> <span class="w1">→</span> <span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span> <span class="w1">→</span> <span class="w2">馬</span><span class="w2">達</span>
+          <span class="w2">（</span><span class="w2">位</span><span class="w2">置</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">在</span> ros2_control <span class="w2">裡</span><span class="w2">，</span><span class="w2">頻</span><span class="w2">率</span> = update_rate<span class="w2">）</span>
 
-位置命令：ros2_control 送目標位置 → 驅動器自己算 PD → 馬達
-          （位置迴路在驅動器裡，每秒 4000 次）
+<span class="w2">位</span><span class="w2">置</span><span class="w2">命</span><span class="w2">令</span><span class="w2">：</span>ros2_control <span class="w2">送</span><span class="w2">目</span><span class="w2">標</span><span class="w2">位</span><span class="w2">置</span> <span class="w1">→</span> <span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">自</span><span class="w2">己</span><span class="w2">算</span> PD <span class="w1">→</span> <span class="w2">馬</span><span class="w2">達</span>
+          <span class="w2">（</span><span class="w2">位</span><span class="w2">置</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">在</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">裡</span><span class="w2">，</span><span class="w2">每</span><span class="w2">秒</span> 4000 <span class="w2">次</span><span class="w2">）</span>
 </code></pre>
 <p>示範中，一個關節要追一條正弦。兩種做法用同樣的 PD 增益，而且算出的命令都要<strong>晚一個週期</strong>才送到驅動器（讀、算、寫，再經過匯流排）。第 1 秒以後的平均誤差：</p>
 <div class="tbl"><table><thead>
@@ -354,17 +354,17 @@ pid_controller × 2（輪子目標速度 → 馬達力矩）
 <hr>
 <h1 id="sR4-14">R4.14 工程案例：六軸手臂</h1>
 <h2 id="h21">A Six-axis Arm</h2>
-<pre><code class="language-text">MoveIt 2 ──（Action：一條軌跡）──→ joint_trajectory_controller
-                                          │ 認領 6 個關節的 position 命令介面
-                                          ↓
-                控制器管理者（專用執行緒、每秒 1000 次）
-                     read → update → write
-                                          ↓
-                    硬體介面（EtherCAT，System 型）
-                                          ↓
-                  6 顆驅動器（各自每秒數千次的位置、速度、電流迴路）
+<pre class="grid"><code class="language-text">MoveIt 2 <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">（</span>Action<span class="w2">：</span><span class="w2">一</span><span class="w2">條</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> joint_trajectory_controller
+                                          <span class="w1 k k2502">│</span> <span class="w2">認</span><span class="w2">領</span> 6 <span class="w2">個</span><span class="w2">關</span><span class="w2">節</span><span class="w2">的</span> position <span class="w2">命</span><span class="w2">令</span><span class="w2">介</span><span class="w2">面</span>
+                                          <span class="w1">↓</span>
+                <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">管</span><span class="w2">理</span><span class="w2">者</span><span class="w2">（</span><span class="w2">專</span><span class="w2">用</span><span class="w2">執</span><span class="w2">行</span><span class="w2">緒</span><span class="w2">、</span><span class="w2">每</span><span class="w2">秒</span> 1000 <span class="w2">次</span><span class="w2">）</span>
+                     read <span class="w1">→</span> update <span class="w1">→</span> write
+                                          <span class="w1">↓</span>
+                    <span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span><span class="w2">（</span>EtherCAT<span class="w2">，</span>System <span class="w2">型</span><span class="w2">）</span>
+                                          <span class="w1">↓</span>
+                  6 <span class="w2">顆</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">（</span><span class="w2">各</span><span class="w2">自</span><span class="w2">每</span><span class="w2">秒</span><span class="w2">數</span><span class="w2">千</span><span class="w2">次</span><span class="w2">的</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">、</span><span class="w2">電</span><span class="w2">流</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">）</span>
 
-joint_state_broadcaster ──→ /joint_states ──→ robot_state_publisher ──→ TF
+joint_state_broadcaster <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> /joint_states <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> robot_state_publisher <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> TF
 </code></pre>
 <ul>
 <li>送<strong>位置</strong>命令：快的迴路在驅動器裡，ros2_control 偶爾晚一點也不會失控（R4.9、R4.10）。</li>
@@ -374,19 +374,19 @@ joint_state_broadcaster ──→ /joint_states ──→ robot_state_publisher 
 </ul>
 <hr>
 <h1 id="sR4-15">R4.15 本章技術知識地圖</h1>
-<pre><code class="language-text">怎麼切 ───── 控制器（算命令）↔ 標準介面 ↔ 硬體介面（接驅動器）
-   │          URDF 的 &lt;ros2_control&gt; 區塊描述接法
-   │
-怎麼跑 ───── 控制器管理者：read → update → write，固定週期
-   │          一個命令介面只能被一個控制器認領
-   │
-怎麼組 ───── 常用控制器、Broadcaster、控制器串接（同一個週期算完）
-   │
-時間 ─────── 力矩命令：頻率不夠會突然失控
-   │          位置命令：誤差慢慢變大，快的迴路在驅動器
-   │          overrun：一個週期做不完
-   │
-切換與保護 ─ 啟動時從目前狀態開始；限制、逾時；急停在硬體
+<pre class="grid"><code class="language-text"><span class="w2">怎</span><span class="w2">麼</span><span class="w2">切</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">（</span><span class="w2">算</span><span class="w2">命</span><span class="w2">令</span><span class="w2">）</span><span class="w1">↔</span> <span class="w2">標</span><span class="w2">準</span><span class="w2">介</span><span class="w2">面</span> <span class="w1">↔</span> <span class="w2">硬</span><span class="w2">體</span><span class="w2">介</span><span class="w2">面</span><span class="w2">（</span><span class="w2">接</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span><span class="w2">）</span>
+   <span class="w1 k k2502">│</span>          URDF <span class="w2">的</span> &lt;ros2_control&gt; <span class="w2">區</span><span class="w2">塊</span><span class="w2">描</span><span class="w2">述</span><span class="w2">接</span><span class="w2">法</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">怎</span><span class="w2">麼</span><span class="w2">跑</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">管</span><span class="w2">理</span><span class="w2">者</span><span class="w2">：</span>read <span class="w1">→</span> update <span class="w1">→</span> write<span class="w2">，</span><span class="w2">固</span><span class="w2">定</span><span class="w2">週</span><span class="w2">期</span>
+   <span class="w1 k k2502">│</span>          <span class="w2">一</span><span class="w2">個</span><span class="w2">命</span><span class="w2">令</span><span class="w2">介</span><span class="w2">面</span><span class="w2">只</span><span class="w2">能</span><span class="w2">被</span><span class="w2">一</span><span class="w2">個</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">認</span><span class="w2">領</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">怎</span><span class="w2">麼</span><span class="w2">組</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">常</span><span class="w2">用</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">、</span>Broadcaster<span class="w2">、</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">串</span><span class="w2">接</span><span class="w2">（</span><span class="w2">同</span><span class="w2">一</span><span class="w2">個</span><span class="w2">週</span><span class="w2">期</span><span class="w2">算</span><span class="w2">完</span><span class="w2">）</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">時</span><span class="w2">間</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span><span class="w2">：</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">不</span><span class="w2">夠</span><span class="w2">會</span><span class="w2">突</span><span class="w2">然</span><span class="w2">失</span><span class="w2">控</span>
+   <span class="w1 k k2502">│</span>          <span class="w2">位</span><span class="w2">置</span><span class="w2">命</span><span class="w2">令</span><span class="w2">：</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">慢</span><span class="w2">慢</span><span class="w2">變</span><span class="w2">大</span><span class="w2">，</span><span class="w2">快</span><span class="w2">的</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">在</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">器</span>
+   <span class="w1 k k2502">│</span>          overrun<span class="w2">：</span><span class="w2">一</span><span class="w2">個</span><span class="w2">週</span><span class="w2">期</span><span class="w2">做</span><span class="w2">不</span><span class="w2">完</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">切</span><span class="w2">換</span><span class="w2">與</span><span class="w2">保</span><span class="w2">護</span> <span class="w1 k k2500">─</span> <span class="w2">啟</span><span class="w2">動</span><span class="w2">時</span><span class="w2">從</span><span class="w2">目</span><span class="w2">前</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">開</span><span class="w2">始</span><span class="w2">；</span><span class="w2">限</span><span class="w2">制</span><span class="w2">、</span><span class="w2">逾</span><span class="w2">時</span><span class="w2">；</span><span class="w2">急</span><span class="w2">停</span><span class="w2">在</span><span class="w2">硬</span><span class="w2">體</span>
 </code></pre>
 <hr>
 <h1 id="sR4-16">R4.16 本章觀念複習</h1>

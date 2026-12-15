@@ -20,11 +20,11 @@
 <hr>
 <h1 id="sA5-0">A5.0 本章導論</h1>
 <p>前幾章的機器人，一次只學一件事。本章要看的是另一種做法：</p>
-<pre><code class="language-text">看到的畫面 ＋ 一句指令（例如「拿紅色的杯子」）
-      ↓
-一個很大的模型
-      ↓
-機器人的動作
+<pre class="grid"><code class="language-text"><span class="w2">看</span><span class="w2">到</span><span class="w2">的</span><span class="w2">畫</span><span class="w2">面</span> <span class="w2">＋</span> <span class="w2">一</span><span class="w2">句</span><span class="w2">指</span><span class="w2">令</span><span class="w2">（</span><span class="w2">例</span><span class="w2">如</span><span class="w2">「</span><span class="w2">拿</span><span class="w2">紅</span><span class="w2">色</span><span class="w2">的</span><span class="w2">杯</span><span class="w2">子</span><span class="w2">」</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">一</span><span class="w2">個</span><span class="w2">很</span><span class="w2">大</span><span class="w2">的</span><span class="w2">模</span><span class="w2">型</span>
+      <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">的</span><span class="w2">動</span><span class="w2">作</span>
 </code></pre>
 <p>這種模型叫做 <strong>VLA</strong>（Vision-Language-Action，看、聽、動）。第十四章 14.68～14.75 已經介紹過它的架構與代表模型，本章不重講，而是回答四個問題：</p>
 <div class="tbl"><table><thead>
@@ -134,15 +134,15 @@
 </ul>
 <p>一開始，這些方向都是隨便給的，所以模型根本不知道「紅」是哪個顏色。</p>
 <p>訓練的每一步：</p>
-<pre><code class="language-text">拿一筆示範：桌上有哪 3 個方塊、指令說什麼、示範的人拿了哪一個
-      ↓
-模型先猜：每個方塊是正確答案的機率
-      ↓
-對答案：正確的那個，機率應該是 100%
-      ↓
-調整方向：讓「指令的詞」轉向正確的顏色，遠離錯的顏色
-      ↓
-換下一筆，重複很多次
+<pre class="grid"><code class="language-text"><span class="w2">拿</span><span class="w2">一</span><span class="w2">筆</span><span class="w2">示</span><span class="w2">範</span><span class="w2">：</span><span class="w2">桌</span><span class="w2">上</span><span class="w2">有</span><span class="w2">哪</span> 3 <span class="w2">個</span><span class="w2">方</span><span class="w2">塊</span><span class="w2">、</span><span class="w2">指</span><span class="w2">令</span><span class="w2">說</span><span class="w2">什</span><span class="w2">麼</span><span class="w2">、</span><span class="w2">示</span><span class="w2">範</span><span class="w2">的</span><span class="w2">人</span><span class="w2">拿</span><span class="w2">了</span><span class="w2">哪</span><span class="w2">一</span><span class="w2">個</span>
+      <span class="w1">↓</span>
+<span class="w2">模</span><span class="w2">型</span><span class="w2">先</span><span class="w2">猜</span><span class="w2">：</span><span class="w2">每</span><span class="w2">個</span><span class="w2">方</span><span class="w2">塊</span><span class="w2">是</span><span class="w2">正</span><span class="w2">確</span><span class="w2">答</span><span class="w2">案</span><span class="w2">的</span><span class="w2">機</span><span class="w2">率</span>
+      <span class="w1">↓</span>
+<span class="w2">對</span><span class="w2">答</span><span class="w2">案</span><span class="w2">：</span><span class="w2">正</span><span class="w2">確</span><span class="w2">的</span><span class="w2">那</span><span class="w2">個</span><span class="w2">，</span><span class="w2">機</span><span class="w2">率</span><span class="w2">應</span><span class="w2">該</span><span class="w2">是</span> 100%
+      <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">整</span><span class="w2">方</span><span class="w2">向</span><span class="w2">：</span><span class="w2">讓</span><span class="w2">「</span><span class="w2">指</span><span class="w2">令</span><span class="w2">的</span><span class="w2">詞</span><span class="w2">」</span><span class="w2">轉</span><span class="w2">向</span><span class="w2">正</span><span class="w2">確</span><span class="w2">的</span><span class="w2">顏</span><span class="w2">色</span><span class="w2">，</span><span class="w2">遠</span><span class="w2">離</span><span class="w2">錯</span><span class="w2">的</span><span class="w2">顏</span><span class="w2">色</span>
+      <span class="w1">↓</span>
+<span class="w2">換</span><span class="w2">下</span><span class="w2">一</span><span class="w2">筆</span><span class="w2">，</span><span class="w2">重</span><span class="w2">複</span><span class="w2">很</span><span class="w2">多</span><span class="w2">次</span>
 </code></pre>
 <p>注意：<strong>從來沒有人告訴它「紅就是這個顏色」</strong>。它只看到示範的人在聽到「紅」的時候拿了哪個方塊，自己慢慢對起來。</p>
 <p>在示範的設定下（從零開始、20 條示範反覆學）：</p>
@@ -239,13 +239,13 @@
 <h1 id="sA5-5">A5.5 微調：不用從頭來</h1>
 <p>從頭訓練一個大 VLA，要很多台顯示卡、很多萬條示範。一般的實驗室或學校做不到。</p>
 <p>比較實際的做法是<strong>微調</strong>（Fine-tuning）：拿別人訓練好的模型，用自己機器人的少量示範接著訓練。</p>
-<pre><code class="language-text">別人訓練好的 VLA（看過很多機器人、很多任務）
-      ↓
-收集自己機器人做這個任務的示範（AI 篇第三章）
-      ↓
-接著訓練一小段時間
-      ↓
-在自己的機器人上測試（AI 篇第四章）
+<pre class="grid"><code class="language-text"><span class="w2">別</span><span class="w2">人</span><span class="w2">訓</span><span class="w2">練</span><span class="w2">好</span><span class="w2">的</span> VLA<span class="w2">（</span><span class="w2">看</span><span class="w2">過</span><span class="w2">很</span><span class="w2">多</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">、</span><span class="w2">很</span><span class="w2">多</span><span class="w2">任</span><span class="w2">務</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">收</span><span class="w2">集</span><span class="w2">自</span><span class="w2">己</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">做</span><span class="w2">這</span><span class="w2">個</span><span class="w2">任</span><span class="w2">務</span><span class="w2">的</span><span class="w2">示</span><span class="w2">範</span><span class="w2">（</span>AI <span class="w2">篇</span><span class="w2">第</span><span class="w2">三</span><span class="w2">章</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">接</span><span class="w2">著</span><span class="w2">訓</span><span class="w2">練</span><span class="w2">一</span><span class="w2">小</span><span class="w2">段</span><span class="w2">時</span><span class="w2">間</span>
+      <span class="w1">↓</span>
+<span class="w2">在</span><span class="w2">自</span><span class="w2">己</span><span class="w2">的</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">上</span><span class="w2">測</span><span class="w2">試</span><span class="w2">（</span>AI <span class="w2">篇</span><span class="w2">第</span><span class="w2">四</span><span class="w2">章</span><span class="w2">）</span>
 </code></pre>
 <p>規模的例子：</p>
 <div class="tbl"><table><thead>
@@ -331,15 +331,15 @@
 <hr>
 <h1 id="sA5-8">A5.8 快慢兩層</h1>
 <p>常見的解法，是把工作分成兩層：</p>
-<pre><code class="language-text">慢的一層：大模型
-  看畫面、聽指令，想「接下來要做什麼」
-  一秒幾次到十幾次
-      ↓ 給目標，或給一段接下來的動作
-快的一層：小模型或傳統控制器
-  照著目標一直修正
-  一秒上百次
-      ↓
-馬達
+<pre class="grid"><code class="language-text"><span class="w2">慢</span><span class="w2">的</span><span class="w2">一</span><span class="w2">層</span><span class="w2">：</span><span class="w2">大</span><span class="w2">模</span><span class="w2">型</span>
+  <span class="w2">看</span><span class="w2">畫</span><span class="w2">面</span><span class="w2">、</span><span class="w2">聽</span><span class="w2">指</span><span class="w2">令</span><span class="w2">，</span><span class="w2">想</span><span class="w2">「</span><span class="w2">接</span><span class="w2">下</span><span class="w2">來</span><span class="w2">要</span><span class="w2">做</span><span class="w2">什</span><span class="w2">麼</span><span class="w2">」</span>
+  <span class="w2">一</span><span class="w2">秒</span><span class="w2">幾</span><span class="w2">次</span><span class="w2">到</span><span class="w2">十</span><span class="w2">幾</span><span class="w2">次</span>
+      <span class="w1">↓</span> <span class="w2">給</span><span class="w2">目</span><span class="w2">標</span><span class="w2">，</span><span class="w2">或</span><span class="w2">給</span><span class="w2">一</span><span class="w2">段</span><span class="w2">接</span><span class="w2">下</span><span class="w2">來</span><span class="w2">的</span><span class="w2">動</span><span class="w2">作</span>
+<span class="w2">快</span><span class="w2">的</span><span class="w2">一</span><span class="w2">層</span><span class="w2">：</span><span class="w2">小</span><span class="w2">模</span><span class="w2">型</span><span class="w2">或</span><span class="w2">傳</span><span class="w2">統</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span>
+  <span class="w2">照</span><span class="w2">著</span><span class="w2">目</span><span class="w2">標</span><span class="w2">一</span><span class="w2">直</span><span class="w2">修</span><span class="w2">正</span>
+  <span class="w2">一</span><span class="w2">秒</span><span class="w2">上</span><span class="w2">百</span><span class="w2">次</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span>
 </code></pre>
 <p>例子：</p>
 <ul>
@@ -387,14 +387,14 @@
 <h1 id="h6">第四部分　語言模型指揮機器人</h1>
 <h1 id="sA5-9">A5.9 把一句話拆成步驟</h1>
 <p>還有一種做法，不讓大模型直接控制馬達，而是讓<strong>語言模型</strong>（像聊天機器人那樣的模型）負責「想步驟」：</p>
-<pre><code class="language-text">「把紅色杯子拿到廚房」
-      ↓ 語言模型
-1. 找：紅色杯子
-2. 拿起：紅色杯子
-3. 走到：廚房
-4. 放下：紅色杯子
-      ↓
-每一步交給機器人本來就會的動作（例如第三章學會的模仿策略）
+<pre class="grid"><code class="language-text"><span class="w2">「</span><span class="w2">把</span><span class="w2">紅</span><span class="w2">色</span><span class="w2">杯</span><span class="w2">子</span><span class="w2">拿</span><span class="w2">到</span><span class="w2">廚</span><span class="w2">房</span><span class="w2">」</span>
+      <span class="w1">↓</span> <span class="w2">語</span><span class="w2">言</span><span class="w2">模</span><span class="w2">型</span>
+1. <span class="w2">找</span><span class="w2">：</span><span class="w2">紅</span><span class="w2">色</span><span class="w2">杯</span><span class="w2">子</span>
+2. <span class="w2">拿</span><span class="w2">起</span><span class="w2">：</span><span class="w2">紅</span><span class="w2">色</span><span class="w2">杯</span><span class="w2">子</span>
+3. <span class="w2">走</span><span class="w2">到</span><span class="w2">：</span><span class="w2">廚</span><span class="w2">房</span>
+4. <span class="w2">放</span><span class="w2">下</span><span class="w2">：</span><span class="w2">紅</span><span class="w2">色</span><span class="w2">杯</span><span class="w2">子</span>
+      <span class="w1">↓</span>
+<span class="w2">每</span><span class="w2">一</span><span class="w2">步</span><span class="w2">交</span><span class="w2">給</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">本</span><span class="w2">來</span><span class="w2">就</span><span class="w2">會</span><span class="w2">的</span><span class="w2">動</span><span class="w2">作</span><span class="w2">（</span><span class="w2">例</span><span class="w2">如</span><span class="w2">第</span><span class="w2">三</span><span class="w2">章</span><span class="w2">學</span><span class="w2">會</span><span class="w2">的</span><span class="w2">模</span><span class="w2">仿</span><span class="w2">策</span><span class="w2">略</span><span class="w2">）</span>
 </code></pre>
 <p>2022 年 Google 的 SayCan 就是這種想法：語言模型提出「哪些步驟有用」，另外再判斷「機器人現在做不做得到」，兩者一起決定下一步。他們的結果：選對步驟的比例是 84%，真的做成功是 74%。</p>
 <p>也就是說，<strong>就算步驟想對了，做起來還是可能失敗</strong>；而步驟本身也有 16% 是錯的。</p>

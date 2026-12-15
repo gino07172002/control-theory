@@ -11,7 +11,7 @@
 <body class="">
 <header><button id="menu" type="button" aria-label="開關目錄">☰</button><a href="index.html">機器人運動控制：原理、系統架構與工程應用</a></header>
 <div class="wrap">
-<nav id="side"><p class="t">第七章　路徑與軌跡規劃</p><ul><li><a href="#s7-0">7.0 本章導論</a></li><li><a href="#s7-1">7.1 路徑、軌跡與運動命令</a></li><li><a href="#s7-2">7.2 運動規劃的系統層級</a></li><li><a href="#s7-3">7.3 構型空間</a></li><li><a href="#s7-4">7.4 自由空間與障礙物空間</a></li><li><a href="#s7-5">7.5 運動軌跡的物理量</a></li><li><a href="#s7-6">7.6 軌跡連續性</a></li><li><a href="#s7-7">7.7 線性插值</a></li><li><a href="#s7-8">7.8 PTP、LIN 與 CIRC 運動</a></li><li><a href="#s7-9">7.9 時間縮放</a></li><li><a href="#s7-10">7.10 梯形速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-11">7.11 三角形速度曲線</a></li><li><a href="#s7-12">7.12 S-curve 速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-13">7.13 多項式軌跡</a></li><li><a href="#s7-14">7.14 三次多項式軌跡</a></li><li><a href="#s7-15">7.15 五次多項式軌跡</a><span title="有互動示範"> ●</span></li><li><a href="#s7-16">7.16 Minimum Jerk Trajectory</a></li><li><a href="#s7-17">7.17 Minimum Snap Trajectory</a></li><li><a href="#s7-18">7.18 多段軌跡與航點通過</a></li><li><a href="#s7-19">7.19 多軸同步</a></li><li><a href="#s7-20">7.20 Online Trajectory Generation</a></li><li><a href="#s7-21">7.21 Bézier Curve</a><span title="有互動示範"> ●</span></li><li><a href="#s7-22">7.22 B-spline</a></li><li><a href="#s7-23">7.23 其他曲線表示方法</a></li><li><a href="#s7-24">7.24 路徑曲率</a></li><li><a href="#s7-25">7.25 姿態軌跡與旋轉插值</a></li><li><a href="#s7-26">7.26 路徑平滑</a></li><li><a href="#s7-27">7.27 環境地圖表示</a></li><li><a href="#s7-28">7.28 Costmap</a></li><li><a href="#s7-29">7.29 SDF 與 ESDF</a></li><li><a href="#s7-30">7.30 碰撞檢查</a></li><li><a href="#s7-31">7.31 路徑規劃演算法的基本分類</a></li><li><a href="#s7-32">7.32 Graph Search</a></li><li><a href="#s7-33">7.33 Dijkstra</a></li><li><a href="#s7-34">7.34 A* 搜尋演算法</a><span title="有互動示範"> ●</span></li><li><a href="#s7-35">7.35 D* 與 D* Lite</a></li><li><a href="#s7-36">7.36 Theta*</a></li><li><a href="#s7-37">7.37 非完整運動約束</a></li><li><a href="#s7-38">7.38 Dubins 與 Reeds-Shepp Path</a></li><li><a href="#s7-39">7.39 Hybrid A*</a></li><li><a href="#s7-40">7.40 State Lattice</a></li><li><a href="#s7-41">7.41 取樣式運動規劃</a></li><li><a href="#s7-42">7.42 RRT</a><span title="有互動示範"> ●</span></li><li><a href="#s7-43">7.43 RRT-Connect</a></li><li><a href="#s7-44">7.44 RRT*</a></li><li><a href="#s7-45">7.45 Informed RRT*</a><span title="有互動示範"> ●</span></li><li><a href="#s7-46">7.46 PRM</a></li><li><a href="#s7-47">7.47 OMPL 運動規劃函式庫</a></li><li><a href="#s7-48">7.48 規劃演算法的完備性與最佳性</a></li><li><a href="#s7-49">7.49 時間參數化</a></li><li><a href="#s7-50">7.50 TOPP 與 TOPPRA</a></li><li><a href="#s7-51">7.51 運動學可行性與動力學可行性</a></li><li><a href="#s7-52">7.52 Kinodynamic Planning</a></li><li><a href="#s7-53">7.53 軌跡最佳化</a></li><li><a href="#s7-54">7.54 CHOMP</a></li><li><a href="#s7-55">7.55 STOMP</a></li><li><a href="#s7-56">7.56 TrajOpt</a></li><li><a href="#s7-57">7.57 Direct Shooting</a></li><li><a href="#s7-58">7.58 Direct Collocation</a></li><li><a href="#s7-59">7.59 Differential Flatness</a></li><li><a href="#s7-60">7.60 Safe Corridor</a></li><li><a href="#s7-61">7.61 人工位能場</a><span title="有互動示範"> ●</span></li><li><a href="#s7-62">7.62 Global Planner 與 Local Planner</a></li><li><a href="#s7-63">7.63 Dynamic Window Approach</a><span title="有互動示範"> ●</span></li><li><a href="#s7-64">7.64 Timed Elastic Band</a></li><li><a href="#s7-65">7.65 MPC 與 MPPI 局部規劃</a><span title="有互動示範"> ●</span></li><li><a href="#s7-66">7.66 移動障礙物規劃</a></li><li><a href="#s7-67">7.67 即時重規劃</a></li><li><a href="#s7-68">7.68 煞車距離與緊急軌跡</a></li><li><a href="#s7-69">7.69 軌跡追蹤控制</a></li><li><a href="#s7-70">7.70 Path Following 與 Trajectory Tracking</a></li><li><a href="#s7-71">7.71 規劃與控制頻寬的關係</a></li><li><a href="#s7-72">7.72 PX4 軌跡規劃架構</a></li><li><a href="#s7-73">7.73 PX4 Offboard 與外部運動規劃</a></li><li><a href="#s7-74">7.74 機械手臂與 MoveIt 2</a></li><li><a href="#s7-75">7.75 AMR 與 ROS 2 Nav2</a></li><li><a href="#s7-76">7.76 四足機器人的運動規劃</a></li><li><a href="#s7-77">7.77 人形機器人的全身運動規劃</a></li><li><a href="#s7-78">7.78 多機器人運動規劃</a></li><li><a href="#s7-79">7.79 AI 與學習式運動規劃</a></li><li><a href="#s7-80">7.80 常見規劃演算法總比較</a></li><li><a href="#s7-81">7.81 常見運動規劃軟體</a></li><li><a href="#s7-82">7.82 常見規劃問題與診斷</a></li><li><a href="#s7-83">7.83 運動規劃性能評估</a></li><li><a href="#s7-84">7.84 運動規劃測試與驗證</a></li><li><a href="#s7-85">7.85 完整運動規劃與控制架構</a></li><li><a href="#s7-86">7.86 本章核心公式</a></li><li><a href="#s7-87">7.87 本章技術知識地圖</a></li><li><a href="#s7-88">7.88 本章觀念複習</a></li><li><a href="#s7-89">7.89 本章總結</a></li><li class="part"><a href="#h269">延伸閱讀</a></li><li class="part"><a href="#h274">下一章　任務空間控制與多自由度協調</a></li></ul></nav>
+<nav id="side"><p class="t">第七章　路徑與軌跡規劃</p><ul><li><a href="#s7-0">7.0 本章導論</a></li><li><a href="#s7-1">7.1 路徑、軌跡與運動命令</a></li><li><a href="#s7-2">7.2 運動規劃的系統層級</a></li><li><a href="#s7-3">7.3 構型空間</a></li><li><a href="#s7-4">7.4 自由空間與障礙物空間</a></li><li><a href="#s7-5">7.5 運動軌跡的物理量</a></li><li><a href="#s7-6">7.6 軌跡連續性</a></li><li><a href="#s7-7">7.7 線性插值</a></li><li><a href="#s7-8">7.8 PTP、LIN 與 CIRC 運動</a></li><li><a href="#s7-9">7.9 時間縮放</a></li><li><a href="#s7-10">7.10 梯形速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-11">7.11 三角形速度曲線</a></li><li><a href="#s7-12">7.12 S-curve 速度曲線</a><span title="有互動示範"> ●</span></li><li><a href="#s7-13">7.13 多項式軌跡</a></li><li><a href="#s7-14">7.14 三次多項式軌跡</a></li><li><a href="#s7-15">7.15 五次多項式軌跡</a><span title="有互動示範"> ●</span></li><li><a href="#s7-16">7.16 Minimum Jerk Trajectory</a></li><li><a href="#s7-17">7.17 Minimum Snap Trajectory</a></li><li><a href="#s7-18">7.18 多段軌跡與航點通過</a></li><li><a href="#s7-19">7.19 多軸同步</a></li><li><a href="#s7-20">7.20 Online Trajectory Generation</a></li><li><a href="#s7-21">7.21 Bézier Curve</a><span title="有互動示範"> ●</span></li><li><a href="#s7-22">7.22 B-spline</a></li><li><a href="#s7-23">7.23 其他曲線表示方法</a></li><li><a href="#s7-24">7.24 路徑曲率</a></li><li><a href="#s7-25">7.25 姿態軌跡與旋轉插值</a></li><li><a href="#s7-26">7.26 路徑平滑</a></li><li><a href="#s7-27">7.27 環境地圖表示</a></li><li><a href="#s7-28">7.28 Costmap</a></li><li><a href="#s7-29">7.29 SDF 與 ESDF</a></li><li><a href="#s7-30">7.30 碰撞檢查</a></li><li><a href="#s7-31">7.31 路徑規劃演算法的基本分類</a></li><li><a href="#s7-32">7.32 Graph Search</a></li><li><a href="#s7-33">7.33 Dijkstra</a></li><li><a href="#s7-34">7.34 A* 搜尋演算法</a><span title="有互動示範"> ●</span></li><li><a href="#s7-35">7.35 D* 與 D* Lite</a></li><li><a href="#s7-36">7.36 Theta*</a></li><li><a href="#s7-37">7.37 非完整運動約束</a><span title="有互動示範"> ●</span></li><li><a href="#s7-38">7.38 Dubins 與 Reeds-Shepp Path</a></li><li><a href="#s7-39">7.39 Hybrid A*</a></li><li><a href="#s7-40">7.40 State Lattice</a></li><li><a href="#s7-41">7.41 取樣式運動規劃</a></li><li><a href="#s7-42">7.42 RRT</a><span title="有互動示範"> ●</span></li><li><a href="#s7-43">7.43 RRT-Connect</a></li><li><a href="#s7-44">7.44 RRT*</a></li><li><a href="#s7-45">7.45 Informed RRT*</a><span title="有互動示範"> ●</span></li><li><a href="#s7-46">7.46 PRM</a><span title="有互動示範"> ●</span></li><li><a href="#s7-47">7.47 OMPL 運動規劃函式庫</a></li><li><a href="#s7-48">7.48 規劃演算法的完備性與最佳性</a></li><li><a href="#s7-49">7.49 時間參數化</a></li><li><a href="#s7-50">7.50 TOPP 與 TOPPRA</a></li><li><a href="#s7-51">7.51 運動學可行性與動力學可行性</a></li><li><a href="#s7-52">7.52 Kinodynamic Planning</a></li><li><a href="#s7-53">7.53 軌跡最佳化</a></li><li><a href="#s7-54">7.54 CHOMP</a></li><li><a href="#s7-55">7.55 STOMP</a></li><li><a href="#s7-56">7.56 TrajOpt</a></li><li><a href="#s7-57">7.57 Direct Shooting</a></li><li><a href="#s7-58">7.58 Direct Collocation</a></li><li><a href="#s7-59">7.59 Differential Flatness</a></li><li><a href="#s7-60">7.60 Safe Corridor</a></li><li><a href="#s7-61">7.61 人工位能場</a><span title="有互動示範"> ●</span></li><li><a href="#s7-62">7.62 Global Planner 與 Local Planner</a></li><li><a href="#s7-63">7.63 Dynamic Window Approach</a><span title="有互動示範"> ●</span></li><li><a href="#s7-64">7.64 Timed Elastic Band</a></li><li><a href="#s7-65">7.65 MPC 與 MPPI 局部規劃</a><span title="有互動示範"> ●</span></li><li><a href="#s7-66">7.66 移動障礙物規劃</a></li><li><a href="#s7-67">7.67 即時重規劃</a></li><li><a href="#s7-68">7.68 煞車距離與緊急軌跡</a></li><li><a href="#s7-69">7.69 軌跡追蹤控制</a></li><li><a href="#s7-70">7.70 Path Following 與 Trajectory Tracking</a></li><li><a href="#s7-71">7.71 規劃與控制頻寬的關係</a></li><li><a href="#s7-72">7.72 PX4 軌跡規劃架構</a></li><li><a href="#s7-73">7.73 PX4 Offboard 與外部運動規劃</a></li><li><a href="#s7-74">7.74 機械手臂與 MoveIt 2</a></li><li><a href="#s7-75">7.75 AMR 與 ROS 2 Nav2</a></li><li><a href="#s7-76">7.76 四足機器人的運動規劃</a></li><li><a href="#s7-77">7.77 人形機器人的全身運動規劃</a></li><li><a href="#s7-78">7.78 多機器人運動規劃</a></li><li><a href="#s7-79">7.79 AI 與學習式運動規劃</a></li><li><a href="#s7-80">7.80 常見規劃演算法總比較</a></li><li><a href="#s7-81">7.81 常見運動規劃軟體</a></li><li><a href="#s7-82">7.82 常見規劃問題與診斷</a></li><li><a href="#s7-83">7.83 運動規劃性能評估</a></li><li><a href="#s7-84">7.84 運動規劃測試與驗證</a></li><li><a href="#s7-85">7.85 完整運動規劃與控制架構</a></li><li><a href="#s7-86">7.86 本章核心公式</a></li><li><a href="#s7-87">7.87 本章技術知識地圖</a></li><li><a href="#s7-88">7.88 本章觀念複習</a></li><li><a href="#s7-89">7.89 本章總結</a></li><li class="part"><a href="#h269">延伸閱讀</a></li><li class="part"><a href="#h274">下一章　任務空間控制與多自由度協調</a></li></ul></nav>
 <main>
 <article>
 <details class="pre"><summary>原稿前言</summary>
@@ -1365,6 +1365,8 @@ Snap
 </code></pre>
 <p>在適當的理想飛行器模型與非退化條件下，這些高階導數可以用於建立姿態、角速度及力矩前饋。</p>
 <p>因此高階平滑軌跡有助於改善高動態飛行的控制命令品質。</p>
+<p>把上面兩張圖串成一句話：推力的大小與方向對應加速度；機體轉動的角速度對應 Jerk；機體的角加速度，也就是馬達要產生的力矩（四顆馬達之間的推力差），對應 Snap。Mellinger 與 Kumar 證明了四旋翼的控制輸入可以完全由位置與偏航角的軌跡算出來，算式裡位置最高只出現到四次微分；後續文獻常把它說成：馬達命令與姿態角加速度，和路徑的 Snap 成正比。</p>
+<p>所以 Snap 如果劇烈跳動或出現尖峰，代表馬達要在一瞬間產生很大的力矩：輕則機身抖動，重則馬達頂到上限（飽和），力矩給不夠，姿態就跟不上軌跡，甚至失控。把 Snap 的平方積分壓到最小，就是讓馬達命令盡量平順、姿態變化盡量柔和。這和 7.12 用 Jerk 上限讓手臂少晃是同一個道理，只是無人機從軌跡到馬達之間，又多隔了一次微分。</p>
 <h2 id="h61">7.17.2 多段 Minimum Snap</h2>
 <p>假設無人機需要依序經過多個航點：</p>
 <pre class="grid"><code class="language-text"><span class="w2">起</span><span class="w2">點</span> <span class="w1">●</span>
@@ -2417,6 +2419,38 @@ A*<span class="w2">：</span>
 <h2 id="h126">7.37.3 規劃上的影響</h2>
 <p>如果 A* 只考慮二維位置，可能產生車輛無法直接執行的直角轉彎。</p>
 <p>因此需要將航向、轉向能力及其他運動限制納入規劃。</p>
+<p>本節末的示範讓三種機器人都「往左平移 1 公尺、車頭方向不變」（汽車的軸距 0.5 m、最大轉向角 35°，最小轉彎半徑約 0.71 m）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>機器人</th>
+<th>怎麼做到</th>
+<th>走的距離</th>
+<th>機身側向速度最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全向輪平台</td>
+<td>直接往左平移</td>
+<td>1.00 m</td>
+<td>0.50 m/s</td>
+</tr>
+<tr>
+<td>差速輪機器人</td>
+<td>原地左轉 90°、前進 1 m、原地右轉 90°</td>
+<td>1.00 m，另加原地轉兩次</td>
+<td>0</td>
+</tr>
+<tr>
+<td>汽車</td>
+<td>方向盤打滿往左、再打滿往右，畫一個 S，再倒車回來</td>
+<td>3.17 m，換方向 1 次</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div><p>三種都到得了同一個位置與方向，差別只在怎麼走。這就是非完整約束的意思：它限制的是<strong>每一瞬間能往哪個方向動</strong>（輪子不能側滑，機身的側向速度永遠是 0），而不是<strong>最後能到哪裡</strong>。全向輪平台沒有這個限制，所以是完整（Holonomic）的。</p>
+<p>因此規劃時不能只看位置，還要把車頭方向與轉彎能力一起考慮；下一節的 Dubins 與 Reeds-Shepp 路徑，就是在處理汽車這一類的情況。</p>
+<section class="demo" data-demo="7.37"></section>
 <hr>
 <h1 id="s7-38">7.38 Dubins 與 Reeds-Shepp Path</h1>
 <p>這兩類路徑模型經常用於具有最小轉彎半徑限制的車輛。</p>
@@ -2745,9 +2779,43 @@ A <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span cl
 </tbody>
 </table></div><p>例如工廠內的機械手臂，經常需要在相同工作環境中進行不同起終點的搬運任務，此時建立可重複利用的 Roadmap 可能具有價值。</p>
 <p>環境發生變化後，相關節點與連線的有效性仍需要重新確認。</p>
+<p>本節末的示範把這個差異量出來：同一張地圖連續做 6 次不同起終點的查詢，比較累計的碰撞檢查次數（規劃時最花時間的步驟）：</p>
+<div class="tbl"><table><thead>
+<tr>
+<th>第幾次查詢</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RRT 累計</td>
+<td>214</td>
+<td>347</td>
+<td>403</td>
+<td>609</td>
+<td>827</td>
+<td>1126</td>
+</tr>
+<tr>
+<td>PRM 累計</td>
+<td>736</td>
+<td>752</td>
+<td>768</td>
+<td>784</td>
+<td>800</td>
+<td>816</td>
+</tr>
+</tbody>
+</table></div><p>PRM 第一次先花 720 次建路網，之後每次查詢只要 16 次，用來把起點與終點接上路網；RRT 每次都從頭長一棵樹，這張地圖上每次要 56～299 次。只查一兩次時 RRT 比較省，查到第 5 次，PRM 的累計就比較少了。實際數字依地圖與取樣方式而定，但「先付一筆、之後每次很便宜」的形狀，就是 PRM 適合固定環境重複查詢的原因。</p>
 <h2 id="h145">7.46.2 PRM*</h2>
 <p>PRM* 是具有相應漸近最佳性設計的 PRM 變形方法。</p>
 <p>取樣及連接規則需要符合相關理論條件，才能建立最佳性結論。</p>
+<section class="demo" data-demo="7.46"></section>
 <hr>
 <h1 id="s7-47">7.47 OMPL 運動規劃函式庫</h1>
 <h2 id="h146">Open Motion Planning Library</h2>

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import cjkImport from 'markdown-it-cjk-friendly';
 import katex from 'katex';
+import { WIDE, chars } from './grid.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...a) => path.join(ROOT, ...a);
@@ -33,16 +34,13 @@ const md = new MarkdownIt({ html: false, linkify: false }).use(cjk);
 md.renderer.rules.table_open = () => '<div class="tbl"><table>';
 md.renderer.rules.table_close = () => '</table></div>';
 
-// 原稿的文字圖以「中文、全形 = 2 格，其他 = 1 格」對齊，但網頁字型裡中文不是英文的剛好兩倍寬，
-// 缺字的符號又會換字型，所以把每個非 ASCII 字元放進固定寬度的格子，對齊就不依賴字型。
-const WIDE = c => (c >= 0x1100 && c <= 0x115f) || (c >= 0x2e80 && c <= 0xa4cf && c !== 0x303f) ||
-  (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0xfe30 && c <= 0xfe4f) ||
-  (c >= 0xff00 && c <= 0xff60) || (c >= 0xffe0 && c <= 0xffe6) || (c >= 0x20000 && c <= 0x3fffd);
+// 網頁字型裡中文不是英文的剛好兩倍寬，缺字的符號又會換字型，
+// 所以把每個非 ASCII 字元放進固定寬度的格子（規則見 grid.mjs），對齊就不依賴字型。
 // 線條、轉角、斜線、方塊由 style.css 在格子裡畫出來，上下左右才接得起來
 const DRAWN = new Set('─│┌┐└┘╭╮╰╯├┤┬┴┼╲╱╳█▓▒░');
 function gridText(s) {
   let out = '';
-  for (const [ch] of s.matchAll(/.[̀-ͯ]*/gsu)) {
+  for (const ch of chars(s)) {
     const c = ch.codePointAt(0);
     if (c < 128 && ch.length === 1) { out += esc(ch); continue; }
     const cls = WIDE(c) ? 'w2' : DRAWN.has(ch) ? `w1 k k${c.toString(16)}` : 'w1';

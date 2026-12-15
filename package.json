@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check-text.mjs",
+    "check": "node scripts/check-text.mjs && node scripts/check-diagrams.mjs",
     "test": "node scripts/test-claims.mjs && node scripts/test-demos.mjs"
   },
   "devDependencies": {

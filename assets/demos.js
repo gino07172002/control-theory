@@ -1318,9 +1318,39 @@ D('5.12', '小偏差，積分後變成大錯誤', '陀螺儀完全沒轉，但�
   const b = u.range('固定偏差', -1, 1, .05, .3, ' °/s'), n = u.range('雜訊', 0, 5, .1, 1, ' °/s'); let sd = 1; u.btn('換一組雜訊', () => sd++); const g = u.cv(300);
   u.draw(() => { const R = rng(sd); let a = 0; const r = seq(601, i => { const w = b.v + n.v * R.n(), o = [i * .1, w, a]; a += w * .1; return o; }); const A = g.plot({ ...pane(g, 0), xr: [0, 60], yr: [-15, 15], xl: '時間 (s)', yl: '角速度 (°/s)' }); A.line(col(r, 1), C.b, '量到的', 1); const B = g.plot({ ...pane(g, 1), xr: [0, 60], yr: [-60, 60], xl: '時間 (s)', yl: '角度 (°)' }); B.line(col(r, 2), C.o, '積分結果'); B.hl(0, '真實角度'); u.say(`60 秒後誤差 ${f1(a)}°，其中約 ${f1(b.v * 60)}° 來自固定偏差。`); });
 });
+D('5.14', '共變異數：橢圓的胖瘦和歪斜', '每個點是一次定位誤差。σx、σy 決定橢圓多寬多高；ρ 不是 0 時，X 誤差大的時候 Y 誤差也傾向大（或傾向小），橢圓就斜了。', u => {
+  const sx = u.range('σx', .2, 2, .1, 1.2, ' m'), sy = u.range('σy', .2, 2, .1, .6, ' m'), rho = u.range('相關係數 ρ', -.95, .95, .05, .6), g = u.cv(320);
+  u.draw(() => {
+    const s = min(g.W - 40, g.H - 40) / 8, cx = g.W / 2, cy = g.H / 2 + 8, X = x => cx + x * s, Y = y => cy - y * s;
+    for (let k = -4; k <= 4; k++) { g.ln(X(k), Y(-4), X(k), Y(4), k ? C.grid : C.axis, 1); g.ln(X(-4), Y(k), X(4), Y(k), k ? C.grid : C.axis, 1); }
+    g.txt('X (m)', X(4) + 4, cy, { z: 11, c: C.mute }); g.txt('Y (m)', cx, Y(4) - 8, { z: 11, c: C.mute, a: 'center' });
+    const a = sx.v ** 2, c = sy.v ** 2, b = rho.v * sx.v * sy.v, det = a * c - b * b, dd = sqrt(((a - c) / 2) ** 2 + b * b), l1 = (a + c) / 2 + dd, l2 = (a + c) / 2 - dd, th = .5 * atan2(2 * b, a - c), R = rng(11);
+    let n = 0;
+    for (let i = 0; i < 300; i++) { const z1 = R.n(), z2 = R.n(), x = sx.v * z1, y = sy.v * (rho.v * z1 + sqrt(1 - rho.v ** 2) * z2); if ((c * x * x - 2 * b * x * y + a * y * y) / det <= 4) n++; g.dot(X(x), Y(y), 2.5, C.b, false); }
+    g.ell(cx, cy, 2 * sqrt(l1) * s, 2 * sqrt(l2) * s, -th, C.ink, 1.5); g.ell(cx, cy, sqrt(l1) * s, sqrt(l2) * s, -th, C.o, 2.5);
+    g.txt('橘：1σ 橢圓　黑：2σ 橢圓', 8, 12, { z: 12, c: C.mute });
+    const deg = round(th * 180 / PI) || 0;
+    u.say(`σxy = ρ·σx·σy = ${f2(b)} m²。長軸朝 ${deg}°；1σ 橢圓長半軸 ${f2(sqrt(l1))} m、短半軸 ${f2(sqrt(l2))} m。300 個點有 ${n} 個在 2σ 橢圓裡（理論約 86%）。`);
+  });
+});
 D('5.19', '低通濾波：雜訊少了，但反應慢了', '截止頻率越低越平滑，也越落後。找找看你能接受的平衡點。', u => {
   const fc = u.range('截止頻率', .2, 20, .1, 3, ' Hz'), n = u.range('雜訊', 0, .6, .01, .25), g = u.cv(310);
   u.draw(() => { const R = rng(5); let y = 0, e1 = 0, e2 = 0; const s = t => (t > 1 ? 1 : 0) + .3 * sin(2 * PI * .5 * t), dt = .005, a = 1 - exp(-2 * PI * fc.v * dt); const r = seq(801, i => { const t = i * dt, m = s(t) + n.v * R.n(); y += a * (m - y); e1 += (m - s(t)) ** 2; e2 += (y - s(t)) ** 2; return [t, m, y, s(t)]; }); const P = g.plot({ ...wide(g), xr: [0, 4], yr: [-1.2, 2.2], xl: '時間 (s)' , yl:'訊號' }); P.line(col(r, 1), C.pale, '量測', 1); P.line(col(r, 3), C.ink, '真實', 1.5, [5, 4]); P.line(col(r, 2), C.b, '濾波後'); u.say(`平均誤差：原始 ${f3(sqrt(e1 / 801))}，濾波後 ${f3(sqrt(e2 / 801))}。時間常數約 ${round(1000 / (2 * PI * fc.v))} ms`); });
+});
+D('5.21', '微分會把雜訊放大', '位置只差零點幾毫米，用「這次減上次，再除以時間」算速度，誤差卻變成幾百 mm/s。取樣越快，除的時間越短，放大越多。', u => {
+  const n = u.range('位置雜訊', 0, 2, .1, .5, ' mm'), T = u.select('取樣間隔', ['1 ms', '10 ms'], 0), L = u.check('算完再低通（10 Hz）'), g = u.cv(340);
+  u.draw(() => {
+    const dt = T.v ? .01 : .001, N = round(2 / dt), R = rng(7), a = 1 - exp(-2 * PI * 10 * dt), r = [];
+    let pm = 0, v = 0, e = 0, m = 0;
+    for (let i = 0; i <= N; i++) {
+      const t = i * dt, p = 100 * sin(PI * t), vt = 100 * PI * cos(PI * t), q = p + n.v * R.n();
+      if (i) { const d = (q - pm) / dt; v = L.v && i > 1 ? v + a * (d - v) : d; if (t >= .5) { e += (v - vt) ** 2; m++; } r.push([t, p, q, v, vt]); }
+      pm = q;
+    }
+    const A = g.plot({ ...wide(g, 30, 100), xr: [0, 2], yr: [-120, 120], xl: '', yl: '位置 (mm)' }); A.line(col(r, 2), C.b, '量到的位置', 2); A.line(col(r, 1), C.ink, '真實', 1.5, [5, 4]);
+    const B = g.plot({ ...wide(g, 178, 126), xr: [0, 2], yr: [-1200, 1200], xl: '時間 (s)', yl: '速度 (mm/s)' }); B.line(col(r, 3), C.b, '算出的速度', 1); B.line(col(r, 4), C.ink, '真實', 1.5, [5, 4]);
+    u.say(`速度誤差（均方根）${round(sqrt(e / m))} mm/s；真實速度最大 314 mm/s。` + (L.v ? `低通的代價：約慢 ${round(1000 / (2 * PI * 10))} ms。` : ''));
+  });
 });
 D('5.22', '互補濾波：各取所長', '陀螺儀短時間準但會漂；加速度計不會漂但很抖。α 決定要多相信陀螺儀。', u => {
   const a = u.range('α', .8, 1, .001, .98), b = u.range('陀螺偏差', 0, 8, .5, 4, ' °/s'), n = u.range('加速度計雜訊', 0, 20, 1, 8, '°'), g = u.cv(320);

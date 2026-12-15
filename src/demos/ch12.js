@@ -1,3 +1,20 @@
+D('12.12', '靈敏度：晃動經過回授，還剩幾成', '手持雲台：手在晃（灰色虛線），沒有回授時鏡頭就跟著這樣晃。藍線是有回授之後鏡頭實際的晃動。換不同快慢的晃動，看回授壓掉多少；下圖是 |S| 曲線，橘點是目前的快慢。', u => {
+  const PER = [10, 2, 1, .5, .2, .1], T = u.select('手晃一次來回要', PER.map(v => v + ' 秒'), 1), K = u.range('控制器多用力 k', 5, 20, 5, 10), g = u.cv(360);
+  u.draw(() => {
+    const per = PER[T.v], k = K.v, w = 2 * PI / per, dt = .0005, tEnd = 3 + 5 * per, n = round(tEnd / dt), keep = 3 * per;
+    const Sabs = w => { const q = 1 + .01 * w * w, a = 1 - k * .1 / q, b = -k / (w * q); return 1 / hypot(a, b); };
+    let p = 0, v = 0, A = 0; const yd = [], dd = [];
+    for (let i = 0; i < n; i++) { const t = i * dt, d = sin(w * t), y = p + d;
+      if (t > tEnd - keep) { if (t > tEnd - 2 * per) A = max(A, abs(y)); if (i % max(1, round(per / 300 / dt)) === 0) { yd.push([t - (tEnd - keep), y]); dd.push([t - (tEnd - keep), d]); } }
+      v += (-k * y - v) / .1 * dt; p += v * dt; }
+    const P = g.plot({ ...wide(g, 30, 140), xr: [0, keep], yr: [-1.8, 1.8], xl: '時間 (s)', yl: '鏡頭角度' });
+    P.line(dd, C.mute, '手晃（沒有回授時）', 1.5, [5, 4]); P.line(yd, C.b, '有回授', 2.5);
+    const Q = g.plot({ ...wide(g, 222, 102), log: true, xr: [.05, 20], yr: [0, 2], xl: '晃動有多快（每秒來回幾次，對數）', yl: '|S|' });
+    Q.fn(f => Sabs(2 * PI * f), C.ink, null, 2); Q.hl(1, '1：沒效果'); Q.pt(1 / per, Sabs(w), C.o, 6);
+    const s = Sabs(w), msg = s > 1.15 ? '反而被放大了：控制器慢半拍，等它出力時晃動已經轉向，等於幫倒忙。' : s > .9 ? '差不多原封不動：晃得太快，控制器根本來不及反應。' : s < .5 ? '晃得慢，控制器來得及反應，大部分被壓掉。' : '壓掉了一部分。';
+    u.say(`手晃 ±1；有回授後鏡頭晃 ±${f2(A)}，剩 ${round(A * 100)}%（|S| = ${f2(s)}）。${msg}`);
+  });
+});
 D('12.16', '水床效應：這邊壓下去，那邊就凸起來', '想在低頻更能抵抗干擾（曲線壓低），高頻某處就一定會變差（凸起超過 0 dB）。', u => {
   const k = u.range('控制頻寬', .5, 20, .5, 4, ' rad/s'), t = u.range('延遲', 0, .1, .005, .03, ' s'), g = u.cv(310);
   u.draw(() => { const S = w => { const L = cmul(cdiv(cx(k.v), cmul([0, w], [1, w * .02])), [cos(w * t.v), -sin(w * t.v)]); return 20 * log10(1 / cabs(cadd(cx(1), L))); }, P = g.plot({ ...wide(g), xr: [.1, 200], log: 1, yr: [-40, 20], xl: '干擾頻率 (rad/s)', yl: '干擾剩下多少 (dB)' }); const px = seq(241, i => P.x + P.w * i / 240); P.clip(() => { for (const s of [1, -1]) g.path([[px[0], P.Y(0)], ...px.map(x => [x, P.Y(s > 0 ? max(0, S(P.iX(x))) : min(0, S(P.iX(x))))]), [px.at(-1), P.Y(0)]], null, 0, null, s > 0 ? 'rgba(244,114,48,.25)' : 'rgba(37,125,224,.15)', true); }); P.hl(0); P.fn(S, C.b, '靈敏度 |S|'); const m = max(...px.map(x => S(P.iX(x)))); u.say(`最糟的頻率會把干擾放大 ${f2(10 ** (m / 20))} 倍` + (k.v * (t.v + .02) > 1 ? '，裕度已經很小' : '')); });

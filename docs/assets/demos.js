@@ -1917,6 +1917,23 @@ D('12.12', '靈敏度：晃動經過回授，還剩幾成', '手持雲台：手�
     u.say(`手晃 ±1；有回授後鏡頭晃 ±${f2(A)}，剩 ${round(A * 100)}%（|S| = ${f2(s)}）。${msg}`);
   });
 });
+D('12.13', '互補靈敏度：命令和假讀數，有幾成變成真的動作', '同一個雲台。灰色虛線是你給的命令（或勾選後：陀螺儀多報的假角度），藍線是鏡頭真正的動作。雲台分不出命令和假讀數，只看得到誤差，所以兩者傳過去的比例一樣，都是 |T|。', u => {
+  const PER = [10, 2, 1, .5, .2, .1], T = u.select('一次來回要', PER.map(v => v + ' 秒'), 1), K = u.range('控制器多用力 k', 5, 20, 5, 10), N = u.check('改看感測器的假讀數'), g = u.cv(360);
+  u.draw(() => {
+    const per = PER[T.v], k = K.v, w = 2 * PI / per, dt = .0005, tEnd = 3 + 5 * per, n = round(tEnd / dt), keep = 3 * per;
+    const LL = w => { const q = 1 + .01 * w * w; return [-k * .1 / q, -k / (w * q)]; }, Sabs = w => { const [a, b] = LL(w); return 1 / hypot(1 + a, b); }, Tabs = w => { const [a, b] = LL(w); return hypot(a, b) / hypot(1 + a, b); };
+    let p = 0, v = 0, A = 0; const yd = [], dd = [];
+    for (let i = 0; i < n; i++) { const t = i * dt, s = sin(w * t), r = N.v ? 0 : s, meas = N.v ? p + s : p;
+      if (t > tEnd - keep) { if (t > tEnd - 2 * per) A = max(A, abs(p)); if (i % max(1, round(per / 300 / dt)) === 0) { yd.push([t - (tEnd - keep), p]); dd.push([t - (tEnd - keep), s]); } }
+      v += (k * (r - meas) - v) / .1 * dt; p += v * dt; }
+    const P = g.plot({ ...wide(g, 30, 140), xr: [0, keep], yr: [-1.8, 1.8], xl: '時間 (s)', yl: '鏡頭角度' });
+    P.line(dd, C.mute, N.v ? '陀螺儀多報的假角度' : '命令', 1.5, [5, 4]); P.line(yd, C.b, '鏡頭真正的動作', 2.5);
+    const Q = g.plot({ ...wide(g, 222, 102), log: true, xr: [.05, 20], yr: [0, 2], xl: '有多快（每秒來回幾次，對數）', yl: '' });
+    Q.fn(f => Sabs(2 * PI * f), C.pale, '|S|', 2); Q.fn(f => Tabs(2 * PI * f), C.ink, '|T|', 2); Q.hl(1); Q.pt(1 / per, Tabs(w), C.o, 6);
+    const t = Tabs(w), msg = N.v ? (t > 1.1 ? '假讀數變成比它還大的真偏差：雲台認真地去修正一個不存在的偏差，還修過頭。' : t > .9 ? '假讀數幾乎整個變成真的偏差：雲台認真地去修正一個不存在的偏差。' : t < .3 ? '假讀數太快，雲台來不及理，鏡頭不受影響。' : '假讀數有一部分變成真的偏差。') : (t > 1.1 ? '跟過頭了：鏡頭轉得比命令還大。' : t > .9 ? '雲台跟得上這個命令。' : t < .3 ? '命令太快，雲台跟不上，鏡頭幾乎不動。' : '只跟上一部分，而且慢半拍。');
+    u.say(`${N.v ? '假讀數' : '命令'} ±1；鏡頭真正動了 ±${f2(A)}，是 ${round(A * 100)}%（|T| = ${f2(t)}，同一個快慢下 |S| = ${f2(Sabs(w))}）。${msg}`);
+  });
+});
 D('12.16', '水床效應：這邊壓下去，那邊就凸起來', '想在低頻更能抵抗干擾（曲線壓低），高頻某處就一定會變差（凸起超過 0 dB）。', u => {
   const k = u.range('控制頻寬', .5, 20, .5, 4, ' rad/s'), t = u.range('延遲', 0, .1, .005, .03, ' s'), g = u.cv(310);
   u.draw(() => { const S = w => { const L = cmul(cdiv(cx(k.v), cmul([0, w], [1, w * .02])), [cos(w * t.v), -sin(w * t.v)]); return 20 * log10(1 / cabs(cadd(cx(1), L))); }, P = g.plot({ ...wide(g), xr: [.1, 200], log: 1, yr: [-40, 20], xl: '干擾頻率 (rad/s)', yl: '干擾剩下多少 (dB)' }); const px = seq(241, i => P.x + P.w * i / 240); P.clip(() => { for (const s of [1, -1]) g.path([[px[0], P.Y(0)], ...px.map(x => [x, P.Y(s > 0 ? max(0, S(P.iX(x))) : min(0, S(P.iX(x))))]), [px.at(-1), P.Y(0)]], null, 0, null, s > 0 ? 'rgba(244,114,48,.25)' : 'rgba(37,125,224,.15)', true); }); P.hl(0); P.fn(S, C.b, '靈敏度 |S|'); const m = max(...px.map(x => S(P.iX(x)))); u.say(`最糟的頻率會把干擾放大 ${f2(10 ** (m / 20))} 倍` + (k.v * (t.v + .02) > 1 ? '，裕度已經很小' : '')); });

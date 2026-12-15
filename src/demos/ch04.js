@@ -6,6 +6,27 @@ D('4.9', 'PWM：快速開關，做出想要的平均電壓', '占空比越大，
     const w = I.map(x => x[1]); u.say(`平均電壓 ${f1(24 * d.v / 100)} V，電流起伏 ${f2(max(...w) - min(...w))} A`);
   });
 });
+// 4.11：用「每個週期數格數」算轉速，解析度決定速度的最小刻度
+function encSpeed(cpr, rpm, avg) {
+  const Ts = .001, N = 200, rev = t => rpm / 60 * t, cnt = t => floor(rev(t) * cpr + .37), est = [], tru = [];
+  for (let k = 0; k < N; k++) {
+    const t = k * Ts, w = avg ? 10 : 1, c0 = cnt(t - w * Ts), c1 = cnt(t);
+    est.push([t * 1000, (c1 - c0) / cpr / (w * Ts) * 60]);
+    tru.push([t * 1000, (rev(t + 1e-6) - rev(t - 1e-6)) / 2e-6 * 60]);
+  }
+  const v = est.slice(20).map(p => p[1]), lsb = 60 / (cpr * Ts * (avg ? 10 : 1));
+  return { est, tru, lo: min(...v), hi: max(...v), lsb };
+}
+const ENC = [100, 1000, 4096, 65536];
+D('4.11', '編碼器解析度：轉得慢時，速度一格一格跳', '控制器每 1 ms 讀一次編碼器，用「這 1 ms 走了幾格」算轉速。一格代表的速度是 60 ÷（每圈格數 × 讀取間隔秒數）rpm，轉得比這個慢，算出來的速度只能在 0 和一格之間跳。', u => {
+  const E = u.select('編碼器每圈格數', ENC.map(String), 1), R = u.range('真實轉速', 1, 120, 1, 10, ' rpm'), A = u.check('改用最近 10 ms 平均'), g = u.cv(300);
+  u.draw(() => {
+    const r = encSpeed(ENC[E.v], R.v, A.v), top = max(R.v * 1.6, r.hi * 1.15, 5);
+    const P = g.plot({ ...wide(g, 30), xr: [0, 200], yr: [0, top], xl: '時間 (ms)', yl: '轉速 (rpm)' });
+    P.line(r.tru, C.axis, '真實', 2, [5, 4]); P.line(r.est, C.b, '算出來的', 2);
+    u.say(`一格代表 ${r.lsb < 10 ? f2(r.lsb) : f1(r.lsb)} rpm；算出來的轉速在 ${f1(r.lo)}～${f1(r.hi)} rpm 之間跳`);
+  });
+});
 D('4.15', '三相電流變成兩個固定數字', '三相電流一直在變，但站在轉子上看（Park 轉換），它是不動的：Id 與 Iq。轉得再快，Iq 也是定值。', u => {
   const id = u.range('Id', -1, 1, .05, 0), iq = u.range('Iq', -1, 1, .05, .8), w = u.range('轉速', 0, 6, .1, 1.5), er = u.range('角度量測誤差', -60, 60, 1, 0, '°'), g = u.cv(340); let th = 0;
   u.loop(dt => {

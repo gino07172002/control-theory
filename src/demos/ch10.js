@@ -58,3 +58,24 @@ D('10.46', '極限環：不同起點，最後跑同一圈', '這是 Van der Pol 
     const amp = T.map(p => max(...p.tr.slice(-400).map(q => abs(q[0])))); u.say(`每條軌跡最近的最大位置：${amp.map(f2).join('、')}。` + (md.v ? '阻尼系統全部停回中心。' : '不管從哪裡出發，最後都繞著大約 2 的同一圈。'));
   });
 });
+D('10.65', '傾斜多少，就往前加速多少', '多旋翼靠傾斜把推力的一部分轉到水平。藍色箭頭是推力，拆成往上（撐住重量）和往前（加速）。傾斜越多，要的推力越大；超過推重比，高度就保不住。', u => {
+  const th = u.range('傾斜角', 0, 75, 1, 20, '°'), R = u.select('推重比（最大推力 ÷ 重量）', ['1.5', '2', '3'], 1), g = u.cv(300);
+  u.draw(() => {
+    const t = th.v * PI / 180, tw = [1.5, 2, 3][R.v], need = 1 / cos(t), a = 9.81 * Math.tan(t), lim = Math.acos(1 / tw) * 180 / PI, ok = need <= tw + 1e-9;
+    const cx = g.W * .36, cy = 175, s = 70, up = [-sin(t), -cos(t)], side = [cos(t), -sin(t)];
+    g.ln(20, 268, g.W - 20, 268, C.axis, 1);
+    g.path([[cx - side[0] * 46, cy - side[1] * 46], [cx + side[0] * 46, cy + side[1] * 46]], C.ink, 5);
+    [-1, 1].forEach(k => { const x = cx + side[0] * 46 * k, y = cy + side[1] * 46 * k; g.ell(x + up[0] * 6, y + up[1] * 6, 18, 4, -t, C.mute, 2); });
+    g.dot(cx, cy, 7, C.ink);
+    const T = min(need, tw), tx = cx - sin(t) * T * s, ty = cy - cos(t) * T * s;
+    g.arrow(cx, cy, cx, cy + s, C.mute, 2); g.txt('重量', cx + 8, cy + s - 6, { z: 12, c: C.mute });
+    g.ln(cx, cy, cx, cy - cos(t) * T * s, C.g, 2, [5, 4]); g.ln(cx, cy - cos(t) * T * s, tx, ty, C.o, 2, [5, 4]);
+    g.arrow(cx, cy, tx, ty, ok ? C.b : C.r, 3);
+    g.txt('往前', (cx + tx) / 2, cy - cos(t) * T * s - 12, { z: 12, c: C.o, a: 'center' }); g.txt('往上', cx + 8, cy - cos(t) * T * s / 2, { z: 12, c: C.g });
+    const bx = g.W * .68, bw = g.W * .24, bh = 22, sc = bw / 3.2;
+    g.txt('需要的推力（× 重量）', bx, 40, { z: 12, c: C.mute });
+    g.rect(bx, 54, min(need, 3.2) * sc, bh, ok ? C.b : C.r); g.ln(bx + tw * sc, 48, bx + tw * sc, 54 + bh + 6, C.ink, 2); g.txt('上限 ' + tw, bx + tw * sc, 92, { z: 11, c: C.mute, a: 'center' });
+    g.txt(`最多傾斜 ${round(lim)}°`, bx, 120, { z: 12, c: C.mute });
+    u.say(ok ? `水平加速度 ${f2(a)} m/s²；要 ${f2(need)} 倍重量的推力（上限 ${tw} 倍，最多傾斜 ${round(lim)}°）。` : `要 ${f2(need)} 倍重量的推力，超過上限 ${tw} 倍（最多傾斜 ${round(lim)}°）。全力推時水平加速度 ${f2(9.81 * tw * sin(t))} m/s²，但同時有 ${f2(9.81 * (1 - tw * cos(t)))} m/s² 往下的加速度，高度會掉。`);
+  });
+});

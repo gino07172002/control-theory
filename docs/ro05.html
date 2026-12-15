@@ -20,14 +20,14 @@
 <hr>
 <h1 id="sR5-0">R5.0 本章導論</h1>
 <p>第四章讓關節和輪子照著命令動。這一章往上一層：命令是誰算出來的？</p>
-<pre><code class="language-text">感測器（輪子、IMU、光達、相機）
-      ↓
-估測：我在哪裡？（第五章）
-      ↓
-導航（Nav2）：怎麼開到門口？        操作（MoveIt 2）：手臂怎麼拿到杯子？
-（第七章 7.75）                     （第七章 7.74）
-      ↓                                   ↓
-速度命令 → 底盤控制器（R4）         關節軌跡 → 軌跡控制器（R4）
+<pre class="grid"><code class="language-text"><span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">（</span><span class="w2">輪</span><span class="w2">子</span><span class="w2">、</span>IMU<span class="w2">、</span><span class="w2">光</span><span class="w2">達</span><span class="w2">、</span><span class="w2">相</span><span class="w2">機</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">：</span><span class="w2">我</span><span class="w2">在</span><span class="w2">哪</span><span class="w2">裡</span><span class="w2">？</span><span class="w2">（</span><span class="w2">第</span><span class="w2">五</span><span class="w2">章</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">導</span><span class="w2">航</span><span class="w2">（</span>Nav2<span class="w2">）</span><span class="w2">：</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">開</span><span class="w2">到</span><span class="w2">門</span><span class="w2">口</span><span class="w2">？</span>        <span class="w2">操</span><span class="w2">作</span><span class="w2">（</span>MoveIt 2<span class="w2">）</span><span class="w2">：</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">拿</span><span class="w2">到</span><span class="w2">杯</span><span class="w2">子</span><span class="w2">？</span>
+<span class="w2">（</span><span class="w2">第</span><span class="w2">七</span><span class="w2">章</span> 7.75<span class="w2">）</span>                     <span class="w2">（</span><span class="w2">第</span><span class="w2">七</span><span class="w2">章</span> 7.74<span class="w2">）</span>
+      <span class="w1">↓</span>                                   <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span> <span class="w1">→</span> <span class="w2">底</span><span class="w2">盤</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">（</span>R4<span class="w2">）</span>         <span class="w2">關</span><span class="w2">節</span><span class="w2">軌</span><span class="w2">跡</span> <span class="w1">→</span> <span class="w2">軌</span><span class="w2">跡</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">（</span>R4<span class="w2">）</span>
 </code></pre>
 <p>第五章已經教過卡爾曼濾波與定位，第七章 7.74、7.75 也已經畫過 MoveIt 2 和 Nav2 的架構。本章不重講演算法和架構，看的是：<strong>把這些演算法放進 ROS 2 時，哪些設定會讓結果出錯</strong>。</p>
 <ul>
@@ -38,37 +38,37 @@
 <li>手臂和底盤兩套系統，怎麼接在一起？</li>
 </ul>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">估測、導航與操作
-│
-├── 估測
-│   ├── 估測節點在系統裡的位置
-│   ├── robot_localization
-│   ├── 訊息裡的誤差
-│   └── SLAM 與定位
-│
-├── Nav2
-│   ├── Nav2 是一組伺服器
-│   ├── 代價地圖的設定
-│   ├── 行為樹
-│   ├── 各自多久做一次
-│   └── 從 Nav2 到底盤
-│
-├── MoveIt 2
-│   ├── MoveIt 2 在 ROS 2 裡的樣子
-│   ├── 環境要跟得上
-│   ├── 交給 ros2_control 執行
-│   └── MoveIt Servo
-│
-└── 工程
-    └── 行動機械手臂
+<pre class="grid"><code class="language-text"><span class="w2">估</span><span class="w2">測</span><span class="w2">、</span><span class="w2">導</span><span class="w2">航</span><span class="w2">與</span><span class="w2">操</span><span class="w2">作</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">估</span><span class="w2">測</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">估</span><span class="w2">測</span><span class="w2">節</span><span class="w2">點</span><span class="w2">在</span><span class="w2">系</span><span class="w2">統</span><span class="w2">裡</span><span class="w2">的</span><span class="w2">位</span><span class="w2">置</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> robot_localization
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">訊</span><span class="w2">息</span><span class="w2">裡</span><span class="w2">的</span><span class="w2">誤</span><span class="w2">差</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SLAM <span class="w2">與</span><span class="w2">定</span><span class="w2">位</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Nav2
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Nav2 <span class="w2">是</span><span class="w2">一</span><span class="w2">組</span><span class="w2">伺</span><span class="w2">服</span><span class="w2">器</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">代</span><span class="w2">價</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">的</span><span class="w2">設</span><span class="w2">定</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">行</span><span class="w2">為</span><span class="w2">樹</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">各</span><span class="w2">自</span><span class="w2">多</span><span class="w2">久</span><span class="w2">做</span><span class="w2">一</span><span class="w2">次</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">從</span> Nav2 <span class="w2">到</span><span class="w2">底</span><span class="w2">盤</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MoveIt 2
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MoveIt 2 <span class="w2">在</span> ROS 2 <span class="w2">裡</span><span class="w2">的</span><span class="w2">樣</span><span class="w2">子</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">環</span><span class="w2">境</span><span class="w2">要</span><span class="w2">跟</span><span class="w2">得</span><span class="w2">上</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">交</span><span class="w2">給</span> ros2_control <span class="w2">執</span><span class="w2">行</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> MoveIt Servo
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">行</span><span class="w2">動</span><span class="w2">機</span><span class="w2">械</span><span class="w2">手</span><span class="w2">臂</span>
 </code></pre>
 <hr>
 <h1 id="h4">第一部分　估測：位置從哪裡來</h1>
 <h1 id="sR5-1">R5.1 估測節點在系統裡的位置</h1>
 <h2 id="h5">Where Estimation Sits</h2>
 <p>第二章 R2.8 說過，位置分成兩段發布：</p>
-<pre><code class="language-text">map ──→ odom        定位或 SLAM 節點：用光達對地圖，會跳
-odom ──→ base_link  里程計或融合節點：連續，會慢慢漂
+<pre class="grid"><code class="language-text">map <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> odom        <span class="w2">定</span><span class="w2">位</span><span class="w2">或</span> SLAM <span class="w2">節</span><span class="w2">點</span><span class="w2">：</span><span class="w2">用</span><span class="w2">光</span><span class="w2">達</span><span class="w2">對</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">，</span><span class="w2">會</span><span class="w2">跳</span>
+odom <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> base_link  <span class="w2">里</span><span class="w2">程</span><span class="w2">計</span><span class="w2">或</span><span class="w2">融</span><span class="w2">合</span><span class="w2">節</span><span class="w2">點</span><span class="w2">：</span><span class="w2">連</span><span class="w2">續</span><span class="w2">，</span><span class="w2">會</span><span class="w2">慢</span><span class="w2">慢</span><span class="w2">漂</span>
 </code></pre>
 <p>所以估測在 ROS 2 裡通常是<strong>兩個以上的節點</strong>：</p>
 <ul>
@@ -276,14 +276,14 @@ odom ──→ base_link  里程計或融合節點：連續，會慢慢漂
 <h1 id="sR5-7">R5.7 行為樹</h1>
 <h2 id="h12">Behavior Trees</h2>
 <p>Nav2 用<strong>行為樹</strong>決定接下來做什麼。行為樹每隔一段固定時間從頭「走一遍」（叫 tick；Nav2 預設每 10 毫秒一次），每個節點回報「成功、失敗、還在做」：</p>
-<pre><code class="language-text">導航到目標
-├── 每隔一段時間重新算一次路徑
-├── 跟著路徑走
-└── 如果失敗：
-     ├── 清除代價地圖上的舊障礙物
-     ├── 原地轉一圈
-     ├── 等一下
-     └── 再試一次（最多幾次）
+<pre class="grid"><code class="language-text"><span class="w2">導</span><span class="w2">航</span><span class="w2">到</span><span class="w2">目</span><span class="w2">標</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">每</span><span class="w2">隔</span><span class="w2">一</span><span class="w2">段</span><span class="w2">時</span><span class="w2">間</span><span class="w2">重</span><span class="w2">新</span><span class="w2">算</span><span class="w2">一</span><span class="w2">次</span><span class="w2">路</span><span class="w2">徑</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">跟</span><span class="w2">著</span><span class="w2">路</span><span class="w2">徑</span><span class="w2">走</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">如</span><span class="w2">果</span><span class="w2">失</span><span class="w2">敗</span><span class="w2">：</span>
+     <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">清</span><span class="w2">除</span><span class="w2">代</span><span class="w2">價</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">上</span><span class="w2">的</span><span class="w2">舊</span><span class="w2">障</span><span class="w2">礙</span><span class="w2">物</span>
+     <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">原</span><span class="w2">地</span><span class="w2">轉</span><span class="w2">一</span><span class="w2">圈</span>
+     <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">等</span><span class="w2">一</span><span class="w2">下</span>
+     <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">再</span><span class="w2">試</span><span class="w2">一</span><span class="w2">次</span><span class="w2">（</span><span class="w2">最</span><span class="w2">多</span><span class="w2">幾</span><span class="w2">次</span><span class="w2">）</span>
 </code></pre>
 <p>行為樹的好處是：「什麼時候重新規劃」「失敗了怎麼辦」這些<strong>決策</strong>，寫在一個看得懂的檔案裡，不用改程式。</p>
 <p>和控制有關的是：行為樹本身不算速度命令，它只決定<strong>哪個伺服器現在該做什麼</strong>。真正的速度命令由 controller_server 依它自己的頻率算出來（R5.8）。</p>
@@ -335,13 +335,13 @@ odom ──→ base_link  里程計或融合節點：連續，會慢慢漂
 <h1 id="sR5-9">R5.9 從 Nav2 到底盤</h1>
 <h2 id="h14">From Nav2 to the Base</h2>
 <p>controller_server 算出的速度命令，不會直接送到底盤。中間常常還有兩層：</p>
-<pre><code class="language-text">controller_server
-      ↓ 速度命令
-velocity_smoother：限制加速度，讓命令不要跳（第七章 7.49 的時間參數化精神）
-      ↓
-collision_monitor：前方太近有東西，就減速或停車
-      ↓
-diff_drive_controller（R4）：命令逾時 0.5 秒就停（R1.2）
+<pre class="grid"><code class="language-text">controller_server
+      <span class="w1">↓</span> <span class="w2">速</span><span class="w2">度</span><span class="w2">命</span><span class="w2">令</span>
+velocity_smoother<span class="w2">：</span><span class="w2">限</span><span class="w2">制</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">，</span><span class="w2">讓</span><span class="w2">命</span><span class="w2">令</span><span class="w2">不</span><span class="w2">要</span><span class="w2">跳</span><span class="w2">（</span><span class="w2">第</span><span class="w2">七</span><span class="w2">章</span> 7.49 <span class="w2">的</span><span class="w2">時</span><span class="w2">間</span><span class="w2">參</span><span class="w2">數</span><span class="w2">化</span><span class="w2">精</span><span class="w2">神</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+collision_monitor<span class="w2">：</span><span class="w2">前</span><span class="w2">方</span><span class="w2">太</span><span class="w2">近</span><span class="w2">有</span><span class="w2">東</span><span class="w2">西</span><span class="w2">，</span><span class="w2">就</span><span class="w2">減</span><span class="w2">速</span><span class="w2">或</span><span class="w2">停</span><span class="w2">車</span>
+      <span class="w1">↓</span>
+diff_drive_controller<span class="w2">（</span>R4<span class="w2">）</span><span class="w2">：</span><span class="w2">命</span><span class="w2">令</span><span class="w2">逾</span><span class="w2">時</span> 0.5 <span class="w2">秒</span><span class="w2">就</span><span class="w2">停</span><span class="w2">（</span>R1.2<span class="w2">）</span>
 </code></pre>
 <p>collision_monitor 直接看光達原始資料，不經過代價地圖和規劃器，所以反應比較快。它像第十三章 13.121 的安全包絡：規劃器出錯時，還有一層簡單、快速的檢查。</p>
 <p>但它仍然是軟體。真正的安全功能（急停、安全雷射掃描器）要在 ROS 2 以外（R1.14）。</p>
@@ -389,16 +389,16 @@ diff_drive_controller（R4）：命令逾時 0.5 秒就停（R1.2）
 <h1 id="sR5-14">R5.14 工程案例：行動機械手臂</h1>
 <h2 id="h21">Mobile Manipulator</h2>
 <p>把第二章 R2.14 的行動機械手臂，加上本章的系統：</p>
-<pre><code class="language-text">輪子 + IMU ──→ robot_localization ──→ odom → base_link
-光達 ──→ AMCL（已有地圖）──→ map → odom
+<pre class="grid"><code class="language-text"><span class="w2">輪</span><span class="w2">子</span> + IMU <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> robot_localization <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> odom <span class="w1">→</span> base_link
+<span class="w2">光</span><span class="w2">達</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> AMCL<span class="w2">（</span><span class="w2">已</span><span class="w2">有</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">）</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> map <span class="w1">→</span> odom
 
-「去桌子旁邊拿杯子」
-      ↓
-Nav2：開到桌子旁邊（行為樹、全域與局部規劃、代價地圖）
-      ↓ 到了，停穩
-MoveIt 2：看杯子、規劃手臂軌跡（規劃場景含桌子與點雲）
-      ↓
-ros2_control：底盤控制器、手臂軌跡控制器（R4）
+<span class="w2">「</span><span class="w2">去</span><span class="w2">桌</span><span class="w2">子</span><span class="w2">旁</span><span class="w2">邊</span><span class="w2">拿</span><span class="w2">杯</span><span class="w2">子</span><span class="w2">」</span>
+      <span class="w1">↓</span>
+Nav2<span class="w2">：</span><span class="w2">開</span><span class="w2">到</span><span class="w2">桌</span><span class="w2">子</span><span class="w2">旁</span><span class="w2">邊</span><span class="w2">（</span><span class="w2">行</span><span class="w2">為</span><span class="w2">樹</span><span class="w2">、</span><span class="w2">全</span><span class="w2">域</span><span class="w2">與</span><span class="w2">局</span><span class="w2">部</span><span class="w2">規</span><span class="w2">劃</span><span class="w2">、</span><span class="w2">代</span><span class="w2">價</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">）</span>
+      <span class="w1">↓</span> <span class="w2">到</span><span class="w2">了</span><span class="w2">，</span><span class="w2">停</span><span class="w2">穩</span>
+MoveIt 2<span class="w2">：</span><span class="w2">看</span><span class="w2">杯</span><span class="w2">子</span><span class="w2">、</span><span class="w2">規</span><span class="w2">劃</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">（</span><span class="w2">規</span><span class="w2">劃</span><span class="w2">場</span><span class="w2">景</span><span class="w2">含</span><span class="w2">桌</span><span class="w2">子</span><span class="w2">與</span><span class="w2">點</span><span class="w2">雲</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+ros2_control<span class="w2">：</span><span class="w2">底</span><span class="w2">盤</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">、</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">（</span>R4<span class="w2">）</span>
 </code></pre>
 <p>要注意的地方：</p>
 <ul>
@@ -408,20 +408,20 @@ ros2_control：底盤控制器、手臂軌跡控制器（R4）
 </ul>
 <hr>
 <h1 id="sR5-15">R5.15 本章技術知識地圖</h1>
-<pre><code class="language-text">估測 ───── 兩段：odom → base_link（融合，連續）、map → odom（定位，會跳）
-   │         robot_localization：選欄位、兩個節點
-   │         訊息裡的誤差：填太小，融合就變成不融合
-   │
-Nav2 ───── 一組伺服器 + 行為樹 + 外掛演算法
-   │         代價地圖：尺寸寫小會撞、寫大找不到路；膨脹半徑決定離牆多遠
-   │         越上層越慢、越下層越快
-   │         velocity_smoother、collision_monitor、底盤逾時
-   │
-MoveIt 2 ─ move_group、規劃場景要跟得上
-   │         執行前檢查起點、執行中監控時間
-   │         Servo：一直修正，不找路
-   │
-組起來 ─── 尺寸含手臂、停穩再動手臂、誤差要填對
+<pre class="grid"><code class="language-text"><span class="w2">估</span><span class="w2">測</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">兩</span><span class="w2">段</span><span class="w2">：</span>odom <span class="w1">→</span> base_link<span class="w2">（</span><span class="w2">融</span><span class="w2">合</span><span class="w2">，</span><span class="w2">連</span><span class="w2">續</span><span class="w2">）</span><span class="w2">、</span>map <span class="w1">→</span> odom<span class="w2">（</span><span class="w2">定</span><span class="w2">位</span><span class="w2">，</span><span class="w2">會</span><span class="w2">跳</span><span class="w2">）</span>
+   <span class="w1 k k2502">│</span>         robot_localization<span class="w2">：</span><span class="w2">選</span><span class="w2">欄</span><span class="w2">位</span><span class="w2">、</span><span class="w2">兩</span><span class="w2">個</span><span class="w2">節</span><span class="w2">點</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">訊</span><span class="w2">息</span><span class="w2">裡</span><span class="w2">的</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">：</span><span class="w2">填</span><span class="w2">太</span><span class="w2">小</span><span class="w2">，</span><span class="w2">融</span><span class="w2">合</span><span class="w2">就</span><span class="w2">變</span><span class="w2">成</span><span class="w2">不</span><span class="w2">融</span><span class="w2">合</span>
+   <span class="w1 k k2502">│</span>
+Nav2 <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">一</span><span class="w2">組</span><span class="w2">伺</span><span class="w2">服</span><span class="w2">器</span> + <span class="w2">行</span><span class="w2">為</span><span class="w2">樹</span> + <span class="w2">外</span><span class="w2">掛</span><span class="w2">演</span><span class="w2">算</span><span class="w2">法</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">代</span><span class="w2">價</span><span class="w2">地</span><span class="w2">圖</span><span class="w2">：</span><span class="w2">尺</span><span class="w2">寸</span><span class="w2">寫</span><span class="w2">小</span><span class="w2">會</span><span class="w2">撞</span><span class="w2">、</span><span class="w2">寫</span><span class="w2">大</span><span class="w2">找</span><span class="w2">不</span><span class="w2">到</span><span class="w2">路</span><span class="w2">；</span><span class="w2">膨</span><span class="w2">脹</span><span class="w2">半</span><span class="w2">徑</span><span class="w2">決</span><span class="w2">定</span><span class="w2">離</span><span class="w2">牆</span><span class="w2">多</span><span class="w2">遠</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">越</span><span class="w2">上</span><span class="w2">層</span><span class="w2">越</span><span class="w2">慢</span><span class="w2">、</span><span class="w2">越</span><span class="w2">下</span><span class="w2">層</span><span class="w2">越</span><span class="w2">快</span>
+   <span class="w1 k k2502">│</span>         velocity_smoother<span class="w2">、</span>collision_monitor<span class="w2">、</span><span class="w2">底</span><span class="w2">盤</span><span class="w2">逾</span><span class="w2">時</span>
+   <span class="w1 k k2502">│</span>
+MoveIt 2 <span class="w1 k k2500">─</span> move_group<span class="w2">、</span><span class="w2">規</span><span class="w2">劃</span><span class="w2">場</span><span class="w2">景</span><span class="w2">要</span><span class="w2">跟</span><span class="w2">得</span><span class="w2">上</span>
+   <span class="w1 k k2502">│</span>         <span class="w2">執</span><span class="w2">行</span><span class="w2">前</span><span class="w2">檢</span><span class="w2">查</span><span class="w2">起</span><span class="w2">點</span><span class="w2">、</span><span class="w2">執</span><span class="w2">行</span><span class="w2">中</span><span class="w2">監</span><span class="w2">控</span><span class="w2">時</span><span class="w2">間</span>
+   <span class="w1 k k2502">│</span>         Servo<span class="w2">：</span><span class="w2">一</span><span class="w2">直</span><span class="w2">修</span><span class="w2">正</span><span class="w2">，</span><span class="w2">不</span><span class="w2">找</span><span class="w2">路</span>
+   <span class="w1 k k2502">│</span>
+<span class="w2">組</span><span class="w2">起</span><span class="w2">來</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">尺</span><span class="w2">寸</span><span class="w2">含</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">、</span><span class="w2">停</span><span class="w2">穩</span><span class="w2">再</span><span class="w2">動</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">、</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">要</span><span class="w2">填</span><span class="w2">對</span>
 </code></pre>
 <hr>
 <h1 id="sR5-16">R5.16 本章觀念複習</h1>

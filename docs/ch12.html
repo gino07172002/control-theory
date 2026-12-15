@@ -155,99 +155,99 @@
 </tr>
 </tbody>
 </table></div><p>面對這些問題，可以使用不同層級的技術：</p>
-<pre><code class="language-text">真實機器人的非理想行為
-             │
-    ┌────────┼────────┐
-    │        │        │
- 物理干擾  感測雜訊  模型不確定性
-    │        │        │
-干擾估測   訊號濾波   強健控制
-干擾補償   振動分析   自適應控制
-前饋控制   感測融合   強健最佳化
-    │        │        │
-    └────────┼────────┘
-             ↓
-     改善真實運動控制性能
+<pre class="grid"><code class="language-text"><span class="w2">真</span><span class="w2">實</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">的</span><span class="w2">非</span><span class="w2">理</span><span class="w2">想</span><span class="w2">行</span><span class="w2">為</span>
+             <span class="w1 k k2502">│</span>
+    <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+    <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>
+ <span class="w2">物</span><span class="w2">理</span><span class="w2">干</span><span class="w2">擾</span>  <span class="w2">感</span><span class="w2">測</span><span class="w2">雜</span><span class="w2">訊</span>  <span class="w2">模</span><span class="w2">型</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
+    <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>
+<span class="w2">干</span><span class="w2">擾</span><span class="w2">估</span><span class="w2">測</span>   <span class="w2">訊</span><span class="w2">號</span><span class="w2">濾</span><span class="w2">波</span>   <span class="w2">強</span><span class="w2">健</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w2">干</span><span class="w2">擾</span><span class="w2">補</span><span class="w2">償</span>   <span class="w2">振</span><span class="w2">動</span><span class="w2">分</span><span class="w2">析</span>   <span class="w2">自</span><span class="w2">適</span><span class="w2">應</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w2">前</span><span class="w2">饋</span><span class="w2">控</span><span class="w2">制</span>   <span class="w2">感</span><span class="w2">測</span><span class="w2">融</span><span class="w2">合</span>   <span class="w2">強</span><span class="w2">健</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span>
+    <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+             <span class="w1">↓</span>
+     <span class="w2">改</span><span class="w2">善</span><span class="w2">真</span><span class="w2">實</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">性</span><span class="w2">能</span>
 </code></pre>
 <p>本章的核心，不只是介紹更多控制演算法，而是理解不同非理想現象的物理來源，以及應該在哪個控制層級處理。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">Disturbance Rejection &amp; Robust Control
-│
-├── 干擾與不確定性
-│   ├── External Disturbance
-│   ├── Internal Disturbance
-│   ├── Measurement Noise
-│   ├── Process Noise
-│   ├── Model Uncertainty
-│   ├── Matched Disturbance
-│   └── Unmatched Disturbance
-│
-├── 回授干擾抑制
-│   ├── Loop Gain
-│   ├── Sensitivity Function
-│   ├── Complementary Sensitivity
-│   ├── Integral Action
-│   ├── Internal Model Principle
-│   └── Two-degree-of-freedom Control
-│
-├── 主動干擾估測與補償
-│   ├── Disturbance Observer
-│   ├── Reaction Torque Observer
-│   ├── Momentum Observer
-│   ├── Extended State Observer
-│   ├── ADRC
-│   ├── NDI
-│   ├── INDI
-│   └── Unknown Input Observer
-│
-├── 非線性與週期性補償
-│   ├── Gravity Compensation
-│   ├── Friction Compensation
-│   ├── Backlash Compensation
-│   ├── Cogging Torque Compensation
-│   ├── Torque Ripple Compensation
-│   ├── Repetitive Control
-│   └── Iterative Learning Control
-│
-├── 振動與濾波
-│   ├── Forced Vibration
-│   ├── Structural Resonance
-│   ├── Flexible Dynamics
-│   ├── Low-pass Filter
-│   ├── Notch Filter
-│   ├── Dynamic Notch Filter
-│   ├── FFT / Order Tracking
-│   └── Filter Delay
-│
-├── 振動控制
-│   ├── Passive Vibration Isolation
-│   ├── Active Vibration Control
-│   ├── Input Shaping
-│   ├── ZV / ZVD Shaper
-│   ├── Active Damping
-│   └── Adaptive Notch Filter
-│
-├── 強健控制
-│   ├── Parametric Uncertainty
-│   ├── Unmodeled Dynamics
-│   ├── Robust Stability
-│   ├── Robust Performance
-│   ├── Small Gain Theorem
-│   ├── H-infinity Control
-│   ├── H2 Control
-│   ├── Mu-synthesis
-│   ├── Sliding Mode Control
-│   ├── Robust MPC
-│   └── Tube MPC
-│
-└── 工程整合
-    ├── PX4 Filter Pipeline
-    ├── ESC RPM-based Filtering
-    ├── Disturbance Rejection Architecture
-    ├── Control Authority
-    ├── Saturation Management
-    ├── Robustness Testing
-    └── Performance Validation
+<pre class="grid"><code class="language-text">Disturbance Rejection &amp; Robust Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">干</span><span class="w2">擾</span><span class="w2">與</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">性</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> External Disturbance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Internal Disturbance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Measurement Noise
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Process Noise
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Model Uncertainty
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Matched Disturbance
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Unmatched Disturbance
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">回</span><span class="w2">授</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">抑</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Loop Gain
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensitivity Function
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Complementary Sensitivity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Integral Action
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Internal Model Principle
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Two-degree-of-freedom Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">主</span><span class="w2">動</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">估</span><span class="w2">測</span><span class="w2">與</span><span class="w2">補</span><span class="w2">償</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reaction Torque Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Momentum Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Extended State Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ADRC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> NDI
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> INDI
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Unknown Input Observer
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">非</span><span class="w2">線</span><span class="w2">性</span><span class="w2">與</span><span class="w2">週</span><span class="w2">期</span><span class="w2">性</span><span class="w2">補</span><span class="w2">償</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gravity Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Friction Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Backlash Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cogging Torque Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Ripple Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Repetitive Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Iterative Learning Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">振</span><span class="w2">動</span><span class="w2">與</span><span class="w2">濾</span><span class="w2">波</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Forced Vibration
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Structural Resonance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Flexible Dynamics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Low-pass Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Notch Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dynamic Notch Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FFT / Order Tracking
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Filter Delay
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">振</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Passive Vibration Isolation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Active Vibration Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Input Shaping
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ZV / ZVD Shaper
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Active Damping
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Adaptive Notch Filter
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">強</span><span class="w2">健</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Parametric Uncertainty
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Unmodeled Dynamics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Performance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Small Gain Theorem
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> H-infinity Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> H2 Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mu-synthesis
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sliding Mode Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Tube MPC
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">工</span><span class="w2">程</span><span class="w2">整</span><span class="w2">合</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> PX4 Filter Pipeline
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESC RPM-based Filtering
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Rejection Architecture
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Authority
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Saturation Management
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robustness Testing
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Performance Validation
 </code></pre>
 <hr>
 <h1 id="h4">第一部分　干擾、雜訊與模型不確定性</h1>
@@ -282,9 +282,9 @@
 </tr>
 </tbody>
 </table></div><p>如果控制器原本要求物體向前加速，但外部環境施加反向力量，實際運動便可能偏離目標。</p>
-<pre><code class="language-text">控制器作用力 ──→ [ 機器人 ] ←── 外部干擾力
-                      ↓
-                  實際運動
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> [ <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span> ] <span class="w1">←</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">外</span><span class="w2">部</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">力</span>
+                      <span class="w1">↓</span>
+                  <span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>干擾抑制的主要目的是降低這些非期望作用對控制結果的影響。</p>
 <p>但如第九章所述，並不是所有外力都應被消除。抓取、行走支撐及人機互動中的部分外力，本身就是任務所需要的物理作用。</p>
@@ -371,22 +371,22 @@
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>：真實物理狀態。</li>
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>：感測器量測結果。</li>
 </ul>
-<pre><code class="language-text">物理干擾：
+<pre class="grid"><code class="language-text"><span class="w2">物</span><span class="w2">理</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">：</span>
 
 Disturbance
-     ↓
+     <span class="w1">↓</span>
 Robot Dynamics
-     ↓
-真實運動改變
+     <span class="w1">↓</span>
+<span class="w2">真</span><span class="w2">實</span><span class="w2">運</span><span class="w2">動</span><span class="w2">改</span><span class="w2">變</span>
 
 
-量測雜訊：
+<span class="w2">量</span><span class="w2">測</span><span class="w2">雜</span><span class="w2">訊</span><span class="w2">：</span>
 
 Robot Dynamics
-     ↓
-Sensor Measurement ← Noise
-     ↓
-量測資訊失真
+     <span class="w1">↓</span>
+Sensor Measurement <span class="w1">←</span> Noise
+     <span class="w1">↓</span>
+<span class="w2">量</span><span class="w2">測</span><span class="w2">資</span><span class="w2">訊</span><span class="w2">失</span><span class="w2">真</span>
 </code></pre>
 <h2 id="h10">工程案例</h2>
 <p>無人機的陀螺儀出現高頻角速度訊號，可能來自：</p>
@@ -472,14 +472,14 @@ Sensor Measurement ← Noise
 <h2 id="h13">Unmodeled Dynamics</h2>
 <p>模型沒有包含某些真實動態。</p>
 <p>例如：</p>
-<pre><code class="language-text">設計模型：
+<pre class="grid"><code class="language-text"><span class="w2">設</span><span class="w2">計</span><span class="w2">模</span><span class="w2">型</span><span class="w2">：</span>
 
-Motor → Rigid Load
+Motor <span class="w1">→</span> Rigid Load
 
 
-真實系統：
+<span class="w2">真</span><span class="w2">實</span><span class="w2">系</span><span class="w2">統</span><span class="w2">：</span>
 
-Motor → Flexible Transmission → Flexible Load
+Motor <span class="w1">→</span> Flexible Transmission <span class="w1">→</span> Flexible Load
 </code></pre>
 <p>真實系統可能存在彈性、共振及額外延遲。</p>
 <p>因此即使名義質量及慣量完全正確，控制器仍然可能因為模型階數不足而失穩。</p>
@@ -535,15 +535,15 @@ Motor → Flexible Transmission → Flexible Load
 <p>如果干擾作用方向不完全位於控制輸入可以直接產生的方向內，就可能屬於 Unmatched Disturbance。</p>
 <h2 id="h18">無人機案例</h2>
 <p>一般共平面四旋翼受到水平側風時，不能在固定水平姿態下直接產生任意水平推力。</p>
-<pre><code class="language-text">水平側風
-    ↓
-機體水平運動偏差
-    ↓
-改變機體姿態
-    ↓
-建立水平推力分量
-    ↓
-抵抗側風
+<pre class="grid"><code class="language-text"><span class="w2">水</span><span class="w2">平</span><span class="w2">側</span><span class="w2">風</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">水</span><span class="w2">平</span><span class="w2">運</span><span class="w2">動</span><span class="w2">偏</span><span class="w2">差</span>
+    <span class="w1">↓</span>
+<span class="w2">改</span><span class="w2">變</span><span class="w2">機</span><span class="w2">體</span><span class="w2">姿</span><span class="w2">態</span>
+    <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">水</span><span class="w2">平</span><span class="w2">推</span><span class="w2">力</span><span class="w2">分</span><span class="w2">量</span>
+    <span class="w1">↓</span>
+<span class="w2">抵</span><span class="w2">抗</span><span class="w2">側</span><span class="w2">風</span>
 </code></pre>
 <p>從完整六自由度瞬時 Wrench 模型來看，這類水平干擾不一定能由原本控制輸入直接抵消。</p>
 <p>但透過姿態與平移動態耦合，飛行器仍然可以間接處理。</p>
@@ -607,17 +607,17 @@ Motor → Flexible Transmission → Flexible Load
 <h1 id="s12-10">12.10 Feedback Disturbance Rejection</h1>
 <h2 id="h21">回授干擾抑制</h2>
 <p>最基本的干擾抑制方式，就是閉迴路回授。</p>
-<pre><code class="language-text">目標 r
-  ↓
-誤差 e
-  ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span> r
+  <span class="w1">↓</span>
+<span class="w2">誤</span><span class="w2">差</span> e
+  <span class="w1">↓</span>
 Controller
-  ↓
-Plant ← Disturbance
-  ↓
-實際輸出 y
-  │
-  └──────── Feedback
+  <span class="w1">↓</span>
+Plant <span class="w1">←</span> Disturbance
+  <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">輸</span><span class="w2">出</span> y
+  <span class="w1 k k2502">│</span>
+  <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedback
 </code></pre>
 <p>例如 AMR 在斜坡上行駛，坡度造成額外阻力。</p>
 <p>速度降低後，速度控制器會增加馬達力矩，使車體重新接近期望速度。</p>
@@ -682,16 +682,16 @@ Plant ← Disturbance
 </tr>
 </tbody>
 </table></div><h2 id="h25">12.12.2 頻率外觀</h2>
-<pre><code class="language-text">|S| dB
- ↑
- │                 ╭──╮
-0│─────────────────╯  ╰──────
- │              ╱
- │            ╱
- │───────────╯
- └──────────────────────────→ 頻率
-      低頻干擾       高頻
-      受到抑制
+<pre class="grid"><code class="language-text">|S| dB
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>                 <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+0<span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>  <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>              <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>            <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">頻</span><span class="w2">率</span>
+      <span class="w2">低</span><span class="w2">頻</span><span class="w2">干</span><span class="w2">擾</span>       <span class="w2">高</span><span class="w2">頻</span>
+      <span class="w2">受</span><span class="w2">到</span><span class="w2">抑</span><span class="w2">制</span>
 </code></pre>
 <p>控制器通常希望在重要的低頻工作範圍內降低 Sensitivity，但在接近控制頻寬的區域可能出現靈敏度峰值。</p>
 <h2 id="h26">用白話說一次</h2>
@@ -818,15 +818,15 @@ Plant ← Disturbance
 <h1 id="s12-16">12.16 Waterbed Effect</h1>
 <h2 id="h32">水床效應</h2>
 <p>在適當線性系統及 Bode Sensitivity Integral 的條件下，降低某些頻率的 Sensitivity，可能需要付出其他頻率靈敏度提高的代價。</p>
-<pre><code class="language-text">原本：
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">本</span><span class="w2">：</span>
 
-───────────────
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 
-降低低頻靈敏度：
+<span class="w2">降</span><span class="w2">低</span><span class="w2">低</span><span class="w2">頻</span><span class="w2">靈</span><span class="w2">敏</span><span class="w2">度</span><span class="w2">：</span>
 
-        ╭──╮
-────╮  ╱    ╰────
-    ╰──╯
+        <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>  <span class="w1 k k2571">╱</span>   <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+    <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 </code></pre>
 <p>就像壓下水床的一部分，其他部分可能被抬高。</p>
 <p>這說明控制系統具有基本性能取捨。</p>
@@ -926,11 +926,11 @@ K_d\dot e</annotation></semantics></math></span><span class="katex-html" aria-hi
 <h1 id="s12-20">12.20 Two-degree-of-freedom Control</h1>
 <h2 id="h38">二自由度控制架構</h2>
 <p>追蹤目標與抑制干擾，不一定需要完全依靠同一組控制參數。</p>
-<pre><code class="language-text">參考目標 ──→ Feedforward ──┐
-                           │
-參考誤差 ──→ Feedback ─────┼──→ Robot
-                           │
-干擾估測 ──→ Compensation ─┘
+<pre class="grid"><code class="language-text"><span class="w2">參</span><span class="w2">考</span><span class="w2">目</span><span class="w2">標</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Feedforward <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+                           <span class="w1 k k2502">│</span>
+<span class="w2">參</span><span class="w2">考</span><span class="w2">誤</span><span class="w2">差</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Feedback <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Robot
+                           <span class="w1 k k2502">│</span>
+<span class="w2">干</span><span class="w2">擾</span><span class="w2">估</span><span class="w2">測</span> <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Compensation <span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>可以建立：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>u</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>c</mi><mi>o</mi><mi>m</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u=u_{ff}+u_{fb}+u_{comp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">co</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -960,16 +960,16 @@ K_d\dot e</annotation></semantics></math></span><span class="katex-html" aria-hi
 <h1 id="s12-21">12.21 Disturbance Observer</h1>
 <h2 id="h40">干擾觀測器，DOB</h2>
 <p>Disturbance Observer 主要利用名義模型、實際控制輸入與實際運動資訊，估測無法由名義模型解釋的作用。</p>
-<pre><code class="language-text">實際控制輸入
+<pre class="grid"><code class="language-text"><span class="w2">實</span><span class="w2">際</span><span class="w2">控</span><span class="w2">制</span><span class="w2">輸</span><span class="w2">入</span>
        +
-實際運動量測
-       ↓
+<span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span><span class="w2">量</span><span class="w2">測</span>
+       <span class="w1">↓</span>
 Nominal Plant Model
-       ↓
-比較預期與實際動態
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span><span class="w2">預</span><span class="w2">期</span><span class="w2">與</span><span class="w2">實</span><span class="w2">際</span><span class="w2">動</span><span class="w2">態</span>
+       <span class="w1">↓</span>
 Disturbance Estimate
-       ↓
+       <span class="w1">↓</span>
 Disturbance Compensation
 </code></pre>
 <p>DOB 的重要價值，是即使沒有直接力量感測器，也可能透過系統動態估測部分干擾。</p>
@@ -1002,19 +1002,19 @@ P_n^{-1}(s)y-u
 <hr>
 <h1 id="s12-23">12.23 DOB 的控制外觀</h1>
 <p>假設機械手臂某個關節受到未知反向力矩。</p>
-<pre><code class="language-text">控制器要求：
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">要</span><span class="w2">求</span><span class="w2">：</span>
 
-τ = 2 N·m
+<span class="w1">τ</span> = 2 N<span class="w1">·</span>m
 
-但實際關節加速度比預期小
-           ↓
-DOB 判斷存在額外反向作用
-           ↓
-估測等效干擾力矩
-           ↓
-增加適當補償力矩
-           ↓
-改善關節運動追蹤
+<span class="w2">但</span><span class="w2">實</span><span class="w2">際</span><span class="w2">關</span><span class="w2">節</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">比</span><span class="w2">預</span><span class="w2">期</span><span class="w2">小</span>
+           <span class="w1">↓</span>
+DOB <span class="w2">判</span><span class="w2">斷</span><span class="w2">存</span><span class="w2">在</span><span class="w2">額</span><span class="w2">外</span><span class="w2">反</span><span class="w2">向</span><span class="w2">作</span><span class="w2">用</span>
+           <span class="w1">↓</span>
+<span class="w2">估</span><span class="w2">測</span><span class="w2">等</span><span class="w2">效</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">力</span><span class="w2">矩</span>
+           <span class="w1">↓</span>
+<span class="w2">增</span><span class="w2">加</span><span class="w2">適</span><span class="w2">當</span><span class="w2">補</span><span class="w2">償</span><span class="w2">力</span><span class="w2">矩</span>
+           <span class="w1">↓</span>
+<span class="w2">改</span><span class="w2">善</span><span class="w2">關</span><span class="w2">節</span><span class="w2">運</span><span class="w2">動</span><span class="w2">追</span><span class="w2">蹤</span>
 </code></pre>
 <p>假設估測干擾為：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo>=</mo><mo>−</mo><mn>0.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">N</mi><mo>⋅</mo><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">\hat d=-0.5\ \mathrm{N\cdot m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9579em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">d</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.5</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathrm">m</span></span></span></span></span></span></p>
@@ -1183,16 +1183,16 @@ K_ti-J\hat{\dot\omega}-\hat\tau_f</annotation></semantics></math></span><span cl
 <p>第九章介紹廣義動量：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mi>M</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mover accent="true"><mi>q</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">p=M(q)\dot q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span></span></p>
 <p>動量觀測器利用多剛體動量變化及名義動力學之間的差異，取得外部廣義作用估測。</p>
-<pre><code class="language-text">Joint Position
+<pre class="grid"><code class="language-text">Joint Position
       +
 Joint Velocity
       +
 Motor Torque
-      ↓
+      <span class="w1">↓</span>
 Robot Dynamics Model
-      ↓
+      <span class="w1">↓</span>
 Momentum Observer
-      ↓
+      <span class="w1">↓</span>
 Estimated External Joint Torque
 </code></pre>
 <p>相較於直接對位置進行二次微分取得加速度，適當設計的動量觀測器可以避免直接使用高雜訊加速度資料。</p>
@@ -1290,16 +1290,16 @@ x\\d
 <h2 id="h54">Active Disturbance Rejection Control</h2>
 <p>ADRC，主動干擾抑制控制，是利用干擾估測及補償建立控制行為的一類方法。</p>
 <p>典型 Linear ADRC 架構：</p>
-<pre><code class="language-text">Reference
-    ↓
+<pre class="grid"><code class="language-text">Reference
+    <span class="w1">↓</span>
 Tracking Controller
-    ↓
+    <span class="w1">↓</span>
 Nominal Acceleration Command
-    ↓
-Disturbance Compensation ← ESO
-    ↓
+    <span class="w1">↓</span>
+Disturbance Compensation <span class="w1">←</span> ESO
+    <span class="w1">↓</span>
 Actual Control Input
-    ↓
+    <span class="w1">↓</span>
 Robot
 </code></pre>
 <p>假設：</p>
@@ -1398,11 +1398,11 @@ K_d(\dot y_d-z_2)</annotation></semantics></math></span><span class="katex-html"
 </tr>
 </tbody>
 </table></div><p>兩者的共同核心都是：</p>
-<pre><code class="language-text">利用已知控制作用與實際運動
-                 ↓
-取得未知動態的估測
-                 ↓
-建立相應補償
+<pre class="grid"><code class="language-text"><span class="w2">利</span><span class="w2">用</span><span class="w2">已</span><span class="w2">知</span><span class="w2">控</span><span class="w2">制</span><span class="w2">作</span><span class="w2">用</span><span class="w2">與</span><span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span>
+                 <span class="w1">↓</span>
+<span class="w2">取</span><span class="w2">得</span><span class="w2">未</span><span class="w2">知</span><span class="w2">動</span><span class="w2">態</span><span class="w2">的</span><span class="w2">估</span><span class="w2">測</span>
+                 <span class="w1">↓</span>
+<span class="w2">建</span><span class="w2">立</span><span class="w2">相</span><span class="w2">應</span><span class="w2">補</span><span class="w2">償</span>
 </code></pre>
 <p>它們並不是完全互相排斥的技術，部分設計在適當模型下也可能具有相近的數學結構。</p>
 <hr>
@@ -1442,16 +1442,16 @@ G_0(u-u_0)</annotation></semantics></math></span><span class="katex-html" aria-h
 <hr>
 <h1 id="s12-37">12.37 INDI 的物理意義</h1>
 <p>假設無人機受到突然外部力矩。</p>
-<pre><code class="language-text">原本馬達控制作用 u₀
-          ↓
-目前實際角加速度 α₀
-          ↓
-發現角加速度與期望不同
-          ↓
-根據 Control Effectiveness
-計算需要增加多少馬達作用
-          ↓
-u = u₀ + Δu
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">本</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">控</span><span class="w2">制</span><span class="w2">作</span><span class="w2">用</span> u<span class="w1">₀</span>
+          <span class="w1">↓</span>
+<span class="w2">目</span><span class="w2">前</span><span class="w2">實</span><span class="w2">際</span><span class="w2">角</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span> <span class="w1">α</span><span class="w1">₀</span>
+          <span class="w1">↓</span>
+<span class="w2">發</span><span class="w2">現</span><span class="w2">角</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">與</span><span class="w2">期</span><span class="w2">望</span><span class="w2">不</span><span class="w2">同</span>
+          <span class="w1">↓</span>
+<span class="w2">根</span><span class="w2">據</span> Control Effectiveness
+<span class="w2">計</span><span class="w2">算</span><span class="w2">需</span><span class="w2">要</span><span class="w2">增</span><span class="w2">加</span><span class="w2">多</span><span class="w2">少</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">作</span><span class="w2">用</span>
+          <span class="w1">↓</span>
+u = u<span class="w1">₀</span> + <span class="w1">Δ</span>u
 </code></pre>
 <p>INDI 利用實際動態回授，讓部分原本需要精確建模的非線性及外部作用，包含在目前量測到的動態中。</p>
 <h2 id="h59">與普通角速度控制的差異</h2>
@@ -1486,13 +1486,13 @@ u = u₀ + Δu
 <p>微分會增加高頻雜訊，因此需要適當濾波。</p>
 <h2 id="h61">時間對齊</h2>
 <p>角加速度與控制輸入必須代表相應的時間及致動器狀態。</p>
-<pre><code class="language-text">控制命令
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
 ESC / Motor Dynamics
-    ↓
-實際推力與力矩
-    ↓
-機體角加速度
+    <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">推</span><span class="w2">力</span><span class="w2">與</span><span class="w2">力</span><span class="w2">矩</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">角</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span>
 </code></pre>
 <p>如果直接使用最新控制命令，卻搭配受到濾波延遲的角加速度，便可能建立錯誤增量。</p>
 <h2 id="h62">控制效能</h2>
@@ -1637,15 +1637,15 @@ e^{-(|v|/v_s)^p}
 </table></div><p>上述形式主要描述運動摩擦曲線；真正靜止時的摩擦平衡需要額外處理。</p>
 <h2 id="h70">工程案例</h2>
 <p>AMR 在極低速移動時，可能出現 Stick-slip：</p>
-<pre><code class="language-text">馬達作用逐漸增加
-        ↓
-克服靜摩擦
-        ↓
-突然移動
-        ↓
-速度降低
-        ↓
-再次停止
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">作</span><span class="w2">用</span><span class="w2">逐</span><span class="w2">漸</span><span class="w2">增</span><span class="w2">加</span>
+        <span class="w1">↓</span>
+<span class="w2">克</span><span class="w2">服</span><span class="w2">靜</span><span class="w2">摩</span><span class="w2">擦</span>
+        <span class="w1">↓</span>
+<span class="w2">突</span><span class="w2">然</span><span class="w2">移</span><span class="w2">動</span>
+        <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">降</span><span class="w2">低</span>
+        <span class="w1">↓</span>
+<span class="w2">再</span><span class="w2">次</span><span class="w2">停</span><span class="w2">止</span>
 </code></pre>
 <p>適當摩擦補償可以降低這種低速頓挫。</p>
 <hr>
@@ -1653,11 +1653,11 @@ e^{-(|v|/v_s)^p}
 <h2 id="h71">動態摩擦模型</h2>
 <p>簡單靜態摩擦模型通常只根據目前速度計算摩擦。</p>
 <p>LuGre Model 則使用額外內部狀態，描述接觸表面微觀彈性及摩擦動態。</p>
-<pre><code class="language-text">相對運動速度
-      ↓
-內部摩擦狀態
-      ↓
-摩擦力／力矩
+<pre class="grid"><code class="language-text"><span class="w2">相</span><span class="w2">對</span><span class="w2">運</span><span class="w2">動</span><span class="w2">速</span><span class="w2">度</span>
+      <span class="w1">↓</span>
+<span class="w2">內</span><span class="w2">部</span><span class="w2">摩</span><span class="w2">擦</span><span class="w2">狀</span><span class="w2">態</span>
+      <span class="w1">↓</span>
+<span class="w2">摩</span><span class="w2">擦</span><span class="w2">力</span><span class="w2">／</span><span class="w2">力</span><span class="w2">矩</span>
 </code></pre>
 <p>可以用於描述：</p>
 <ul>
@@ -1673,9 +1673,9 @@ e^{-(|v|/v_s)^p}
 <h1 id="s12-45">12.45 Backlash Compensation</h1>
 <h2 id="h72">背隙補償</h2>
 <p>背隙是傳動方向改變時，馬達與負載之間存在的機械間隙。</p>
-<pre><code class="language-text">正向驅動 → 負載跟隨
+<pre class="grid"><code class="language-text"><span class="w2">正</span><span class="w2">向</span><span class="w2">驅</span><span class="w2">動</span> <span class="w1">→</span> <span class="w2">負</span><span class="w2">載</span><span class="w2">跟</span><span class="w2">隨</span>
 
-反向驅動 → 消除間隙 → 負載開始跟隨
+<span class="w2">反</span><span class="w2">向</span><span class="w2">驅</span><span class="w2">動</span> <span class="w1">→</span> <span class="w2">消</span><span class="w2">除</span><span class="w2">間</span><span class="w2">隙</span> <span class="w1">→</span> <span class="w2">負</span><span class="w2">載</span><span class="w2">開</span><span class="w2">始</span><span class="w2">跟</span><span class="w2">隨</span>
 </code></pre>
 <p>常見改善方式：</p>
 <div class="tbl"><table><thead>
@@ -1730,11 +1730,11 @@ k(u-d\operatorname{sgn}(u)),&amp;|u|&gt;d
 <h2 id="h74">齒槽力矩</h2>
 <p>永久磁鐵馬達的轉子磁鐵與定子槽結構之間，可能產生與轉子位置相關的週期性力矩。</p>
 <p>即使馬達沒有輸出期望驅動電流，也可能在不同角度出現不同齒槽作用。</p>
-<pre><code class="language-text">Torque
- ↑
- │  ╭╮  ╭╮  ╭╮  ╭╮
- │──╯╰──╯╰──╯╰──╯╰──
- └────────────────────→ Rotor Angle
+<pre class="grid"><code class="language-text">Torque
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span>  <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>  <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>  <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>  <span class="w1 k k256d">╭</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span><span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span><span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span><span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span><span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Rotor Angle
 </code></pre>
 <h2 id="h75">工程影響</h2>
 <ul>
@@ -1755,12 +1755,12 @@ a_n\sin(n\theta)+
 b_n\cos(n\theta)
 \right]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">co</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0954em;vertical-align:-1.2671em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">[</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">]</span></span></span></span></span></span></p>
 <p>或者使用 Lookup Table：</p>
-<pre><code class="language-text">Rotor Angle
-     ↓
+<pre class="grid"><code class="language-text">Rotor Angle
+     <span class="w1">↓</span>
 Cogging Torque Map
-     ↓
+     <span class="w1">↓</span>
 Compensation Torque
-     ↓
+     <span class="w1">↓</span>
 Motor Torque Controller
 </code></pre>
 <p>這類補償通常需要馬達轉子角度資訊及實際標定資料。</p>
@@ -1829,13 +1829,13 @@ Motor Torque Controller
 <h2 id="h78">重複控制</h2>
 <p>Repetitive Control 主要處理具有固定或可掌握週期的參考與干擾。</p>
 <p>其控制器包含相應週期的內部模型，利用前一週期的資訊改善下一週期的作用。</p>
-<pre><code class="language-text">目前週期的控制誤差
-          ↓
-週期延遲與記憶
-          ↓
-更新下一週期控制作用
-          ↓
-降低重複性誤差
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">週</span><span class="w2">期</span><span class="w2">的</span><span class="w2">控</span><span class="w2">制</span><span class="w2">誤</span><span class="w2">差</span>
+          <span class="w1">↓</span>
+<span class="w2">週</span><span class="w2">期</span><span class="w2">延</span><span class="w2">遲</span><span class="w2">與</span><span class="w2">記</span><span class="w2">憶</span>
+          <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">下</span><span class="w2">一</span><span class="w2">週</span><span class="w2">期</span><span class="w2">控</span><span class="w2">制</span><span class="w2">作</span><span class="w2">用</span>
+          <span class="w1">↓</span>
+<span class="w2">降</span><span class="w2">低</span><span class="w2">重</span><span class="w2">複</span><span class="w2">性</span><span class="w2">誤</span><span class="w2">差</span>
 </code></pre>
 <h2 id="h79">應用</h2>
 <ul>
@@ -1859,15 +1859,15 @@ u_j(t)+Le_j(t)</annotation></semantics></math></span><span class="katex-html" ar
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e_j(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span>：該次任務的追蹤誤差。</li>
 </ul>
 <h2 id="h81">工程外觀</h2>
-<pre><code class="language-text">第一次執行軌跡
-       ↓
-記錄追蹤誤差
-       ↓
-更新前饋控制
-       ↓
-第二次執行相同軌跡
-       ↓
-持續改善重複性誤差
+<pre class="grid"><code class="language-text"><span class="w2">第</span><span class="w2">一</span><span class="w2">次</span><span class="w2">執</span><span class="w2">行</span><span class="w2">軌</span><span class="w2">跡</span>
+       <span class="w1">↓</span>
+<span class="w2">記</span><span class="w2">錄</span><span class="w2">追</span><span class="w2">蹤</span><span class="w2">誤</span><span class="w2">差</span>
+       <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">前</span><span class="w2">饋</span><span class="w2">控</span><span class="w2">制</span>
+       <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">二</span><span class="w2">次</span><span class="w2">執</span><span class="w2">行</span><span class="w2">相</span><span class="w2">同</span><span class="w2">軌</span><span class="w2">跡</span>
+       <span class="w1">↓</span>
+<span class="w2">持</span><span class="w2">續</span><span class="w2">改</span><span class="w2">善</span><span class="w2">重</span><span class="w2">複</span><span class="w2">性</span><span class="w2">誤</span><span class="w2">差</span>
 </code></pre>
 <h2 id="h82">ILC 與 Repetitive Control</h2>
 <div class="tbl"><table><thead>
@@ -1960,13 +1960,13 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h2 id="h85">自由振動</h2>
 <p>當機械系統受到短暫作用後，外部激勵解除，但系統仍可能持續振動。</p>
 <p>例如機械手臂快速停止時：</p>
-<pre><code class="language-text">快速運動
-    ↓
-馬達停止命令
-    ↓
-連桿仍然產生彈性振動
-    ↓
-振幅逐漸衰減
+<pre class="grid"><code class="language-text"><span class="w2">快</span><span class="w2">速</span><span class="w2">運</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">停</span><span class="w2">止</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
+<span class="w2">連</span><span class="w2">桿</span><span class="w2">仍</span><span class="w2">然</span><span class="w2">產</span><span class="w2">生</span><span class="w2">彈</span><span class="w2">性</span><span class="w2">振</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">振</span><span class="w2">幅</span><span class="w2">逐</span><span class="w2">漸</span><span class="w2">衰</span><span class="w2">減</span>
 </code></pre>
 <p>自由振動可以用於分析：</p>
 <ul>
@@ -1996,15 +1996,15 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h2 id="h87">結構共振</h2>
 <p>假設無人機某個機架模態位於 90 Hz。</p>
 <p>當螺旋槳或控制器作用包含接近 90 Hz 的成分時，機架振動可能顯著增加。</p>
-<pre><code class="language-text">激勵頻率接近自然頻率
-             ↓
-結構振幅增加
-             ↓
-IMU 量測到局部機械振動
-             ↓
-控制器產生額外高頻作用
-             ↓
-可能進一步激發共振
+<pre class="grid"><code class="language-text"><span class="w2">激</span><span class="w2">勵</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">接</span><span class="w2">近</span><span class="w2">自</span><span class="w2">然</span><span class="w2">頻</span><span class="w2">率</span>
+             <span class="w1">↓</span>
+<span class="w2">結</span><span class="w2">構</span><span class="w2">振</span><span class="w2">幅</span><span class="w2">增</span><span class="w2">加</span>
+             <span class="w1">↓</span>
+IMU <span class="w2">量</span><span class="w2">測</span><span class="w2">到</span><span class="w2">局</span><span class="w2">部</span><span class="w2">機</span><span class="w2">械</span><span class="w2">振</span><span class="w2">動</span>
+             <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">產</span><span class="w2">生</span><span class="w2">額</span><span class="w2">外</span><span class="w2">高</span><span class="w2">頻</span><span class="w2">作</span><span class="w2">用</span>
+             <span class="w1">↓</span>
+<span class="w2">可</span><span class="w2">能</span><span class="w2">進</span><span class="w2">一</span><span class="w2">步</span><span class="w2">激</span><span class="w2">發</span><span class="w2">共</span><span class="w2">振</span>
 </code></pre>
 <p>結構共振可能同時造成：</p>
 <ul>
@@ -2052,10 +2052,10 @@ IMU 量測到局部機械振動
 <h2 id="h88">柔性關節動力學</h2>
 <p>真實減速機與傳動結構並非完全剛性。</p>
 <p>可以使用兩質量模型：</p>
-<pre><code class="language-text">Motor Inertia
-      ↓
+<pre class="grid"><code class="language-text">Motor Inertia
+      <span class="w1">↓</span>
 Spring + Damper
-      ↓
+      <span class="w1">↓</span>
 Load Inertia
 </code></pre>
 <p>將馬達側角度與負載側角度轉換至相同尺度後：</p>
@@ -2132,19 +2132,19 @@ K_s(\theta_m-\theta_l)
 <hr>
 <h1 id="s12-60">12.60 機械振動的工程處理優先順序</h1>
 <p>如果機器人存在嚴重機械振動，不應只依靠控制器濾波。</p>
-<pre><code class="language-text">機械異常確認
-      ↓
-螺絲、軸承、傳動及結構檢查
-      ↓
-旋轉部件平衡
-      ↓
-機械剛性與阻尼改善
-      ↓
-感測器安裝及隔振
-      ↓
-頻率響應與共振分析
-      ↓
-控制器及濾波器設計
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">械</span><span class="w2">異</span><span class="w2">常</span><span class="w2">確</span><span class="w2">認</span>
+      <span class="w1">↓</span>
+<span class="w2">螺</span><span class="w2">絲</span><span class="w2">、</span><span class="w2">軸</span><span class="w2">承</span><span class="w2">、</span><span class="w2">傳</span><span class="w2">動</span><span class="w2">及</span><span class="w2">結</span><span class="w2">構</span><span class="w2">檢</span><span class="w2">查</span>
+      <span class="w1">↓</span>
+<span class="w2">旋</span><span class="w2">轉</span><span class="w2">部</span><span class="w2">件</span><span class="w2">平</span><span class="w2">衡</span>
+      <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">械</span><span class="w2">剛</span><span class="w2">性</span><span class="w2">與</span><span class="w2">阻</span><span class="w2">尼</span><span class="w2">改</span><span class="w2">善</span>
+      <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">安</span><span class="w2">裝</span><span class="w2">及</span><span class="w2">隔</span><span class="w2">振</span>
+      <span class="w1">↓</span>
+<span class="w2">頻</span><span class="w2">率</span><span class="w2">響</span><span class="w2">應</span><span class="w2">與</span><span class="w2">共</span><span class="w2">振</span><span class="w2">分</span><span class="w2">析</span>
+      <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">及</span><span class="w2">濾</span><span class="w2">波</span><span class="w2">器</span><span class="w2">設</span><span class="w2">計</span>
 </code></pre>
 <p>例如無人機螺旋槳損壞所造成的振動，即使可以被 IMU 濾波器降低，也不代表螺旋槳、軸承及機架已經不再承受振動負載。</p>
 <hr>
@@ -2157,13 +2157,13 @@ K_s(\theta_m-\theta_l)
 <p>其中：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mi>c</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\omega_c=2\pi f_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <h2 id="h92">頻率外觀</h2>
-<pre><code class="language-text">Magnitude
- ↑
- │─────────────╮
- │             │
- │             ╰────╮
- │                  ╰────
- └──────────────────────→ Frequency
+<pre class="grid"><code class="language-text">Magnitude
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span>             <span class="w1 k k2502">│</span>
+ <span class="w1 k k2502">│</span>             <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+ <span class="w1 k k2502">│</span>                  <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Frequency
                 fc
 </code></pre>
 <h2 id="h93">應用</h2>
@@ -2223,13 +2223,13 @@ s^2+2\zeta_p\omega_ns+\omega_n^2
 <p>當：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>ζ</mi><mi>z</mi></msub><mo>&lt;</mo><msub><mi>ζ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">0\leq\zeta_z&lt;\zeta_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0738em;">ζ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0738em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0738em;">ζ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0738em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>可以在中心頻率附近形成衰減。</p>
-<pre><code class="language-text">Magnitude
- ↑
- │────────╮          ╭──────
- │        ╲          ╱
- │         ╲        ╱
- │          ╰──────╯
- └───────────────────────→ Frequency
+<pre class="grid"><code class="language-text">Magnitude
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>          <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
+ <span class="w1 k k2502">│</span>        <span class="w1 k k2572">╲</span>          <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>         <span class="w1 k k2572">╲</span>        <span class="w1 k k2571">╱</span>
+ <span class="w1 k k2502">│</span>          <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Frequency
                fn
 </code></pre>
 <h2 id="h96">主要參數</h2>
@@ -2311,12 +2311,12 @@ s^2+2\zeta_p\omega_ns+\omega_n^2
 <h2 id="h98">動態陷波濾波器</h2>
 <p>Dynamic Notch 的中心頻率會根據目前運動狀態或頻率估測更新。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><msub><mi>f</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_n=f_n(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span></p>
-<pre><code class="language-text">RPM / Frequency Estimation
-             ↓
+<pre class="grid"><code class="language-text">RPM / Frequency Estimation
+             <span class="w1">↓</span>
 Update Notch Frequency
-             ↓
+             <span class="w1">↓</span>
 Time-varying Notch Filter
-             ↓
+             <span class="w1">↓</span>
 Filtered Sensor Signal
 </code></pre>
 <p>適合：</p>
@@ -2418,14 +2418,14 @@ Filtered Sensor Signal
 <h1 id="s12-70">12.70 FFT-based Frequency Tracking</h1>
 <h2 id="h102">基於 FFT 的頻率追蹤</h2>
 <p>若無法直接取得振動來源的轉速，可以分析感測器訊號頻譜。</p>
-<pre><code class="language-text">Gyroscope / Accelerometer
-            ↓
+<pre class="grid"><code class="language-text">Gyroscope / Accelerometer
+            <span class="w1">↓</span>
       Sliding FFT Window
-            ↓
+            <span class="w1">↓</span>
       Frequency Spectrum
-            ↓
+            <span class="w1">↓</span>
       Peak Detection
-            ↓
+            <span class="w1">↓</span>
       Dynamic Notch
 </code></pre>
 <h2 id="h103">工程限制</h2>
@@ -2459,12 +2459,12 @@ Filtered Sensor Signal
 <h1 id="s12-71">12.71 RPM-based Frequency Tracking</h1>
 <h2 id="h104">基於轉速的頻率追蹤</h2>
 <p>如果已知馬達 RPM，可以直接推算與旋轉相關的頻率。</p>
-<pre><code class="language-text">ESC RPM Telemetry
-        ↓
+<pre class="grid"><code class="language-text">ESC RPM Telemetry
+        <span class="w1">↓</span>
 Mechanical RPM
-        ↓
+        <span class="w1">↓</span>
 Rotation / Blade Frequency
-        ↓
+        <span class="w1">↓</span>
 Dynamic Notch
 </code></pre>
 <h2 id="h105">與 FFT-based 方法比較</h2>
@@ -2546,11 +2546,11 @@ Dynamic Notch
 <h1 id="s12-74">12.74 Passive Vibration Isolation</h1>
 <h2 id="h110">被動隔振</h2>
 <p>利用物理彈性及阻尼，降低振動從一個部件傳遞到另一個部件。</p>
-<pre><code class="language-text">振動來源
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">振</span><span class="w2">動</span><span class="w2">來</span><span class="w2">源</span>
+    <span class="w1">↓</span>
 Elastic Mount + Damper
-    ↓
-受保護設備
+    <span class="w1">↓</span>
+<span class="w2">受</span><span class="w2">保</span><span class="w2">護</span><span class="w2">設</span><span class="w2">備</span>
 </code></pre>
 <p>例如：</p>
 <ul>
@@ -2574,10 +2574,10 @@ Elastic Mount + Damper
 <h1 id="s12-75">12.75 Tuned Mass Damper</h1>
 <h2 id="h112">調諧質量阻尼器，TMD</h2>
 <p>Tuned Mass Damper 利用額外質量、彈簧與阻尼，降低特定主要結構模態的振動。</p>
-<pre><code class="language-text">Main Structure
-       ↓
+<pre class="grid"><code class="language-text">Main Structure
+       <span class="w1">↓</span>
 Spring + Damper
-       ↓
+       <span class="w1">↓</span>
 Auxiliary Mass
 </code></pre>
 <p>額外質量在適當頻率下產生相對運動，使主要結構的振動降低。</p>
@@ -2593,15 +2593,15 @@ Auxiliary Mass
 <h1 id="s12-76">12.76 Active Vibration Control</h1>
 <h2 id="h113">主動振動控制</h2>
 <p>利用感測器及致動器，直接產生抑制機械振動的作用。</p>
-<pre><code class="language-text">Mechanical Vibration
-         ↓
+<pre class="grid"><code class="language-text">Mechanical Vibration
+         <span class="w1">↓</span>
 Vibration Sensor
-         ↓
+         <span class="w1">↓</span>
 Active Vibration Controller
-         ↓
+         <span class="w1">↓</span>
 Counteracting Force / Torque
-         ↓
-降低實際物理振動
+         <span class="w1">↓</span>
+<span class="w2">降</span><span class="w2">低</span><span class="w2">實</span><span class="w2">際</span><span class="w2">物</span><span class="w2">理</span><span class="w2">振</span><span class="w2">動</span>
 </code></pre>
 <p>可能使用：</p>
 <ul>
@@ -2648,15 +2648,15 @@ Counteracting Force / Torque
 <h1 id="s12-78">12.78 Input Shaping</h1>
 <h2 id="h116">輸入整形</h2>
 <p>Input Shaping 的思想，是在運動命令進入機器人之前，調整命令的時間結構，降低對特定機械模態的激勵。</p>
-<pre><code class="language-text">Original Motion Command
-          ↓
+<pre class="grid"><code class="language-text">Original Motion Command
+          <span class="w1">↓</span>
 Input Shaper
-          ↓
+          <span class="w1">↓</span>
 Shaped Motion Command
-          ↓
+          <span class="w1">↓</span>
 Robot
-          ↓
-降低殘留振動
+          <span class="w1">↓</span>
+<span class="w2">降</span><span class="w2">低</span><span class="w2">殘</span><span class="w2">留</span><span class="w2">振</span><span class="w2">動</span>
 </code></pre>
 <h2 id="h117">工程案例</h2>
 <p>假設長機械手臂快速停止時，末端會持續彈性振動。</p>
@@ -2775,16 +2775,16 @@ A_2u(t-t_2)</annotation></semantics></math></span><span class="katex-html" aria-
 <h1 id="s12-82">12.82 Filtered-x LMS</h1>
 <h2 id="h121">自適應前饋振動控制</h2>
 <p>Filtered-x LMS，FxLMS，常用於主動噪音及振動控制。</p>
-<pre><code class="language-text">Reference Disturbance Signal
-            ↓
+<pre class="grid"><code class="language-text">Reference Disturbance Signal
+            <span class="w1">↓</span>
 Adaptive Filter
-            ↓
+            <span class="w1">↓</span>
 Actuator
-            ↓
+            <span class="w1">↓</span>
 Mechanical System
-            ↓
+            <span class="w1">↓</span>
 Residual Vibration Sensor
-            ↓
+            <span class="w1">↓</span>
 Update Adaptive Filter
 </code></pre>
 <p>FxLMS 會考慮控制致動器至誤差感測器之間的 Secondary Path 動態，再更新相應自適應補償。</p>
@@ -2923,14 +2923,14 @@ Update Adaptive Filter
 <h1 id="s12-89">12.89 Generalized Plant</h1>
 <h2 id="h132">廣義受控系統</h2>
 <p>H-infinity Control 通常不只建立普通 Plant，還會將性能要求、外部干擾與控制成本一起整理成 Generalized Plant。</p>
-<pre><code class="language-text">Reference / Disturbance / Noise
-               ↓
+<pre class="grid"><code class="language-text">Reference / Disturbance / Noise
+               <span class="w1">↓</span>
       Generalized Plant
-      ├── Physical Dynamics
-      ├── Performance Weights
-      ├── Control Effort Weights
-      └── Uncertainty Description
-               ↓
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Physical Dynamics
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Performance Weights
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Effort Weights
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Uncertainty Description
+               <span class="w1">↓</span>
       Controller Synthesis
 </code></pre>
 <p>性能輸出可以包含：</p>
@@ -2989,14 +2989,14 @@ c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v2400 v585 h43z"/></svg></span></span
 </tbody>
 </table></div><h2 id="h134">工程價值</h2>
 <p>可以同時設計：</p>
-<pre><code class="language-text">低頻：
-良好追蹤及干擾抑制
+<pre class="grid"><code class="language-text"><span class="w2">低</span><span class="w2">頻</span><span class="w2">：</span>
+<span class="w2">良</span><span class="w2">好</span><span class="w2">追</span><span class="w2">蹤</span><span class="w2">及</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">抑</span><span class="w2">制</span>
 
-中頻：
-適當穩定裕度
+<span class="w2">中</span><span class="w2">頻</span><span class="w2">：</span>
+<span class="w2">適</span><span class="w2">當</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">裕</span><span class="w2">度</span>
 
-高頻：
-避免雜訊及未建模動態
+<span class="w2">高</span><span class="w2">頻</span><span class="w2">：</span>
+<span class="w2">避</span><span class="w2">免</span><span class="w2">雜</span><span class="w2">訊</span><span class="w2">及</span><span class="w2">未</span><span class="w2">建</span><span class="w2">模</span><span class="w2">動</span><span class="w2">態</span>
 </code></pre>
 <p>H-infinity Control 並不是自動消除所有干擾，而是根據所定義的模型、權重與不確定性，取得相應控制性能。</p>
 <hr>
@@ -3069,12 +3069,12 @@ G^*(j\omega)G(j\omega)
 <p>理想 Sliding Mode 使用不連續切換控制。</p>
 <p>但真實致動器具有有限頻寬及延遲。</p>
 <p>因此可能出現快速切換：</p>
-<pre><code class="language-text">控制作用
- ↑
- │┌┐┌┐┌┐┌┐┌┐
- │││││││││││
- │┘└┘└┘└┘└┘└
- └────────────────→ 時間
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">作</span><span class="w2">用</span>
+ <span class="w1">↑</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k250c">┌</span><span class="w1 k k2510">┐</span><span class="w1 k k250c">┌</span><span class="w1 k k2510">┐</span><span class="w1 k k250c">┌</span><span class="w1 k k2510">┐</span><span class="w1 k k250c">┌</span><span class="w1 k k2510">┐</span><span class="w1 k k250c">┌</span><span class="w1 k k2510">┐</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span><span class="w1 k k2502">│</span>
+ <span class="w1 k k2502">│</span><span class="w1 k k2518">┘</span><span class="w1 k k2514">└</span><span class="w1 k k2518">┘</span><span class="w1 k k2514">└</span><span class="w1 k k2518">┘</span><span class="w1 k k2514">└</span><span class="w1 k k2518">┘</span><span class="w1 k k2514">└</span><span class="w1 k k2518">┘</span><span class="w1 k k2514">└</span>
+ <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">時</span><span class="w2">間</span>
 </code></pre>
 <p>這稱為 Chattering。</p>
 <p>可能造成：</p>
@@ -3135,15 +3135,15 @@ G^*(j\omega)G(j\omega)
 <h1 id="s12-98">12.98 Tube MPC</h1>
 <h2 id="h144">管狀模型預測控制</h2>
 <p>Tube MPC 的主要思想，是將真實運動與名義運動分開處理。</p>
-<pre><code class="language-text">名義軌跡：
+<pre class="grid"><code class="language-text"><span class="w2">名</span><span class="w2">義</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">：</span>
 
-───────────────→
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span>
 
-真實軌跡可能範圍：
+<span class="w2">真</span><span class="w2">實</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">可</span><span class="w2">能</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">：</span>
 
-╭────────────────╮
-│ ～～────────～～ │
-╰────────────────╯
+<span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+<span class="w1 k k2502">│</span> <span class="w2">～</span><span class="w2">～</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w2">～</span><span class="w2">～</span> <span class="w1 k k2502">│</span>
+<span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 </code></pre>
 <p>名義系統：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>A</mi><msub><mi>z</mi><mi>k</mi></msub><mo>+</mo><mi>B</mi><msub><mi>v</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">z_{k+1}=Az_k+Bv_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -3182,14 +3182,14 @@ G^*(j\omega)G(j\omega)
 <h2 id="h145">限制收緊</h2>
 <p>假設 AMR 原本可以在整個通道範圍內移動。</p>
 <p>但考慮定位誤差、打滑及外部干擾後，名義軌跡就不應過度接近通道邊界。</p>
-<pre><code class="language-text">原始可行範圍：
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">始</span><span class="w2">可</span><span class="w2">行</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">：</span>
 
-│──────────────────────│
+<span class="w1 k k2502">│</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2502">│</span>
 
-考慮誤差後的名義可行範圍：
+<span class="w2">考</span><span class="w2">慮</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">後</span><span class="w2">的</span><span class="w2">名</span><span class="w2">義</span><span class="w2">可</span><span class="w2">行</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">：</span>
 
-│    ├────────────┤    │
-     保留干擾裕度
+<span class="w1 k k2502">│</span>    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>    <span class="w1 k k2502">│</span>
+     <span class="w2">保</span><span class="w2">留</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">裕</span><span class="w2">度</span>
 </code></pre>
 <p>Tube MPC 可以使用：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>∈</mo><mi mathvariant="script">X</mi><mo>⊖</mo><mi mathvariant="script">Z</mi></mrow><annotation encoding="application/x-tex">z\in\mathcal X\ominus\mathcal Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathcal" style="margin-right:0.1464em;">X</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊖</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0794em;">Z</span></span></span></span></span></p>
@@ -3266,14 +3266,14 @@ G^*(j\omega)G(j\omega)
 </tr>
 </tbody>
 </table></div><p>兩者可以組合：</p>
-<pre><code class="language-text">Nominal Controller
+<pre class="grid"><code class="language-text">Nominal Controller
         +
 Online Parameter Estimator
         +
 Robust Feedback
         +
 Disturbance Compensation
-        ↓
+        <span class="w1">↓</span>
 Adaptive Robust Control
 </code></pre>
 <hr>
@@ -3307,26 +3307,26 @@ Adaptive Robust Control
 <h1 id="h149">第十一部分　PX4 飛控的干擾與振動處理</h1>
 <h1 id="s12-103">12.103 PX4 多旋翼干擾抑制架構</h1>
 <p>標準多旋翼飛行控制可以概念性表示：</p>
-<pre><code class="language-text">Position Setpoint
-        ↓
+<pre class="grid"><code class="language-text">Position Setpoint
+        <span class="w1">↓</span>
 Position / Velocity Control
-        ↓
+        <span class="w1">↓</span>
 Desired Thrust &amp; Attitude
-        ↓
+        <span class="w1">↓</span>
 Attitude Control
-        ↓
+        <span class="w1">↓</span>
 Rate Control
-        ↓
+        <span class="w1">↓</span>
 Control Allocation
-        ↓
+        <span class="w1">↓</span>
 ESC / Motor / Propeller
-        ↓
-Vehicle Dynamics ← Wind / Disturbance
-        ↓
+        <span class="w1">↓</span>
+Vehicle Dynamics <span class="w1">←</span> Wind / Disturbance
+        <span class="w1">↓</span>
 IMU + Other Sensors
-        ↓
+        <span class="w1">↓</span>
 Filtering / State Estimation
-        ↓
+        <span class="w1">↓</span>
 Controller Feedback
 </code></pre>
 <p>PX4 本身就具有多種抵抗干擾及改善控制性能的機制。</p>
@@ -3380,27 +3380,27 @@ Controller Feedback
 <h1 id="s12-104">12.104 PX4 Gyroscope Filter Pipeline</h1>
 <h2 id="h150">陀螺儀濾波架構</h2>
 <p>根據 PX4 官方控制延遲與濾波文件，可以將相關控制訊號流程概念性整理如下：</p>
-<pre><code class="language-text">Gyroscope Raw Data
-        ↓
+<pre class="grid"><code class="language-text">Gyroscope Raw Data
+        <span class="w1">↓</span>
 Sensor Processing
-        ↓
+        <span class="w1">↓</span>
 Dynamic Notch Filter
-        ↓
+        <span class="w1">↓</span>
 Static Notch Filter
-        ↓
+        <span class="w1">↓</span>
 Gyro Low-pass Filter
-        ↓
+        <span class="w1">↓</span>
 Filtered Angular Velocity
-        ↓
+        <span class="w1">↓</span>
 Angular Rate Controller
 </code></pre>
 <p>角加速度相關 D-term 訊號具有額外的低通濾波處理。</p>
-<pre><code class="language-text">Angular Velocity
-        ↓
+<pre class="grid"><code class="language-text">Angular Velocity
+        <span class="w1">↓</span>
 Derivative / Angular Acceleration
-        ↓
+        <span class="w1">↓</span>
 D-term Low-pass Filter
-        ↓
+        <span class="w1">↓</span>
 Rate Controller D-term
 </code></pre>
 <p>此處為功能性架構示意；實際濾波順序、訊息處理、取樣與發布機制需依韌體版本確認。</p>
@@ -3467,36 +3467,36 @@ Rate Controller D-term
 </tbody>
 </table></div><p>功能及參數名稱仍需對應實際 PX4 韌體版本。</p>
 <h2 id="h151">工程架構</h2>
-<pre><code class="language-text">Motor 1 RPM ──┐
-Motor 2 RPM ──┤
-Motor 3 RPM ──┼──→ Frequency Tracking
-Motor 4 RPM ──┘             ↓
+<pre class="grid"><code class="language-text">Motor 1 RPM <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+Motor 2 RPM <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+Motor 3 RPM <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Frequency Tracking
+Motor 4 RPM <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>             <span class="w1">↓</span>
                        Dynamic Notch
-                            ↓
-Gyroscope Data ───────→ Filtered Signal
+                            <span class="w1">↓</span>
+Gyroscope Data <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Filtered Signal
 </code></pre>
 <hr>
 <h1 id="s12-107">12.107 Dynamic Notch 為什麼不是馬達控制？</h1>
 <p>這是理解 PX4 控制層級的重要案例。</p>
 <p>Dynamic Notch：</p>
-<pre><code class="language-text">馬達 RPM
-   ↓
-計算振動頻率
-   ↓
-調整陀螺儀濾波器
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span> RPM
+   <span class="w1">↓</span>
+<span class="w2">計</span><span class="w2">算</span><span class="w2">振</span><span class="w2">動</span><span class="w2">頻</span><span class="w2">率</span>
+   <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">整</span><span class="w2">陀</span><span class="w2">螺</span><span class="w2">儀</span><span class="w2">濾</span><span class="w2">波</span><span class="w2">器</span>
 </code></pre>
 <p>馬達 RPM 閉迴路：</p>
-<pre><code class="language-text">RPM Setpoint
-      ↓
+<pre class="grid"><code class="language-text">RPM Setpoint
+      <span class="w1">↓</span>
 RPM Error
-      ↓
+      <span class="w1">↓</span>
 Motor Speed Controller
-      ↓
+      <span class="w1">↓</span>
 Motor Electrical Command
-      ↓
+      <span class="w1">↓</span>
 Actual RPM
-      │
-      └── RPM Feedback
+      <span class="w1 k k2502">│</span>
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RPM Feedback
 </code></pre>
 <p>兩者雖然都使用 RPM 資訊，但控制對象不同。</p>
 <div class="tbl"><table><thead>
@@ -3553,7 +3553,7 @@ Actual RPM
 <hr>
 <h1 id="s12-109">12.109 PX4 Gyro Low-pass Filter</h1>
 <p>代表性參數：</p>
-<pre><code class="language-text">IMU_GYRO_CUTOFF
+<pre class="grid"><code class="language-text">IMU_GYRO_CUTOFF
 </code></pre>
 <p>主要用於調整陀螺儀低通濾波特性。</p>
 <p>較低截止頻率可能使角速度訊號較平滑，但會增加相關控制延遲。</p>
@@ -3573,45 +3573,45 @@ Actual RPM
 <p>對角速度控制：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mi>D</mi></msub><mo>∝</mo><mo>−</mo><mover accent="true"><mi>ω</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\tau_D\propto-\dot\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7512em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span></span></p>
 <p>如果陀螺儀訊號包含高頻振動，微分後可能產生非常大的高頻成分。</p>
-<pre><code class="language-text">Gyro Noise
-     ↓
+<pre class="grid"><code class="language-text">Gyro Noise
+     <span class="w1">↓</span>
 Differentiation
-     ↓
+     <span class="w1">↓</span>
 Noise Amplification
-     ↓
+     <span class="w1">↓</span>
 D-term Torque Command
-     ↓
+     <span class="w1">↓</span>
 Motor Command Oscillation
 </code></pre>
 <p>PX4 提供相關角加速度／D-term 低通濾波設定，例如：</p>
-<pre><code class="language-text">IMU_DGYRO_CUTOFF
+<pre class="grid"><code class="language-text">IMU_DGYRO_CUTOFF
 </code></pre>
 <p>適當 D-term Filtering 可以降低馬達不必要的高頻作用。</p>
 <p>但過度濾波也可能降低控制器希望建立的動態阻尼效果。</p>
 <hr>
 <h1 id="s12-111">12.111 PX4 Control Latency</h1>
 <p>飛控的完整控制延遲包含：</p>
-<pre><code class="language-text">真實機體受到干擾
-          ↓
-IMU 機械安裝響應
-          ↓
+<pre class="grid"><code class="language-text"><span class="w2">真</span><span class="w2">實</span><span class="w2">機</span><span class="w2">體</span><span class="w2">受</span><span class="w2">到</span><span class="w2">干</span><span class="w2">擾</span>
+          <span class="w1">↓</span>
+IMU <span class="w2">機</span><span class="w2">械</span><span class="w2">安</span><span class="w2">裝</span><span class="w2">響</span><span class="w2">應</span>
+          <span class="w1">↓</span>
 Sensor Sampling
-          ↓
+          <span class="w1">↓</span>
 Digital Filtering
-          ↓
+          <span class="w1">↓</span>
 Controller Execution
-          ↓
+          <span class="w1">↓</span>
 Control Allocation
-          ↓
+          <span class="w1">↓</span>
 Output Driver
-          ↓
+          <span class="w1">↓</span>
 ESC
-          ↓
+          <span class="w1">↓</span>
 Motor Torque
-          ↓
+          <span class="w1">↓</span>
 Propeller Thrust
-          ↓
-機體產生修正作用
+          <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">產</span><span class="w2">生</span><span class="w2">修</span><span class="w2">正</span><span class="w2">作</span><span class="w2">用</span>
 </code></pre>
 <p>因此控制延遲不只是 CPU 執行控制器的時間。</p>
 <p>即使控制演算法只需要數十微秒，完整物理修正仍可能受到：</p>
@@ -3666,19 +3666,19 @@ Propeller Thrust
 <p>當無人機受到側風：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover accent="true"><mi>p</mi><mo>¨</mo></mover><mo>=</mo><msub><mi>F</mi><mi>T</mi></msub><mo>+</mo><mi>m</mi><mi>g</mi><mo>+</mo><msub><mi>F</mi><mrow><mi>w</mi><mi>i</mi><mi>n</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">m\ddot p=F_T+mg+F_{wind}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">p</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">¨</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight">in</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>普通位置與速度控制器會觀察到運動偏差，進而調整期望推力方向。</p>
-<pre><code class="language-text">Wind Disturbance
-       ↓
-位置／速度偏差
-       ↓
+<pre class="grid"><code class="language-text">Wind Disturbance
+       <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">／</span><span class="w2">速</span><span class="w2">度</span><span class="w2">偏</span><span class="w2">差</span>
+       <span class="w1">↓</span>
 Velocity Controller
-       ↓
-水平加速度需求
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">水</span><span class="w2">平</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">需</span><span class="w2">求</span>
+       <span class="w1">↓</span>
 Tilt Attitude
-       ↓
-水平推力
-       ↓
-抵抗風力
+       <span class="w1">↓</span>
+<span class="w2">水</span><span class="w2">平</span><span class="w2">推</span><span class="w2">力</span>
+       <span class="w1">↓</span>
+<span class="w2">抵</span><span class="w2">抗</span><span class="w2">風</span><span class="w2">力</span>
 </code></pre>
 <p>如果為持續側風，速度迴路中的積分作用也可能逐漸建立相應補償。</p>
 <p>因此標準 PX4 不一定需要先辨識完整風場，才能具有基本抗風能力。</p>
@@ -3716,23 +3716,23 @@ Tilt Attitude
 <hr>
 <h1 id="s12-115">12.115 PX4 + DOB 研究架構</h1>
 <p>一種可研究的飛控擴充方式：</p>
-<pre><code class="language-text">Rate Setpoint
-      ↓
+<pre class="grid"><code class="language-text">Rate Setpoint
+      <span class="w1">↓</span>
 Rate PID
-      ↓
+      <span class="w1">↓</span>
 Nominal Torque
-      │
-      ├───────────────┐
-      │               │
-Gyro + Actuator       │
-      ↓               │
-Disturbance Observer  │
-      ↓               │
-Estimated Disturbance │
-      └───────→ Torque Compensation
-                      ↓
+      <span class="w1 k k2502">│</span>
+      <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+      <span class="w1 k k2502">│</span>               <span class="w1 k k2502">│</span>
+Gyro + Actuator       <span class="w1 k k2502">│</span>
+      <span class="w1">↓</span>               <span class="w1 k k2502">│</span>
+Disturbance Observer  <span class="w1 k k2502">│</span>
+      <span class="w1">↓</span>               <span class="w1 k k2502">│</span>
+Estimated Disturbance <span class="w1 k k2502">│</span>
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> Torque Compensation
+                      <span class="w1">↓</span>
                Control Allocation
-                      ↓
+                      <span class="w1">↓</span>
                    Motors
 </code></pre>
 <p>可能的研究問題：</p>
@@ -3747,36 +3747,36 @@ Estimated Disturbance │
 <hr>
 <h1 id="s12-116">12.116 PX4 + ADRC 研究架構</h1>
 <p>可以研究將 ESO 與 ADRC 整合於機體角速度控制。</p>
-<pre><code class="language-text">Desired Body Rate
-        ↓
+<pre class="grid"><code class="language-text">Desired Body Rate
+        <span class="w1">↓</span>
 Tracking Controller
-        ↓
+        <span class="w1">↓</span>
 Desired Angular Acceleration
-        ↓
-Disturbance Compensation ← ESO
-        ↓
+        <span class="w1">↓</span>
+Disturbance Compensation <span class="w1">←</span> ESO
+        <span class="w1">↓</span>
 Torque Setpoint
-        ↓
+        <span class="w1">↓</span>
 Control Allocation
-        ↓
+        <span class="w1">↓</span>
 Motor Outputs
 </code></pre>
 <p>由於角速度至力矩的典型相對階數與位置至力矩不同，應依控制對象選擇相應 ESO 階數。</p>
 <p>不能直接將機械手臂位置控制的三階 ESO，無條件搬到無人機角速度迴路。</p>
 <hr>
 <h1 id="s12-117">12.117 PX4 + INDI 研究架構</h1>
-<pre><code class="language-text">Rate Error
-    ↓
+<pre class="grid"><code class="language-text">Rate Error
+    <span class="w1">↓</span>
 Desired Angular Acceleration
-    ↓
+    <span class="w1">↓</span>
 INDI Controller
-    ↑
+    <span class="w1">↑</span>
 Estimated Angular Acceleration
 Actual / Estimated Actuator State
 Control Effectiveness
-    ↓
+    <span class="w1">↓</span>
 Incremental Torque / Actuator Command
-    ↓
+    <span class="w1">↓</span>
 Control Allocation
 </code></pre>
 <p>主要研究課題：</p>
@@ -3827,14 +3827,14 @@ Control Allocation
 <li>多關節耦合。</li>
 </ul>
 <p>適合的整合架構：</p>
-<pre><code class="language-text">Trajectory
-    ↓
+<pre class="grid"><code class="language-text">Trajectory
+    <span class="w1">↓</span>
 Model-based Feedforward
     +
 Joint Feedback
     +
 Disturbance Observer
-    ↓
+    <span class="w1">↓</span>
 Motor Torque
 </code></pre>
 <p>如果機械手臂需要與環境柔順接觸，DOB 的干擾補償目標還需要與 Impedance Control 協調。</p>
@@ -3842,10 +3842,10 @@ Motor Torque
 <hr>
 <h1 id="s12-119">12.119 精密馬達伺服</h1>
 <h2 id="h155">Precision Servo</h2>
-<pre><code class="language-text">Position Controller
-        ↓
+<pre class="grid"><code class="language-text">Position Controller
+        <span class="w1">↓</span>
 Velocity Controller
-        ↓
+        <span class="w1">↓</span>
 Torque Controller
         +
 Friction Compensation
@@ -3853,9 +3853,9 @@ Friction Compensation
 Cogging Compensation
         +
 Disturbance Observer
-        ↓
+        <span class="w1">↓</span>
 Current Controller
-        ↓
+        <span class="w1">↓</span>
 Motor
 </code></pre>
 <p>精密伺服控制可能同時追求：</p>
@@ -3872,19 +3872,19 @@ Motor
 <h1 id="s12-120">12.120 四足機器人</h1>
 <h2 id="h156">Quadruped Disturbance Rejection</h2>
 <p>當四足機器人踩到不平坦地面：</p>
-<pre><code class="language-text">接觸位置及支撐力改變
-             ↓
-機體產生額外運動
-             ↓
+<pre class="grid"><code class="language-text"><span class="w2">接</span><span class="w2">觸</span><span class="w2">位</span><span class="w2">置</span><span class="w2">及</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">力</span><span class="w2">改</span><span class="w2">變</span>
+             <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">產</span><span class="w2">生</span><span class="w2">額</span><span class="w2">外</span><span class="w2">運</span><span class="w2">動</span>
+             <span class="w1">↓</span>
 State Estimator / Contact Estimator
-             ↓
+             <span class="w1">↓</span>
 MPC / Whole-body Control
-             ↓
-重新分配地面作用力
-             ↓
+             <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">新</span><span class="w2">分</span><span class="w2">配</span><span class="w2">地</span><span class="w2">面</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span>
+             <span class="w1">↓</span>
 Joint Impedance
-             ↓
-恢復機體穩定
+             <span class="w1">↓</span>
+<span class="w2">恢</span><span class="w2">復</span><span class="w2">機</span><span class="w2">體</span><span class="w2">穩</span><span class="w2">定</span>
 </code></pre>
 <p>可能使用的干擾處理：</p>
 <div class="tbl"><table><thead>
@@ -3944,10 +3944,10 @@ Joint Impedance
 <li>外部阻力。</li>
 </ul>
 <p>適合的控制架構：</p>
-<pre><code class="language-text">Path Tracking
-      ↓
+<pre class="grid"><code class="language-text">Path Tracking
+      <span class="w1">↓</span>
 Body Velocity Command
-      ↓
+      <span class="w1">↓</span>
 Velocity / Yaw Control
       +
 Slope Compensation
@@ -3955,7 +3955,7 @@ Slope Compensation
 Traction Control
       +
 Disturbance Estimation
-      ↓
+      <span class="w1">↓</span>
 Wheel Torque
 </code></pre>
 <p>如果 AMR 的車輪速度正常，但車體速度不足，可能是牽引力問題，而不是馬達速度控制不足。</p>
@@ -3986,18 +3986,18 @@ Wheel Torque
 <h1 id="s12-124">12.124 雲台與相機穩定系統</h1>
 <h2 id="h157">Gimbal Stabilization</h2>
 <p>相機雲台除了角度追蹤，主要功能之一就是抵抗基座運動及振動。</p>
-<pre><code class="language-text">Base Motion
-     ↓
+<pre class="grid"><code class="language-text">Base Motion
+     <span class="w1">↓</span>
 IMU / Encoder
-     ↓
+     <span class="w1">↓</span>
 Attitude Stabilization
      +
 Disturbance Compensation
      +
 Vibration Filtering
-     ↓
+     <span class="w1">↓</span>
 Gimbal Motor
-     ↓
+     <span class="w1">↓</span>
 Camera Orientation
 </code></pre>
 <p>常見干擾：</p>
@@ -4056,14 +4056,14 @@ Camera Orientation
 <p>實際輸出：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>a</mi><mi>c</mi><mi>t</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">sat</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u_{actual}=\operatorname{sat}(u_{cmd})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">sat</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <p>如果名義控制已經使用大部分致動器能力，便沒有足夠裕度執行干擾補償。</p>
-<pre><code class="language-text">最大致動器能力
-├────────────────────┤
+<pre class="grid"><code class="language-text"><span class="w2">最</span><span class="w2">大</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">能</span><span class="w2">力</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
 
-正常控制作用
-├──────────────┤
+<span class="w2">正</span><span class="w2">常</span><span class="w2">控</span><span class="w2">制</span><span class="w2">作</span><span class="w2">用</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
 
-剩餘干擾補償能力
-               ├─────┤
+<span class="w2">剩</span><span class="w2">餘</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">補</span><span class="w2">償</span><span class="w2">能</span><span class="w2">力</span>
+               <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
 </code></pre>
 <p>因此高性能控制器通常需要適當保留控制裕度。</p>
 <hr>
@@ -4087,17 +4087,17 @@ Camera Orientation
 <p>如果干擾觀測器使用控制命令作為模型輸入，但致動器實際已經飽和，則：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi></mrow></msub><mo mathvariant="normal">≠</mo><msub><mi>u</mi><mrow><mi>a</mi><mi>c</mi><mi>t</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u_{cmd}\neq u_{actual}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>觀測器可能將未能實現的控制作用，錯誤估測成外部干擾。</p>
-<pre><code class="language-text">控制器要求過大力矩
-          ↓
-馬達飽和
-          ↓
-實際加速度不足
-          ↓
-Observer 誤判干擾增加
-          ↓
-要求更大補償
-          ↓
-飽和問題加劇
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">要</span><span class="w2">求</span><span class="w2">過</span><span class="w2">大</span><span class="w2">力</span><span class="w2">矩</span>
+          <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">飽</span><span class="w2">和</span>
+          <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">不</span><span class="w2">足</span>
+          <span class="w1">↓</span>
+Observer <span class="w2">誤</span><span class="w2">判</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">增</span><span class="w2">加</span>
+          <span class="w1">↓</span>
+<span class="w2">要</span><span class="w2">求</span><span class="w2">更</span><span class="w2">大</span><span class="w2">補</span><span class="w2">償</span>
+          <span class="w1">↓</span>
+<span class="w2">飽</span><span class="w2">和</span><span class="w2">問</span><span class="w2">題</span><span class="w2">加</span><span class="w2">劇</span>
 </code></pre>
 <p>因此干擾觀測器應盡可能使用與真實致動器作用一致的資訊。</p>
 <p>必要時還需要整合：</p>
@@ -4157,13 +4157,13 @@ Observer 誤判干擾增加
 <h1 id="s12-130">12.130 干擾抑制與柔順控制的衝突</h1>
 <p>假設機器人希望在人類推動時自然移動。</p>
 <p>如果底層 DOB 將人類推力視為需要完全抵消的干擾，則機器人可能反而變得難以推動。</p>
-<pre><code class="language-text">人類施力
-    ↓
-Admittance Controller 希望移動
-    ↓
-Disturbance Compensation 希望抵抗
-    ↓
-控制責任衝突
+<pre class="grid"><code class="language-text"><span class="w2">人</span><span class="w2">類</span><span class="w2">施</span><span class="w2">力</span>
+    <span class="w1">↓</span>
+Admittance Controller <span class="w2">希</span><span class="w2">望</span><span class="w2">移</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+Disturbance Compensation <span class="w2">希</span><span class="w2">望</span><span class="w2">抵</span><span class="w2">抗</span>
+    <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">責</span><span class="w2">任</span><span class="w2">衝</span><span class="w2">突</span>
 </code></pre>
 <p>因此完整機器人需要區分：</p>
 <div class="tbl"><table><thead>
@@ -4200,15 +4200,15 @@ Disturbance Compensation 希望抵抗
 <h1 id="s12-131">12.131 案例一：PX4 無人機馬達異常發熱</h1>
 <p>假設無人機懸停穩定，位置與姿態追蹤看起來正常，但馬達溫度異常增加。</p>
 <p>可能的控制原因：</p>
-<pre><code class="language-text">IMU 高頻振動
-      ↓
-D-term 或其他回授作用
-      ↓
-高頻力矩命令
-      ↓
-馬達反覆加速及減速
-      ↓
-電流與熱負載增加
+<pre class="grid"><code class="language-text">IMU <span class="w2">高</span><span class="w2">頻</span><span class="w2">振</span><span class="w2">動</span>
+      <span class="w1">↓</span>
+D-term <span class="w2">或</span><span class="w2">其</span><span class="w2">他</span><span class="w2">回</span><span class="w2">授</span><span class="w2">作</span><span class="w2">用</span>
+      <span class="w1">↓</span>
+<span class="w2">高</span><span class="w2">頻</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+      <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">反</span><span class="w2">覆</span><span class="w2">加</span><span class="w2">速</span><span class="w2">及</span><span class="w2">減</span><span class="w2">速</span>
+      <span class="w1">↓</span>
+<span class="w2">電</span><span class="w2">流</span><span class="w2">與</span><span class="w2">熱</span><span class="w2">負</span><span class="w2">載</span><span class="w2">增</span><span class="w2">加</span>
 </code></pre>
 <h2 id="h163">需要檢查的資料</h2>
 <div class="tbl"><table><thead>
@@ -4265,15 +4265,15 @@ D-term 或其他回授作用
 <h1 id="s12-132">12.132 案例二：無人機只有特定油門會振動</h1>
 <p>假設無人機在低油門與高油門時正常，但中間某一工作範圍出現明顯振動。</p>
 <p>可能的原因：</p>
-<pre><code class="language-text">RPM 改變
-    ↓
-旋轉激勵頻率改變
-    ↓
-接近機架自然頻率
-    ↓
-結構共振
-    ↓
-IMU 振動增加
+<pre class="grid"><code class="language-text">RPM <span class="w2">改</span><span class="w2">變</span>
+    <span class="w1">↓</span>
+<span class="w2">旋</span><span class="w2">轉</span><span class="w2">激</span><span class="w2">勵</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">改</span><span class="w2">變</span>
+    <span class="w1">↓</span>
+<span class="w2">接</span><span class="w2">近</span><span class="w2">機</span><span class="w2">架</span><span class="w2">自</span><span class="w2">然</span><span class="w2">頻</span><span class="w2">率</span>
+    <span class="w1">↓</span>
+<span class="w2">結</span><span class="w2">構</span><span class="w2">共</span><span class="w2">振</span>
+    <span class="w1">↓</span>
+IMU <span class="w2">振</span><span class="w2">動</span><span class="w2">增</span><span class="w2">加</span>
 </code></pre>
 <p>適合分析：</p>
 <ul>
@@ -4297,13 +4297,13 @@ IMU 振動增加
 <hr>
 <h1 id="s12-133">12.133 案例三：機械手臂快速停止後仍持續晃動</h1>
 <p>可能的物理原因：</p>
-<pre><code class="language-text">快速減速
-    ↓
-連桿與傳動儲存彈性能
-    ↓
-馬達位置已停止
-    ↓
-負載端仍然振動
+<pre class="grid"><code class="language-text"><span class="w2">快</span><span class="w2">速</span><span class="w2">減</span><span class="w2">速</span>
+    <span class="w1">↓</span>
+<span class="w2">連</span><span class="w2">桿</span><span class="w2">與</span><span class="w2">傳</span><span class="w2">動</span><span class="w2">儲</span><span class="w2">存</span><span class="w2">彈</span><span class="w2">性</span><span class="w2">能</span>
+    <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">位</span><span class="w2">置</span><span class="w2">已</span><span class="w2">停</span><span class="w2">止</span>
+    <span class="w1">↓</span>
+<span class="w2">負</span><span class="w2">載</span><span class="w2">端</span><span class="w2">仍</span><span class="w2">然</span><span class="w2">振</span><span class="w2">動</span>
 </code></pre>
 <h2 id="h166">可研究的改善方法</h2>
 <div class="tbl"><table><thead>
@@ -4379,19 +4379,19 @@ IMU 振動增加
 </ul>
 <hr>
 <h1 id="s12-135">12.135 案例五：四足機器人在低摩擦地面失穩</h1>
-<pre><code class="language-text">控制器要求水平地面作用力
-             ↓
-超出實際摩擦能力
-             ↓
-足端滑動
-             ↓
-接觸估測假設失效
-             ↓
-機體速度估測錯誤
-             ↓
-MPC 與 WBC 繼續要求不可行力量
-             ↓
-運動失穩
+<pre class="grid"><code class="language-text"><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">要</span><span class="w2">求</span><span class="w2">水</span><span class="w2">平</span><span class="w2">地</span><span class="w2">面</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span>
+             <span class="w1">↓</span>
+<span class="w2">超</span><span class="w2">出</span><span class="w2">實</span><span class="w2">際</span><span class="w2">摩</span><span class="w2">擦</span><span class="w2">能</span><span class="w2">力</span>
+             <span class="w1">↓</span>
+<span class="w2">足</span><span class="w2">端</span><span class="w2">滑</span><span class="w2">動</span>
+             <span class="w1">↓</span>
+<span class="w2">接</span><span class="w2">觸</span><span class="w2">估</span><span class="w2">測</span><span class="w2">假</span><span class="w2">設</span><span class="w2">失</span><span class="w2">效</span>
+             <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">速</span><span class="w2">度</span><span class="w2">估</span><span class="w2">測</span><span class="w2">錯</span><span class="w2">誤</span>
+             <span class="w1">↓</span>
+MPC <span class="w2">與</span> WBC <span class="w2">繼</span><span class="w2">續</span><span class="w2">要</span><span class="w2">求</span><span class="w2">不</span><span class="w2">可</span><span class="w2">行</span><span class="w2">力</span><span class="w2">量</span>
+             <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">失</span><span class="w2">穩</span>
 </code></pre>
 <p>改善方向不只是增加干擾補償，而可能需要：</p>
 <ul>
@@ -4424,10 +4424,10 @@ MPC 與 WBC 繼續要求不可行力量
 </ul>
 <p>具有關係。</p>
 <p>如果誤差主要與角度相關，可能適合：</p>
-<pre><code class="language-text">Angular Position
-       ↓
+<pre class="grid"><code class="language-text">Angular Position
+       <span class="w1">↓</span>
 Position-dependent Disturbance Map
-       ↓
+       <span class="w1">↓</span>
 Torque Feedforward Compensation
 </code></pre>
 <p>而不是單純提高速度迴路頻寬。</p>
@@ -4772,15 +4772,15 @@ Torque Feedforward Compensation
 <h1 id="s12-143">12.143 Monte Carlo Testing</h1>
 <h2 id="h176">蒙地卡羅測試</h2>
 <p>可以在模擬中建立大量不同物理參數及干擾組合，分析控制器整體性能分布。</p>
-<pre><code class="language-text">Model Parameter Distribution
+<pre class="grid"><code class="language-text">Model Parameter Distribution
             +
 Disturbance Distribution
-            ↓
-大量模擬實驗
-            ↓
+            <span class="w1">↓</span>
+<span class="w2">大</span><span class="w2">量</span><span class="w2">模</span><span class="w2">擬</span><span class="w2">實</span><span class="w2">驗</span>
+            <span class="w1">↓</span>
 Performance Statistics
-            ↓
-失敗案例分析
+            <span class="w1">↓</span>
+<span class="w2">失</span><span class="w2">敗</span><span class="w2">案</span><span class="w2">例</span><span class="w2">分</span><span class="w2">析</span>
 </code></pre>
 <p>例如：</p>
 <div class="tbl"><table><thead>
@@ -4854,31 +4854,31 @@ Performance Statistics
 <p>不能因為控制器理論上具有強健性，就直接使用未知或高風險干擾進行測試。</p>
 <hr>
 <h1 id="s12-145">12.145 完整干擾抑制開發流程</h1>
-<pre><code class="language-text">1. 辨識異常現象
-          ↓
-2. 區分物理干擾、感測雜訊及模型誤差
-          ↓
-3. 確認是否存在硬體異常
-          ↓
-4. 分析干擾頻率、方向及時間特性
-          ↓
-5. 建立適當名義模型
-          ↓
-6. 確認致動器控制能力
-          ↓
-7. 選擇適當補償與控制架構
-          ↓
-8. 設計濾波及觀測器
-          ↓
-9. 分析完整閉迴路穩定性
-          ↓
-10. 模擬不同干擾與不確定條件
-          ↓
-11. 受控實機驗證
-          ↓
-12. 分析追蹤、振動、能耗與熱負載
-          ↓
-13. 建立工作範圍及限制
+<pre class="grid"><code class="language-text">1. <span class="w2">辨</span><span class="w2">識</span><span class="w2">異</span><span class="w2">常</span><span class="w2">現</span><span class="w2">象</span>
+          <span class="w1">↓</span>
+2. <span class="w2">區</span><span class="w2">分</span><span class="w2">物</span><span class="w2">理</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">、</span><span class="w2">感</span><span class="w2">測</span><span class="w2">雜</span><span class="w2">訊</span><span class="w2">及</span><span class="w2">模</span><span class="w2">型</span><span class="w2">誤</span><span class="w2">差</span>
+          <span class="w1">↓</span>
+3. <span class="w2">確</span><span class="w2">認</span><span class="w2">是</span><span class="w2">否</span><span class="w2">存</span><span class="w2">在</span><span class="w2">硬</span><span class="w2">體</span><span class="w2">異</span><span class="w2">常</span>
+          <span class="w1">↓</span>
+4. <span class="w2">分</span><span class="w2">析</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">頻</span><span class="w2">率</span><span class="w2">、</span><span class="w2">方</span><span class="w2">向</span><span class="w2">及</span><span class="w2">時</span><span class="w2">間</span><span class="w2">特</span><span class="w2">性</span>
+          <span class="w1">↓</span>
+5. <span class="w2">建</span><span class="w2">立</span><span class="w2">適</span><span class="w2">當</span><span class="w2">名</span><span class="w2">義</span><span class="w2">模</span><span class="w2">型</span>
+          <span class="w1">↓</span>
+6. <span class="w2">確</span><span class="w2">認</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span><span class="w2">能</span><span class="w2">力</span>
+          <span class="w1">↓</span>
+7. <span class="w2">選</span><span class="w2">擇</span><span class="w2">適</span><span class="w2">當</span><span class="w2">補</span><span class="w2">償</span><span class="w2">與</span><span class="w2">控</span><span class="w2">制</span><span class="w2">架</span><span class="w2">構</span>
+          <span class="w1">↓</span>
+8. <span class="w2">設</span><span class="w2">計</span><span class="w2">濾</span><span class="w2">波</span><span class="w2">及</span><span class="w2">觀</span><span class="w2">測</span><span class="w2">器</span>
+          <span class="w1">↓</span>
+9. <span class="w2">分</span><span class="w2">析</span><span class="w2">完</span><span class="w2">整</span><span class="w2">閉</span><span class="w2">迴</span><span class="w2">路</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">性</span>
+          <span class="w1">↓</span>
+10. <span class="w2">模</span><span class="w2">擬</span><span class="w2">不</span><span class="w2">同</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">與</span><span class="w2">不</span><span class="w2">確</span><span class="w2">定</span><span class="w2">條</span><span class="w2">件</span>
+          <span class="w1">↓</span>
+11. <span class="w2">受</span><span class="w2">控</span><span class="w2">實</span><span class="w2">機</span><span class="w2">驗</span><span class="w2">證</span>
+          <span class="w1">↓</span>
+12. <span class="w2">分</span><span class="w2">析</span><span class="w2">追</span><span class="w2">蹤</span><span class="w2">、</span><span class="w2">振</span><span class="w2">動</span><span class="w2">、</span><span class="w2">能</span><span class="w2">耗</span><span class="w2">與</span><span class="w2">熱</span><span class="w2">負</span><span class="w2">載</span>
+          <span class="w1">↓</span>
+13. <span class="w2">建</span><span class="w2">立</span><span class="w2">工</span><span class="w2">作</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">及</span><span class="w2">限</span><span class="w2">制</span>
 </code></pre>
 <hr>
 <h1 id="s12-146">12.146 常見工程工具</h1>
@@ -5115,79 +5115,79 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tbody>
 </table></div><hr>
 <h1 id="s12-148">12.148 本章技術知識地圖</h1>
-<pre><code class="language-text">Disturbance Rejection
-│
-├── Disturbance Understanding
-│   ├── External / Internal
-│   ├── Measurement Noise
-│   ├── Lumped Disturbance
-│   ├── Matched / Unmatched
-│   └── Model Uncertainty
-│
-├── Feedback Rejection
-│   ├── Loop Gain
-│   ├── Sensitivity S
-│   ├── Complementary Sensitivity T
-│   ├── Integral Action
-│   └── Feedforward
-│
-├── Disturbance Estimation
-│   ├── DOB
-│   ├── Q-filter
-│   ├── RTOB
-│   ├── Momentum Observer
-│   ├── Disturbance Kalman Filter
-│   └── ESO
-│
-├── Compensation Control
-│   ├── ADRC
-│   ├── NDI / INDI
-│   ├── Gravity Compensation
-│   ├── Friction Compensation
-│   ├── Cogging Compensation
-│   ├── Repetitive Control
-│   └── ILC
-│
-├── Vibration Physics
-│   ├── Free Vibration
-│   ├── Forced Vibration
-│   ├── Structural Resonance
-│   ├── Flexible Dynamics
-│   └── Modal Analysis
-│
-├── Filtering
-│   ├── Low-pass Filter
-│   ├── Static Notch
-│   ├── Dynamic Notch
-│   ├── FFT Tracking
-│   ├── RPM Tracking
-│   ├── Order Tracking
-│   └── Control Latency
-│
-├── Vibration Control
-│   ├── Passive Isolation
-│   ├── Tuned Mass Damper
-│   ├── Active Damping
-│   ├── Input Shaping
-│   └── FxLMS
-│
-├── Robust Control
-│   ├── Robust Stability
-│   ├── Robust Performance
-│   ├── Small Gain Theorem
-│   ├── H2
-│   ├── H-infinity
-│   ├── Mu-synthesis
-│   ├── Sliding Mode
-│   ├── Robust MPC
-│   └── Tube MPC
-│
-└── Engineering Integration
-    ├── Control Authority
-    ├── Saturation
-    ├── Compensation Coordination
-    ├── Robustness Testing
-    └── Performance Validation
+<pre class="grid"><code class="language-text">Disturbance Rejection
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Understanding
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> External / Internal
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Measurement Noise
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Lumped Disturbance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Matched / Unmatched
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Model Uncertainty
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedback Rejection
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Loop Gain
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sensitivity S
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Complementary Sensitivity T
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Integral Action
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feedforward
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Estimation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DOB
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Q-filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RTOB
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Momentum Observer
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Disturbance Kalman Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ESO
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Compensation Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ADRC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> NDI / INDI
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gravity Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Friction Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cogging Compensation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Repetitive Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ILC
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Vibration Physics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Free Vibration
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Forced Vibration
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Structural Resonance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Flexible Dynamics
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Modal Analysis
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Filtering
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Low-pass Filter
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Static Notch
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dynamic Notch
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FFT Tracking
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> RPM Tracking
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Order Tracking
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Latency
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Vibration Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Passive Isolation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Tuned Mass Damper
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Active Damping
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Input Shaping
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> FxLMS
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust Performance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Small Gain Theorem
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> H2
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> H-infinity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mu-synthesis
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sliding Mode
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robust MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Tube MPC
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Engineering Integration
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Authority
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Saturation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Compensation Coordination
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Robustness Testing
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Performance Validation
 </code></pre>
 <hr>
 <h1 id="s12-149">12.149 本章觀念複習</h1>
@@ -5416,33 +5416,33 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </table></div><p>本章最重要的觀念：</p>
 <p><strong>良好的控制器不應只是努力抵抗所有偏差，而是應該理解偏差的來源，選擇適當的物理作用與控制層級進行處理。</strong></p>
 <p>例如：</p>
-<pre><code class="language-text">馬達摩擦造成低速誤差
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">摩</span><span class="w2">擦</span><span class="w2">造</span><span class="w2">成</span><span class="w2">低</span><span class="w2">速</span><span class="w2">誤</span><span class="w2">差</span>
+        <span class="w1">↓</span>
 Friction Compensation
 
 
-無人機受到外部陣風
-        ↓
+<span class="w2">無</span><span class="w2">人</span><span class="w2">機</span><span class="w2">受</span><span class="w2">到</span><span class="w2">外</span><span class="w2">部</span><span class="w2">陣</span><span class="w2">風</span>
+        <span class="w1">↓</span>
 Feedback / Disturbance Rejection
 
 
-螺旋槳造成 RPM-dependent 振動
-        ↓
+<span class="w2">螺</span><span class="w2">旋</span><span class="w2">槳</span><span class="w2">造</span><span class="w2">成</span> RPM-dependent <span class="w2">振</span><span class="w2">動</span>
+        <span class="w1">↓</span>
 Mechanical Improvement / Dynamic Notch
 
 
-機械手臂快速停止後振動
-        ↓
+<span class="w2">機</span><span class="w2">械</span><span class="w2">手</span><span class="w2">臂</span><span class="w2">快</span><span class="w2">速</span><span class="w2">停</span><span class="w2">止</span><span class="w2">後</span><span class="w2">振</span><span class="w2">動</span>
+        <span class="w1">↓</span>
 Input Shaping / Active Damping
 
 
-機器人負載與模型持續改變
-        ↓
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">負</span><span class="w2">載</span><span class="w2">與</span><span class="w2">模</span><span class="w2">型</span><span class="w2">持</span><span class="w2">續</span><span class="w2">改</span><span class="w2">變</span>
+        <span class="w1">↓</span>
 Identification / Adaptive / Robust Control
 
 
-外部干擾可能造成物理限制違反
-        ↓
+<span class="w2">外</span><span class="w2">部</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">可</span><span class="w2">能</span><span class="w2">造</span><span class="w2">成</span><span class="w2">物</span><span class="w2">理</span><span class="w2">限</span><span class="w2">制</span><span class="w2">違</span><span class="w2">反</span>
+        <span class="w1">↓</span>
 Robust MPC / Safety Management
 </code></pre>
 <p>這些技術共同構成高性能機器人的運動控制可靠性。</p>
@@ -5739,41 +5739,41 @@ Robust MPC / Safety Management
 </tr>
 </tbody>
 </table></div><p>至此，機器人運動控制的技術體系可以分為三個主要階段：</p>
-<pre><code class="language-text">第一階段：運動控制的理論基礎
-│
-├── 控制理論
-├── 運動學
-├── 動力學
-├── 致動器控制
-└── 狀態估測
-         ↓
-第二階段：機器人的運動能力
-│
-├── 軌跡規劃
-├── 任務空間控制
-├── 多自由度協調
-├── 力量與柔順控制
-└── 平衡與移動控制
-         ↓
-第三階段：實際工程性能
-│
-├── 系統辨識
-├── 參數估測
-├── 控制器調校
-├── 干擾抑制
-├── 振動控制
-└── 強健控制
-         ↓
-第四階段：完整系統實現
-│
-├── Real-time Control
-├── Embedded Systems
-├── Communication
-├── Fault Detection
-├── Safety Architecture
-└── System Verification
-         ↓
-       第十三章
+<pre class="grid"><code class="language-text"><span class="w2">第</span><span class="w2">一</span><span class="w2">階</span><span class="w2">段</span><span class="w2">：</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span><span class="w2">的</span><span class="w2">理</span><span class="w2">論</span><span class="w2">基</span><span class="w2">礎</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">理</span><span class="w2">論</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+         <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">二</span><span class="w2">階</span><span class="w2">段</span><span class="w2">：</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">的</span><span class="w2">運</span><span class="w2">動</span><span class="w2">能</span><span class="w2">力</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">軌</span><span class="w2">跡</span><span class="w2">規</span><span class="w2">劃</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">任</span><span class="w2">務</span><span class="w2">空</span><span class="w2">間</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">多</span><span class="w2">自</span><span class="w2">由</span><span class="w2">度</span><span class="w2">協</span><span class="w2">調</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">力</span><span class="w2">量</span><span class="w2">與</span><span class="w2">柔</span><span class="w2">順</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">平</span><span class="w2">衡</span><span class="w2">與</span><span class="w2">移</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+         <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">三</span><span class="w2">階</span><span class="w2">段</span><span class="w2">：</span><span class="w2">實</span><span class="w2">際</span><span class="w2">工</span><span class="w2">程</span><span class="w2">性</span><span class="w2">能</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">系</span><span class="w2">統</span><span class="w2">辨</span><span class="w2">識</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">參</span><span class="w2">數</span><span class="w2">估</span><span class="w2">測</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">調</span><span class="w2">校</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">干</span><span class="w2">擾</span><span class="w2">抑</span><span class="w2">制</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">振</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">強</span><span class="w2">健</span><span class="w2">控</span><span class="w2">制</span>
+         <span class="w1">↓</span>
+<span class="w2">第</span><span class="w2">四</span><span class="w2">階</span><span class="w2">段</span><span class="w2">：</span><span class="w2">完</span><span class="w2">整</span><span class="w2">系</span><span class="w2">統</span><span class="w2">實</span><span class="w2">現</span>
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Real-time Control
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Embedded Systems
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Communication
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fault Detection
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Safety Architecture
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> System Verification
+         <span class="w1">↓</span>
+       <span class="w2">第</span><span class="w2">十</span><span class="w2">三</span><span class="w2">章</span>
 </code></pre>
 <p><strong>第十三章將從控制演算法本身，轉向機器人控制軟體、嵌入式硬體、即時通訊及安全架構的完整系統設計。</strong></p>
 </div>

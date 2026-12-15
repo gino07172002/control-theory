@@ -24,19 +24,19 @@
 <p>還不行。你不知道它失敗過幾次、測試時有沒有人挑選有利的位置，也不知道換一個杯子會怎樣。</p>
 <p>本章只回答一個問題：</p>
 <p><strong>AI 控制器的成績，要怎麼測，才值得相信？</strong></p>
-<pre><code class="language-text">定義什麼叫成功
-      ↓
-準備公平的測試條件
-      ↓
-決定要測幾次
-      ↓
-執行並記錄每一次
-      ↓
-算成功率與誤差範圍
-      ↓
-和其他方法比較
-      ↓
-找出失敗原因
+<pre class="grid"><code class="language-text"><span class="w2">定</span><span class="w2">義</span><span class="w2">什</span><span class="w2">麼</span><span class="w2">叫</span><span class="w2">成</span><span class="w2">功</span>
+      <span class="w1">↓</span>
+<span class="w2">準</span><span class="w2">備</span><span class="w2">公</span><span class="w2">平</span><span class="w2">的</span><span class="w2">測</span><span class="w2">試</span><span class="w2">條</span><span class="w2">件</span>
+      <span class="w1">↓</span>
+<span class="w2">決</span><span class="w2">定</span><span class="w2">要</span><span class="w2">測</span><span class="w2">幾</span><span class="w2">次</span>
+      <span class="w1">↓</span>
+<span class="w2">執</span><span class="w2">行</span><span class="w2">並</span><span class="w2">記</span><span class="w2">錄</span><span class="w2">每</span><span class="w2">一</span><span class="w2">次</span>
+      <span class="w1">↓</span>
+<span class="w2">算</span><span class="w2">成</span><span class="w2">功</span><span class="w2">率</span><span class="w2">與</span><span class="w2">誤</span><span class="w2">差</span><span class="w2">範</span><span class="w2">圍</span>
+      <span class="w1">↓</span>
+<span class="w2">和</span><span class="w2">其</span><span class="w2">他</span><span class="w2">方</span><span class="w2">法</span><span class="w2">比</span><span class="w2">較</span>
+      <span class="w1">↓</span>
+<span class="w2">找</span><span class="w2">出</span><span class="w2">失</span><span class="w2">敗</span><span class="w2">原</span><span class="w2">因</span>
 </code></pre>
 <p>需要的數學只有百分比和平方根。遇到較長的公式，可以先看文字與示範。</p>
 <p>本章的例子如果沒有註明出處，數字都是教學用的假設。</p>
@@ -250,7 +250,7 @@ c-8,0,-12,-0.7,-12,-2z M1001 80
 h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7524em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.0671em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>95% 信賴區間使用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1.96</mn></mrow><annotation encoding="application/x-tex">z=1.96</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.96</span></span></span></span>。</p>
 <p>用程式計算很短：</p>
-<pre><code class="language-python">from math import sqrt
+<pre class="grid"><code class="language-python">from math import sqrt
 
 def wilson(k, n, z=1.96):
     &quot;&quot;&quot;k 次成功，共 n 次。回傳 95% 信賴區間的下限與上限。&quot;&quot;&quot;
@@ -446,10 +446,10 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <h1 id="sA4-10">A4.10 讓兩個 AI 做同一份考卷</h1>
 <p>如果甲抽到簡單的擺法，乙抽到困難的擺法，比較就不公平。</p>
 <p>更好的方法是<strong>配對測試</strong>：同一個擺法，甲做一次，乙也做一次。</p>
-<pre><code class="language-text">擺法 1：甲 成功　乙 成功
-擺法 2：甲 失敗　乙 成功
-擺法 3：甲 失敗　乙 失敗
-擺法 4：甲 成功　乙 成功
+<pre class="grid"><code class="language-text"><span class="w2">擺</span><span class="w2">法</span> 1<span class="w2">：</span><span class="w2">甲</span> <span class="w2">成</span><span class="w2">功</span><span class="w2">　</span><span class="w2">乙</span> <span class="w2">成</span><span class="w2">功</span>
+<span class="w2">擺</span><span class="w2">法</span> 2<span class="w2">：</span><span class="w2">甲</span> <span class="w2">失</span><span class="w2">敗</span><span class="w2">　</span><span class="w2">乙</span> <span class="w2">成</span><span class="w2">功</span>
+<span class="w2">擺</span><span class="w2">法</span> 3<span class="w2">：</span><span class="w2">甲</span> <span class="w2">失</span><span class="w2">敗</span><span class="w2">　</span><span class="w2">乙</span> <span class="w2">失</span><span class="w2">敗</span>
+<span class="w2">擺</span><span class="w2">法</span> 4<span class="w2">：</span><span class="w2">甲</span> <span class="w2">成</span><span class="w2">功</span><span class="w2">　</span><span class="w2">乙</span> <span class="w2">成</span><span class="w2">功</span>
 </code></pre>
 <p>兩邊都成功或都失敗的擺法，無法分辨誰比較強。有用的是結果不同的擺法。</p>
 <div class="tbl"><table><thead>
@@ -514,10 +514,10 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <hr>
 <h1 id="sA4-12">A4.12 不要看到贏了就停</h1>
 <p>有些人會這樣測：</p>
-<pre><code class="language-text">測 10 次 → 看有沒有贏
-沒有 → 再測 10 次 → 再看
-沒有 → 再測 10 次 → 再看
-贏了 → 停止，宣布勝利
+<pre class="grid"><code class="language-text"><span class="w2">測</span> 10 <span class="w2">次</span> <span class="w1">→</span> <span class="w2">看</span><span class="w2">有</span><span class="w2">沒</span><span class="w2">有</span><span class="w2">贏</span>
+<span class="w2">沒</span><span class="w2">有</span> <span class="w1">→</span> <span class="w2">再</span><span class="w2">測</span> 10 <span class="w2">次</span> <span class="w1">→</span> <span class="w2">再</span><span class="w2">看</span>
+<span class="w2">沒</span><span class="w2">有</span> <span class="w1">→</span> <span class="w2">再</span><span class="w2">測</span> 10 <span class="w2">次</span> <span class="w1">→</span> <span class="w2">再</span><span class="w2">看</span>
+<span class="w2">贏</span><span class="w2">了</span> <span class="w1">→</span> <span class="w2">停</span><span class="w2">止</span><span class="w2">，</span><span class="w2">宣</span><span class="w2">布</span><span class="w2">勝</span><span class="w2">利</span>
 </code></pre>
 <p>這樣很危險。就算兩個 AI 一樣強，只要一直偷看，總有一次會剛好看起來贏了。</p>
 <p>一般的檢定會把「一樣強卻誤判有差」的機會控制在大約 5%。但如果每測 10 次就看一次，一共看 10 次，誤判機會會升高到大約兩成。</p>
@@ -782,8 +782,8 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 </tbody>
 </table></div><p>計算完成時間時要小心。如果只平均「成功的那些次」，一個很快放棄困難題的 AI 可能看起來特別快。應該同時報告失敗與逾時的次數。</p>
 <p>失敗的嚴重程度不要平均掉。</p>
-<pre><code class="language-text">AI 甲：10 次失敗，都是安全停止
-AI 乙： 1 次失敗，但撞到人
+<pre class="grid"><code class="language-text">AI <span class="w2">甲</span><span class="w2">：</span>10 <span class="w2">次</span><span class="w2">失</span><span class="w2">敗</span><span class="w2">，</span><span class="w2">都</span><span class="w2">是</span><span class="w2">安</span><span class="w2">全</span><span class="w2">停</span><span class="w2">止</span>
+AI <span class="w2">乙</span><span class="w2">：</span> 1 <span class="w2">次</span><span class="w2">失</span><span class="w2">敗</span><span class="w2">，</span><span class="w2">但</span><span class="w2">撞</span><span class="w2">到</span><span class="w2">人</span>
 </code></pre>
 <p>乙的成功率比較高，卻不能說比較安全。危險事件要<strong>單獨列出</strong>。</p>
 <hr>

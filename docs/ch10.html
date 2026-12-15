@@ -139,99 +139,99 @@
 </tr>
 </tbody>
 </table></div><p>這些機器人具有不同的機械結構，但存在共同的控制問題：</p>
-<pre><code class="language-text">期望運動
-    ↓
-機器人的目前動態狀態
-    ↓
-判斷是否具有足夠的穩定能力
-    ↓
-決定適當的姿態、力量及支撐策略
-    ↓
-協調各致動器
-    ↓
-維持平衡並完成運動
+<pre class="grid"><code class="language-text"><span class="w2">期</span><span class="w2">望</span><span class="w2">運</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">的</span><span class="w2">目</span><span class="w2">前</span><span class="w2">動</span><span class="w2">態</span><span class="w2">狀</span><span class="w2">態</span>
+    <span class="w1">↓</span>
+<span class="w2">判</span><span class="w2">斷</span><span class="w2">是</span><span class="w2">否</span><span class="w2">具</span><span class="w2">有</span><span class="w2">足</span><span class="w2">夠</span><span class="w2">的</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">能</span><span class="w2">力</span>
+    <span class="w1">↓</span>
+<span class="w2">決</span><span class="w2">定</span><span class="w2">適</span><span class="w2">當</span><span class="w2">的</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">、</span><span class="w2">力</span><span class="w2">量</span><span class="w2">及</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">策</span><span class="w2">略</span>
+    <span class="w1">↓</span>
+<span class="w2">協</span><span class="w2">調</span><span class="w2">各</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">維</span><span class="w2">持</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">並</span><span class="w2">完</span><span class="w2">成</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>平衡控制不只是姿態控制，也包含質心運動、動量管理、支撐條件、外部力量及未來運動可行性。</p>
 <h2 id="h3">本章知識架構</h2>
-<pre><code class="language-text">Balance Control &amp; Locomotion Control
-│
-├── 平衡控制基礎
-│   ├── Static Balance
-│   ├── Dynamic Balance
-│   ├── Equilibrium
-│   ├── Stability
-│   ├── Center of Mass
-│   ├── Center of Gravity
-│   ├── Momentum
-│   └── Underactuation
-│
-├── 簡化平衡模型
-│   ├── Inverted Pendulum
-│   ├── Cart-pole
-│   ├── Wheeled Inverted Pendulum
-│   ├── Reaction Wheel Pendulum
-│   ├── Linear Inverted Pendulum Model
-│   ├── Variable-height Inverted Pendulum
-│   └── Spring-loaded Inverted Pendulum
-│
-├── 支撐與平衡分析
-│   ├── Support Polygon
-│   ├── Center of Pressure
-│   ├── Zero Moment Point
-│   ├── Stability Margin
-│   ├── Capture Point
-│   ├── Divergent Component of Motion
-│   ├── Centroidal Momentum
-│   └── Feasible Contact Wrench
-│
-├── 足式移動
-│   ├── Gait
-│   ├── Stance / Swing Phase
-│   ├── Duty Factor
-│   ├── Contact Schedule
-│   ├── Footstep Planning
-│   ├── Foothold Planning
-│   ├── Swing-leg Control
-│   └── Ground Reaction Force
-│
-├── 動態運動控制
-│   ├── Raibert Controller
-│   ├── Virtual Model Control
-│   ├── ZMP Preview Control
-│   ├── Capture Point Control
-│   ├── Centroidal MPC
-│   ├── Whole-Body Control
-│   ├── Hybrid Zero Dynamics
-│   └── Limit Cycle Control
-│
-├── 平衡恢復
-│   ├── Ankle Strategy
-│   ├── Hip Strategy
-│   ├── Stepping Strategy
-│   ├── Push Recovery
-│   ├── Slip Recovery
-│   ├── Fall Detection
-│   └── Recovery Motion
-│
-├── 飛行與輪式移動
-│   ├── Aerial Stabilization
-│   ├── Attitude / Rate Control
-│   ├── Thrust Vector Control
-│   ├── Fixed-wing Flight Control
-│   ├── TECS / NPFG
-│   ├── VTOL Transition
-│   ├── Wheeled Locomotion
-│   ├── Traction Control
-│   └── Rollover Prevention
-│
-└── 學習式運動控制
-    ├── Reinforcement Learning
-    ├── Imitation Learning
-    ├── Domain Randomization
-    ├── Sim-to-real
-    ├── Online Adaptation
-    ├── Residual Learning
-    └── Model-based + Learning Control
+<pre class="grid"><code class="language-text">Balance Control &amp; Locomotion Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span><span class="w2">基</span><span class="w2">礎</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Static Balance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dynamic Balance
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Equilibrium
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Center of Mass
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Center of Gravity
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Momentum
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Underactuation
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">簡</span><span class="w2">化</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">模</span><span class="w2">型</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inverted Pendulum
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cart-pole
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Wheeled Inverted Pendulum
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reaction Wheel Pendulum
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Linear Inverted Pendulum Model
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Variable-height Inverted Pendulum
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Spring-loaded Inverted Pendulum
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">支</span><span class="w2">撐</span><span class="w2">與</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">分</span><span class="w2">析</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Support Polygon
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Center of Pressure
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Zero Moment Point
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stability Margin
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Capture Point
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Divergent Component of Motion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Centroidal Momentum
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Feasible Contact Wrench
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">足</span><span class="w2">式</span><span class="w2">移</span><span class="w2">動</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gait
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stance / Swing Phase
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Duty Factor
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Schedule
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Footstep Planning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Foothold Planning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Swing-leg Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Ground Reaction Force
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">動</span><span class="w2">態</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Raibert Controller
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Virtual Model Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ZMP Preview Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Capture Point Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Centroidal MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Whole-Body Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hybrid Zero Dynamics
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Limit Cycle Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">平</span><span class="w2">衡</span><span class="w2">恢</span><span class="w2">復</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Ankle Strategy
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hip Strategy
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stepping Strategy
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Push Recovery
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Slip Recovery
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fall Detection
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Recovery Motion
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">飛</span><span class="w2">行</span><span class="w2">與</span><span class="w2">輪</span><span class="w2">式</span><span class="w2">移</span><span class="w2">動</span>
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Aerial Stabilization
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Attitude / Rate Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Thrust Vector Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Fixed-wing Flight Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> TECS / NPFG
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> VTOL Transition
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Wheeled Locomotion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Traction Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rollover Prevention
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">學</span><span class="w2">習</span><span class="w2">式</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reinforcement Learning
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Imitation Learning
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Domain Randomization
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sim-to-real
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Online Adaptation
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Residual Learning
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Model-based + Learning Control
 </code></pre>
 <hr>
 <h1 id="h4">第一部分　平衡控制的物理基礎</h1>
@@ -239,15 +239,15 @@
 <h2 id="h5">Balance Control</h2>
 <p>平衡控制的主要目的，是讓機器人在外部力量、內部運動及支撐條件改變時，維持可接受且可持續的動態狀態。</p>
 <p>例如一台人形機器人：</p>
-<pre><code class="language-text">受到外部推擠
-      ↓
-身體開始傾斜
-      ↓
-平衡控制器判斷運動狀態
-      ↓
-調整足底力量、關節姿態或落腳點
-      ↓
-恢復可持續站立或行走
+<pre class="grid"><code class="language-text"><span class="w2">受</span><span class="w2">到</span><span class="w2">外</span><span class="w2">部</span><span class="w2">推</span><span class="w2">擠</span>
+      <span class="w1">↓</span>
+<span class="w2">身</span><span class="w2">體</span><span class="w2">開</span><span class="w2">始</span><span class="w2">傾</span><span class="w2">斜</span>
+      <span class="w1">↓</span>
+<span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">判</span><span class="w2">斷</span><span class="w2">運</span><span class="w2">動</span><span class="w2">狀</span><span class="w2">態</span>
+      <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">整</span><span class="w2">足</span><span class="w2">底</span><span class="w2">力</span><span class="w2">量</span><span class="w2">、</span><span class="w2">關</span><span class="w2">節</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">或</span><span class="w2">落</span><span class="w2">腳</span><span class="w2">點</span>
+      <span class="w1">↓</span>
+<span class="w2">恢</span><span class="w2">復</span><span class="w2">可</span><span class="w2">持</span><span class="w2">續</span><span class="w2">站</span><span class="w2">立</span><span class="w2">或</span><span class="w2">行</span><span class="w2">走</span>
 </code></pre>
 <p>平衡控制與普通位置控制的主要差異，在於控制器不一定要求機器人立即回到原本位置。</p>
 <p>有時候，移動至新的位置反而是維持平衡的必要手段。</p>
@@ -291,15 +291,15 @@
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum F=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.6em;vertical-align:-0.55em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><mi>τ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum\tau=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.6em;vertical-align:-0.55em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>例如一台四足機器人站立在水平地面上：</p>
-<pre><code class="language-text">         機器人
-      ┌──────────┐
-      └──────────┘
-        │      │
-        ↑      ↑
-       F₁      F₂
+<pre class="grid"><code class="language-text">         <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span>
+      <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+        <span class="w1 k k2502">│</span>      <span class="w1 k k2502">│</span>
+        <span class="w1">↑</span>      <span class="w1">↑</span>
+       F<span class="w1">₁</span>      F<span class="w1">₂</span>
 
-           ↓ mg
-──────────────────── 地面
+           <span class="w1">↓</span> mg
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
 </code></pre>
 <p>地面所提供的垂直支撐力，需要抵消機器人的重量。</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>F</mi><mrow><mi>z</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\sum_i F_{z,i}=mg</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.3277em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span></p>
@@ -395,22 +395,22 @@
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>e</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>e</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x_e,u_e)=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>則 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">x_e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 為對應的平衡狀態。</p>
 <h2 id="h12">10.4.1 穩定平衡與不穩定平衡</h2>
-<pre><code class="language-text">穩定平衡：
+<pre class="grid"><code class="language-text"><span class="w2">穩</span><span class="w2">定</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">：</span>
 
-     ╲       ╱
-      ╲  ●  ╱
-       ╰───╯
+     <span class="w1 k k2572">╲</span>       <span class="w1 k k2571">╱</span>
+      <span class="w1 k k2572">╲</span>  <span class="w1">●</span>  <span class="w1 k k2571">╱</span>
+       <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 
-受到微小干擾後，具有回復趨勢。
+<span class="w2">受</span><span class="w2">到</span><span class="w2">微</span><span class="w2">小</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">後</span><span class="w2">，</span><span class="w2">具</span><span class="w2">有</span><span class="w2">回</span><span class="w2">復</span><span class="w2">趨</span><span class="w2">勢</span><span class="w2">。</span>
 
 
-不穩定平衡：
+<span class="w2">不</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">：</span>
 
-         ●
-       ╭───╮
-      ╱     ╲
+         <span class="w1">●</span>
+       <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+      <span class="w1 k k2571">╱</span>     <span class="w1 k k2572">╲</span>
 
-受到微小干擾後，可能遠離平衡點。
+<span class="w2">受</span><span class="w2">到</span><span class="w2">微</span><span class="w2">小</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">後</span><span class="w2">，</span><span class="w2">可</span><span class="w2">能</span><span class="w2">遠</span><span class="w2">離</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">點</span><span class="w2">。</span>
 </code></pre>
 <p>例如：</p>
 <div class="tbl"><table><thead>
@@ -483,13 +483,13 @@
 <li>搬運物體。</li>
 </ul>
 <p>都可能改變全身質心相對於基座的位置。</p>
-<pre><code class="language-text">直立姿態：          彎腰姿態：
+<pre class="grid"><code class="language-text"><span class="w2">直</span><span class="w2">立</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">：</span>          <span class="w2">彎</span><span class="w2">腰</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">：</span>
 
-    ● 頭部               ●
-    │                   ╱
-    × CoM             × CoM
-    │                 │
-   ╱ ╲               ╱ ╲
+    <span class="w1">●</span> <span class="w2">頭</span><span class="w2">部</span>               <span class="w1">●</span>
+    <span class="w1 k k2502">│</span>                   <span class="w1 k k2571">╱</span>
+    <span class="w1">×</span> CoM             <span class="w1">×</span> CoM
+    <span class="w1 k k2502">│</span>                 <span class="w1 k k2502">│</span>
+   <span class="w1 k k2571">╱</span> <span class="w1 k k2572">╲</span>               <span class="w1 k k2571">╱</span> <span class="w1 k k2572">╲</span>
 </code></pre>
 <h2 id="h16">10.5.2 CoM 與 CoG</h2>
 <div class="tbl"><table><thead>
@@ -603,12 +603,12 @@
 <h1 id="s10-8">10.8 倒單擺</h1>
 <h2 id="h25">Inverted Pendulum</h2>
 <p>倒單擺是理解平衡控制最重要的簡化模型之一。</p>
-<pre><code class="language-text">普通單擺：          倒單擺：
+<pre class="grid"><code class="language-text"><span class="w2">普</span><span class="w2">通</span><span class="w2">單</span><span class="w2">擺</span><span class="w2">：</span>          <span class="w2">倒</span><span class="w2">單</span><span class="w2">擺</span><span class="w2">：</span>
 
-    ● 支點             ● 質量
-    │                  │
-    │                  │
-    ● 質量             ● 支點
+    <span class="w1">●</span> <span class="w2">支</span><span class="w2">點</span>             <span class="w1">●</span> <span class="w2">質</span><span class="w2">量</span>
+    <span class="w1 k k2502">│</span>                  <span class="w1 k k2502">│</span>
+    <span class="w1 k k2502">│</span>                  <span class="w1 k k2502">│</span>
+    <span class="w1">●</span> <span class="w2">質</span><span class="w2">量</span>             <span class="w1">●</span> <span class="w2">支</span><span class="w2">點</span>
 </code></pre>
 <p>普通單擺向下懸掛時，重力會提供自然回復作用。</p>
 <p>倒單擺向上直立時，重力反而可能使其進一步偏離直立位置。</p>
@@ -642,14 +642,14 @@ mgl\sin\theta+\tau</annotation></semantics></math></span><span class="katex-html
 <h1 id="s10-9">10.9 Cart-pole</h1>
 <h2 id="h28">移動支撐式倒單擺</h2>
 <p>Cart-pole 由可水平移動的小車及倒立擺桿組成。</p>
-<pre><code class="language-text">            ● 質量
-           ╱
-          ╱ θ
-         ●
-    ┌─────────┐
-    │   Cart  │ ←→ 控制力
-    └─────────┘
-──────────────────
+<pre class="grid"><code class="language-text">            <span class="w1">●</span> <span class="w2">質</span><span class="w2">量</span>
+           <span class="w1 k k2571">╱</span>
+          <span class="w1 k k2571">╱</span> <span class="w1">θ</span>
+         <span class="w1">●</span>
+    <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+    <span class="w1 k k2502">│</span>   Cart  <span class="w1 k k2502">│</span> <span class="w1">←</span><span class="w1">→</span> <span class="w2">控</span><span class="w2">制</span><span class="w2">力</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 </code></pre>
 <p>控制器通常不是直接對擺桿施加力矩，而是透過小車運動改變擺桿支撐點。</p>
 <h2 id="h29">10.9.1 基本狀態</h2>
@@ -696,13 +696,13 @@ M347 1759 V0 H263 V1759 v1200 v1759 h84z"/></svg></span></span></span><span clas
 <h1 id="s10-10">10.10 雙輪平衡車</h1>
 <h2 id="h31">Wheeled Inverted Pendulum</h2>
 <p>雙輪平衡車是倒單擺控制的實際工程案例。</p>
-<pre><code class="language-text">          機體
-           │
-           × CoM
-           │
-        ┌──┴──┐
-       ○       ○
-────────────────── 地面
+<pre class="grid"><code class="language-text">          <span class="w2">機</span><span class="w2">體</span>
+           <span class="w1 k k2502">│</span>
+           <span class="w1">×</span> CoM
+           <span class="w1 k k2502">│</span>
+        <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+       <span class="w1">○</span>       <span class="w1">○</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
 </code></pre>
 <p>雙輪提供左右兩側的接觸支撐，但前後俯仰方向需要主動維持平衡。</p>
 <h2 id="h32">10.10.1 主要控制目標</h2>
@@ -740,13 +740,13 @@ M347 1759 V0 H263 V1759 v1200 v1759 h84z"/></svg></span></span></span><span clas
 </tbody>
 </table></div><h2 id="h33">10.10.2 速度與姿態的耦合</h2>
 <p>雙輪平衡車若希望向前加速，通常需要建立適當前傾姿態及車輪作用力。</p>
-<pre><code class="language-text">前進速度需求
-      ↓
-調整平衡姿態或加速度需求
-      ↓
-車輪產生作用力
-      ↓
-機體及車輪共同運動
+<pre class="grid"><code class="language-text"><span class="w2">前</span><span class="w2">進</span><span class="w2">速</span><span class="w2">度</span><span class="w2">需</span><span class="w2">求</span>
+      <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">整</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">或</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">需</span><span class="w2">求</span>
+      <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">輪</span><span class="w2">產</span><span class="w2">生</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span>
+      <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">及</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">共</span><span class="w2">同</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>因此平衡車的姿態目標不一定永遠是零度。</p>
 <h2 id="h34">用白話說一次</h2>
@@ -757,20 +757,20 @@ M347 1759 V0 H263 V1759 v1200 v1759 h84z"/></svg></span></span></span><span clas
 <h1 id="s10-11">10.11 雙輪平衡車的串級控制</h1>
 <h2 id="h35">Cascaded Balance Control</h2>
 <p>一種常見控制架構：</p>
-<pre><code class="language-text">位置目標
-    ↓
+<pre class="grid"><code class="language-text"><span class="w2">位</span><span class="w2">置</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
 Position Controller
-    ↓
-速度目標
-    ↓
+    <span class="w1">↓</span>
+<span class="w2">速</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
 Velocity Controller
-    ↓
-傾斜角目標
-    ↓
+    <span class="w1">↓</span>
+<span class="w2">傾</span><span class="w2">斜</span><span class="w2">角</span><span class="w2">目</span><span class="w2">標</span>
+    <span class="w1">↓</span>
 Balance Controller
-    ↓
-車輪力矩命令
-    ↓
+    <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">輪</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">命</span><span class="w2">令</span>
+    <span class="w1">↓</span>
 Motor Current Controller
 </code></pre>
 <p>轉向控制可以另外建立差動作用。</p>
@@ -892,12 +892,12 @@ Motor Current Controller
 <h1 id="s10-13">10.13 Reaction Wheel Balance</h1>
 <h2 id="h40">反作用輪平衡控制</h2>
 <p>反作用輪利用內部旋轉部件的角動量變化，控制機體旋轉。</p>
-<pre><code class="language-text">       機體
-    ┌────────┐
-    │   ⟳    │ Reaction Wheel
-    └────────┘
-         │
-         ● 支點
+<pre class="grid"><code class="language-text">       <span class="w2">機</span><span class="w2">體</span>
+    <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+    <span class="w1 k k2502">│</span>   <span class="w1">⟳</span>    <span class="w1 k k2502">│</span> Reaction Wheel
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+         <span class="w1 k k2502">│</span>
+         <span class="w1">●</span> <span class="w2">支</span><span class="w2">點</span>
 </code></pre>
 <p>在理想忽略外部力矩的單軸模型中：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mrow><mi>b</mi><mi>o</mi><mi>d</mi><mi>y</mi></mrow></msub><mo>≈</mo><mo>−</mo><msub><mover accent="true"><mi>H</mi><mo>˙</mo></mover><mrow><mi>w</mi><mi>h</mi><mi>e</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tau_{body}\approx-\dot H_{wheel}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7692em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0702em;vertical-align:-0.15em;"></span><span class="mord">−</span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">ee</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -921,23 +921,23 @@ Motor Current Controller
 <p>對站立於水平地面的機器人，可以利用接觸區域的凸包建立支撐多邊形。</p>
 <h2 id="h45">10.14.1 四足機器人</h2>
 <p>從上方觀察：</p>
-<pre><code class="language-text">左前腳 ●──────────● 右前腳
-       │          │
-       │    ×     │
-       │   CoM    │
-       │          │
-左後腳 ●──────────● 右後腳
+<pre class="grid"><code class="language-text"><span class="w2">左</span><span class="w2">前</span><span class="w2">腳</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span> <span class="w2">右</span><span class="w2">前</span><span class="w2">腳</span>
+       <span class="w1 k k2502">│</span>          <span class="w1 k k2502">│</span>
+       <span class="w1 k k2502">│</span>    <span class="w1">×</span>     <span class="w1 k k2502">│</span>
+       <span class="w1 k k2502">│</span>   CoM    <span class="w1 k k2502">│</span>
+       <span class="w1 k k2502">│</span>          <span class="w1 k k2502">│</span>
+<span class="w2">左</span><span class="w2">後</span><span class="w2">腳</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span> <span class="w2">右</span><span class="w2">後</span><span class="w2">腳</span>
 </code></pre>
 <p>四個足端形成支撐區域。</p>
 <p>在靜態、水平地面、沒有其他外部支撐且具備足夠摩擦等適當條件下，質心的垂直投影需要位於可行支撐區域內。</p>
 <h2 id="h46">10.14.2 三腳支撐</h2>
 <p>當其中一條腿抬起：</p>
-<pre><code class="language-text">左前腳 ●──────────● 右前腳
-       │         ╱
-       │       ╱
-       │  ×  ╱
-       │   ╱
-左後腳 ● ╱          ○ 擺動腿
+<pre class="grid"><code class="language-text"><span class="w2">左</span><span class="w2">前</span><span class="w2">腳</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span> <span class="w2">右</span><span class="w2">前</span><span class="w2">腳</span>
+       <span class="w1 k k2502">│</span>         <span class="w1 k k2571">╱</span>
+       <span class="w1 k k2502">│</span>       <span class="w1 k k2571">╱</span>
+       <span class="w1 k k2502">│</span>  <span class="w1">×</span>  <span class="w1 k k2571">╱</span>
+       <span class="w1 k k2502">│</span>   <span class="w1 k k2571">╱</span>
+<span class="w2">左</span><span class="w2">後</span><span class="w2">腳</span> <span class="w1">●</span> <span class="w1 k k2571">╱</span>          <span class="w1">○</span> <span class="w2">擺</span><span class="w2">動</span><span class="w2">腿</span>
 </code></pre>
 <p>原本四邊形支撐區域變成三角形。</p>
 <p>因此抬腳前可能需要先調整機體位置，使質心位於新的可行支撐區域。</p>
@@ -955,13 +955,13 @@ Motor Current Controller
 \min_i d_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.4221em;vertical-align:-0.7277em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3723em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7277em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 可定義為至各邊界的帶符號距離。</p>
 <h2 id="h49">10.15.1 物理外觀</h2>
-<pre><code class="language-text">較大裕度：             較小裕度：
+<pre class="grid"><code class="language-text"><span class="w2">較</span><span class="w2">大</span><span class="w2">裕</span><span class="w2">度</span><span class="w2">：</span>             <span class="w2">較</span><span class="w2">小</span><span class="w2">裕</span><span class="w2">度</span><span class="w2">：</span>
 
-●────────●           ●────────●
-│        │           │       ×│
-│   ×    │           │        │
-│        │           │        │
-●────────●           ●────────●
+<span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>           <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
+<span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>       <span class="w1">×</span><span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>   <span class="w1">×</span>    <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>        <span class="w1 k k2502">│</span>
+<span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>           <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
 </code></pre>
 <p>在其他條件相同時，質心投影距離邊界較遠，通常具有較大的靜態幾何調整空間。</p>
 <h2 id="h50">10.15.2 限制</h2>
@@ -981,15 +981,15 @@ Motor Current Controller
 <p>當足底與地面接觸時，接觸壓力可能分布於不同位置。</p>
 <p>Center of Pressure 是法向壓力分布的等效作用中心。</p>
 <h2 id="h52">10.16.1 壓力分布</h2>
-<pre><code class="language-text">足底上視圖
+<pre class="grid"><code class="language-text"><span class="w2">足</span><span class="w2">底</span><span class="w2">上</span><span class="w2">視</span><span class="w2">圖</span>
 
-┌─────────────┐
-│ ░ ░ ▒ ░ ░  │
-│ ░ ▒ █ ▓ ░  │
-│ ░ ▓ █ ▓ ░  │
-│ ░ ░ ▒ ░ ░  │
-└─────────────┘
-        × CoP
+<span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w1 k k2502">│</span> <span class="w1 k k2591">░</span> <span class="w1 k k2591">░</span> <span class="w1 k k2592">▒</span> <span class="w1 k k2591">░</span> <span class="w1 k k2591">░</span>   <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span> <span class="w1 k k2591">░</span> <span class="w1 k k2592">▒</span> <span class="w1 k k2588">█</span> <span class="w1 k k2593">▓</span> <span class="w1 k k2591">░</span>   <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span> <span class="w1 k k2591">░</span> <span class="w1 k k2593">▓</span> <span class="w1 k k2588">█</span> <span class="w1 k k2593">▓</span> <span class="w1 k k2591">░</span>   <span class="w1 k k2502">│</span>
+<span class="w1 k k2502">│</span> <span class="w1 k k2591">░</span> <span class="w1 k k2591">░</span> <span class="w1 k k2592">▒</span> <span class="w1 k k2591">░</span> <span class="w1 k k2591">░</span>   <span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+        <span class="w1">×</span> CoP
 </code></pre>
 <p>如果具有多個垂直力量感測點，可以近似：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mrow><mi>C</mi><mi>o</mi><mi>P</mi></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>F</mi><mrow><mi>z</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>F</mi><mrow><mi>z</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">p_{CoP}
@@ -1019,27 +1019,27 @@ Motor Current Controller
 <p>它描述在指定支撐平面上，使相關合力矩的水平分量為零的位置。</p>
 <p>在一般平坦地面及適當接觸條件下，ZMP 可以與 CoP 一致。</p>
 <h2 id="h56">10.17.1 ZMP 的物理意義</h2>
-<pre><code class="language-text">           ● CoM
-          ╱
-         ╱
-        ╱
-───────×──────────────── 地面
+<pre class="grid"><code class="language-text">           <span class="w1">●</span> CoM
+          <span class="w1 k k2571">╱</span>
+         <span class="w1 k k2571">╱</span>
+        <span class="w1 k k2571">╱</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">×</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
       ZMP
 </code></pre>
 <p>當機器人透過地面作用力控制自身運動時，ZMP 位置可以反映接觸力及力矩所形成的整體動態支撐情況。</p>
 <h2 id="h57">10.17.2 ZMP 與支撐區域</h2>
-<pre><code class="language-text">正常情況：
+<pre class="grid"><code class="language-text"><span class="w2">正</span><span class="w2">常</span><span class="w2">情</span><span class="w2">況</span><span class="w2">：</span>
 
-●──────────────●
-│       × ZMP  │
-●──────────────●
+<span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
+<span class="w1 k k2502">│</span>       <span class="w1">×</span> ZMP  <span class="w1 k k2502">│</span>
+<span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
 
 
-期望 ZMP 超出支撐區域：
+<span class="w2">期</span><span class="w2">望</span> ZMP <span class="w2">超</span><span class="w2">出</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">區</span><span class="w2">域</span><span class="w2">：</span>
 
-●──────────────●
-│              │      ×
-●──────────────●   不可行需求
+<span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>
+<span class="w1 k k2502">│</span>              <span class="w1 k k2502">│</span>      <span class="w1">×</span>
+<span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span>   <span class="w2">不</span><span class="w2">可</span><span class="w2">行</span><span class="w2">需</span><span class="w2">求</span>
 </code></pre>
 <p>對平坦、非黏附接觸及相應的理想模型而言，如果期望 ZMP 超出可行支撐區域，原本接觸配置可能無法提供所要求的力量與力矩。</p>
 <p>機器人可能需要：</p>
@@ -1092,12 +1092,12 @@ Motor Current Controller
 <td>接觸所形成的幾何支撐區域</td>
 </tr>
 </tbody>
-</table></div><pre><code class="language-text">              ● CoM
-              │
-              │
-              ↓ 質心投影
+</table></div><pre class="grid"><code class="language-text">              <span class="w1">●</span> CoM
+              <span class="w1 k k2502">│</span>
+              <span class="w1 k k2502">│</span>
+              <span class="w1">↓</span> <span class="w2">質</span><span class="w2">心</span><span class="w2">投</span><span class="w2">影</span>
 
-───────×──────○──────────── 地面
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">×</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
       CoP    CoM Projection
 </code></pre>
 <p>靜態站立且沒有其他外部作用時，CoP 與 CoM 垂直投影可能重合。</p>
@@ -1108,13 +1108,13 @@ Motor Current Controller
 <h2 id="h59">線性倒單擺模型，LIPM</h2>
 <p>LIPM 是人形機器人及雙足平衡控制中具有代表性的簡化模型。</p>
 <p>其基本思想，是將整個機器人近似為位於固定高度的質點，並利用地面支撐位置控制質心運動。</p>
-<pre><code class="language-text">            ● 質心 c
-            │
-            │ h
-            │
-────────────×──────────── 地面
+<pre class="grid"><code class="language-text">            <span class="w1">●</span> <span class="w2">質</span><span class="w2">心</span> c
+            <span class="w1 k k2502">│</span>
+            <span class="w1 k k2502">│</span> h
+            <span class="w1 k k2502">│</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">×</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
             p
-         支撐作用點
+         <span class="w2">支</span><span class="w2">撐</span><span class="w2">作</span><span class="w2">用</span><span class="w2">點</span>
 </code></pre>
 <h2 id="h60">10.19.1 模型假設</h2>
 <p>典型 LIPM 假設：</p>
@@ -1217,12 +1217,12 @@ c-8,0,-12,-0.7,-12,-2z M1001 80
 h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8953em;"><span></span></span></span></span></span></span></span></span></span></p>
 <h2 id="h70">10.22.1 物理外觀</h2>
 <p>假設人形機器人目前向前移動：</p>
-<pre><code class="language-text">            ● CoM
-            │
-            │       → 速度
-            │
-────────────○─────────×──── 地面
-         質心投影   Capture Point
+<pre class="grid"><code class="language-text">            <span class="w1">●</span> CoM
+            <span class="w1 k k2502">│</span>
+            <span class="w1 k k2502">│</span>       <span class="w1">→</span> <span class="w2">速</span><span class="w2">度</span>
+            <span class="w1 k k2502">│</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">○</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">×</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
+         <span class="w2">質</span><span class="w2">心</span><span class="w2">投</span><span class="w2">影</span>   Capture Point
 </code></pre>
 <p>Capture Point 通常會因目前速度而偏離質心垂直投影。</p>
 <p>如果機器人向前運動，捕獲點可能位於更前方。</p>
@@ -1253,13 +1253,13 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <p>當：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ξ</mi><mo mathvariant="normal">≠</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\xi\neq p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span></p>
 <p>若沒有適當控制作用，兩者的偏差可能快速增加。</p>
-<pre><code class="language-text">DCM 偏離支撐點
-        ↓
-發散運動持續增加
-        ↓
-可恢復平衡範圍縮小
-        ↓
-需要調整支撐或跨步
+<pre class="grid"><code class="language-text">DCM <span class="w2">偏</span><span class="w2">離</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">點</span>
+        <span class="w1">↓</span>
+<span class="w2">發</span><span class="w2">散</span><span class="w2">運</span><span class="w2">動</span><span class="w2">持</span><span class="w2">續</span><span class="w2">增</span><span class="w2">加</span>
+        <span class="w1">↓</span>
+<span class="w2">可</span><span class="w2">恢</span><span class="w2">復</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">範</span><span class="w2">圍</span><span class="w2">縮</span><span class="w2">小</span>
+        <span class="w1">↓</span>
+<span class="w2">需</span><span class="w2">要</span><span class="w2">調</span><span class="w2">整</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">或</span><span class="w2">跨</span><span class="w2">步</span>
 </code></pre>
 <h2 id="h74">10.23.2 Capture Point 與 DCM</h2>
 <p>在固定高度 LIPM 的基本定義下，Instantaneous Capture Point 與 DCM 可以具有相同數學表示。</p>
@@ -1279,18 +1279,18 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 \frac{k}{\omega_0}(\xi-\xi_d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2074em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.046em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <p>對固定目標 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">\xi_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.046em;">ξ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.046em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，且支撐點命令能完整實現時，可建立相應穩定的 DCM 誤差動態。</p>
 <h2 id="h77">10.24.1 控制架構</h2>
-<pre><code class="language-text">質心位置及速度
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">質</span><span class="w2">心</span><span class="w2">位</span><span class="w2">置</span><span class="w2">及</span><span class="w2">速</span><span class="w2">度</span>
+        <span class="w1">↓</span>
 Capture Point / DCM Estimation
-        ↓
+        <span class="w1">↓</span>
 Capture Point Controller
-        ↓
-期望 CoP / ZMP
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span> CoP / ZMP
+        <span class="w1">↓</span>
 Contact Force Distribution
-        ↓
+        <span class="w1">↓</span>
 Whole-Body Control
-        ↓
+        <span class="w1">↓</span>
 Joint Torque
 </code></pre>
 <h2 id="h78">10.24.2 無法實現時</h2>
@@ -1302,12 +1302,12 @@ Joint Torque
 <p>人形機器人及足式機器人受到外力時，可以採用不同的恢復策略。</p>
 <h2 id="h80">10.25.1 Ankle Strategy</h2>
 <p>踝關節策略主要利用足底力矩及 CoP 移動，修正整體平衡。</p>
-<pre><code class="language-text">       ●
-       │
-       │
-       │
-      ↶● 踝關節
-────────────────
+<pre class="grid"><code class="language-text">       <span class="w1">●</span>
+       <span class="w1 k k2502">│</span>
+       <span class="w1 k k2502">│</span>
+       <span class="w1 k k2502">│</span>
+      <span class="w1">↶</span><span class="w1">●</span> <span class="w2">踝</span><span class="w2">關</span><span class="w2">節</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 </code></pre>
 <p>適合在支撐區域內仍有足夠控制裕度的情況。</p>
 <h2 id="h81">10.25.2 Hip Strategy</h2>
@@ -1315,8 +1315,8 @@ Joint Torque
 <p>例如快速擺動上半身，協助管理短時間失衡。</p>
 <h2 id="h82">10.25.3 Stepping Strategy</h2>
 <p>當原本支撐區域不足以恢復平衡時，可以主動跨出一步。</p>
-<pre><code class="language-text">原本支撐 ●────────→ 新落腳點 ●
-              跨步恢復
+<pre class="grid"><code class="language-text"><span class="w2">原</span><span class="w2">本</span><span class="w2">支</span><span class="w2">撐</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">→</span> <span class="w2">新</span><span class="w2">落</span><span class="w2">腳</span><span class="w2">點</span> <span class="w1">●</span>
+              <span class="w2">跨</span><span class="w2">步</span><span class="w2">恢</span><span class="w2">復</span>
 </code></pre>
 <h2 id="h83">10.25.4 多種策略比較</h2>
 <div class="tbl"><table><thead>
@@ -1446,15 +1446,15 @@ Joint Torque
 <h2 id="h89">步態</h2>
 <p>Gait 描述各條腿在移動過程中的運動模式與接觸時序。</p>
 <h2 id="h90">10.28.1 一個完整步態週期</h2>
-<pre><code class="language-text">Lift-off
-   ↓
+<pre class="grid"><code class="language-text">Lift-off
+   <span class="w1">↓</span>
 Swing Phase
-   ↓
+   <span class="w1">↓</span>
 Touchdown
-   ↓
+   <span class="w1">↓</span>
 Stance Phase
-   ↓
-下一次 Lift-off
+   <span class="w1">↓</span>
+<span class="w2">下</span><span class="w2">一</span><span class="w2">次</span> Lift-off
 </code></pre>
 <div class="tbl"><table><thead>
 <tr>
@@ -1527,30 +1527,30 @@ Stance Phase
 <p>其主要價值是較容易建立準靜態平衡。</p>
 <h2 id="h94">10.29.2 Trot</h2>
 <p>Trot 使用對角腿配對。</p>
-<pre><code class="language-text">第一組：LF + RH
-第二組：RF + LH
+<pre class="grid"><code class="language-text"><span class="w2">第</span><span class="w2">一</span><span class="w2">組</span><span class="w2">：</span>LF + RH
+<span class="w2">第</span><span class="w2">二</span><span class="w2">組</span><span class="w2">：</span>RF + LH
 </code></pre>
 <p>示意接觸時序：</p>
-<pre><code class="language-text">時間 →   1  2  3  4  5  6  7  8
+<pre class="grid"><code class="language-text"><span class="w2">時</span><span class="w2">間</span> <span class="w1">→</span>   1  2  3  4  5  6  7  8
 
-LF       ■  ■  ■  ■  □  □  □  □
-RF       □  □  □  □  ■  ■  ■  ■
-LH       □  □  □  □  ■  ■  ■  ■
-RH       ■  ■  ■  ■  □  □  □  □
+LF       <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>
+RF       <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>
+LH       <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>
+RH       <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">■</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>  <span class="w1">□</span>
 
-■ 支撐
-□ 擺動
+<span class="w1">■</span> <span class="w2">支</span><span class="w2">撐</span>
+<span class="w1">□</span> <span class="w2">擺</span><span class="w2">動</span>
 </code></pre>
 <h2 id="h95">10.29.3 Pace</h2>
 <p>Pace 使用同側腿配對。</p>
-<pre><code class="language-text">左側：LF + LH
-右側：RF + RH
+<pre class="grid"><code class="language-text"><span class="w2">左</span><span class="w2">側</span><span class="w2">：</span>LF + LH
+<span class="w2">右</span><span class="w2">側</span><span class="w2">：</span>RF + RH
 </code></pre>
 <p>這種步態具有不同於 Trot 的側向平衡特性。</p>
 <h2 id="h96">10.29.4 Bound</h2>
 <p>Bound 使用前後腿群進行協調。</p>
-<pre><code class="language-text">前腿群：LF + RF
-後腿群：LH + RH
+<pre class="grid"><code class="language-text"><span class="w2">前</span><span class="w2">腿</span><span class="w2">群</span><span class="w2">：</span>LF + RF
+<span class="w2">後</span><span class="w2">腿</span><span class="w2">群</span><span class="w2">：</span>LH + RH
 </code></pre>
 <p>通常具有較明顯的機體俯仰及彈跳動態。</p>
 <h2 id="h97">10.29.5 Gallop</h2>
@@ -1602,15 +1602,15 @@ RH       ■  ■  ■  ■  □  □  □  □
 <h1 id="s10-30">10.30 雙足機器人步態</h1>
 <h2 id="h99">Biped Locomotion</h2>
 <p>雙足機器人的基本行走週期，通常包含：</p>
-<pre><code class="language-text">雙腳支撐
-    ↓
-左腳支撐／右腳擺動
-    ↓
-雙腳支撐
-    ↓
-右腳支撐／左腳擺動
-    ↓
-重複週期
+<pre class="grid"><code class="language-text"><span class="w2">雙</span><span class="w2">腳</span><span class="w2">支</span><span class="w2">撐</span>
+    <span class="w1">↓</span>
+<span class="w2">左</span><span class="w2">腳</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">／</span><span class="w2">右</span><span class="w2">腳</span><span class="w2">擺</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">雙</span><span class="w2">腳</span><span class="w2">支</span><span class="w2">撐</span>
+    <span class="w1">↓</span>
+<span class="w2">右</span><span class="w2">腳</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">／</span><span class="w2">左</span><span class="w2">腳</span><span class="w2">擺</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">複</span><span class="w2">週</span><span class="w2">期</span>
 </code></pre>
 <h2 id="h100">10.30.1 Single Support</h2>
 <p>單腳支撐時，機器人主要依靠一個足底提供地面作用力。</p>
@@ -1618,11 +1618,11 @@ RH       ■  ■  ■  ■  □  □  □  □
 <h2 id="h101">10.30.2 Double Support</h2>
 <p>雙腳支撐時，可以在兩個足端之間重新分配力量。</p>
 <p>例如：</p>
-<pre><code class="language-text">左腳支撐力逐漸降低
+<pre class="grid"><code class="language-text"><span class="w2">左</span><span class="w2">腳</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">力</span><span class="w2">逐</span><span class="w2">漸</span><span class="w2">降</span><span class="w2">低</span>
           +
-右腳支撐力逐漸增加
-          ↓
-完成支撐轉移
+<span class="w2">右</span><span class="w2">腳</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">力</span><span class="w2">逐</span><span class="w2">漸</span><span class="w2">增</span><span class="w2">加</span>
+          <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">成</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">轉</span><span class="w2">移</span>
 </code></pre>
 <h2 id="h102">10.30.3 Walking 與 Running</h2>
 <div class="tbl"><table><thead>
@@ -1667,15 +1667,15 @@ RH       ■  ■  ■  ■  □  □  □  □
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s_i=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>：第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 個足端處於擺動。</li>
 </ul>
 <h2 id="h104">10.31.1 控制架構</h2>
-<pre><code class="language-text">移動速度目標
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">移</span><span class="w2">動</span><span class="w2">速</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span>
+       <span class="w1">↓</span>
 Gait Scheduler
-       ↓
-各足端接觸時序
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">足</span><span class="w2">端</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">時</span><span class="w2">序</span>
+       <span class="w1">↓</span>
 Footstep Planner + MPC
-       ↓
-擺動腿軌跡與支撐力量
+       <span class="w1">↓</span>
+<span class="w2">擺</span><span class="w2">動</span><span class="w2">腿</span><span class="w2">軌</span><span class="w2">跡</span><span class="w2">與</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">力</span><span class="w2">量</span>
 </code></pre>
 <h2 id="h105">10.31.2 固定與自適應時序</h2>
 <div class="tbl"><table><thead>
@@ -1758,11 +1758,11 @@ Footstep Planner + MPC
 <h2 id="h109">步伐規劃</h2>
 <p>Footstep Planning 主要決定未來足端應該放置在哪裡。</p>
 <p>例如：</p>
-<pre><code class="language-text">目前足端 ●
-          ╲
-           ● 下一步
-              ╲
-               ● 再下一步
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">足</span><span class="w2">端</span> <span class="w1">●</span>
+          <span class="w1 k k2572">╲</span>
+           <span class="w1">●</span> <span class="w2">下</span><span class="w2">一</span><span class="w2">步</span>
+              <span class="w1 k k2572">╲</span>
+               <span class="w1">●</span> <span class="w2">再</span><span class="w2">下</span><span class="w2">一</span><span class="w2">步</span>
 </code></pre>
 <h2 id="h110">10.33.1 主要輸入</h2>
 <div class="tbl"><table><thead>
@@ -1876,16 +1876,16 @@ k_v(v-v_d)</annotation></semantics></math></span><span class="katex-html" aria-h
 <h2 id="h115">落腳區域規劃</h2>
 <p>Footstep Planning 偏重於步伐的整體位置與順序。</p>
 <p>Foothold Planning 則經常更著重於地形中實際可使用的接觸位置。</p>
-<pre><code class="language-text">地形俯視圖
+<pre class="grid"><code class="language-text"><span class="w2">地</span><span class="w2">形</span><span class="w2">俯</span><span class="w2">視</span><span class="w2">圖</span>
 
-□ □ □ □ □ □
-□ ■ ■ □ △ □
-□ ■ □ ● □ □
-□ □ □ □ ■ □
+<span class="w1">□</span> <span class="w1">□</span> <span class="w1">□</span> <span class="w1">□</span> <span class="w1">□</span> <span class="w1">□</span>
+<span class="w1">□</span> <span class="w1">■</span> <span class="w1">■</span> <span class="w1">□</span> <span class="w1">△</span> <span class="w1">□</span>
+<span class="w1">□</span> <span class="w1">■</span> <span class="w1">□</span> <span class="w1">●</span> <span class="w1">□</span> <span class="w1">□</span>
+<span class="w1">□</span> <span class="w1">□</span> <span class="w1">□</span> <span class="w1">□</span> <span class="w1">■</span> <span class="w1">□</span>
 
-■ 障礙物
-△ 不穩定地形
-● 候選落腳位置
+<span class="w1">■</span> <span class="w2">障</span><span class="w2">礙</span><span class="w2">物</span>
+<span class="w1">△</span> <span class="w2">不</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">地</span><span class="w2">形</span>
+<span class="w1">●</span> <span class="w2">候</span><span class="w2">選</span><span class="w2">落</span><span class="w2">腳</span><span class="w2">位</span><span class="w2">置</span>
 </code></pre>
 <h2 id="h116">10.35.1 地形可行性</h2>
 <p>需要考慮：</p>
@@ -1938,11 +1938,11 @@ k_v(v-v_d)</annotation></semantics></math></span><span class="katex-html" aria-h
 <h1 id="s10-36">10.36 Swing-leg Trajectory</h1>
 <h2 id="h118">擺動腿軌跡</h2>
 <p>擺動腿需要從原本落腳位置移動至下一個落腳位置。</p>
-<pre><code class="language-text">                 ● 最高點
-              ╭─────╮
-             ╱       ╲
-原始足端 ●──╯         ╰──● 新落腳點
-────────────────────────── 地面
+<pre class="grid"><code class="language-text">                 <span class="w1">●</span> <span class="w2">最</span><span class="w2">高</span><span class="w2">點</span>
+              <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+             <span class="w1 k k2571">╱</span>       <span class="w1 k k2572">╲</span>
+<span class="w2">原</span><span class="w2">始</span><span class="w2">足</span><span class="w2">端</span> <span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>         <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span> <span class="w2">新</span><span class="w2">落</span><span class="w2">腳</span><span class="w2">點</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
 </code></pre>
 <h2 id="h119">10.36.1 軌跡需求</h2>
 <div class="tbl"><table><thead>
@@ -2003,23 +2003,23 @@ K_d(v_d-v)</annotation></semantics></math></span><span class="katex-html" aria-h
 <p>再透過 Jacobian 映射：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mrow><mi>s</mi><mi>w</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>=</mo><msubsup><mi>J</mi><mi>f</mi><mi>T</mi></msubsup><msub><mi>F</mi><mrow><mi>s</mi><mi>w</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>+</mo><msub><mi>τ</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tau_{swing}=J_f^TF_{swing}+\tau_{ff}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight">in</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2744em;vertical-align:-0.3831em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.453em;margin-left:-0.0962em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight">in</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></p>
 <h2 id="h122">10.37.1 控制架構</h2>
-<pre><code class="language-text">期望足端軌跡
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">期</span><span class="w2">望</span><span class="w2">足</span><span class="w2">端</span><span class="w2">軌</span><span class="w2">跡</span>
+        <span class="w1">↓</span>
 Foot Position / Velocity Error
-        ↓
+        <span class="w1">↓</span>
 Cartesian Impedance
-        ↓
+        <span class="w1">↓</span>
 Jacobian Transpose
-        ↓
+        <span class="w1">↓</span>
 Joint Torque
 </code></pre>
 <p>也可以使用：</p>
-<pre><code class="language-text">期望足端位置
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">期</span><span class="w2">望</span><span class="w2">足</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span>
+        <span class="w1">↓</span>
 Inverse Kinematics
-        ↓
-期望關節位置
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span><span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span>
+        <span class="w1">↓</span>
 Joint Impedance
 </code></pre>
 <p>兩者分別代表較直接的任務空間力矩控制，以及關節空間軌跡追蹤架構。</p>
@@ -2076,14 +2076,14 @@ Joint Impedance
 <h2 id="h126">地面反作用力，GRF</h2>
 <p>Ground Reaction Force 是地面作用於機器人的力量。</p>
 <p>對足式機器人而言，GRF 是控制整體機體運動的重要物理來源。</p>
-<pre><code class="language-text">              ● 質心
-          ┌─────────┐
-          └─────────┘
-            ╱     ╲
-           ╱       ╲
-          ↑         ↑
-         f₁         f₂
-───────────────────────
+<pre class="grid"><code class="language-text">              <span class="w1">●</span> <span class="w2">質</span><span class="w2">心</span>
+          <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+          <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+            <span class="w1 k k2571">╱</span>     <span class="w1 k k2572">╲</span>
+           <span class="w1 k k2571">╱</span>       <span class="w1 k k2572">╲</span>
+          <span class="w1">↑</span>         <span class="w1">↑</span>
+         f<span class="w1">₁</span>         f<span class="w1">₂</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 </code></pre>
 <p>整體平移動力學：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mo>=</mo><mi>m</mi><mi>g</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">m\ddot c=mg+\sum_i f_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord mathnormal">m</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">c</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">¨</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3277em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
@@ -2216,13 +2216,13 @@ I&amp;I&amp;\cdots&amp;I\\
 <h2 id="h135">彈簧負載倒單擺，SLIP</h2>
 <p>SLIP 是理解跑步、跳躍及彈性腿部運動的重要簡化模型。</p>
 <p>它將機器人的整體質量近似為質點，並將腿部近似為彈性支撐。</p>
-<pre><code class="language-text">              ● 質量
-             ╱
-            ╱
-          ╱╲╱╲ 彈簧腿
-          ╱
-         ● 足端
-──────────────────── 地面
+<pre class="grid"><code class="language-text">              <span class="w1">●</span> <span class="w2">質</span><span class="w2">量</span>
+             <span class="w1 k k2571">╱</span>
+            <span class="w1 k k2571">╱</span>
+          <span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span><span class="w1 k k2571">╱</span><span class="w1 k k2572">╲</span> <span class="w2">彈</span><span class="w2">簧</span><span class="w2">腿</span>
+          <span class="w1 k k2571">╱</span>
+         <span class="w1">●</span> <span class="w2">足</span><span class="w2">端</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> <span class="w2">地</span><span class="w2">面</span>
 </code></pre>
 <h2 id="h136">10.42.1 腿部彈性力</h2>
 <p>對簡化受壓彈簧腿：</p>
@@ -2249,17 +2249,17 @@ I&amp;I&amp;\cdots&amp;I\\
 </tr>
 </tbody>
 </table></div><h2 id="h137">10.42.2 運動過程</h2>
-<pre><code class="language-text">空中飛行
-    ↓
-足端落地
-    ↓
-腿部壓縮並儲存彈性能
-    ↓
-腿部伸展並釋放能量
-    ↓
-離開地面
-    ↓
-再次飛行
+<pre class="grid"><code class="language-text"><span class="w2">空</span><span class="w2">中</span><span class="w2">飛</span><span class="w2">行</span>
+    <span class="w1">↓</span>
+<span class="w2">足</span><span class="w2">端</span><span class="w2">落</span><span class="w2">地</span>
+    <span class="w1">↓</span>
+<span class="w2">腿</span><span class="w2">部</span><span class="w2">壓</span><span class="w2">縮</span><span class="w2">並</span><span class="w2">儲</span><span class="w2">存</span><span class="w2">彈</span><span class="w2">性</span><span class="w2">能</span>
+    <span class="w1">↓</span>
+<span class="w2">腿</span><span class="w2">部</span><span class="w2">伸</span><span class="w2">展</span><span class="w2">並</span><span class="w2">釋</span><span class="w2">放</span><span class="w2">能</span><span class="w2">量</span>
+    <span class="w1">↓</span>
+<span class="w2">離</span><span class="w2">開</span><span class="w2">地</span><span class="w2">面</span>
+    <span class="w1">↓</span>
+<span class="w2">再</span><span class="w2">次</span><span class="w2">飛</span><span class="w2">行</span>
 </code></pre>
 <h2 id="h138">10.42.3 LIPM 與 SLIP 比較</h2>
 <div class="tbl"><table><thead>
@@ -2307,13 +2307,13 @@ I&amp;I&amp;\cdots&amp;I\\
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mi>g</mi><mi>h</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>δ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E=
 \frac12mv^2+mgh+\frac12k\delta^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal">m</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></p>
 <p>跳躍過程可以理解為：</p>
-<pre><code class="language-text">馬達輸入能量
-       ↓
-腿部彈性能及機體動能
-       ↓
-離地
-       ↓
-轉換為重力位能
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">輸</span><span class="w2">入</span><span class="w2">能</span><span class="w2">量</span>
+       <span class="w1">↓</span>
+<span class="w2">腿</span><span class="w2">部</span><span class="w2">彈</span><span class="w2">性</span><span class="w2">能</span><span class="w2">及</span><span class="w2">機</span><span class="w2">體</span><span class="w2">動</span><span class="w2">能</span>
+       <span class="w1">↓</span>
+<span class="w2">離</span><span class="w2">地</span>
+       <span class="w1">↓</span>
+<span class="w2">轉</span><span class="w2">換</span><span class="w2">為</span><span class="w2">重</span><span class="w2">力</span><span class="w2">位</span><span class="w2">能</span>
 </code></pre>
 <h2 id="h141">10.43.2 控制需求</h2>
 <ul>
@@ -2328,13 +2328,13 @@ I&amp;I&amp;\cdots&amp;I\\
 <hr>
 <h1 id="s10-44">10.44 Raibert Locomotion Control</h1>
 <p>Raibert 的經典動態移動控制思想，可以將部分跳躍與跑步問題分成三項控制責任。</p>
-<pre><code class="language-text">跳躍高度控制
+<pre class="grid"><code class="language-text"><span class="w2">跳</span><span class="w2">躍</span><span class="w2">高</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span>
       +
-水平速度控制
+<span class="w2">水</span><span class="w2">平</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span>
       +
-機體姿態控制
-      ↓
-動態 Locomotion
+<span class="w2">機</span><span class="w2">體</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">控</span><span class="w2">制</span>
+      <span class="w1">↓</span>
+<span class="w2">動</span><span class="w2">態</span> Locomotion
 </code></pre>
 <div class="tbl"><table><thead>
 <tr>
@@ -2365,11 +2365,11 @@ I&amp;I&amp;\cdots&amp;I\\
 <p>足式機器人的動力學具有一項特殊性：</p>
 <p>不同接觸模式下，系統方程式可能不同。</p>
 <p>例如：</p>
-<pre><code class="language-text">空中飛行
-    ↓ Touchdown
-地面支撐
-    ↓ Liftoff
-空中飛行
+<pre class="grid"><code class="language-text"><span class="w2">空</span><span class="w2">中</span><span class="w2">飛</span><span class="w2">行</span>
+    <span class="w1">↓</span> Touchdown
+<span class="w2">地</span><span class="w2">面</span><span class="w2">支</span><span class="w2">撐</span>
+    <span class="w1">↓</span> Liftoff
+<span class="w2">空</span><span class="w2">中</span><span class="w2">飛</span><span class="w2">行</span>
 </code></pre>
 <h2 id="h143">10.45.1 連續動力學</h2>
 <p>在第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 個接觸模式中：</p>
@@ -2400,15 +2400,15 @@ I&amp;I&amp;\cdots&amp;I\\
 <h2 id="h146">極限週期</h2>
 <p>對持續行走或跑步的機器人而言，控制目標不一定是讓所有狀態收斂至固定平衡點。</p>
 <p>反而可能希望系統收斂至一個穩定的週期性運動。</p>
-<pre><code class="language-text">狀態空間
+<pre class="grid"><code class="language-text"><span class="w2">狀</span><span class="w2">態</span><span class="w2">空</span><span class="w2">間</span>
 
-       ╭────────╮
-      ╱          ╲
-     │    ↻       │
-      ╲          ╱
-       ╰────────╯
+       <span class="w1 k k256d">╭</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256e">╮</span>
+      <span class="w1 k k2571">╱</span>          <span class="w1 k k2572">╲</span>
+     <span class="w1 k k2502">│</span>    <span class="w1">↻</span>       <span class="w1 k k2502">│</span>
+      <span class="w1 k k2572">╲</span>          <span class="w1 k k2571">╱</span>
+       <span class="w1 k k2570">╰</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k256f">╯</span>
 
-       週期性運動
+       <span class="w2">週</span><span class="w2">期</span><span class="w2">性</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>這就是 Limit Cycle 的概念。</p>
 <h2 id="h147">10.46.1 固定平衡與週期平衡</h2>
@@ -2443,15 +2443,15 @@ I&amp;I&amp;\cdots&amp;I\\
 <h2 id="h148">龐加萊映射</h2>
 <p>Poincaré Map 用於分析週期運動在每次經過指定事件後的狀態變化。</p>
 <p>例如每次右腳落地時，記錄機器人的相應動態狀態：</p>
-<pre><code class="language-text">右腳落地 x₀
-      ↓
-完成一個步態週期
-      ↓
-右腳再次落地 x₁
-      ↓
-完成一個步態週期
-      ↓
-右腳再次落地 x₂
+<pre class="grid"><code class="language-text"><span class="w2">右</span><span class="w2">腳</span><span class="w2">落</span><span class="w2">地</span> x<span class="w1">₀</span>
+      <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">成</span><span class="w2">一</span><span class="w2">個</span><span class="w2">步</span><span class="w2">態</span><span class="w2">週</span><span class="w2">期</span>
+      <span class="w1">↓</span>
+<span class="w2">右</span><span class="w2">腳</span><span class="w2">再</span><span class="w2">次</span><span class="w2">落</span><span class="w2">地</span> x<span class="w1">₁</span>
+      <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">成</span><span class="w2">一</span><span class="w2">個</span><span class="w2">步</span><span class="w2">態</span><span class="w2">週</span><span class="w2">期</span>
+      <span class="w1">↓</span>
+<span class="w2">右</span><span class="w2">腳</span><span class="w2">再</span><span class="w2">次</span><span class="w2">落</span><span class="w2">地</span> x<span class="w1">₂</span>
 </code></pre>
 <p>建立：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_{k+1}=P(x_k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
@@ -2484,15 +2484,15 @@ I&amp;I&amp;\cdots&amp;I\\
 <p>控制器希望：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y(q)\rightarrow0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <h2 id="h152">10.48.2 控制思想</h2>
-<pre><code class="language-text">機器人目前步態進度
-           ↓
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">目</span><span class="w2">前</span><span class="w2">步</span><span class="w2">態</span><span class="w2">進</span><span class="w2">度</span>
+           <span class="w1">↓</span>
 Virtual Constraints
-           ↓
-各關節協調運動
-           ↓
-剩餘欠驅動動態
-           ↓
-週期步態穩定分析
+           <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">關</span><span class="w2">節</span><span class="w2">協</span><span class="w2">調</span><span class="w2">運</span><span class="w2">動</span>
+           <span class="w1">↓</span>
+<span class="w2">剩</span><span class="w2">餘</span><span class="w2">欠</span><span class="w2">驅</span><span class="w2">動</span><span class="w2">動</span><span class="w2">態</span>
+           <span class="w1">↓</span>
+<span class="w2">週</span><span class="w2">期</span><span class="w2">步</span><span class="w2">態</span><span class="w2">穩</span><span class="w2">定</span><span class="w2">分</span><span class="w2">析</span>
 </code></pre>
 <h2 id="h153">10.48.3 工程價值</h2>
 <p>HZD 不只是讓各關節按照固定時間播放動作。</p>
@@ -2534,14 +2534,14 @@ Virtual Constraints
 </tr>
 </tbody>
 </table></div><h2 id="h155">10.49.1 工程架構</h2>
-<pre><code class="language-text">期望運動速度
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">期</span><span class="w2">望</span><span class="w2">運</span><span class="w2">動</span><span class="w2">速</span><span class="w2">度</span>
+       <span class="w1">↓</span>
 CPG Network
-       ↓
-各腿運動相位
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">各</span><span class="w2">腿</span><span class="w2">運</span><span class="w2">動</span><span class="w2">相</span><span class="w2">位</span>
+       <span class="w1">↓</span>
 Foot / Joint Trajectory
-       ↓
+       <span class="w1">↓</span>
 Feedback Controller
 </code></pre>
 <h2 id="h156">10.49.2 CPG 的定位</h2>
@@ -2591,13 +2591,13 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h1 id="s10-51">10.51 Single Rigid Body Model</h1>
 <h2 id="h162">單剛體動力學模型，SRBD</h2>
 <p>部分四足機器人控制器，會將主要機體近似為單一剛體，並簡化腿部質量及內部動態。</p>
-<pre><code class="language-text">        ┌─────────────┐
-        │ Rigid Body  │
-        └─────────────┘
-         ╱  ╱     ╲  ╲
-        ●  ●       ●  ●
-        ↑  ↑       ↑  ↑
-       f₁ f₂      f₃ f₄
+<pre class="grid"><code class="language-text">        <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+        <span class="w1 k k2502">│</span> Rigid Body  <span class="w1 k k2502">│</span>
+        <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+         <span class="w1 k k2571">╱</span>  <span class="w1 k k2571">╱</span>     <span class="w1 k k2572">╲</span>  <span class="w1 k k2572">╲</span>
+        <span class="w1">●</span>  <span class="w1">●</span>       <span class="w1">●</span>  <span class="w1">●</span>
+        <span class="w1">↑</span>  <span class="w1">↑</span>       <span class="w1">↑</span>  <span class="w1">↑</span>
+       f<span class="w1">₁</span> f<span class="w1">₂</span>      f<span class="w1">₃</span> f<span class="w1">₄</span>
 </code></pre>
 <h2 id="h163">10.51.1 基本模型</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>f</mi><mi>i</mi></msub><mo>+</mo><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">m\ddot c=\sum_i f_i+mg</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6679em;"></span><span class="mord mathnormal">m</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">c</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">¨</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3277em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span></p>
@@ -2621,14 +2621,14 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h1 id="s10-52">10.52 ZMP Preview Control</h1>
 <h2 id="h166">ZMP 預覽控制</h2>
 <p>傳統人形機器人的行走控制，可以先規劃未來足端位置，再建立相應 ZMP 參考軌跡。</p>
-<pre><code class="language-text">未來足端位置
-        ↓
-支撐區域與 ZMP Reference
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">未</span><span class="w2">來</span><span class="w2">足</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span>
+        <span class="w1">↓</span>
+<span class="w2">支</span><span class="w2">撐</span><span class="w2">區</span><span class="w2">域</span><span class="w2">與</span> ZMP Reference
+        <span class="w1">↓</span>
 Preview Controller
-        ↓
-質心軌跡
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">質</span><span class="w2">心</span><span class="w2">軌</span><span class="w2">跡</span>
+        <span class="w1">↓</span>
 Whole-body IK / Control
 </code></pre>
 <h2 id="h167">10.52.1 Preview 的意義</h2>
@@ -2653,21 +2653,21 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h2 id="h169">模型預測移動控制</h2>
 <p>MPC 不只計算目前應該提供多少地面反作用力，也預測未來一段時間內的機體運動及支撐條件。</p>
 <h2 id="h170">10.53.1 基本架構</h2>
-<pre><code class="language-text">目前機體狀態
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">機</span><span class="w2">體</span><span class="w2">狀</span><span class="w2">態</span>
         +
-期望移動方向與速度
+<span class="w2">期</span><span class="w2">望</span><span class="w2">移</span><span class="w2">動</span><span class="w2">方</span><span class="w2">向</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span>
         +
-未來接觸時序
+<span class="w2">未</span><span class="w2">來</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">時</span><span class="w2">序</span>
         +
-足端位置與地形
-        ↓
+<span class="w2">足</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">地</span><span class="w2">形</span>
+        <span class="w1">↓</span>
 Model Predictive Control
-        ↓
-未來接觸力與機體狀態序列
-        ↓
-執行目前最佳控制作用
-        ↓
-下一週期重新估測及求解
+        <span class="w1">↓</span>
+<span class="w2">未</span><span class="w2">來</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">力</span><span class="w2">與</span><span class="w2">機</span><span class="w2">體</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">序</span><span class="w2">列</span>
+        <span class="w1">↓</span>
+<span class="w2">執</span><span class="w2">行</span><span class="w2">目</span><span class="w2">前</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">控</span><span class="w2">制</span><span class="w2">作</span><span class="w2">用</span>
+        <span class="w1">↓</span>
+<span class="w2">下</span><span class="w2">一</span><span class="w2">週</span><span class="w2">期</span><span class="w2">重</span><span class="w2">新</span><span class="w2">估</span><span class="w2">測</span><span class="w2">及</span><span class="w2">求</span><span class="w2">解</span>
 </code></pre>
 <h2 id="h171">10.53.2 最佳化形式</h2>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>X</mi><mo separator="true">,</mo><mi>U</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo fence="true">[</mo><mi mathvariant="normal">∥</mi><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><msubsup><mi mathvariant="normal">∥</mi><mi>Q</mi><mn>2</mn></msubsup><mo>+</mo><mi mathvariant="normal">∥</mi><msub><mi>u</mi><mi>k</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mi>R</mi><mn>2</mn></msubsup><mo fence="true">]</mo></mrow><mo>+</mo><msub><mi>J</mi><mrow><mi>t</mi><mi>e</mi><mi>r</mi><mi>m</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\min_{X,U}
@@ -2780,21 +2780,21 @@ J_{terminal}</annotation></semantics></math></span><span class="katex-html" aria
 <h1 id="s10-56">10.56 Whole-Body Locomotion Control</h1>
 <h2 id="h179">全身移動控制</h2>
 <p>WBC 可以將足式機器人的高階機體及足端運動需求，轉換為完整關節控制。</p>
-<pre><code class="language-text">Desired Body Motion
+<pre class="grid"><code class="language-text">Desired Body Motion
          +
 Swing Foot Trajectory
          +
 Desired Contact Forces
-         ↓
+         <span class="w1">↓</span>
 Whole-Body Controller
-         ├── Full-body Dynamics
-         ├── Contact Constraints
-         ├── Joint Limits
-         ├── Torque Limits
-         └── Task Priorities
-         ↓
+         <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Full-body Dynamics
+         <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Constraints
+         <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Joint Limits
+         <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Torque Limits
+         <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Task Priorities
+         <span class="w1">↓</span>
 Joint Position / Velocity / Torque
-         ↓
+         <span class="w1">↓</span>
 Motor Controller
 </code></pre>
 <h2 id="h180">10.56.1 典型任務</h2>
@@ -2840,24 +2840,24 @@ Motor Controller
 <hr>
 <h1 id="s10-57">10.57 MPC + WBC + Joint Impedance</h1>
 <p>這是一種具有代表性的足式機器人分層架構。</p>
-<pre><code class="language-text">目標移動方向與速度
-          ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">移</span><span class="w2">動</span><span class="w2">方</span><span class="w2">向</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span>
+          <span class="w1">↓</span>
 Gait Scheduler
-          ↓
+          <span class="w1">↓</span>
 Footstep / Foothold Planner
-          ↓
+          <span class="w1">↓</span>
 Centroidal / SRBD MPC
-          ↓
-期望機體運動與接觸力
-          ↓
+          <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span><span class="w2">機</span><span class="w2">體</span><span class="w2">運</span><span class="w2">動</span><span class="w2">與</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">力</span>
+          <span class="w1">↓</span>
 Whole-Body Control
-          ↓
-關節位置、速度與力矩前饋
-          ↓
+          <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">速</span><span class="w2">度</span><span class="w2">與</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">前</span><span class="w2">饋</span>
+          <span class="w1">↓</span>
 Joint Impedance Controller
-          ↓
+          <span class="w1">↓</span>
 FOC / Current Controller
-          ↓
+          <span class="w1">↓</span>
 Robot
 </code></pre>
 <h2 id="h182">10.57.1 各層責任</h2>
@@ -2952,17 +2952,17 @@ Robot
 </ul>
 <p>機器人需要根據環境改變步態及控制策略。</p>
 <h2 id="h186">10.58.1 地形適應架構</h2>
-<pre><code class="language-text">地形感知
-    ↓
-地面高度與法向估測
-    ↓
-落腳區域可行性分析
-    ↓
-調整足端位置與擺動高度
-    ↓
-調整機體姿態及支撐力量
-    ↓
-接觸回授與線上修正
+<pre class="grid"><code class="language-text"><span class="w2">地</span><span class="w2">形</span><span class="w2">感</span><span class="w2">知</span>
+    <span class="w1">↓</span>
+<span class="w2">地</span><span class="w2">面</span><span class="w2">高</span><span class="w2">度</span><span class="w2">與</span><span class="w2">法</span><span class="w2">向</span><span class="w2">估</span><span class="w2">測</span>
+    <span class="w1">↓</span>
+<span class="w2">落</span><span class="w2">腳</span><span class="w2">區</span><span class="w2">域</span><span class="w2">可</span><span class="w2">行</span><span class="w2">性</span><span class="w2">分</span><span class="w2">析</span>
+    <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">整</span><span class="w2">足</span><span class="w2">端</span><span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">擺</span><span class="w2">動</span><span class="w2">高</span><span class="w2">度</span>
+    <span class="w1">↓</span>
+<span class="w2">調</span><span class="w2">整</span><span class="w2">機</span><span class="w2">體</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">及</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">力</span><span class="w2">量</span>
+    <span class="w1">↓</span>
+<span class="w2">接</span><span class="w2">觸</span><span class="w2">回</span><span class="w2">授</span><span class="w2">與</span><span class="w2">線</span><span class="w2">上</span><span class="w2">修</span><span class="w2">正</span>
 </code></pre>
 <h2 id="h187">10.58.2 Proprioceptive 與 Exteroceptive</h2>
 <div class="tbl"><table><thead>
@@ -3034,16 +3034,16 @@ Robot
 <p>例如：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>v</mi><mrow><mi>f</mi><mi>o</mi><mi>o</mi><mi>t</mi></mrow><mrow><mi>w</mi><mi>o</mi><mi>r</mi><mi>l</mi><mi>d</mi></mrow></msubsup><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_{foot}^{world}\approx0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2822em;vertical-align:-0.3831em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">oo</span><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">or</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></p>
 <p>透過腿部運動學及 IMU，可以協助估測機體位置與速度。</p>
-<pre><code class="language-text">IMU
+<pre class="grid"><code class="language-text">IMU
   +
 Joint Encoder
   +
 Contact Probability
   +
 Leg Kinematics
-  ↓
+  <span class="w1">↓</span>
 State Estimator
-  ↓
+  <span class="w1">↓</span>
 Body Position / Velocity / Orientation
 </code></pre>
 <h2 id="h192">10.60.1 接觸假設錯誤</h2>
@@ -3106,18 +3106,18 @@ Body Position / Velocity / Orientation
 <h1 id="s10-62">10.62 Fall Recovery</h1>
 <h2 id="h196">跌倒恢復</h2>
 <p>當機器人已失去正常站立姿態時，可以在適當條件下執行起身或恢復運動。</p>
-<pre><code class="language-text">Normal Locomotion
-        ↓
+<pre class="grid"><code class="language-text">Normal Locomotion
+        <span class="w1">↓</span>
 Loss of Balance
-        ↓
+        <span class="w1">↓</span>
 Protective Action
-        ↓
+        <span class="w1">↓</span>
 Fallen State
-        ↓
+        <span class="w1">↓</span>
 Recovery Motion
-        ↓
+        <span class="w1">↓</span>
 Stable Standing
-        ↓
+        <span class="w1">↓</span>
 Locomotion
 </code></pre>
 <h2 id="h197">10.62.1 可使用的技術</h2>
@@ -3145,26 +3145,26 @@ Locomotion
 <li>其他飛行致動器。</li>
 </ul>
 <p>控制自身位置及姿態。</p>
-<pre><code class="language-text">足式機器人：
+<pre class="grid"><code class="language-text"><span class="w2">足</span><span class="w2">式</span><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">：</span>
 
-關節馬達
-    ↓
-腿部與地面接觸
-    ↓
-地面反作用力
-    ↓
-機體運動
+<span class="w2">關</span><span class="w2">節</span><span class="w2">馬</span><span class="w2">達</span>
+    <span class="w1">↓</span>
+<span class="w2">腿</span><span class="w2">部</span><span class="w2">與</span><span class="w2">地</span><span class="w2">面</span><span class="w2">接</span><span class="w2">觸</span>
+    <span class="w1">↓</span>
+<span class="w2">地</span><span class="w2">面</span><span class="w2">反</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">運</span><span class="w2">動</span>
 
 
-多旋翼無人機：
+<span class="w2">多</span><span class="w2">旋</span><span class="w2">翼</span><span class="w2">無</span><span class="w2">人</span><span class="w2">機</span><span class="w2">：</span>
 
-馬達
-    ↓
-螺旋槳與空氣作用
-    ↓
-推力及力矩
-    ↓
-機體運動
+<span class="w2">馬</span><span class="w2">達</span>
+    <span class="w1">↓</span>
+<span class="w2">螺</span><span class="w2">旋</span><span class="w2">槳</span><span class="w2">與</span><span class="w2">空</span><span class="w2">氣</span><span class="w2">作</span><span class="w2">用</span>
+    <span class="w1">↓</span>
+<span class="w2">推</span><span class="w2">力</span><span class="w2">及</span><span class="w2">力</span><span class="w2">矩</span>
+    <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">運</span><span class="w2">動</span>
 </code></pre>
 <p>兩者都需要透過外部物理作用控制浮動基座，但作用來源及限制不同。</p>
 <hr>
@@ -3201,12 +3201,12 @@ Locomotion
 <h1 id="s10-65">10.65 Thrust Vector Control</h1>
 <h2 id="h203">推力向量控制</h2>
 <p>一般多旋翼透過改變機體姿態，調整總推力在世界座標中的方向。</p>
-<pre><code class="language-text">水平懸停：          向前加速：
+<pre class="grid"><code class="language-text"><span class="w2">水</span><span class="w2">平</span><span class="w2">懸</span><span class="w2">停</span><span class="w2">：</span>          <span class="w2">向</span><span class="w2">前</span><span class="w2">加</span><span class="w2">速</span><span class="w2">：</span>
 
-     ↑ T                 ↗ T
-  ───●───               ╱
-     ↓ mg              ●
-                       ↓ mg
+     <span class="w1">↑</span> T                 <span class="w1">↗</span> T
+  <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1">●</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>               <span class="w1 k k2571">╱</span>
+     <span class="w1">↓</span> mg              <span class="w1">●</span>
+                       <span class="w1">↓</span> mg
 </code></pre>
 <p>若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> 表示機體座標至世界座標旋轉，且機體正 Z 方向定義為推力方向：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>T</mi></msub><mo>=</mo><mi>R</mi><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>T</mi></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">F_T=R
@@ -3254,18 +3254,18 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <h1 id="s10-66">10.66 多旋翼姿態平衡</h1>
 <h2 id="h206">Attitude Stabilization</h2>
 <p>多旋翼通常使用姿態及角速度控制，維持機體旋轉穩定。</p>
-<pre><code class="language-text">Attitude Setpoint
-        ↓
+<pre class="grid"><code class="language-text">Attitude Setpoint
+        <span class="w1">↓</span>
 Attitude Controller
-        ↓
+        <span class="w1">↓</span>
 Body Rate Setpoint
-        ↓
+        <span class="w1">↓</span>
 Angular Rate Controller
-        ↓
+        <span class="w1">↓</span>
 Torque Setpoint
-        ↓
+        <span class="w1">↓</span>
 Control Allocation
-        ↓
+        <span class="w1">↓</span>
 Motor / Propeller
 </code></pre>
 <h2 id="h207">10.66.1 角速度控制</h2>
@@ -3285,24 +3285,24 @@ Motor / Propeller
 <hr>
 <h1 id="s10-67">10.67 PX4 多旋翼控制架構</h1>
 <h2 id="h210">PX4 Multicopter Control Architecture</h2>
-<pre><code class="language-text">Mission / Pilot / Offboard
-          ↓
+<pre class="grid"><code class="language-text">Mission / Pilot / Offboard
+          <span class="w1">↓</span>
 Trajectory Setpoint
-          ↓
+          <span class="w1">↓</span>
 Position Controller
-          ↓
+          <span class="w1">↓</span>
 Velocity Controller
-          ↓
+          <span class="w1">↓</span>
 Acceleration Setpoint
-          ↓
+          <span class="w1">↓</span>
 Thrust &amp; Attitude Conversion
-          ↓
+          <span class="w1">↓</span>
 Attitude Controller
-          ↓
+          <span class="w1">↓</span>
 Angular Rate Controller
-          ↓
+          <span class="w1">↓</span>
 Control Allocation
-          ↓
+          <span class="w1">↓</span>
 ESC / Motor / Propeller
 </code></pre>
 <h2 id="h211">10.67.1 各模組責任</h2>
@@ -3397,15 +3397,15 @@ ESC / Motor / Propeller
 </ul>
 <p>PX4 的相關懸停推力估測功能，可以協助估計維持垂直平衡所需的名義推力控制尺度。</p>
 <h2 id="h214">10.68.1 工程定位</h2>
-<pre><code class="language-text">垂直運動狀態
+<pre class="grid"><code class="language-text"><span class="w2">垂</span><span class="w2">直</span><span class="w2">運</span><span class="w2">動</span><span class="w2">狀</span><span class="w2">態</span>
         +
-目前推力命令
-        ↓
+<span class="w2">目</span><span class="w2">前</span><span class="w2">推</span><span class="w2">力</span><span class="w2">命</span><span class="w2">令</span>
+        <span class="w1">↓</span>
 Hover Thrust Estimation
-        ↓
-更新名義懸停推力
-        ↓
-位置與速度控制
+        <span class="w1">↓</span>
+<span class="w2">更</span><span class="w2">新</span><span class="w2">名</span><span class="w2">義</span><span class="w2">懸</span><span class="w2">停</span><span class="w2">推</span><span class="w2">力</span>
+        <span class="w1">↓</span>
+<span class="w2">位</span><span class="w2">置</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>這主要屬於運動控制中的模型參數估測及工作點調整。</p>
 <p>它不是馬達 RPM 閉迴路，也不一定代表直接量測實際螺旋槳推力。</p>
@@ -3515,10 +3515,10 @@ mgh+\frac12mV^2</annotation></semantics></math></span><span class="katex-html" a
 <p>提高空速，需要增加動能。</p>
 <p>由於兩者具有耦合，因此不能完全將高度與空速視為互不相關的控制問題。</p>
 <h2 id="h222">10.71.2 控制責任</h2>
-<pre><code class="language-text">高度目標 + 空速目標
-          ↓
+<pre class="grid"><code class="language-text"><span class="w2">高</span><span class="w2">度</span><span class="w2">目</span><span class="w2">標</span> + <span class="w2">空</span><span class="w2">速</span><span class="w2">目</span><span class="w2">標</span>
+          <span class="w1">↓</span>
 Total Energy Control System
-          ↓
+          <span class="w1">↓</span>
 Throttle Setpoint
           +
 Pitch Setpoint
@@ -3542,14 +3542,14 @@ Pitch Setpoint
 <li>飛行運動能力。</li>
 </ul>
 <p>建立適當水平導引需求。</p>
-<pre><code class="language-text">目標飛行路徑
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">飛</span><span class="w2">行</span><span class="w2">路</span><span class="w2">徑</span>
+       <span class="w1">↓</span>
 NPFG
-       ↓
-橫向導引／Roll Setpoint
-       ↓
+       <span class="w1">↓</span>
+<span class="w2">橫</span><span class="w2">向</span><span class="w2">導</span><span class="w2">引</span><span class="w2">／</span>Roll Setpoint
+       <span class="w1">↓</span>
 Attitude Control
-       ↓
+       <span class="w1">↓</span>
 Control Surface / Actuator
 </code></pre>
 <h2 id="h224">10.72.1 TECS 與 NPFG 比較</h2>
@@ -3586,14 +3586,14 @@ Control Surface / Actuator
 <h1 id="s10-73">10.73 VTOL Transition Control</h1>
 <h2 id="h225">垂直起降飛行器轉換控制</h2>
 <p>VTOL 可以結合多旋翼式垂直起降與固定翼式巡航。</p>
-<pre><code class="language-text">Multicopter Mode
-       ↓
+<pre class="grid"><code class="language-text">Multicopter Mode
+       <span class="w1">↓</span>
 Front Transition
-       ↓
+       <span class="w1">↓</span>
 Fixed-wing Mode
-       ↓
+       <span class="w1">↓</span>
 Back Transition
-       ↓
+       <span class="w1">↓</span>
 Multicopter Mode
 </code></pre>
 <h2 id="h226">10.73.1 轉換過程的物理變化</h2>
@@ -3646,18 +3646,18 @@ Multicopter Mode
 <li>多輪協調。</li>
 </ul>
 <h2 id="h230">10.74.1 基本控制鏈</h2>
-<pre><code class="language-text">Navigation Goal
-       ↓
+<pre class="grid"><code class="language-text">Navigation Goal
+       <span class="w1">↓</span>
 Path Planner
-       ↓
+       <span class="w1">↓</span>
 Path Tracking Controller
-       ↓
+       <span class="w1">↓</span>
 Body Velocity Command
-       ↓
+       <span class="w1">↓</span>
 Wheel Kinematics
-       ↓
+       <span class="w1">↓</span>
 Wheel Velocity / Torque Control
-       ↓
+       <span class="w1">↓</span>
 Motor Controller
 </code></pre>
 <h2 id="h231">10.74.2 運動學與動力學控制</h2>
@@ -3685,13 +3685,13 @@ Motor Controller
 </ul>
 <p>不同車輛模型及控制系統可能使用不同的打滑率符號與定義。</p>
 <h2 id="h234">10.75.2 工程外觀</h2>
-<pre><code class="language-text">馬達輸出增加
-      ↓
-車輪 RPM 增加
-      ↓
-但車體速度沒有相應提高
-      ↓
-可能發生車輪打滑
+<pre class="grid"><code class="language-text"><span class="w2">馬</span><span class="w2">達</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">增</span><span class="w2">加</span>
+      <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">輪</span> RPM <span class="w2">增</span><span class="w2">加</span>
+      <span class="w1">↓</span>
+<span class="w2">但</span><span class="w2">車</span><span class="w2">體</span><span class="w2">速</span><span class="w2">度</span><span class="w2">沒</span><span class="w2">有</span><span class="w2">相</span><span class="w2">應</span><span class="w2">提</span><span class="w2">高</span>
+      <span class="w1">↓</span>
+<span class="w2">可</span><span class="w2">能</span><span class="w2">發</span><span class="w2">生</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">打</span><span class="w2">滑</span>
 </code></pre>
 <p>因此車輪轉速控制良好，不代表車體實際運動追蹤良好。</p>
 <hr>
@@ -3737,13 +3737,13 @@ g\frac{b}{2h}</annotation></semantics></math></span><span class="katex-html" ari
 <h1 id="s10-77">10.77 移動機械手臂的平衡</h1>
 <h2 id="h237">Mobile Manipulator Stability</h2>
 <p>當機械手臂安裝於移動底盤上，手臂及負載運動會改變整體質心與作用力矩。</p>
-<pre><code class="language-text">           ● 負載
-          ╱
-         ╱
-        ╱
-    ┌─────────┐
-    │   AMR   │
-    └─────────┘
+<pre class="grid"><code class="language-text">           <span class="w1">●</span> <span class="w2">負</span><span class="w2">載</span>
+          <span class="w1 k k2571">╱</span>
+         <span class="w1 k k2571">╱</span>
+        <span class="w1 k k2571">╱</span>
+    <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+    <span class="w1 k k2502">│</span>   AMR   <span class="w1 k k2502">│</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>即使手臂本身具有足夠力矩，底盤也可能因為：</p>
 <ul>
@@ -3769,12 +3769,12 @@ g\frac{b}{2h}</annotation></semantics></math></span><span class="katex-html" ari
 <h1 id="s10-78">10.78 Wheel-legged Robot</h1>
 <h2 id="h239">輪足機器人</h2>
 <p>輪足機器人結合車輪與可控制腿部。</p>
-<pre><code class="language-text">      ┌─────────┐
-      │  Body   │
-      └─────────┘
-        ╲     ╱
-         ○   ○
-────────────────────
+<pre class="grid"><code class="language-text">      <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+      <span class="w1 k k2502">│</span>  Body   <span class="w1 k k2502">│</span>
+      <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+        <span class="w1 k k2572">╲</span>     <span class="w1 k k2571">╱</span>
+         <span class="w1">○</span>   <span class="w1">○</span>
+<span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span>
 </code></pre>
 <p>可以利用：</p>
 <ul>
@@ -3844,15 +3844,15 @@ g\frac{b}{2h}</annotation></semantics></math></span><span class="katex-html" ari
 </tbody>
 </table></div><p>如果浮心與重心不位於相同位置，機體傾斜時可能產生自然回復或使姿態進一步偏離的力矩。</p>
 <h2 id="h243">10.79.2 控制架構</h2>
-<pre><code class="language-text">期望六維位姿
-       ↓
+<pre class="grid"><code class="language-text"><span class="w2">期</span><span class="w2">望</span><span class="w2">六</span><span class="w2">維</span><span class="w2">位</span><span class="w2">姿</span>
+       <span class="w1">↓</span>
 Position / Attitude Controller
-       ↓
+       <span class="w1">↓</span>
 Desired Wrench
-       ↓
+       <span class="w1">↓</span>
 Thruster Allocation
-       ↓
-多個水下推進器
+       <span class="w1">↓</span>
+<span class="w2">多</span><span class="w2">個</span><span class="w2">水</span><span class="w2">下</span><span class="w2">推</span><span class="w2">進</span><span class="w2">器</span>
 </code></pre>
 <p>水下機器人的控制分配可以與多旋翼類比，但還需要考慮：</p>
 <ul>
@@ -3876,17 +3876,17 @@ Thruster Allocation
 <li>關節控制律。</li>
 </ul>
 <p>Learning-based Locomotion 則可以利用神經網路或其他學習方法，建立部分或完整的運動控制策略。</p>
-<pre><code class="language-text">機器人狀態
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">狀</span><span class="w2">態</span>
      +
-移動目標
+<span class="w2">移</span><span class="w2">動</span><span class="w2">目</span><span class="w2">標</span>
      +
-地形資訊（視架構）
-     ↓
+<span class="w2">地</span><span class="w2">形</span><span class="w2">資</span><span class="w2">訊</span><span class="w2">（</span><span class="w2">視</span><span class="w2">架</span><span class="w2">構</span><span class="w2">）</span>
+     <span class="w1">↓</span>
 Neural Network Policy
-     ↓
-關節／足端／力量命令
-     ↓
-底層致動器控制
+     <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">／</span><span class="w2">足</span><span class="w2">端</span><span class="w2">／</span><span class="w2">力</span><span class="w2">量</span><span class="w2">命</span><span class="w2">令</span>
+     <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">層</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <hr>
 <h1 id="s10-81">10.81 Reinforcement Learning</h1>
@@ -4221,13 +4221,13 @@ w_cr_{collision}</annotation></semantics></math></span><span class="katex-html" 
 </tr>
 </tbody>
 </table></div><h2 id="h259">10.85.2 設計目的</h2>
-<pre><code class="language-text">不同模擬物理條件
-        ↓
-策略反覆學習
-        ↓
-降低對單一精確模型的依賴
-        ↓
-改善部分真實環境適應能力
+<pre class="grid"><code class="language-text"><span class="w2">不</span><span class="w2">同</span><span class="w2">模</span><span class="w2">擬</span><span class="w2">物</span><span class="w2">理</span><span class="w2">條</span><span class="w2">件</span>
+        <span class="w1">↓</span>
+<span class="w2">策</span><span class="w2">略</span><span class="w2">反</span><span class="w2">覆</span><span class="w2">學</span><span class="w2">習</span>
+        <span class="w1">↓</span>
+<span class="w2">降</span><span class="w2">低</span><span class="w2">對</span><span class="w2">單</span><span class="w2">一</span><span class="w2">精</span><span class="w2">確</span><span class="w2">模</span><span class="w2">型</span><span class="w2">的</span><span class="w2">依</span><span class="w2">賴</span>
+        <span class="w1">↓</span>
+<span class="w2">改</span><span class="w2">善</span><span class="w2">部</span><span class="w2">分</span><span class="w2">真</span><span class="w2">實</span><span class="w2">環</span><span class="w2">境</span><span class="w2">適</span><span class="w2">應</span><span class="w2">能</span><span class="w2">力</span>
 </code></pre>
 <p>但隨機化範圍過大或缺乏物理依據，也可能使策略變得過度保守，或難以學習有效運動。</p>
 <hr>
@@ -4248,21 +4248,21 @@ w_cr_{collision}</annotation></semantics></math></span><span class="katex-html" 
 <li>未建模振動。</li>
 </ul>
 <h2 id="h262">10.86.2 代表性工程流程</h2>
-<pre><code class="language-text">Robot Model
-      ↓
+<pre class="grid"><code class="language-text">Robot Model
+      <span class="w1">↓</span>
 Physics Simulation
-      ↓
+      <span class="w1">↓</span>
 Parallel RL Training
-      ↓
+      <span class="w1">↓</span>
 Domain Randomization
-      ↓
+      <span class="w1">↓</span>
 Policy Export
-      ↓
+      <span class="w1">↓</span>
 Simulation Validation
-      ↓
-受控實機測試
-      ↓
-實際運動性能評估
+      <span class="w1">↓</span>
+<span class="w2">受</span><span class="w2">控</span><span class="w2">實</span><span class="w2">機</span><span class="w2">測</span><span class="w2">試</span>
+      <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span><span class="w2">性</span><span class="w2">能</span><span class="w2">評</span><span class="w2">估</span>
 </code></pre>
 <p>例如 ANYmal 的相關研究，展示了利用大量平行模擬訓練足式移動策略，再將策略轉移至實體四足機器人的方法。</p>
 <p>這說明學習式控制可以具有實際工程價值，但不代表所有模擬中成功的策略都能直接部署。</p>
@@ -4271,14 +4271,14 @@ Simulation Validation
 <h2 id="h263">模仿學習</h2>
 <p>Imitation Learning 主要利用示範資料，學習適當運動行為。</p>
 <p>例如：</p>
-<pre><code class="language-text">人類動作捕捉
-        ↓
+<pre class="grid"><code class="language-text"><span class="w2">人</span><span class="w2">類</span><span class="w2">動</span><span class="w2">作</span><span class="w2">捕</span><span class="w2">捉</span>
+        <span class="w1">↓</span>
 Motion Retargeting
-        ↓
-機器人參考動作
-        ↓
+        <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">參</span><span class="w2">考</span><span class="w2">動</span><span class="w2">作</span>
+        <span class="w1">↓</span>
 Imitation Learning
-        ↓
+        <span class="w1">↓</span>
 Robot Motion Policy
 </code></pre>
 <h2 id="h264">10.87.1 示範來源</h2>
@@ -4340,18 +4340,18 @@ Robot Motion Policy
 </tr>
 </tbody>
 </table></div><h2 id="h267">10.88.1 工程架構</h2>
-<pre><code class="language-text">目標運動
-    ↓
-MPC / PID / WBC ──────┐
-                      │
-目前運動與環境資訊     │
-    ↓                 │
-Neural Network ───────┤
-    ↓                 │
-Residual Correction   │
-                      ↓
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">標</span><span class="w2">運</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+MPC / PID / WBC <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+                      <span class="w1 k k2502">│</span>
+<span class="w2">目</span><span class="w2">前</span><span class="w2">運</span><span class="w2">動</span><span class="w2">與</span><span class="w2">環</span><span class="w2">境</span><span class="w2">資</span><span class="w2">訊</span>    <span class="w1 k k2502">│</span>
+    <span class="w1">↓</span>                 <span class="w1 k k2502">│</span>
+Neural Network <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2524">┤</span>
+    <span class="w1">↓</span>                 <span class="w1 k k2502">│</span>
+Residual Correction   <span class="w1 k k2502">│</span>
+                      <span class="w1">↓</span>
                  Combined Control
-                      ↓
+                      <span class="w1">↓</span>
                     Robot
 </code></pre>
 <h2 id="h268">10.88.2 應用方向</h2>
@@ -4438,18 +4438,18 @@ Residual Correction   │
 </tbody>
 </table></div><p>實際機器人不一定只使用其中一種方法。</p>
 <p>例如：</p>
-<pre><code class="language-text">AI Policy
-    ↓
-期望步伐與身體運動
-    ↓
+<pre class="grid"><code class="language-text">AI Policy
+    <span class="w1">↓</span>
+<span class="w2">期</span><span class="w2">望</span><span class="w2">步</span><span class="w2">伐</span><span class="w2">與</span><span class="w2">身</span><span class="w2">體</span><span class="w2">運</span><span class="w2">動</span>
+    <span class="w1">↓</span>
 Model Predictive Control
-    ↓
+    <span class="w1">↓</span>
 Contact Force Optimization
-    ↓
+    <span class="w1">↓</span>
 Whole-Body Control
-    ↓
+    <span class="w1">↓</span>
 Joint Impedance
-    ↓
+    <span class="w1">↓</span>
 FOC
 </code></pre>
 <p>也可以使用神經網路直接產生關節參考，再由傳統致動器控制器執行。</p>
@@ -4458,20 +4458,20 @@ FOC
 <h1 id="s10-90">10.90 Locomotion State Machine</h1>
 <h2 id="h270">移動運動狀態機</h2>
 <p>完整機器人通常需要管理多種運動模式。</p>
-<pre><code class="language-text">Idle
-  ↓
+<pre class="grid"><code class="language-text">Idle
+  <span class="w1">↓</span>
 Stand Up
-  ↓
+  <span class="w1">↓</span>
 Standing
-  ├── Walking
-  ├── Trotting
-  ├── Running
-  ├── Turning
-  ├── Jumping
-  └── Stair Climbing
-          ↓
+  <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Walking
+  <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Trotting
+  <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Running
+  <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Turning
+  <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Jumping
+  <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stair Climbing
+          <span class="w1">↓</span>
      Recovery / Stop
-          ↓
+          <span class="w1">↓</span>
         Standing
 </code></pre>
 <h2 id="h271">10.90.1 模式切換需要考慮</h2>
@@ -4638,17 +4638,17 @@ Standing
 </tr>
 </tbody>
 </table></div><p>不同機器人的控制器不一定相同，但可以利用共同架構理解：</p>
-<pre><code class="language-text">狀態估測
-    ↓
-運動與平衡需求
-    ↓
-未來動態可行性分析
-    ↓
-外部作用力需求
-    ↓
-多致動器協調
-    ↓
-底層致動器控制
+<pre class="grid"><code class="language-text"><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>
+    <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">與</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">需</span><span class="w2">求</span>
+    <span class="w1">↓</span>
+<span class="w2">未</span><span class="w2">來</span><span class="w2">動</span><span class="w2">態</span><span class="w2">可</span><span class="w2">行</span><span class="w2">性</span><span class="w2">分</span><span class="w2">析</span>
+    <span class="w1">↓</span>
+<span class="w2">外</span><span class="w2">部</span><span class="w2">作</span><span class="w2">用</span><span class="w2">力</span><span class="w2">需</span><span class="w2">求</span>
+    <span class="w1">↓</span>
+<span class="w2">多</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">協</span><span class="w2">調</span>
+    <span class="w1">↓</span>
+<span class="w2">底</span><span class="w2">層</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <hr>
 <h1 id="s10-93">10.93 常見平衡及移動控制異常</h1>
@@ -4736,17 +4736,17 @@ Standing
 </table></div><hr>
 <h1 id="s10-94">10.94 案例一：雙輪平衡車持續前後振盪</h1>
 <p>假設雙輪平衡車能夠維持直立，但不斷向前及向後移動。</p>
-<pre><code class="language-text">機體向前傾斜
-       ↓
-平衡控制器要求車輪向前
-       ↓
-車輪修正過多
-       ↓
-機體向後傾斜
-       ↓
-控制器要求車輪向後
-       ↓
-形成反覆振盪
+<pre class="grid"><code class="language-text"><span class="w2">機</span><span class="w2">體</span><span class="w2">向</span><span class="w2">前</span><span class="w2">傾</span><span class="w2">斜</span>
+       <span class="w1">↓</span>
+<span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">要</span><span class="w2">求</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">向</span><span class="w2">前</span>
+       <span class="w1">↓</span>
+<span class="w2">車</span><span class="w2">輪</span><span class="w2">修</span><span class="w2">正</span><span class="w2">過</span><span class="w2">多</span>
+       <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">向</span><span class="w2">後</span><span class="w2">傾</span><span class="w2">斜</span>
+       <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">要</span><span class="w2">求</span><span class="w2">車</span><span class="w2">輪</span><span class="w2">向</span><span class="w2">後</span>
+       <span class="w1">↓</span>
+<span class="w2">形</span><span class="w2">成</span><span class="w2">反</span><span class="w2">覆</span><span class="w2">振</span><span class="w2">盪</span>
 </code></pre>
 <h2 id="h275">需要檢查的資訊</h2>
 <div class="tbl"><table><thead>
@@ -4802,19 +4802,19 @@ Standing
 <hr>
 <h1 id="s10-95">10.95 案例二：四足機器人行走時機體左右晃動</h1>
 <p>可能的因果關係：</p>
-<pre><code class="language-text">足端接觸時序不符合預期
-            ↓
-左右支撐力量分布改變
-            ↓
-產生額外 Roll Torque
-            ↓
-機體姿態偏離
-            ↓
-控制器要求重新分配力量
-            ↓
-若回授或接觸估測不足
-            ↓
-形成持續晃動
+<pre class="grid"><code class="language-text"><span class="w2">足</span><span class="w2">端</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">時</span><span class="w2">序</span><span class="w2">不</span><span class="w2">符</span><span class="w2">合</span><span class="w2">預</span><span class="w2">期</span>
+            <span class="w1">↓</span>
+<span class="w2">左</span><span class="w2">右</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">力</span><span class="w2">量</span><span class="w2">分</span><span class="w2">布</span><span class="w2">改</span><span class="w2">變</span>
+            <span class="w1">↓</span>
+<span class="w2">產</span><span class="w2">生</span><span class="w2">額</span><span class="w2">外</span> Roll Torque
+            <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">姿</span><span class="w2">態</span><span class="w2">偏</span><span class="w2">離</span>
+            <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">要</span><span class="w2">求</span><span class="w2">重</span><span class="w2">新</span><span class="w2">分</span><span class="w2">配</span><span class="w2">力</span><span class="w2">量</span>
+            <span class="w1">↓</span>
+<span class="w2">若</span><span class="w2">回</span><span class="w2">授</span><span class="w2">或</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">估</span><span class="w2">測</span><span class="w2">不</span><span class="w2">足</span>
+            <span class="w1">↓</span>
+<span class="w2">形</span><span class="w2">成</span><span class="w2">持</span><span class="w2">續</span><span class="w2">晃</span><span class="w2">動</span>
 </code></pre>
 <h2 id="h277">需要檢查的模組</h2>
 <div class="tbl"><table><thead>
@@ -4866,15 +4866,15 @@ Standing
 <hr>
 <h1 id="s10-96">10.96 案例三：人形機器人受到推擠後無法恢復</h1>
 <p>假設機器人站立時受到向前推擠。</p>
-<pre><code class="language-text">外力衝量
-    ↓
-向前線動量增加
-    ↓
-Capture Point 向前移動
-    ↓
-超出目前足底支撐能力
-    ↓
-需要重新落腳
+<pre class="grid"><code class="language-text"><span class="w2">外</span><span class="w2">力</span><span class="w2">衝</span><span class="w2">量</span>
+    <span class="w1">↓</span>
+<span class="w2">向</span><span class="w2">前</span><span class="w2">線</span><span class="w2">動</span><span class="w2">量</span><span class="w2">增</span><span class="w2">加</span>
+    <span class="w1">↓</span>
+Capture Point <span class="w2">向</span><span class="w2">前</span><span class="w2">移</span><span class="w2">動</span>
+    <span class="w1">↓</span>
+<span class="w2">超</span><span class="w2">出</span><span class="w2">目</span><span class="w2">前</span><span class="w2">足</span><span class="w2">底</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">能</span><span class="w2">力</span>
+    <span class="w1">↓</span>
+<span class="w2">需</span><span class="w2">要</span><span class="w2">重</span><span class="w2">新</span><span class="w2">落</span><span class="w2">腳</span>
 </code></pre>
 <p>若 Footstep Planner 沒有及時啟動，控制器可能持續要求原本足底產生不可行的作用力。</p>
 <h2 id="h279">改善方向</h2>
@@ -4944,19 +4944,19 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h1 id="s10-97">10.97 案例四：無人機快速水平加速時高度下降</h1>
 <p>假設 PX4 無人機在懸停時高度控制良好，但要求快速向前加速時開始下降。</p>
 <p>可能的因果關係：</p>
-<pre><code class="language-text">水平加速度需求增加
-            ↓
-飛行器需要更大的傾斜角
-            ↓
-垂直方向推力分量減少
-            ↓
-需要提高總推力
-            ↓
-馬達接近輸出上限
-            ↓
-垂直支撐不足
-            ↓
-高度下降
+<pre class="grid"><code class="language-text"><span class="w2">水</span><span class="w2">平</span><span class="w2">加</span><span class="w2">速</span><span class="w2">度</span><span class="w2">需</span><span class="w2">求</span><span class="w2">增</span><span class="w2">加</span>
+            <span class="w1">↓</span>
+<span class="w2">飛</span><span class="w2">行</span><span class="w2">器</span><span class="w2">需</span><span class="w2">要</span><span class="w2">更</span><span class="w2">大</span><span class="w2">的</span><span class="w2">傾</span><span class="w2">斜</span><span class="w2">角</span>
+            <span class="w1">↓</span>
+<span class="w2">垂</span><span class="w2">直</span><span class="w2">方</span><span class="w2">向</span><span class="w2">推</span><span class="w2">力</span><span class="w2">分</span><span class="w2">量</span><span class="w2">減</span><span class="w2">少</span>
+            <span class="w1">↓</span>
+<span class="w2">需</span><span class="w2">要</span><span class="w2">提</span><span class="w2">高</span><span class="w2">總</span><span class="w2">推</span><span class="w2">力</span>
+            <span class="w1">↓</span>
+<span class="w2">馬</span><span class="w2">達</span><span class="w2">接</span><span class="w2">近</span><span class="w2">輸</span><span class="w2">出</span><span class="w2">上</span><span class="w2">限</span>
+            <span class="w1">↓</span>
+<span class="w2">垂</span><span class="w2">直</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">不</span><span class="w2">足</span>
+            <span class="w1">↓</span>
+<span class="w2">高</span><span class="w2">度</span><span class="w2">下</span><span class="w2">降</span>
 </code></pre>
 <h2 id="h281">應檢查的資訊</h2>
 <div class="tbl"><table><thead>
@@ -5012,17 +5012,17 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <hr>
 <h1 id="s10-98">10.98 案例五：RL 四足機器人在模擬正常，實機卻跌倒</h1>
 <p>假設神經網路在模擬器中可以穩定行走，但部署至真實機器人後，出現高頻振動及失衡。</p>
-<pre><code class="language-text">模擬致動器模型過於理想
-             ↓
-Policy 習慣快速執行動作
-             ↓
-真實馬達具有延遲及力矩限制
-             ↓
-關節實際運動落後
-             ↓
-足端接觸時序偏離訓練情況
-             ↓
-機體動態逐漸失穩
+<pre class="grid"><code class="language-text"><span class="w2">模</span><span class="w2">擬</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">模</span><span class="w2">型</span><span class="w2">過</span><span class="w2">於</span><span class="w2">理</span><span class="w2">想</span>
+             <span class="w1">↓</span>
+Policy <span class="w2">習</span><span class="w2">慣</span><span class="w2">快</span><span class="w2">速</span><span class="w2">執</span><span class="w2">行</span><span class="w2">動</span><span class="w2">作</span>
+             <span class="w1">↓</span>
+<span class="w2">真</span><span class="w2">實</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">具</span><span class="w2">有</span><span class="w2">延</span><span class="w2">遲</span><span class="w2">及</span><span class="w2">力</span><span class="w2">矩</span><span class="w2">限</span><span class="w2">制</span>
+             <span class="w1">↓</span>
+<span class="w2">關</span><span class="w2">節</span><span class="w2">實</span><span class="w2">際</span><span class="w2">運</span><span class="w2">動</span><span class="w2">落</span><span class="w2">後</span>
+             <span class="w1">↓</span>
+<span class="w2">足</span><span class="w2">端</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">時</span><span class="w2">序</span><span class="w2">偏</span><span class="w2">離</span><span class="w2">訓</span><span class="w2">練</span><span class="w2">情</span><span class="w2">況</span>
+             <span class="w1">↓</span>
+<span class="w2">機</span><span class="w2">體</span><span class="w2">動</span><span class="w2">態</span><span class="w2">逐</span><span class="w2">漸</span><span class="w2">失</span><span class="w2">穩</span>
 </code></pre>
 <h2 id="h283">需要檢查的層級</h2>
 <div class="tbl"><table><thead>
@@ -5235,25 +5235,25 @@ Policy 習慣快速執行動作
 <h1 id="s10-101">10.101 平衡與移動控制的測試驗證</h1>
 <h2 id="h292">Verification &amp; Validation</h2>
 <p>建議採用由低風險至高複雜度的驗證流程。</p>
-<pre><code class="language-text">動力學與致動器模型驗證
-           ↓
-感測器與狀態估測測試
-           ↓
-單一關節及足端控制
-           ↓
-固定支撐下的平衡控制
-           ↓
-基本接觸切換
-           ↓
-低速移動
-           ↓
-步態與速度變化
-           ↓
-地形適應
-           ↓
-外部干擾恢復
-           ↓
-完整任務及安全測試
+<pre class="grid"><code class="language-text"><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span><span class="w2">與</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">模</span><span class="w2">型</span><span class="w2">驗</span><span class="w2">證</span>
+           <span class="w1">↓</span>
+<span class="w2">感</span><span class="w2">測</span><span class="w2">器</span><span class="w2">與</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span><span class="w2">測</span><span class="w2">試</span>
+           <span class="w1">↓</span>
+<span class="w2">單</span><span class="w2">一</span><span class="w2">關</span><span class="w2">節</span><span class="w2">及</span><span class="w2">足</span><span class="w2">端</span><span class="w2">控</span><span class="w2">制</span>
+           <span class="w1">↓</span>
+<span class="w2">固</span><span class="w2">定</span><span class="w2">支</span><span class="w2">撐</span><span class="w2">下</span><span class="w2">的</span><span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span>
+           <span class="w1">↓</span>
+<span class="w2">基</span><span class="w2">本</span><span class="w2">接</span><span class="w2">觸</span><span class="w2">切</span><span class="w2">換</span>
+           <span class="w1">↓</span>
+<span class="w2">低</span><span class="w2">速</span><span class="w2">移</span><span class="w2">動</span>
+           <span class="w1">↓</span>
+<span class="w2">步</span><span class="w2">態</span><span class="w2">與</span><span class="w2">速</span><span class="w2">度</span><span class="w2">變</span><span class="w2">化</span>
+           <span class="w1">↓</span>
+<span class="w2">地</span><span class="w2">形</span><span class="w2">適</span><span class="w2">應</span>
+           <span class="w1">↓</span>
+<span class="w2">外</span><span class="w2">部</span><span class="w2">干</span><span class="w2">擾</span><span class="w2">恢</span><span class="w2">復</span>
+           <span class="w1">↓</span>
+<span class="w2">完</span><span class="w2">整</span><span class="w2">任</span><span class="w2">務</span><span class="w2">及</span><span class="w2">安</span><span class="w2">全</span><span class="w2">測</span><span class="w2">試</span>
 </code></pre>
 <h2 id="h293">10.101.1 典型測試</h2>
 <div class="tbl"><table><thead>
@@ -5394,25 +5394,25 @@ Policy 習慣快速執行動作
 </tbody>
 </table></div><p>這些工具具有不同系統責任。</p>
 <p>例如：</p>
-<pre><code class="language-text">MuJoCo / Isaac Lab
-        ↓
-物理環境與模擬
+<pre class="grid"><code class="language-text">MuJoCo / Isaac Lab
+        <span class="w1">↓</span>
+<span class="w2">物</span><span class="w2">理</span><span class="w2">環</span><span class="w2">境</span><span class="w2">與</span><span class="w2">模</span><span class="w2">擬</span>
 
 Pinocchio
-        ↓
-運動學與動力學計算
+        <span class="w1">↓</span>
+<span class="w2">運</span><span class="w2">動</span><span class="w2">學</span><span class="w2">與</span><span class="w2">動</span><span class="w2">力</span><span class="w2">學</span><span class="w2">計</span><span class="w2">算</span>
 
 CasADi / acados / OSQP
-        ↓
-控制最佳化建模與求解
+        <span class="w1">↓</span>
+<span class="w2">控</span><span class="w2">制</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span><span class="w2">建</span><span class="w2">模</span><span class="w2">與</span><span class="w2">求</span><span class="w2">解</span>
 
 ROS 2 / ros2_control
-        ↓
-資料交換與硬體整合
+        <span class="w1">↓</span>
+<span class="w2">資</span><span class="w2">料</span><span class="w2">交</span><span class="w2">換</span><span class="w2">與</span><span class="w2">硬</span><span class="w2">體</span><span class="w2">整</span><span class="w2">合</span>
 
 FOC Driver
-        ↓
-實際馬達控制
+        <span class="w1">↓</span>
+<span class="w2">實</span><span class="w2">際</span><span class="w2">馬</span><span class="w2">達</span><span class="w2">控</span><span class="w2">制</span>
 </code></pre>
 <p>選擇軟體時，應先確認需要解決的是模擬、運動學、動力學、規劃、控制求解、神經網路訓練，還是實體硬體介面問題。</p>
 <hr>
@@ -5673,84 +5673,84 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tbody>
 </table></div><hr>
 <h1 id="s10-105">10.105 本章技術知識地圖</h1>
-<pre><code class="language-text">Balance &amp; Locomotion
-│
-├── Balance Physics
-│   ├── Equilibrium
-│   ├── Stability
-│   ├── CoM
-│   ├── Linear Momentum
-│   ├── Angular Momentum
-│   └── Underactuation
-│
-├── Simplified Models
-│   ├── Inverted Pendulum
-│   ├── Cart-pole
-│   ├── Wheeled Inverted Pendulum
-│   ├── LIPM
-│   ├── VHIP
-│   ├── SLIP
-│   └── SRBD
-│
-├── Support &amp; Recovery
-│   ├── Support Polygon
-│   ├── Stability Margin
-│   ├── CoP
-│   ├── ZMP
-│   ├── Capture Point
-│   ├── DCM
-│   ├── Capturability
-│   └── Push Recovery
-│
-├── Legged Locomotion
-│   ├── Gait
-│   ├── Contact Schedule
-│   ├── Gait Phase
-│   ├── Footstep Planning
-│   ├── Foothold Planning
-│   ├── Raibert Control
-│   ├── Swing-leg Control
-│   └── Stance-leg Control
-│
-├── Dynamic Locomotion
-│   ├── Ground Reaction Force
-│   ├── Contact Force Distribution
-│   ├── Centroidal Dynamics
-│   ├── Preview Control
-│   ├── Convex MPC
-│   ├── NMPC
-│   ├── WBC
-│   ├── Hybrid Zero Dynamics
-│   ├── Limit Cycle
-│   └── CPG
-│
-├── Flying Robots
-│   ├── Hovering
-│   ├── Thrust Vector Control
-│   ├── Attitude / Rate Control
-│   ├── Control Allocation
-│   ├── Flight Control Authority
-│   ├── TECS
-│   ├── NPFG
-│   └── VTOL Transition
-│
-├── Other Locomotion
-│   ├── Wheeled Locomotion
-│   ├── Traction Control
-│   ├── Rollover Prevention
-│   ├── Mobile Manipulator Stability
-│   ├── Wheel-legged Control
-│   └── Underwater Stabilization
-│
-└── Learning-based Control
-    ├── Reinforcement Learning
-    ├── Observation Space
-    ├── Action Space
-    ├── Reward Design
-    ├── Domain Randomization
-    ├── Sim-to-real
-    ├── Imitation Learning
-    └── Residual Learning
+<pre class="grid"><code class="language-text">Balance &amp; Locomotion
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Balance Physics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Equilibrium
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CoM
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Linear Momentum
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Angular Momentum
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Underactuation
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Simplified Models
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Inverted Pendulum
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Cart-pole
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Wheeled Inverted Pendulum
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> LIPM
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> VHIP
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SLIP
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> SRBD
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Support &amp; Recovery
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Support Polygon
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stability Margin
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CoP
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> ZMP
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Capture Point
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> DCM
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Capturability
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Push Recovery
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Legged Locomotion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gait
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Schedule
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Gait Phase
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Footstep Planning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Foothold Planning
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Raibert Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Swing-leg Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Stance-leg Control
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Dynamic Locomotion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Ground Reaction Force
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Contact Force Distribution
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Centroidal Dynamics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Preview Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Convex MPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> NMPC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> WBC
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hybrid Zero Dynamics
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Limit Cycle
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> CPG
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Flying Robots
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Hovering
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Thrust Vector Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Attitude / Rate Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Control Allocation
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Flight Control Authority
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> TECS
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> NPFG
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> VTOL Transition
+<span class="w1 k k2502">│</span>
+<span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Other Locomotion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Wheeled Locomotion
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Traction Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Rollover Prevention
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Mobile Manipulator Stability
+<span class="w1 k k2502">│</span>   <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Wheel-legged Control
+<span class="w1 k k2502">│</span>   <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Underwater Stabilization
+<span class="w1 k k2502">│</span>
+<span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Learning-based Control
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reinforcement Learning
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Observation Space
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Action Space
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Reward Design
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Domain Randomization
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Sim-to-real
+    <span class="w1 k k251c">├</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Imitation Learning
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span> Residual Learning
 </code></pre>
 <hr>
 <h1 id="s10-106">10.106 本章觀念複習</h1>
@@ -6021,19 +6021,19 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>學習式機器人可以透過經驗形成複雜的平衡恢復行為。</li>
 </ul>
 <p>它們的控制外觀不同，但都可以從以下共同物理架構理解：</p>
-<pre><code class="language-text">目前狀態
-    ↓
-判斷運動趨勢
-    ↓
-分析可用控制能力
-    ↓
-決定適當外部作用
-    ↓
-協調致動器
-    ↓
-維持或恢復穩定
-    ↓
-持續完成移動任務
+<pre class="grid"><code class="language-text"><span class="w2">目</span><span class="w2">前</span><span class="w2">狀</span><span class="w2">態</span>
+    <span class="w1">↓</span>
+<span class="w2">判</span><span class="w2">斷</span><span class="w2">運</span><span class="w2">動</span><span class="w2">趨</span><span class="w2">勢</span>
+    <span class="w1">↓</span>
+<span class="w2">分</span><span class="w2">析</span><span class="w2">可</span><span class="w2">用</span><span class="w2">控</span><span class="w2">制</span><span class="w2">能</span><span class="w2">力</span>
+    <span class="w1">↓</span>
+<span class="w2">決</span><span class="w2">定</span><span class="w2">適</span><span class="w2">當</span><span class="w2">外</span><span class="w2">部</span><span class="w2">作</span><span class="w2">用</span>
+    <span class="w1">↓</span>
+<span class="w2">協</span><span class="w2">調</span><span class="w2">致</span><span class="w2">動</span><span class="w2">器</span>
+    <span class="w1">↓</span>
+<span class="w2">維</span><span class="w2">持</span><span class="w2">或</span><span class="w2">恢</span><span class="w2">復</span><span class="w2">穩</span><span class="w2">定</span>
+    <span class="w1">↓</span>
+<span class="w2">持</span><span class="w2">續</span><span class="w2">完</span><span class="w2">成</span><span class="w2">移</span><span class="w2">動</span><span class="w2">任</span><span class="w2">務</span>
 </code></pre>
 <hr>
 <h1 id="h300">延伸閱讀</h1>
@@ -6306,30 +6306,30 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tr>
 </tbody>
 </table></div><p>至此，前十章已經建立機器人運動控制的主要功能性技術體系。</p>
-<pre><code class="language-text">                  機器人運動控制
-                         │
-    ┌────────────┬───────┴───────┬────────────┐
-    │            │               │            │
- 物理模型     控制基礎        運動生成      整體能力
-    │            │               │            │
- 運動學        PID           路徑規劃      多軸協調
- 動力學        LQR           軌跡規劃      任務空間
- 狀態估測      MPC           運動最佳化    力量控制
- 致動器模型    Robust                      柔順控制
-              Adaptive                    平衡控制
-              Learning                    移動控制
-    │            │               │            │
-    └────────────┴───────┬───────┴────────────┘
-                         ↓
-                  實際工程性能
-                         │
-             ┌───────────┼───────────┐
-             │           │           │
-          系統辨識     參數估測     控制器調校
-             │           │           │
-             └───────────┼───────────┘
-                         ↓
-                       第十一章
+<pre class="grid"><code class="language-text">                  <span class="w2">機</span><span class="w2">器</span><span class="w2">人</span><span class="w2">運</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+                         <span class="w1 k k2502">│</span>
+    <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+    <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>               <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>
+ <span class="w2">物</span><span class="w2">理</span><span class="w2">模</span><span class="w2">型</span>     <span class="w2">控</span><span class="w2">制</span><span class="w2">基</span><span class="w2">礎</span>        <span class="w2">運</span><span class="w2">動</span><span class="w2">生</span><span class="w2">成</span>      <span class="w2">整</span><span class="w2">體</span><span class="w2">能</span><span class="w2">力</span>
+    <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>               <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>
+ <span class="w2">運</span><span class="w2">動</span><span class="w2">學</span>        PID           <span class="w2">路</span><span class="w2">徑</span><span class="w2">規</span><span class="w2">劃</span>      <span class="w2">多</span><span class="w2">軸</span><span class="w2">協</span><span class="w2">調</span>
+ <span class="w2">動</span><span class="w2">力</span><span class="w2">學</span>        LQR           <span class="w2">軌</span><span class="w2">跡</span><span class="w2">規</span><span class="w2">劃</span>      <span class="w2">任</span><span class="w2">務</span><span class="w2">空</span><span class="w2">間</span>
+ <span class="w2">狀</span><span class="w2">態</span><span class="w2">估</span><span class="w2">測</span>      MPC           <span class="w2">運</span><span class="w2">動</span><span class="w2">最</span><span class="w2">佳</span><span class="w2">化</span>    <span class="w2">力</span><span class="w2">量</span><span class="w2">控</span><span class="w2">制</span>
+ <span class="w2">致</span><span class="w2">動</span><span class="w2">器</span><span class="w2">模</span><span class="w2">型</span>    Robust                      <span class="w2">柔</span><span class="w2">順</span><span class="w2">控</span><span class="w2">制</span>
+              Adaptive                    <span class="w2">平</span><span class="w2">衡</span><span class="w2">控</span><span class="w2">制</span>
+              Learning                    <span class="w2">移</span><span class="w2">動</span><span class="w2">控</span><span class="w2">制</span>
+    <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>               <span class="w1 k k2502">│</span>            <span class="w1 k k2502">│</span>
+    <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k252c">┬</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2534">┴</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+                         <span class="w1">↓</span>
+                  <span class="w2">實</span><span class="w2">際</span><span class="w2">工</span><span class="w2">程</span><span class="w2">性</span><span class="w2">能</span>
+                         <span class="w1 k k2502">│</span>
+             <span class="w1 k k250c">┌</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+             <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>
+          <span class="w2">系</span><span class="w2">統</span><span class="w2">辨</span><span class="w2">識</span>     <span class="w2">參</span><span class="w2">數</span><span class="w2">估</span><span class="w2">測</span>     <span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">調</span><span class="w2">校</span>
+             <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>           <span class="w1 k k2502">│</span>
+             <span class="w1 k k2514">└</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
+                         <span class="w1">↓</span>
+                       <span class="w2">第</span><span class="w2">十</span><span class="w2">一</span><span class="w2">章</span>
 </code></pre>
 <p><strong>第十一章開始，教材將逐漸從「機器人需要哪些控制能力」，進入「如何建立、調校、診斷及驗證這些控制能力」的工程技術領域。</strong></p>
 </div>

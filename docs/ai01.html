@@ -27,17 +27,17 @@
 <li>它怎麼從錯誤中學習？</li>
 <li>什麼時候可以相信它學到的東西？</li>
 </ol>
-<pre><code class="language-text">準備資料（輸入 → 正確答案）
-          ↓
-網路算出答案
-          ↓
-比較：錯得多嚴重？
-          ↓
-往回算：每個權重該改多少？
-          ↓
-每個權重改一點點
-          ↓
-回到第二步，重複很多次
+<pre class="grid"><code class="language-text"><span class="w2">準</span><span class="w2">備</span><span class="w2">資</span><span class="w2">料</span><span class="w2">（</span><span class="w2">輸</span><span class="w2">入</span> <span class="w1">→</span> <span class="w2">正</span><span class="w2">確</span><span class="w2">答</span><span class="w2">案</span><span class="w2">）</span>
+          <span class="w1">↓</span>
+<span class="w2">網</span><span class="w2">路</span><span class="w2">算</span><span class="w2">出</span><span class="w2">答</span><span class="w2">案</span>
+          <span class="w1">↓</span>
+<span class="w2">比</span><span class="w2">較</span><span class="w2">：</span><span class="w2">錯</span><span class="w2">得</span><span class="w2">多</span><span class="w2">嚴</span><span class="w2">重</span><span class="w2">？</span>
+          <span class="w1">↓</span>
+<span class="w2">往</span><span class="w2">回</span><span class="w2">算</span><span class="w2">：</span><span class="w2">每</span><span class="w2">個</span><span class="w2">權</span><span class="w2">重</span><span class="w2">該</span><span class="w2">改</span><span class="w2">多</span><span class="w2">少</span><span class="w2">？</span>
+          <span class="w1">↓</span>
+<span class="w2">每</span><span class="w2">個</span><span class="w2">權</span><span class="w2">重</span><span class="w2">改</span><span class="w2">一</span><span class="w2">點</span><span class="w2">點</span>
+          <span class="w1">↓</span>
+<span class="w2">回</span><span class="w2">到</span><span class="w2">第</span><span class="w2">二</span><span class="w2">步</span><span class="w2">，</span><span class="w2">重</span><span class="w2">複</span><span class="w2">很</span><span class="w2">多</span><span class="w2">次</span>
 </code></pre>
 <p>需要的數學只有乘法、加法和「斜率」的概念。本章最後會用一個倒立擺，看網路模仿控制器時會在哪裡出問題。</p>
 <div class="tbl"><table><thead>
@@ -147,9 +147,9 @@
 <hr>
 <h1 id="sA1-4">A1.4 很多神經元組合起來</h1>
 <p>本章使用最簡單的網路：一排神經元，每個都看同一個輸入，最後把它們的輸出加權相加。</p>
-<pre><code class="language-text">          ┌→ 神經元 1 ─┐
-輸入 x ───┼→ 神經元 2 ─┼→ 加權相加 → 輸出 y
-          └→ 神經元 3 ─┘
+<pre class="grid"><code class="language-text">          <span class="w1 k k250c">┌</span><span class="w1">→</span> <span class="w2">神</span><span class="w2">經</span><span class="w2">元</span> 1 <span class="w1 k k2500">─</span><span class="w1 k k2510">┐</span>
+<span class="w2">輸</span><span class="w2">入</span> x <span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1">→</span> <span class="w2">神</span><span class="w2">經</span><span class="w2">元</span> 2 <span class="w1 k k2500">─</span><span class="w1 k k253c">┼</span><span class="w1">→</span> <span class="w2">加</span><span class="w2">權</span><span class="w2">相</span><span class="w2">加</span> <span class="w1">→</span> <span class="w2">輸</span><span class="w2">出</span> y
+          <span class="w1 k k2514">└</span><span class="w1">→</span> <span class="w2">神</span><span class="w2">經</span><span class="w2">元</span> 3 <span class="w1 k k2500">─</span><span class="w1 k k2518">┘</span>
 </code></pre>
 <p>寫成公式：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msub><mi>v</mi><mi>i</mi></msub><mtext> </mtext><mi>tanh</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>w</mi><mi>i</mi></msub><mi>x</mi><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=c+\sum_{i=1}^{H}v_i\,\tanh(w_ix+b_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.106em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">tanh</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
@@ -244,8 +244,8 @@
 <p>網路有很多參數。要做梯度下降，就要知道<strong>每一個參數</strong>的斜率。</p>
 <p>一個一個去試太慢了。<strong>反向傳播</strong>（Backpropagation）用一個聰明的方法一次算完：<strong>從損失開始，一路往回乘。</strong></p>
 <p>用一個神經元當例子：</p>
-<pre><code class="language-text">往前算：x, w, b → z = w x + b → y = tanh(z) → L = (y − t)²
-往回算：∂L/∂w ← ∂L/∂z ← ∂L/∂y ← 從這裡開始
+<pre class="grid"><code class="language-text"><span class="w2">往</span><span class="w2">前</span><span class="w2">算</span><span class="w2">：</span>x, w, b <span class="w1">→</span> z = w x + b <span class="w1">→</span> y = tanh(z) <span class="w1">→</span> L = (y <span class="w1">−</span> t)<span class="w1">²</span>
+<span class="w2">往</span><span class="w2">回</span><span class="w2">算</span><span class="w2">：</span><span class="w1">∂</span>L/<span class="w1">∂</span>w <span class="w1">←</span> <span class="w1">∂</span>L/<span class="w1">∂</span>z <span class="w1">←</span> <span class="w1">∂</span>L/<span class="w1">∂</span>y <span class="w1">←</span> <span class="w2">從</span><span class="w2">這</span><span class="w2">裡</span><span class="w2">開</span><span class="w2">始</span>
 </code></pre>
 <p>往回算的每一步，都只要乘上「這一步自己的斜率」：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{\partial L}{\partial y}=2(y-t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.2519em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span></p>
@@ -288,15 +288,15 @@
 <hr>
 <h1 id="sA1-10">A1.10 完整的訓練過程</h1>
 <p>把前面的步驟放在一起：</p>
-<pre><code class="language-text">1. 隨機設定所有參數
-2. 拿一批資料，往前算出答案
-3. 算出損失
-4. 反向傳播，算出每個參數的斜率
-5. 每個參數往下坡走一小步
-6. 回到第 2 步，直到損失夠小
+<pre class="grid"><code class="language-text">1. <span class="w2">隨</span><span class="w2">機</span><span class="w2">設</span><span class="w2">定</span><span class="w2">所</span><span class="w2">有</span><span class="w2">參</span><span class="w2">數</span>
+2. <span class="w2">拿</span><span class="w2">一</span><span class="w2">批</span><span class="w2">資</span><span class="w2">料</span><span class="w2">，</span><span class="w2">往</span><span class="w2">前</span><span class="w2">算</span><span class="w2">出</span><span class="w2">答</span><span class="w2">案</span>
+3. <span class="w2">算</span><span class="w2">出</span><span class="w2">損</span><span class="w2">失</span>
+4. <span class="w2">反</span><span class="w2">向</span><span class="w2">傳</span><span class="w2">播</span><span class="w2">，</span><span class="w2">算</span><span class="w2">出</span><span class="w2">每</span><span class="w2">個</span><span class="w2">參</span><span class="w2">數</span><span class="w2">的</span><span class="w2">斜</span><span class="w2">率</span>
+5. <span class="w2">每</span><span class="w2">個</span><span class="w2">參</span><span class="w2">數</span><span class="w2">往</span><span class="w2">下</span><span class="w2">坡</span><span class="w2">走</span><span class="w2">一</span><span class="w2">小</span><span class="w2">步</span>
+6. <span class="w2">回</span><span class="w2">到</span><span class="w2">第</span> 2 <span class="w2">步</span><span class="w2">，</span><span class="w2">直</span><span class="w2">到</span><span class="w2">損</span><span class="w2">失</span><span class="w2">夠</span><span class="w2">小</span>
 </code></pre>
 <p>下面是完整的 Python 程式，不需要安裝任何套件。它訓練 8 個神經元，學習 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>3</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sin(3x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">sin</span><span class="mopen">(</span><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> 這條曲線：</p>
-<pre><code class="language-python">import math, random
+<pre class="grid"><code class="language-python">import math, random
 
 random.seed(0)
 H = 8                     # 神經元數量
@@ -333,12 +333,12 @@ for step in range(5001):
         print(f&quot;第 {step} 步，誤差 {loss:.4f}&quot;)
 </code></pre>
 <p>執行結果（Python 3）：</p>
-<pre><code class="language-text">第 0 步，誤差 0.2134
-第 1000 步，誤差 0.0138
-第 2000 步，誤差 0.0086
-第 3000 步，誤差 0.0059
-第 4000 步，誤差 0.0042
-第 5000 步，誤差 0.0030
+<pre class="grid"><code class="language-text"><span class="w2">第</span> 0 <span class="w2">步</span><span class="w2">，</span><span class="w2">誤</span><span class="w2">差</span> 0.2134
+<span class="w2">第</span> 1000 <span class="w2">步</span><span class="w2">，</span><span class="w2">誤</span><span class="w2">差</span> 0.0138
+<span class="w2">第</span> 2000 <span class="w2">步</span><span class="w2">，</span><span class="w2">誤</span><span class="w2">差</span> 0.0086
+<span class="w2">第</span> 3000 <span class="w2">步</span><span class="w2">，</span><span class="w2">誤</span><span class="w2">差</span> 0.0059
+<span class="w2">第</span> 4000 <span class="w2">步</span><span class="w2">，</span><span class="w2">誤</span><span class="w2">差</span> 0.0042
+<span class="w2">第</span> 5000 <span class="w2">步</span><span class="w2">，</span><span class="w2">誤</span><span class="w2">差</span> 0.0030
 </code></pre>
 <p>誤差一開始下降得快，後來越來越慢。這是梯度下降常見的樣子。</p>
 <p>實際工作通常使用 PyTorch 或 JAX 等套件。它們會自動做反向傳播，但背後的計算和這段程式相同。</p>
@@ -442,13 +442,13 @@ for step in range(5001):
 <h1 id="h6">第四部分　用在控制</h1>
 <h1 id="sA1-15">A1.15 用神經網路模仿控制器</h1>
 <p>最直接的用法是：讓網路模仿一個已經會做事的控制器，叫做「專家」。</p>
-<pre><code class="language-text">專家控制器在很多狀態下的輸出
-          ↓
-當作訓練資料（狀態 → 命令）
-          ↓
-訓練網路
-          ↓
-用網路取代專家
+<pre class="grid"><code class="language-text"><span class="w2">專</span><span class="w2">家</span><span class="w2">控</span><span class="w2">制</span><span class="w2">器</span><span class="w2">在</span><span class="w2">很</span><span class="w2">多</span><span class="w2">狀</span><span class="w2">態</span><span class="w2">下</span><span class="w2">的</span><span class="w2">輸</span><span class="w2">出</span>
+          <span class="w1">↓</span>
+<span class="w2">當</span><span class="w2">作</span><span class="w2">訓</span><span class="w2">練</span><span class="w2">資</span><span class="w2">料</span><span class="w2">（</span><span class="w2">狀</span><span class="w2">態</span> <span class="w1">→</span> <span class="w2">命</span><span class="w2">令</span><span class="w2">）</span>
+          <span class="w1">↓</span>
+<span class="w2">訓</span><span class="w2">練</span><span class="w2">網</span><span class="w2">路</span>
+          <span class="w1">↓</span>
+<span class="w2">用</span><span class="w2">網</span><span class="w2">路</span><span class="w2">取</span><span class="w2">代</span><span class="w2">專</span><span class="w2">家</span>
 </code></pre>
 <p>這就是第十四章介紹的<strong>行為複製</strong>（Behavior Cloning）的最簡單版本。</p>
 <p>本章示範使用一個倒立擺：</p>

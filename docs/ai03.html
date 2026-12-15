@@ -151,13 +151,13 @@
 <hr>
 <h1 id="sA3-2">A3.2 最簡單的模仿：找最像的情況</h1>
 <p>有了示範資料，要怎麼「照著學」？本章用最簡單、也最容易看懂的方法：</p>
-<pre><code class="language-text">看看現在的情況（位置、車頭方向）
-      ↓
-在所有示範資料裡，找出 5 筆最像現在的
-      ↓
-把這 5 筆的方向盤動作平均
-      ↓
-照這個平均來轉方向盤
+<pre class="grid"><code class="language-text"><span class="w2">看</span><span class="w2">看</span><span class="w2">現</span><span class="w2">在</span><span class="w2">的</span><span class="w2">情</span><span class="w2">況</span><span class="w2">（</span><span class="w2">位</span><span class="w2">置</span><span class="w2">、</span><span class="w2">車</span><span class="w2">頭</span><span class="w2">方</span><span class="w2">向</span><span class="w2">）</span>
+      <span class="w1">↓</span>
+<span class="w2">在</span><span class="w2">所</span><span class="w2">有</span><span class="w2">示</span><span class="w2">範</span><span class="w2">資</span><span class="w2">料</span><span class="w2">裡</span><span class="w2">，</span><span class="w2">找</span><span class="w2">出</span> 5 <span class="w2">筆</span><span class="w2">最</span><span class="w2">像</span><span class="w2">現</span><span class="w2">在</span><span class="w2">的</span>
+      <span class="w1">↓</span>
+<span class="w2">把</span><span class="w2">這</span> 5 <span class="w2">筆</span><span class="w2">的</span><span class="w2">方</span><span class="w2">向</span><span class="w2">盤</span><span class="w2">動</span><span class="w2">作</span><span class="w2">平</span><span class="w2">均</span>
+      <span class="w1">↓</span>
+<span class="w2">照</span><span class="w2">這</span><span class="w2">個</span><span class="w2">平</span><span class="w2">均</span><span class="w2">來</span><span class="w2">轉</span><span class="w2">方</span><span class="w2">向</span><span class="w2">盤</span>
 </code></pre>
 <p>這種方法叫做 <strong>k 最近鄰居</strong>（k-Nearest Neighbors），這裡 k = 5。</p>
 <p>真正的系統，通常用 AI 篇第一章的神經網路，學「情況 → 動作」的對應，這就是第十四章 14.52 的<strong>行為複製</strong>（Behavior Cloning）。本章改用「找最像的」，是因為它一算就好，又很容易看出 AI 為什麼這樣做。本章看到的問題，第十四章 14.53、14.60 也說明過，用神經網路一樣會遇到。</p>
@@ -177,15 +177,15 @@
 <h1 id="h4">第二部分　為什麼越開越偏</h1>
 <h1 id="sA3-4">A3.4 小錯變大錯</h1>
 <p>AI 不可能完全模仿得一模一樣，總會有一點點誤差。問題是，<strong>一點點誤差會讓它跑到示範裡沒出現過的地方</strong>：</p>
-<pre><code class="language-text">AI 的方向盤稍微轉錯一點
-      ↓
-小車有點偏離示範走過的路線
-      ↓
-這個位置，示範資料裡沒有
-      ↓
-AI 只能照抄「不太像」的示範，轉得更不對
-      ↓
-偏得更遠，最後開出路外
+<pre class="grid"><code class="language-text">AI <span class="w2">的</span><span class="w2">方</span><span class="w2">向</span><span class="w2">盤</span><span class="w2">稍</span><span class="w2">微</span><span class="w2">轉</span><span class="w2">錯</span><span class="w2">一</span><span class="w2">點</span>
+      <span class="w1">↓</span>
+<span class="w2">小</span><span class="w2">車</span><span class="w2">有</span><span class="w2">點</span><span class="w2">偏</span><span class="w2">離</span><span class="w2">示</span><span class="w2">範</span><span class="w2">走</span><span class="w2">過</span><span class="w2">的</span><span class="w2">路</span><span class="w2">線</span>
+      <span class="w1">↓</span>
+<span class="w2">這</span><span class="w2">個</span><span class="w2">位</span><span class="w2">置</span><span class="w2">，</span><span class="w2">示</span><span class="w2">範</span><span class="w2">資</span><span class="w2">料</span><span class="w2">裡</span><span class="w2">沒</span><span class="w2">有</span>
+      <span class="w1">↓</span>
+AI <span class="w2">只</span><span class="w2">能</span><span class="w2">照</span><span class="w2">抄</span><span class="w2">「</span><span class="w2">不</span><span class="w2">太</span><span class="w2">像</span><span class="w2">」</span><span class="w2">的</span><span class="w2">示</span><span class="w2">範</span><span class="w2">，</span><span class="w2">轉</span><span class="w2">得</span><span class="w2">更</span><span class="w2">不</span><span class="w2">對</span>
+      <span class="w1">↓</span>
+<span class="w2">偏</span><span class="w2">得</span><span class="w2">更</span><span class="w2">遠</span><span class="w2">，</span><span class="w2">最</span><span class="w2">後</span><span class="w2">開</span><span class="w2">出</span><span class="w2">路</span><span class="w2">外</span>
 </code></pre>
 <p>這就是第十四章 14.53 說的<strong>累積誤差</strong>（Compounding Error）。</p>
 <p>示範的人如果每次都開得很穩、走在正中間，資料裡就<strong>從來沒有「偏了要怎麼拉回來」</strong>。AI 一偏，就不知道該怎麼辦。</p>
@@ -253,15 +253,15 @@ AI 只能照抄「不太像」的示範，轉得更不對
 <hr>
 <h1 id="sA3-6">A3.6 DAgger：讓 AI 自己開，專家在旁邊補答案</h1>
 <p>另一個方法是 Ross 等人在 2011 年提出的 <strong>DAgger</strong>（第十四章 14.54）：</p>
-<pre><code class="language-text">用目前的示範資料學一個 AI
-      ↓
-讓 AI 自己開幾趟
-      ↓
-專家看著 AI 走過的每個位置，告訴它「這時候應該怎麼轉」
-      ↓
-把這些答案加進資料
-      ↓
-重新學，回到第二步（這叫「一輪」）
+<pre class="grid"><code class="language-text"><span class="w2">用</span><span class="w2">目</span><span class="w2">前</span><span class="w2">的</span><span class="w2">示</span><span class="w2">範</span><span class="w2">資</span><span class="w2">料</span><span class="w2">學</span><span class="w2">一</span><span class="w2">個</span> AI
+      <span class="w1">↓</span>
+<span class="w2">讓</span> AI <span class="w2">自</span><span class="w2">己</span><span class="w2">開</span><span class="w2">幾</span><span class="w2">趟</span>
+      <span class="w1">↓</span>
+<span class="w2">專</span><span class="w2">家</span><span class="w2">看</span><span class="w2">著</span> AI <span class="w2">走</span><span class="w2">過</span><span class="w2">的</span><span class="w2">每</span><span class="w2">個</span><span class="w2">位</span><span class="w2">置</span><span class="w2">，</span><span class="w2">告</span><span class="w2">訴</span><span class="w2">它</span><span class="w2">「</span><span class="w2">這</span><span class="w2">時</span><span class="w2">候</span><span class="w2">應</span><span class="w2">該</span><span class="w2">怎</span><span class="w2">麼</span><span class="w2">轉</span><span class="w2">」</span>
+      <span class="w1">↓</span>
+<span class="w2">把</span><span class="w2">這</span><span class="w2">些</span><span class="w2">答</span><span class="w2">案</span><span class="w2">加</span><span class="w2">進</span><span class="w2">資</span><span class="w2">料</span>
+      <span class="w1">↓</span>
+<span class="w2">重</span><span class="w2">新</span><span class="w2">學</span><span class="w2">，</span><span class="w2">回</span><span class="w2">到</span><span class="w2">第</span><span class="w2">二</span><span class="w2">步</span><span class="w2">（</span><span class="w2">這</span><span class="w2">叫</span><span class="w2">「</span><span class="w2">一</span><span class="w2">輪</span><span class="w2">」</span><span class="w2">）</span>
 </code></pre>
 <p>重點是：AI 自己開，就會跑到它自己容易犯錯的地方，<strong>專家就專門替這些地方補答案</strong>。</p>
 <p>示範從 3 條開得很穩的示範開始，每輪讓 AI 開 3 趟：</p>

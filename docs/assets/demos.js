@@ -1601,6 +1601,35 @@ D('7.65', 'MPPI：先試很多種走法，再加權平均', '每 0.1 秒隨機�
   });
 });
 
+D('8.11', '同一個目標，兩種走法', '藍：偽逆，末端走直線。橘：Jacobian 轉置，不用解反矩陣，但路線會彎，有些方向走得很慢。兩者用同樣的增益。點一下圖換目標；線上的點每 0.25 秒一個。', u => {
+  const g = u.cv(360), L1 = 1, L2 = .8, q0 = [.3, 1.6]; let T = [1.4, .9];
+  const O = () => { const s = min((g.W - 30) / 3.8, (g.H - 60) / 1.9); return [g.W / 2, g.H - 36, s]; };
+  u.drag((x, y) => { const [ox, oy, s] = O(); let p = [(x - ox) / s, max(0, (oy - y) / s)]; const r = hypot(...p) || 1; p = p.map(v => v * clamp(r, .3, 1.75) / r); T = p; u.change(); }, true);
+  u.draw(() => {
+    const [ox, oy, s] = O(), X = p => [ox + p[0] * s, oy - p[1] * s];
+    const fk = q => [L1 * cos(q[0]) + L2 * cos(q[0] + q[1]), L1 * sin(q[0]) + L2 * sin(q[0] + q[1])];
+    const run = tr => {
+      let q = [...q0], p = fk(q), len = 0, t1 = 0; const pts = [p], dots = [], dt = .002, k = 4;
+      for (let i = 1; i <= 3000; i++) {
+        const e = [T[0] - p[0], T[1] - p[1]], s1 = sin(q[0]), c1 = cos(q[0]), s12 = sin(q[0] + q[1]), c12 = cos(q[0] + q[1]), a = -L1 * s1 - L2 * s12, b = -L2 * s12, c = L1 * c1 + L2 * c12, d = L2 * c12; let dq;
+        if (tr) dq = [k * (a * e[0] + c * e[1]), k * (b * e[0] + d * e[1])];
+        else { const A = a * a + b * b + 1e-4, B = a * c + b * d, D = c * c + d * d + 1e-4, det = A * D - B * B, y0 = k * (D * e[0] - B * e[1]) / det, y1 = k * (A * e[1] - B * e[0]) / det; dq = [a * y0 + c * y1, b * y0 + d * y1]; }
+        q = [q[0] + dq[0] * dt, q[1] + dq[1] * dt]; const n = fk(q); len += hypot(n[0] - p[0], n[1] - p[1]); p = n;
+        if (i % 5 === 0) pts.push(p); if (i % 125 === 0) dots.push(p); if (!t1 && hypot(T[0] - p[0], T[1] - p[1]) < .001) t1 = i * dt;
+      }
+      return { q, p, pts, dots, len, t1, err: hypot(T[0] - p[0], T[1] - p[1]) };
+    };
+    const P = run(false), J = run(true), arm = q => [[0, 0], [L1 * cos(q[0]), L1 * sin(q[0])], fk(q)].map(X);
+    g.ln(ox - 1.9 * s, oy, ox + 1.9 * s, oy, C.axis, 1); g.circ(ox, oy, 1.8 * s, C.grid, 1);
+    g.path(arm(q0), C.pale, 6); g.path(arm(J.q), C.o, 4); g.path(arm(P.q), C.b, 4);
+    g.path(J.pts.map(X), C.o, 2.5); g.path(P.pts.map(X), C.b, 2.5);
+    J.dots.forEach(p => g.dot(...X(p), 3.5, C.o, false)); P.dots.forEach(p => g.dot(...X(p), 3.5, C.b, false));
+    g.dot(...X(fk(q0)), 5, C.ink); g.circ(...X(T), 9, C.r, 2.5); g.dot(ox, oy, 6, C.ink);
+    g.txt('起點', X(fk(q0))[0] + 8, X(fk(q0))[1] - 10, { z: 12, c: C.mute }); g.txt('藍：偽逆　橘：轉置', 8, 14, { z: 12, c: C.mute });
+    const d = hypot(T[0] - fk(q0)[0], T[1] - fk(q0)[1]), w = o => `路線 ${f2(o.len)} m，` + (o.t1 ? `${f1(o.t1)} 秒到 1 mm 內` : `6 秒內還沒到（還差 ${round(o.err * 1000)} mm）`);
+    u.say(`直線距離 ${f2(d)} m。偽逆：${w(P)}。轉置：${w(J)}。`);
+  });
+});
 D('8.16', '奇異點附近：阻尼能避免關節暴衝', '末端沿直線往外走到手臂幾乎伸直。阻尼 λ = 0 時關節速度會爆衝；加一點阻尼就溫和，但末端會落後。', u => {
   const l = u.range('阻尼 λ', 0, 60, 1, 0), g = u.cv(330);
   const run = lam => { let q = ik(60, 60), a = [q[0], q[1]]; const d = [cos(.6), sin(.6)], P0 = fk(...a)[2]; return sim(4, .004, [0], (x, t, dt) => { const tg = [P0[0] + d[0] * min(t, 3) * 45, P0[1] + d[1] * min(t, 3) * 45], P = fk(...a), e = P[2], v = [(tg[0] - e[0]) * 8 + (t < 3 ? d[0] * 45 : 0), (tg[1] - e[1]) * 8 + (t < 3 ? d[1] * 45 : 0)], J = [[-e[1], P[1][1] - e[1]], [e[0], e[0] - P[1][0]]], A = J[0][0] ** 2 + J[0][1] ** 2 + lam * lam, B = J[0][0] * J[1][0] + J[0][1] * J[1][1], D0 = J[1][0] ** 2 + J[1][1] ** 2 + lam * lam, det = A * D0 - B * B, y = det < 1e-3 ? [0, 0] : [(D0 * v[0] - B * v[1]) / det, (A * v[1] - B * v[0]) / det], w = [J[0][0] * y[0] + J[1][0] * y[1], J[0][1] * y[0] + J[1][1] * y[1]]; a[0] += w[0] * dt; a[1] += w[1] * dt; return [max(abs(w[0]), abs(w[1])), hypot(tg[0] - e[0], tg[1] - e[1])]; }); };
@@ -1631,6 +1660,34 @@ D('8.22', '零空間：手不動，手肘可以動', '四個關節只要三個�
     f = F(q); if (abs(n.v) > .01) el.push(f.P[1]); else el = []; if (el.length > 400) el.shift();
     s.begin(); s.ground(6, .5); s.rod([0, 0, 0], [0, 0, 1.3], .09, '#8a9199'); s.rod([0, 0, 0], [0, 0, .06], .3, '#8a9199'); if (el.length > 2) s.line(el.filter((_, i) => i % 3 === 0), C.v, .015); s.dash(S, f.P[2], '#9aa1a8', .01, 16); s.arm(f.P, C.b, .07, C.b); s.ball(tg, .11, C.o); s.txt('手肘', add(f.P[1], [0, 0, .16]), { z: 12 }); s.end();
     u.say(`末端誤差 ${f2(hypot(...add(tg, f.P[2], -1)) * 1000)} mm，關節角 ${q.map(a => round(atan2(sin(a), cos(a)) * 180 / PI) + '°').join('、')}`);
+  });
+});
+D('8.36', '兩件事做不到時，誰讓誰', '三節手臂要同時做到「手碰到紅圈」和「最後一節保持水平」。紅圈在灰色圈裡，兩件都做得到；跑到圈外，就得選一件讓步。優先的那件一定做到，另一件只用剩下的自由度盡量做。拖動紅圈試試。', u => {
+  const M = u.select('優先順序', ['手的位置優先', '保持水平優先', '不分優先（一起算）'], 0), g = u.cv(360), L = [1, .8, .4]; let T = [.4, 2];
+  const O = () => { const s = min((g.W - 30) / 4.5, (g.H - 50) / 2.25); return [g.W / 2, g.H - 30, s]; };
+  u.drag((x, y) => { const [ox, oy, s] = O(); let p = [(x - ox) / s, max(0, (oy - y) / s)]; const r = hypot(...p) || 1; T = p.map(v => v * clamp(r, .3, 2.15) / r); u.change(); }, true);
+  u.draw(() => {
+    const [ox, oy, s] = O(), X = p => [ox + p[0] * s, oy - p[1] * s];
+    const fk = q => { let x = 0, y = 0, a = 0; const P = [[0, 0]]; for (let i = 0; i < 3; i++) { a += q[i]; x += L[i] * cos(a); y += L[i] * sin(a); P.push([x, y]); } return { P, a }; };
+    const jac = q => { const J = [[0, 0, 0], [0, 0, 0], [1, 1, 1]]; for (let j = 0; j < 3; j++) { let a = 0; for (let i = 0; i < 3; i++) { a += q[i]; if (i >= j) { J[0][j] -= L[i] * sin(a); J[1][j] += L[i] * cos(a); } } } return J; };
+    const inv = A => { const n = A.length; if (n === 1) return [[1 / A[0][0]]]; if (n === 2) { const d = A[0][0] * A[1][1] - A[0][1] * A[1][0]; return [[A[1][1] / d, -A[0][1] / d], [-A[1][0] / d, A[0][0] / d]]; } const W = A.map((r, i) => [...r, ...[0, 1, 2].map(j => +(i === j))]); for (let c = 0; c < 3; c++) { let p = c; for (let r = c + 1; r < 3; r++) if (abs(W[r][c]) > abs(W[p][c])) p = r; [W[c], W[p]] = [W[p], W[c]]; const v = W[c][c]; W[c] = W[c].map(x => x / v); for (let r = 0; r < 3; r++) if (r !== c) { const f = W[r][c]; W[r] = W[r].map((x, k) => x - f * W[c][k]); } } return W.map(r => r.slice(3)); };
+    // 阻尼偽逆：J^T (J J^T + λI)^-1
+    const pinv = (J, lam) => { const A = J.map(r => J.map(t => r.reduce((z, v, k) => z + v * t[k], 0))); A.forEach((r, i) => r[i] += lam); const Ai = inv(A); return [0, 1, 2].map(k => J.map((_, c) => J.reduce((z, r, i) => z + r[k] * Ai[i][c], 0))); };
+    const mulv = (A, v) => A.map(r => r.reduce((z, x, k) => z + x * v[k], 0));
+    // 主任務的偽逆幾乎不加阻尼，N 才是真正的投影；次任務加阻尼，衝突時（J2N 趨近 0）才不會暴衝
+    const pri = (J1, v1, J2, v2) => { const P1 = pinv(J1, 1e-8), d1 = mulv(P1, v1), N = [0, 1, 2].map(r => [0, 1, 2].map(c => +(r === c) - J1.reduce((z, row, m) => z + P1[r][m] * row[c], 0))), J2N = J2.map(r => [0, 1, 2].map(c => r.reduce((z, x, k) => z + x * N[k][c], 0))), r2 = v2.map((v, m) => v - J2[m].reduce((z, x, c) => z + x * d1[c], 0)), d2 = mulv(pinv(J2N, .05), r2); return d1.map((v, c) => v + N[c].reduce((z, x, m) => z + x * d2[m], 0)); };
+    let q = [1.2, -.6, -.6];
+    for (let i = 0; i < 1500; i++) {
+      const f = fk(q), J = jac(q), h = f.P[3], eP = [3 * (T[0] - h[0]), 3 * (T[1] - h[1])], eA = [-3 * atan2(sin(f.a), cos(f.a))], JP = [J[0], J[1]], JA = [J[2]];
+      const dq = M.v === 0 ? pri(JP, eP, JA, eA) : M.v === 1 ? pri(JA, eA, JP, eP) : mulv(pinv(J, 1e-3), [...eP, ...eA]);
+      q = q.map((v, c) => v + dq[c] * .01);
+    }
+    const f = fk(q), err = hypot(T[0] - f.P[3][0], T[1] - f.P[3][1]) * 1000, tilt = atan2(sin(f.a), cos(f.a)) * 180 / PI, ok = hypot(T[0] - .4, T[1]) <= 1.8;
+    g.ln(ox - 2.25 * s, oy, ox + 2.25 * s, oy, C.axis, 1); g.circ(ox + .4 * s, oy, 1.8 * s, C.grid, 1.5, 'rgba(0,0,0,.035)'); g.circ(ox, oy, 2.2 * s, C.grid, 1);
+    const H = X(f.P[3]); g.ln(H[0] - 40, H[1], H[0] + 40, H[1], C.axis, 1, [4, 4]);
+    g.arm(f.P.map(X), C.b); g.circ(...X(T), 9, C.r, 2.5);
+    g.txt('灰圈：兩件都做得到', 8, 14, { z: 12, c: C.mute }); g.txt('外圈：手最遠到這裡', 8, 32, { z: 12, c: C.mute });
+    u.say(`手離紅圈 ${round(err)} mm；最後一節傾斜 ${f1(abs(tilt) < .05 ? 0 : tilt)}°。` + (ok ? '紅圈在灰圈裡，兩件都做得到。' : ''));
   });
 });
 D('8.45', '四顆馬達怎麼分工', '要求升力、滾轉、俯仰、偏航，換算成四顆馬達的推力。紅色代表該馬達超出 0 到 100%。機身傾斜表示它接下來會往哪邊轉。', u => {

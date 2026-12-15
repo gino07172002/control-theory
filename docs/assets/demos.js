@@ -1849,6 +1849,21 @@ D('11.23', '從階躍響應讀出 K、T、L', '灰點是一次階躍測試（輸
     u.say(`和量測的平均差距 ${f3(e)}${e < .05 ? '，貼得很好' : ''}。L / T = ${f2(L.v / T.v)}${L.v / T.v > .5 ? '，延遲相對大，比較難控制' : ''}。`);
   });
 });
+D('11.26', '從超越量反推阻尼比', '藍線是量到的階躍響應。程式找出最高點，用超越量反推 ζ。三種情況真實的 ζ 都是 0.3：純二階系統推得準；加了摩擦或多一個共振，公式就被騙了。', u => {
+  const K = u.select('系統', ['純二階', '加庫侖摩擦', '多一個共振模態'], 0), n = u.range('量測雜訊', 0, .05, .005, 0), g = u.cv(300);
+  u.draw(() => {
+    const wn = 2 * PI, w2 = 3 * wn, dt = .0005, R = rng(4), ys = []; let x = 0, v = 0, x2 = 0, v2 = 0;
+    for (let i = 0; i <= 6000; i++) {
+      const a = wn * wn * (1 - x) - 2 * .3 * wn * v - (K.v === 1 ? .12 * wn * wn * Math.tanh(v / .01) : 0); v += a * dt; x += v * dt;
+      if (K.v === 2) { v2 += (w2 * w2 * (1 - x2) - 2 * .03 * w2 * v2) * dt; x2 += v2 * dt; }
+      if (i % 10 === 0) ys.push([i * dt, (K.v === 2 ? .7 * x + .3 * x2 : x) + n.v * R.n()]);
+    }
+    const fin = ys.slice(-100).reduce((s, p) => s + p[1], 0) / 100, top = ys.reduce((b, p) => p[1] > b[1] ? p : b), Mp = (top[1] - fin) / fin, L = Math.log(Mp), ze = Mp > 0 ? -L / sqrt(PI * PI + L * L) : 1;
+    const P = g.plot({ ...wide(g), xr: [0, 3], yr: [0, 1.6], xl: '時間 (s)', yl: '位置' });
+    P.line(ys, C.b, '量到的', 1.5); P.hl(fin, '最後的值'); P.hl(top[1], '最高點'); P.pt(top[0], top[1], C.o, 5);
+    u.say(`超越量 ${f1(Mp * 100)}%，反推 ζ ≈ ${f2(ze)}（真實 0.30）。` + (K.v === 1 ? `而且停在 ${f3(fin)}，沒回到 1。` : ''));
+  });
+});
 D('11.38', '混疊：取樣太慢，會看到假訊號', '藍線是真的，橘點是取樣。取樣頻率不到訊號頻率的 2 倍時，橘點連起來像另一個慢訊號。', u => {
   const f = u.range('訊號頻率', 1, 30, .5, 9, ' Hz'), fs = u.range('取樣頻率', 4, 60, 1, 10, ' Hz'), g = u.cv(290);
   u.draw(() => { const P = g.plot({ ...wide(g), xr: [0, 1], yr: [-1.2, 1.2], xl: '時間 (s)', yl: '訊號' }); P.line(seq(1001, i => [i / 1000, sin(2 * PI * f.v * i / 1000 + .6)]), C.pale, '真實', 1.5); const s = seq(floor(fs.v) + 1, i => [i / fs.v, sin(2 * PI * f.v * i / fs.v + .6)]); P.line(s, C.o, '取樣看到的'); s.forEach(a => P.pt(...a, C.o, 4)); const al = abs(f.v - round(f.v / fs.v) * fs.v); u.say(fs.v > 2 * f.v ? '取樣夠快，頻率正確。' : `取樣不足：${f.v} Hz 看起來像 ${f1(al)} Hz。`); });

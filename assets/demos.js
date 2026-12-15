@@ -1219,6 +1219,32 @@ D('3.18', '減速比：太小沒力，太大自己拖自己', '馬達力矩固�
     u.say(`N = ${n.v}：加速度 ${f1(A(n.v))} rad/s²，反射慣量 N²Jm = ${f2(n.v ** 2 * jm.v * 1e-4)}。最佳 N ≈ ${round(b)}`);
   });
 });
+// 3.19：彈性傳動與背隙。控制器只看馬達端編碼器。
+function twoMass(k, gapDeg) {
+  const Jm = .01, JL = .05, bL = .003, Fc = .03, Kp = 300, Kd = 6, dt = 5e-5, gap = gapDeg * PI / 180;
+  const s = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x), ref = t => s(t / .25) - s((t - 1.5) / .25);
+  let tm = 0, wm = 0, tl = 0, wl = 0, sm = 0, sl = 0; const out = [], tol = .5 * PI / 180;
+  for (let i = 0; i <= 3 / dt; i++) {
+    const t = i * dt, r = ref(t), tau = clamp(Kp * (r - tm) - Kd * wm, -5, 5), d = tm - tl, h = gap / 2;
+    const df = d > h ? d - h : d < -h ? d + h : 0, ts = df ? k * df + .02 * (wm - wl) : 0;
+    const fr = abs(wl) > 1e-4 ? Fc * sign(wl) : clamp(ts, -Fc, Fc);
+    wm += (tau - ts) / Jm * dt; tm += wm * dt; wl += (ts - fr - bL * wl) / JL * dt; tl += wl * dt;
+    if (abs(wl) < 1e-4 && abs(ts) <= Fc) wl = 0;
+    if (t < 1.5) { if (abs(tm - 1) > tol) sm = t; if (abs(tl - 1) > tol) sl = t; }
+    if (i % 200 === 0) out.push([t, tm * 180 / PI, tl * 180 / PI, r * 180 / PI]);
+  }
+  return { out, sm, sl, endL: tl * 180 / PI, endM: tm * 180 / PI };
+}
+D('3.19', '彈性傳動與背隙：馬達到了，手臂還沒到', '馬達透過一段有彈性、有間隙的減速機帶動手臂，控制器只看馬達端的編碼器。先轉到 57.3°（1 rad），1.5 秒時轉回 0。', u => {
+  const K = u.range('傳動剛性', 10, 500, 10, 100, ' N·m/rad'), G = u.range('背隙', 0, 3, .5, 0, '°'), g = u.cv(320); let memo = {};
+  u.draw(() => {
+    const key = K.v + '/' + G.v, r = memo[key] ??= twoMass(K.v, G.v);
+    const P = g.plot({ ...wide(g, 30), xr: [0, 3], yr: [-15, 80], xl: '時間 (s)', yl: '角度 (°)' });
+    P.line(r.out.map(p => [p[0], p[3]]), C.axis, '命令', 1.5, [5, 4]); P.line(r.out.map(p => [p[0], p[1]]), C.b, '馬達端', 2); P.line(r.out.map(p => [p[0], p[2]]), C.o, '手臂（負載端）', 2.5);
+    const tm = r.sm < 1.49 ? `${f2(r.sm)} 秒` : '1.5 秒內沒有', tl = r.sl < 1.49 ? `${f2(r.sl)} 秒` : '1.5 秒內沒有';
+    u.say(`到位（之後誤差都小於 0.5°）：馬達 ${tm}，手臂 ${tl}；轉回 0 之後，手臂停在 ${f2(abs(r.endL) < .005 ? 0 : r.endL)}°，馬達停在 ${f2(abs(r.endM) < .005 ? 0 : r.endM)}°`);
+  });
+});
 D('3.31', '兩顆螺旋槳怎麼讓飛機往旁邊飛', '無人機只能往「機身上方」推。想往右，得先右傾，讓推力分一部分去橫向。', u => {
   const L = u.range('左推力', 0, 10, .1, 4.9, ' N'), R = u.range('右推力', 0, 10, .1, 4.9, ' N'), au = u.check('自動穩住姿態', true), td = u.range('想要的傾角', -30, 30, 1, 0, '°'); let s; const rs = () => s = [0, 0, 0, 0, 0, 0]; rs(); u.btn('回到中央', rs); const g = u.cv(340);
   u.loop(dt => {

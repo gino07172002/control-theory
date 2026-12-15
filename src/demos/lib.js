@@ -50,7 +50,7 @@ class G {
     const ys = nice(o.yr[1] - o.yr[0], max(2, o.h / 45)), dec = v => { const d = max(0, -floor(log10(ys) + 1e-9)); return v.toFixed(min(d, 4)); };
     for (let v = Math.ceil(o.yr[0] / ys - 1e-9) * ys; v <= o.yr[1] + ys * 1e-6; v += ys) { const y = P.Y(v); g.ln(o.x, y, o.x + o.w, y, abs(v) < ys * 1e-6 ? C.axis : C.grid, 1); g.txt(dec(abs(v) < ys * 1e-6 ? 0 : v), o.x - 6, y, { a: 'right', z: 11, c: C.mute }); }
     if (o.log) { for (let e = Math.ceil(lx); e <= lX + 1e-9; e++) { const x = P.X(Math.pow(10, e)); g.ln(x, o.y, x, o.y + o.h, C.grid, 1); g.txt(String(+Math.pow(10, e).toPrecision(1)), x, o.y + o.h + 11, { a: 'center', z: 11, c: C.mute }); } }
-    else { const xs = nice(o.xr[1] - o.xr[0], max(2, o.w / 75)), dx = max(0, -floor(log10(xs) + 1e-9)); for (let v = Math.ceil(o.xr[0] / xs - 1e-9) * xs; v <= o.xr[1] + xs * 1e-6; v += xs) g.txt((abs(v) < xs * 1e-6 ? 0 : v).toFixed(dx), P.X(v), o.y + o.h + 11, { a: 'center', z: 11, c: C.mute }); }
+    else { const xs = o.xs ?? nice(o.xr[1] - o.xr[0], max(2, o.w / 75)), dx = max(0, -floor(log10(xs) + 1e-9)); for (let v = Math.ceil(o.xr[0] / xs - 1e-9) * xs; v <= o.xr[1] + xs * 1e-6; v += xs) g.txt((abs(v) < xs * 1e-6 ? 0 : v).toFixed(dx), P.X(v), o.y + o.h + 11, { a: 'center', z: 11, c: C.mute }); }
     g.ln(o.x, o.y + o.h, o.x + o.w, o.y + o.h, C.axis, 1);
     if (o.xl) g.txt(o.xl, o.x + o.w, o.y + o.h + 26, { a: 'right', z: 11, c: C.mute });
     if (o.yl) g.txt(o.yl, o.x - 34, o.y - 12, { z: 11, c: C.mute });

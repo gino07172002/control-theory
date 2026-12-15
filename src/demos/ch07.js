@@ -24,6 +24,46 @@ D('7.34', 'A* 與 Dijkstra：有方向感就少走冤枉路', '點或拖格子�
   const run = as => { const h = (x, y) => as ? abs(x - T[0]) + abs(y - T[1]) : 0, G0 = new Map([[S[0] * 100 + S[1], 0]]), from = new Map(), op = [[h(...S), 0, S[0], S[1]]], cl = new Set(); while (op.length) { let b = 0; for (let i = 1; i < op.length; i++) if (op[i][0] < op[b][0] || (op[i][0] === op[b][0] && op[i][1] > op[b][1])) b = i; const [, c, x, y] = op.splice(b, 1)[0], k = x * 100 + y; if (cl.has(k)) continue; cl.add(k); if (x === T[0] && y === T[1]) { const p = [k]; while (from.has(p[0])) p.unshift(from.get(p[0])); return { cl, p }; } for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, d = y + dy, q = a * 100 + d; if (a < 0 || d < 0 || a >= nx || d >= ny || wall.has(q)) continue; if (c + 1 < (G0.get(q) ?? 1e9)) { G0.set(q, c + 1); from.set(q, k); op.push([c + 1 + h(a, d), c + 1, a, d]); } } } return { cl, p: null }; };
   u.draw(() => { const r = [run(true), run(false)], q = r[m.v], s = z(); for (let x = 0; x < nx; x++)for (let y = 0; y < ny; y++) { const k = x * 100 + y; g.rect(5 + x * s, y * s, s - 2, s - 2, wall.has(k) ? '#444' : q.cl.has(k) ? '#b6d5f8' : '#f2f2f2'); } if (q.p) g.path(q.p.map(k => [5 + (floor(k / 100) + .5) * s - 1, (k % 100 + .5) * s - 1]), C.o, 4); for (const [p, n, c] of [[S, '起', C.g], [T, '終', C.r]]) { g.rect(5 + p[0] * s, p[1] * s, s - 2, s - 2, c); g.txt(n, 5 + (p[0] + .5) * s - 1, (p[1] + .5) * s, { a: 'center', z: 12, c: '#fff' }); } u.say(`展開格子：A* ${r[0].cl.size}，Dijkstra ${r[1].cl.size}。` + (q.p ? `路長 ${q.p.length - 1} 格` : '沒有路可走')); });
 });
+// 7.37：往左平移 1 m、車頭方向不變；三種機器人各自怎麼走
+const NH_D = 1, NH_CAR = { L: .5, dm: 35 * PI / 180 };
+function nhPlan(kind) {
+  if (kind === 0) return [{ v: 0, vy: .5, w: 0, T: 2 }];
+  if (kind === 1) return [{ v: 0, vy: 0, w: 1, T: PI / 2 }, { v: .5, vy: 0, w: 0, T: 2 }, { v: 0, vy: 0, w: -1, T: PI / 2 }];
+  const R = NH_CAR.L / Math.tan(NH_CAR.dm), th = Math.acos(1 - NH_D / (2 * R)), w = .5 / R;
+  return [{ v: .5, vy: 0, w, T: th / w }, { v: .5, vy: 0, w: -w, T: th / w }, { v: -.5, vy: 0, w: 0, T: 2 * R * sin(th) / .5 }];
+}
+const nhSim = kind => {
+  const P = nhPlan(kind), out = [[0, 0, 0]]; let x = 0, y = 0, a = 0, len = 0, side = 0, sw = 0, rot = 0, last = 0; const dt = .005;
+  for (const s of P) {
+    if (s.v && last && sign(s.v) !== last) sw++; if (s.v) last = sign(s.v); if (!s.v && !s.vy && s.w) rot++;
+    const n = round(s.T / dt);
+    for (let i = 0; i < n; i++) { const h = s.T / n; x += (s.v * cos(a) - s.vy * sin(a)) * h; y += (s.v * sin(a) + s.vy * cos(a)) * h; a += s.w * h; len += hypot(s.v, s.vy) * h; side = max(side, abs(s.vy)); if (i % 4 === 3) out.push([x, y, a]); }
+  }
+  out.push([x, y, a]);
+  return { out, len, side, sw, rot, err: hypot(x, y - NH_D) };
+};
+D('7.37', '非完整約束：往旁邊移 1 公尺要怎麼走', '三種機器人都要往左平移 1 公尺，車頭方向不變。差速輪和汽車的輪子不能側滑，機身永遠只能沿著車頭方向前進或後退，所以要繞路。', u => {
+  const m = u.select('機器人', ['全向輪平台', '差速輪機器人', '汽車（Ackermann）'], 1), g = u.cv(310); let t = 0, S = null, key = -1;
+  u.onch = () => { t = 0; };
+  u.btn('重播', () => { t = 0; });
+  u.loop(dt => {
+    if (key !== m.v) { key = m.v; S = nhSim(m.v); t = 0; }
+    t += dt * 60; const N = S.out.length, i = min(N - 1, floor(t)); if (t > N + 90) t = 0;
+    const k = min((g.W - 30) / 3.9, 260 / 2), ox = (g.W - 3.9 * k) / 2 + 1.65 * k, oy = 32 + 1.6 * k, X = x => ox + x * k, Y = y => oy - y * k;
+    for (let gx = -.5; gx <= 2.01; gx += .5) g.ln(X(gx), Y(-.4), X(gx), Y(1.6), C.grid, 1);
+    for (let gy = -.5; gy <= 1.51; gy += .5) g.ln(X(-.65), Y(gy), X(2.15), Y(gy), C.grid, 1);
+    const car = m.v === 2, bl = car ? .7 : .34, bw = car ? .32 : .28;
+    const body = (p, col, w, dash, fill) => { const [x, y, a] = p, c = cos(a), s = sin(a), pts = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(([u1, v1]) => { const px = (car ? .25 : 0) + u1 * bl, py = v1 * bw; return [X(x + px * c - py * s), Y(y + px * s + py * c)]; }); g.path(pts, col, w, dash, fill, true); };
+    const wheels = p => { const [x, y, a] = p, c = cos(a), s = sin(a), W = car ? [[0, .19], [0, -.19], [.5, .19], [.5, -.19]] : [[0, .17], [0, -.17]]; W.forEach(([u1, v1]) => { const px = x + u1 * c - v1 * s, py = y + u1 * s + v1 * c; g.ln(X(px - .07 * c), Y(py - .07 * s), X(px + .07 * c), Y(py + .07 * s), C.ink, 5); }); };
+    body([0, 0, 0], C.mute, 1.5, [4, 4]); body([0, NH_D, 0], C.g, 2, [6, 4]); g.txt('起點', X(-.3), Y(0) + 4, { a: 'right', z: 12, c: C.mute }); g.txt('目標', X(-.3), Y(NH_D) - 6, { a: 'right', z: 12, c: C.g }); g.txt('往左 1 m', X(-.3), Y(NH_D) + 10, { a: 'right', z: 12, c: C.g });
+    g.path(S.out.slice(0, i + 1).map(p => [X(p[0]), Y(p[1])]), C.b, 2.5);
+    const p = S.out[i]; body(p, C.b, 2, null, 'rgba(47,111,214,.15)'); if (m.v) wheels(p);
+    g.arrow(X(p[0]), Y(p[1]), X(p[0] + .3 * cos(p[2])), Y(p[1] + .3 * sin(p[2])), C.o, 2.5);
+    const sx = X(-1.25), sy = Y(.25); g.arrow(sx, sy, sx, sy - .5 * k, m.v ? C.r : C.g, 2.5); if (m.v) { g.ln(sx - 9, sy - .25 * k - 9, sx + 9, sy - .25 * k + 9, C.r, 3); g.ln(sx - 9, sy - .25 * k + 9, sx + 9, sy - .25 * k - 9, C.r, 3); }
+    g.txt('直接往旁邊', sx, sy + 18, { a: 'center', z: 12, c: m.v ? C.r : C.g }); g.txt(m.v ? '輪子要側滑，做不到' : '做得到', sx, sy + 34, { a: 'center', z: 12, c: m.v ? C.r : C.g });
+    u.say(`走了 ${f2(S.len)} m，前進／倒車切換 ${S.sw} 次，原地轉向 ${S.rot} 次；機身側向速度最大 ${f2(S.side)} m/s；終點誤差 ${f1(S.err * 100)} cm`);
+  });
+});
 D('7.42', 'RRT：隨機長出一棵樹找路', '每次隨機挑一點，從最近的樹枝往那裡長一小步。RRT* 還會回頭改接更短的路。', u => {
   const star = u.check('RRT*（會改善路徑）'), st = u.range('每步長度', 8, 40, 1, 20), g = u.cv(340), O = [[.35, .3, .11], [.5, .75, .13], [.65, .35, .12], [.22, .72, .07]]; let T, R, best, seed = 1; const rs = () => { R = rng(seed++); T = [{ x: g.W * .06, y: 170, p: -1, c: 0 }]; best = -1; }; u.btn('重新開始', rs); u.onch = () => { seed = max(1, seed - 1); rs(); };
   const bad = (x, y) => x < 3 || y < 3 || x > g.W - 3 || y > 337 || O.some(o => hypot(x - o[0] * g.W, y - o[1] * 340) < o[2] * 340 + 4), hit = (a, b) => { for (let i = 1; i <= 8; i++) if (bad(lerp(a.x, b.x, i / 8), lerp(a.y, b.y, i / 8))) return true; return false; }; rs();
@@ -41,6 +81,53 @@ D('7.45', 'Informed RRT*：只在橢圓裡找更短的路', '已經找到一條�
     g.dot(X(S[0]), Y(S[1]), 7, C.g); g.txt('起點', X(S[0]), Y(S[1]) + 16, { a: 'center', z: 12 }); g.dot(X(T[0]), Y(T[1]), 7, C.r); g.txt('終點', X(T[0]), Y(T[1]) + 16, { a: 'center', z: 12 });
     let tail = ''; if (pk) { const L = d(pk, S) + d(pk, T); g.path([[X(S[0]), Y(S[1])], [X(pk[0]), Y(pk[1])], [X(T[0]), Y(T[1])]], C.ink, 1.5, [5, 4]); g.dot(X(pk[0]), Y(pk[1]), 6, C.ink); tail = `經過你點的位置，至少要走 ${f2(L)} m，${L < c ? '有機會比目前更短。' : '不可能比目前更短，不必在那裡取樣。'}`; }
     u.say(`直線距離 4 m。橢圓裡的取樣點 ${n} / 500（約 ${round(n / 5)}%），其他點都不可能讓路變短。` + tail);
+  });
+});
+// 7.46：同一張地圖連續做好幾次查詢，RRT 每次重長一棵樹，PRM 只建一次路網
+const PR_O = [[2, 0, .6, 3.6], [4.6, 2.4, .6, 3.6], [7.2, 0, .6, 3.6]];
+const PR_Q = [[[.6, .6], [9.4, .6]], [[.6, 5.4], [9.4, 5.4]], [[3.4, 1], [8.6, 5]], [[1, 3], [6.2, 1]], [[9.2, 1.2], [3.4, 5.2]], [[.8, 5], [8.6, 2]]];
+const prFree = (x, y) => x > 0 && y > 0 && x < 10 && y < 6 && !PR_O.some(([a, b, w, h]) => x > a - .08 && x < a + w + .08 && y > b - .08 && y < b + h + .08);
+const prEdge = (p, q) => { const n = Math.ceil(hypot(q[0] - p[0], q[1] - p[1]) / .05); for (let i = 1; i <= n; i++) if (!prFree(lerp(p[0], q[0], i / n), lerp(p[1], q[1], i / n))) return false; return true; };
+const prDij = (P, adj, s, t) => { const d = P.map(() => 1e9), pv = P.map(() => -1), done = P.map(() => false); d[s] = 0; for (;;) { let u = -1; for (let i = 0; i < P.length; i++) if (!done[i] && (u < 0 || d[i] < d[u])) u = i; if (u < 0 || d[u] >= 1e9) return null; if (u === t) break; done[u] = true; for (const [v, w] of adj[u]) if (d[u] + w < d[v]) { d[v] = d[u] + w; pv[v] = u; } } const path = []; for (let u = t; u >= 0; u = pv[u]) path.unshift(P[u]); return { path, len: d[t] }; };
+let PR_MAP = null;
+function prRoadmap() {
+  if (PR_MAP) return PR_MAP;
+  const R = rng(11), P = [], N = 150, K = 8; while (P.length < N) { const p = [R() * 10, R() * 6]; if (prFree(...p)) P.push(p); }
+  const adj = P.map(() => []), tried = new Set(); let checks = 0;
+  P.forEach((p, i) => P.map((q, j) => [j, hypot(q[0] - p[0], q[1] - p[1])]).filter(([j]) => j !== i).sort((a, b) => a[1] - b[1]).slice(0, K).forEach(([j, d]) => { const key = min(i, j) * 1000 + max(i, j); if (tried.has(key)) return; tried.add(key); checks++; if (prEdge(p, P[j])) { adj[i].push([j, d]); adj[j].push([i, d]); } }));
+  return PR_MAP = { P, adj, checks };
+}
+function prQuery(qi) {
+  const M = prRoadmap(), [s, t] = PR_Q[qi], P = [...M.P, s, t], adj = M.adj.map(a => a.slice()); adj.push([], []); let checks = 0;
+  for (const idx of [P.length - 2, P.length - 1]) { const p = P[idx]; M.P.map((q, j) => [j, hypot(q[0] - p[0], q[1] - p[1])]).sort((a, b) => a[1] - b[1]).slice(0, 8).forEach(([j, d]) => { checks++; if (prEdge(p, P[j])) { adj[idx].push([j, d]); adj[j].push([idx, d]); } }); }
+  return { checks, ...(prDij(P, adj, P.length - 2, P.length - 1) || { path: null, len: 0 }) };
+}
+function rrtQuery(qi) {
+  const [s, t] = PR_Q[qi], R = rng(100 + qi), T = [{ p: s, a: -1 }], st = .5; let checks = 0, end = -1;
+  for (let it = 0; it < 6000 && end < 0; it++) {
+    const q = R() < .1 ? t : [R() * 10, R() * 6]; let b = 0, bd = 1e9; T.forEach((n, i) => { const d = hypot(n.p[0] - q[0], n.p[1] - q[1]); if (d < bd) { bd = d; b = i; } }); if (bd < 1e-6) continue;
+    const f = min(1, st / bd), np = [lerp(T[b].p[0], q[0], f), lerp(T[b].p[1], q[1], f)]; checks++; if (!prEdge(T[b].p, np)) continue; T.push({ p: np, a: b });
+    if (hypot(np[0] - t[0], np[1] - t[1]) < st) { checks++; if (prEdge(np, t)) { T.push({ p: t, a: T.length - 1 }); end = T.length - 1; } }
+  }
+  const path = []; for (let i = end; i >= 0; i = T[i].a) path.unshift(T[i].p); let len = 0; for (let i = 1; i < path.length; i++) len += hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+  return { T, checks, path: end < 0 ? null : path, len };
+}
+D('7.46', 'PRM 與 RRT：同一張地圖查好幾次', '同一張地圖連續做 6 次不同起終點的查詢。RRT 每次都從頭長一棵樹；PRM 第一次先花工夫建路網，之後每次只要把起點和終點接上路網，再在網上找路。下面的圖是累計的碰撞檢查次數，規劃時最花時間的就是這一步。', u => {
+  const g = u.cv(450); let j = 0, n = 0; const A = [], B = [];
+  const get = i => { if (!A[i]) { A[i] = rrtQuery(i); B[i] = prQuery(i); } return [A[i], B[i]]; };
+  u.btn('下一個查詢', () => { j = (j + 1) % PR_Q.length; n = 0; });
+  u.btn('從第 1 次重來', () => { j = 0; n = 0; });
+  u.loop(() => {
+    const M = prRoadmap(), [a, b] = get(j); n = min(a.T.length, n + 3);
+    const gap = 14, mw = (g.W - 3 * gap) / 2, k = mw / 10, mh = 6 * k, top = 26;
+    const map = (ox, title, draw) => { const X = x => ox + x * k, Y = y => top + (6 - y) * k; g.rect(ox, top, mw, mh, '#fafafa', C.axis); PR_O.forEach(([x, y, w, h]) => g.rect(X(x), Y(y + h), w * k, h * k, '#ccc')); g.txt(title, ox, top - 9, { z: 13, b: true }); draw(X, Y); const [s, t] = PR_Q[j]; g.dot(X(s[0]), Y(s[1]), 6, C.g); g.dot(X(t[0]), Y(t[1]), 6, C.r); };
+    map(gap, 'RRT：每次重長一棵樹', (X, Y) => { a.T.slice(1, n).forEach(t => g.ln(X(t.p[0]), Y(t.p[1]), X(a.T[t.a].p[0]), Y(a.T[t.a].p[1]), C.pale, 1.2)); if (n >= a.T.length && a.path) g.path(a.path.map(p => [X(p[0]), Y(p[1])]), C.o, 3); });
+    map(2 * gap + mw, 'PRM：路網只建一次', (X, Y) => { M.adj.forEach((e, i) => e.forEach(([v]) => v > i && g.ln(X(M.P[i][0]), Y(M.P[i][1]), X(M.P[v][0]), Y(M.P[v][1]), '#d6d6d6', 1))); M.P.forEach(p => g.dot(X(p[0]), Y(p[1]), 1.8, C.axis, false)); if (b.path) g.path(b.path.map(p => [X(p[0]), Y(p[1])]), C.o, 3); });
+    let cr = 0, cp = M.checks; const lr = [[0, 0]], lp = [[0, M.checks]];
+    for (let i = 0; i <= j; i++) { const [x, y] = get(i); cr += x.checks; cp += y.checks; lr.push([i + 1, cr]); lp.push([i + 1, cp]); }
+    const P = g.plot({ x: 60, y: top + mh + 42, w: g.W - 80, h: g.H - top - mh - 42 - 40, xr: [0, PR_Q.length], xs: 1, yr: [0, 1200], xl: '第幾次查詢', yl: '累計碰撞檢查' });
+    P.line(lr, C.b, 'RRT', 2.5); P.line(lp, C.v, 'PRM', 2.5);
+    u.say(`第 ${j + 1} 次查詢（共 ${PR_Q.length} 次）：RRT 這次做了 ${a.checks} 次碰撞檢查，PRM 這次 ${b.checks} 次${j ? '' : `，另外建路網用了 ${M.checks} 次`}。累計：RRT ${cr} 次，PRM ${cp} 次。`);
   });
 });
 D('7.61', '位能場：簡單，但會卡住', '目標像谷底、障礙物像山峰，機器人往低處走。拖動橘色目標，試著讓它卡在半路的小凹洞。', u => {
